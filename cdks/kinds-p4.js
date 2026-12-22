@@ -1,7 +1,7 @@
 /* =========================================================
    CDKS · CÁC KIỂU MÀN CỦA PHẦN 4 (kinds-p4.js), ga 14 đến 17 và màn tries ở ga 13 — ES5, nạp trước engine.js.
    Cùng cách viết với kinds-p2.js: { h: vẽ, w: gắn thao tác, ok: đã làm xong chưa, val: chữ để hiện trong Sổ }.
-   Bài lưu: gn14 · week14 {c: 7 ngày × 4 ô, sat} · shock14 · bin14 · low14 · fair15 {o: vé, r: lựa chọn} · lack15 · lean15 · cr16 · abc16 · st16 · sig16 · dk17 · ph17 · kit17 · try13.
+   Bài lưu: gn14 · week14 {c: 7 ngày × 4 ô, sat} · shock14 · low14 · bin14 · fair15 {o: vé, r: lựa chọn} · q153 · lean15 {v, l, w, c} · abc16 {a, b, c: {v, t, n, q}, u: 1} · st16 · sig16 · dk17 · ph17 · try13.
    ========================================================= */
 (function (W) {
   'use strict';
@@ -147,7 +147,7 @@
         var x = get(s), o = x.o || (x.o = []), r = x.r || (x.r = {}), u = E.U(), v = u.v, z = v && s.d[v], m = v && dir(v), all = this.ok(s), g, e;
         if (z) {
           g = r[v]; return '<button type="button" class="btn btn--link fr__b" id="bk">' + A.ic('back', 18) + ' Năm hướng đi</button><article class="fr" style="--p:' + m.c + '"><header>' + A.pic(m.pic, 46) + '<div><small>' + esc(m.t) + '</small><h1>' + esc(z.n) + '</h1><p>' + (z.jn ? '<span lang="ja">' + esc(z.jn) + '</span>. ' : '') + esc(z.r) + '</p></div></header><ol class="fr__p">' + z.p.map(function (k) { return '<li><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></li>'; }).join('') + '</ol><p class="fr__q">' + esc(z.q) + '</p><div class="tch">' + z.o.map(function (t, i) { return '<button type="button" data-o="' + i + '" aria-pressed="' + (g === i) + '"' + (g == null ? '' : ' disabled') + ' class="' + (g != null && z.a.indexOf(i) >= 0 ? 'yes' : '') + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
-            (g == null ? '' : '<div id="frw"><p class="fr__w"><small>Chuyện thật</small>' + esc(z.w) + '</p>' + src(z.s) + src(z.s2) + '<div class="fr__g"><p class="y"><small>Được</small>' + esc(z.y) + '</p><p class="n"><small>Mất</small>' + esc(z.x) + '</p></div><p class="fr__c"><small>Cần biết trước</small>' + esc(z.c) + (z.cs ? src(z.cs) : '') + '</p><div class="fr__e"><small>Thêm một người nữa</small><b>' + esc(z.e.n) + '</b><p>' + esc(z.e.p) + '</p>' + src(z.e.s) + '</div>' + btn('ok', 'Xem xong, về 5 hướng', 'btn--soft') + '</div>') + '</article>';
+            (g == null ? '' : '<div id="frw"><p class="fr__w"><small>Chuyện thật</small>' + esc(z.w) + '</p>' + src(z.s) + src(z.s2) + '<div class="fr__g"><p class="y"><small>Được</small>' + esc(z.y) + '</p><p class="n"><small>Mất</small>' + esc(z.x) + '</p></div><p class="fr__c"><small>Cần biết trước</small>' + esc(z.c) + (z.cs ? src(z.cs) : '') + '</p>' + (z.quiz ? '<p class="fr__q">' + esc(z.quiz.q) + '</p>' + E.opts(z.quiz) : '') + '<div class="fr__e"><small>Thêm một người nữa</small><b>' + esc(z.e.n) + '</b><p>' + esc(z.e.p) + '</p>' + src(z.e.s) + '</div>' + btn('ok', 'Xem xong, về 5 hướng', 'btn--soft') + '</div>') + '</article>';
         }
         e = Math.max(0, s.max - o.length);
         return head(s) + '<p class="tkt" aria-label="Còn ' + e + ' vé">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < e ? '' : 'u') + '">Vé ' + (i + 1) + '</i>'; }).join('') + '</p><div class="frl">' + DIR.map(function (m) {
@@ -158,6 +158,7 @@
       w: function (s) {
         var x = get(s), u = E.U();
         function top() { redo(); W.scrollTo(0, 0); }
+        if (u.v && s.d[u.v].quiz && x.r[u.v] != null && d()[s.d[u.v].quiz.key] == null) E.optsW(s.d[u.v].quiz);
         each('[data-v]', 'click', function (b) { var v = at(b, 'data-v'); if (x.o.indexOf(v) < 0 && x.o.length < s.max) x.o.push(v); u.v = v; top(); });
         each('[data-o]', 'click', function (b) { x.r[u.v] = +at(b, 'data-o'); redo(); E.show('.fr__w'); });
         on(q('#bk'), 'click', function () { u.v = null; top(); }); on(q('#ok'), 'click', function () { u.v = null; top(); });
@@ -165,40 +166,26 @@
       ok: function (s) { var x = get(s); return (x.o || []).length >= s.max && x.o.every(function (v) { return (x.r || {})[v] != null; }); }
     };
     function seen() { var o = (d().fair15 || {}).o || []; return o.length ? o : ['cg', 'dc', 've']; }
-    K.lack = {
-      h: function (s) { var x = get(s); return head(s) + seen().map(function (v) { var m = dir(v), l = x[v] || []; return '<section class="lck" style="--p:' + m.c + '"><h2>' + A.pic(m.pic, 32) + esc(m.t) + '</h2><div class="sug sug--u">' + s.o.map(function (z) { return '<button type="button" data-v="' + v + '" data-k="' + z[0] + '" aria-pressed="' + (l.indexOf(z[0]) >= 0) + '">' + esc(z[1]) + '</button>'; }).join('') + '</div></section>'; }).join('') + this.say(s, x); },
-      say: function (s, x) { if (!this.ok(s)) return ''; var n = {}, b; seen().forEach(function (v) { x[v].forEach(function (k) { n[k] = (n[k] || 0) + 1; }); }); b = s.o.filter(function (z) { return n[z[0]] > 1; }).sort(function (a, c) { return n[c[0]] - n[a[0]]; })[0]; return shinSay(b ? '“' + b[1] + '” thiếu ở ' + n[b[0]] + ' hướng. Bạn lo điều này trước thì sau này chọn hướng nào cũng dùng được.' : 'Mỗi hướng bạn thiếu một thứ khác nhau. Vì vậy, chọn hướng sớm sẽ giúp bạn biết nên chuẩn bị gì.', 'proud'); },
-      w: function (s) { var x = get(s); each('.lck button', 'click', function (b) { var v = at(b, 'data-v'), k = at(b, 'data-k'), l = x[v] || (x[v] = []), i = l.indexOf(k); if (i >= 0) l.splice(i, 1); else if (l.length >= 2) { E.say('Mỗi hướng chọn tối đa 2 điều. Bạn bỏ bớt 1 điều nhé.'); return; } else l.push(k); redo(); }); },
-      ok: function (s) { var x = get(s); return seen().every(function (v) { return (x[v] || []).length; }); },
-      val: function (s, x) { return seen().map(function (v) { return x[v] && x[v].length ? dir(v).t + ': ' + x[v].map(function (k) { return s.o.filter(function (z) { return z[0] === k; })[0][1]; }).join(', ') : ''; }).filter(Boolean).join('\n'); }
-    };
     K.lean = {
-      h: function (s) { var x = get(s); return head(s) + '<div class="frl">' + seen().map(function (v) { var m = dir(v); return '<button type="button" data-v="' + v + '" aria-pressed="' + (x.v === v) + '" style="--p:' + m.c + '">' + A.pic(m.pic, 44) + '<span><b>' + esc(m.t) + '</b></span>' + (x.v === v ? A.ic('check', 22) : '') + '</button>'; }).join('') + '</div>' + (x.v ? '<div id="lnw">' + area(s.l1, x.w, s.p1, 'w') + area(s.l2, x.c, s.p2, 'c') + '</div>' : ''); },
-      w: function (s) { var x = get(s); each('[data-v]', 'click', function (b) { x.v = at(b, 'data-v'); redo(); E.show('#lnw'); }); typing(x); },
-      ok: function (s) { var x = get(s); return !!x.v && has(x.w) && has(x.c); },
-      val: function (s, x) { return x.v ? dir(x.v).t + '\nVì: ' + (x.w || '') + '\nSẽ đổi ý nếu: ' + (x.c || '') : ''; }
+      h: function (s) { var x = get(s), l = x.l || []; return head(s) + '<div class="frl">' + seen().map(function (v) { var m = dir(v); return '<button type="button" data-v="' + v + '" aria-pressed="' + (x.v === v) + '" style="--p:' + m.c + '">' + A.pic(m.pic, 44) + '<span><b>' + esc(m.t) + '</b></span>' + (x.v === v ? A.ic('check', 22) : '') + '</button>'; }).join('') + '</div>' + (x.v ? '<div id="lnw"><p class="lt">' + esc(s.lk) + '</p><div class="sug sug--u">' + s.o.map(function (z) { return '<button type="button" data-l="' + z[0] + '" aria-pressed="' + (l.indexOf(z[0]) >= 0) + '">' + esc(z[1]) + '</button>'; }).join('') + '</div>' + area(s.l1, x.w, s.p1, 'w') + area(s.l2, x.c, s.p2, 'c') + '</div>' : ''); },
+      w: function (s) {
+        var x = get(s); each('[data-v]', 'click', function (b) { var v = at(b, 'data-v'); if (v !== x.v) x.l = []; x.v = v; redo(); E.show('#lnw'); });
+        each('[data-l]', 'click', function (b) { var k = at(b, 'data-l'), l = x.l || (x.l = []), i = l.indexOf(k); if (i >= 0) l.splice(i, 1); else if (l.length >= 2) { E.say('Bạn chọn tối đa 2 điều. Bỏ bớt 1 điều nếu muốn đổi.'); return; } else l.push(k); redo(); }); typing(x);
+      },
+      ok: function (s) { var x = get(s); return !!x.v && (x.l || []).length > 0 && has(x.w) && has(x.c); },
+      val: function (s, x) { return x.v ? dir(x.v).t + '\nVì: ' + (x.w || '') + ((x.l || []).length ? '\nCòn thiếu: ' + x.l.map(function (k) { return s.o.filter(function (z) { return z[0] === k; })[0][1]; }).join(', ') : '') + '\nSẽ đổi ý nếu: ' + (x.c || '') : ''; }
     };
 
     /* ================= ga 16 ================= */
-    K.cross = {
-      h: function (s) {
-        var x = get(s), r = x.r || (x.r = {}), n = 0; while (n < s.st.length && r[n] != null) n++;
-        return head(s) + '<div class="crs">' + s.st.map(function (z, i) {
-          var o = r[i]; if (i > n) return '';
-          return '<section id="cr' + i + '"><header>' + A.pic(z.pic, 44) + '<b>' + esc(z.y) + '</b></header><p>' + esc(z.p) + '</p><p class="fr__q">' + esc(z.q) + '</p><div class="tch">' + z.o.map(function (t, k) { return '<button type="button" data-i="' + i + '" data-k="' + k + '" aria-pressed="' + (o === k) + '"' + (o == null ? '' : ' disabled') + ' class="' + (o != null && k === z.a ? 'yes' : '') + '">' + esc(t) + '</button>'; }).join('') + '</div>' + (o == null ? '' : '<p class="gnm__w">' + esc(z.w) + '</p>') + '</section>';
-        }).join('') + (n >= s.st.length ? '<section class="end"><header>' + A.pic('house', 44) + '<b>Yamaguchi, Nhật Bản</b></header></section>' : '') + '</div>' + (n >= s.st.length ? shinSay(s.after, 'proud') + src(s.s) : '');
-      },
-      w: function (s) { var x = get(s); each('.tch button', 'click', function (b) { var i = +at(b, 'data-i'); x.r[i] = +at(b, 'data-k'); redo(); E.show('#cr' + i + ' .gnm__w'); }); },
-      ok: function (s) { var r = get(s).r || {}; return s.st.every(function (z, i) { return r[i] != null; }); }
-    };
     var PL = ['a', 'b', 'c'], CO = { t: '#D99A0B', n: '#2C5BC4', q: '#7A55D3' };
-    function plans() { var x = d().abc16 || (d().abc16 = {}), l = (d().lean15 || {}).v; PL.forEach(function (p, i) { if (!x[p]) x[p] = { v: i ? '' : l || '', t: 0, n: 0, q: 0 }; }); return x; }
-    function tot(p) { return p.t + p.n + p.q; }
-    function bar(p) { return '<div class="cns" role="img" aria-label="Tiền ' + p.t + ', tay nghề ' + p.n + ', người quen ' + p.q + '">' + ['t', 'n', 'q'].map(function (k) { var o = '', i; for (i = 0; i < p[k]; i++) o += '<i style="background:' + CO[k] + '"></i>'; return o; }).join('') + new Array(Math.max(0, 10 - tot(p)) + 1).join('<i class="e"></i>') + '</div>'; }
+    /* t: số tháng tiền · n: số chứng chỉ, mỗi cái 2 giờ · q: mỗi 1 là 2 người. Bản trước 0.11.0 lưu n theo đồng xu (u chưa có) nên chia đôi một lần. */
+    function plans() { var x = d().abc16 || (d().abc16 = {}), l = (d().lean15 || {}).v; PL.forEach(function (p, i) { if (!x[p]) x[p] = { v: i ? '' : l || '', t: 0, n: 0, q: 0 }; else if (!x.u) { x[p].t += x[p].n % 2; x[p].n = Math.floor(x[p].n / 2); } }); x.u = 1; return x; }
+    function tot(p) { return p.t + p.n * 2 + p.q; }
+    function bar(p) { return '<div class="cns" role="img" aria-label="Đã dùng ' + tot(p) + ' trên 10 giờ mỗi tuần">' + ['t', 'n', 'q'].map(function (k) { var o = '', i; for (i = 0; i < p[k] * (k === 'n' ? 2 : 1); i++) o += '<i style="background:' + CO[k] + '"></i>'; return o; }).join('') + new Array(Math.max(0, 10 - tot(p)) + 1).join('<i class="e"></i>') + '</div>'; }
     K.abc = {
       h: function (s) {
         var x = plans(), u = E.U(), p = u.p || (u.p = PL.filter(function (k) { return !x[k].v || tot(x[k]) < 10; })[0] || 'a'), y = x[p], us = PL.map(function (k) { return x[k].v; });
-        return head(s) + '<div class="abt" role="tablist">' + PL.map(function (k) { var z = x[k]; return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === p) + '" class="' + (z.v && tot(z) === 10 ? 'dn' : '') + '"><b>' + k.toUpperCase() + '</b><small>' + (z.v ? esc(dir(z.v).t) : 'Chưa chọn') + '</small></button>'; }).join('') + '</div><section class="abp"><p class="lt">Kế hoạch ' + p.toUpperCase() + ' đi hướng nào?</p><div class="sug sug--u">' + DIR.map(function (m) { var o = us.indexOf(m.v); return '<button type="button" data-v="' + m.v + '" aria-pressed="' + (y.v === m.v) + '"' + (o >= 0 && PL[o] !== p ? ' disabled' : '') + '>' + esc(m.t) + '</button>'; }).join('') + '</div><p class="lt">Còn ' + (10 - tot(y)) + ' đồng để chia</p>' + bar(y) + s.c.map(function (c) { return '<div class="abc__r" style="--p:' + CO[c[0]] + '">' + A.pic(c[2], 34) + '<p><b>' + c[1] + '</b><small>' + c[3] + '</small></p><button type="button" data-c="' + c[0] + '" data-d="-1"' + (y[c[0]] ? '' : ' disabled') + ' aria-label="Bớt ' + c[1] + '">−</button><i>' + y[c[0]] + '</i><button type="button" data-c="' + c[0] + '" data-d="1"' + (tot(y) < 10 ? '' : ' disabled') + ' aria-label="Thêm ' + c[1] + '">+</button></div>'; }).join('') + (y.v && tot(y) === 10 && p !== 'c' ? btn('nx', 'Sang kế hoạch ' + PL[PL.indexOf(p) + 1].toUpperCase(), 'btn--soft') : '') + '</section>';
+        return head(s) + '<div class="abt" role="tablist">' + PL.map(function (k) { var z = x[k]; return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === p) + '" class="' + (z.v && tot(z) === 10 ? 'dn' : '') + '"><b>' + k.toUpperCase() + '</b><small>' + (z.v ? esc(dir(z.v).t) : 'Chưa chọn') + '</small></button>'; }).join('') + '</div><section class="abp"><p class="lt">Kế hoạch ' + p.toUpperCase() + ' đi hướng nào?</p><div class="sug sug--u">' + DIR.map(function (m) { var o = us.indexOf(m.v); return '<button type="button" data-v="' + m.v + '" aria-pressed="' + (y.v === m.v) + '"' + (o >= 0 && PL[o] !== p ? ' disabled' : '') + '>' + esc(m.t) + '</button>'; }).join('') + '</div><p class="lt">' + (tot(y) < 10 ? 'Còn ' + (10 - tot(y)) + ' giờ mỗi tuần' : 'Đã dùng hết 10 giờ mỗi tuần') + '</p>' + bar(y) + s.c.map(function (c) { return '<div class="abc__r" style="--p:' + CO[c[0]] + '">' + A.pic(c[2], 34) + '<p><b>' + c[1] + '</b><small>' + c[6] + '</small></p><button type="button" data-c="' + c[0] + '" data-d="-1"' + (y[c[0]] ? '' : ' disabled') + ' aria-label="Bớt ' + c[1] + '">−</button><i>' + y[c[0]] * c[4] + '<small>' + c[5] + '</small></i><button type="button" data-c="' + c[0] + '" data-d="1"' + (tot(y) + c[3] <= 10 ? '' : ' disabled') + ' aria-label="Thêm ' + c[1] + '">+</button></div>'; }).join('') + (y.v && tot(y) === 10 && p !== 'c' ? btn('nx', 'Sang kế hoạch ' + PL[PL.indexOf(p) + 1].toUpperCase(), 'btn--soft') : '') + '</section><p class="cap">' + esc(s.note) + '</p>';
       },
       w: function () {
         var x = plans(), u = E.U();
@@ -207,15 +194,15 @@
         each('[data-c]', 'click', function (b) { x[u.p][at(b, 'data-c')] += +at(b, 'data-d'); ch(); }); on(q('#nx'), 'click', function () { u.p = PL[PL.indexOf(u.p) + 1]; redo(); E.show('.abt'); });
       },
       ok: function () { var x = plans(); return PL.every(function (k) { return x[k].v && tot(x[k]) === 10; }); },
-      val: function () { var x = plans(); return PL.map(function (k) { var p = x[k]; return p.v ? k.toUpperCase() + ': ' + dir(p.v).t + ' (tiền ' + p.t + ', tay nghề ' + p.n + ', người quen ' + p.q + ')' : ''; }).filter(Boolean).join('\n'); }
+      val: function () { var x = plans(); return PL.map(function (k) { var p = x[k]; return p.v ? k.toUpperCase() + ': ' + dir(p.v).t + ': ' + p.t + ' tháng tiền, ' + p.n + ' chứng chỉ, ' + p.q * 2 + ' người trong nghề' : ''; }).filter(Boolean).join('\n'); }
     };
     K.storm = {
-      f: function (e, p) { return (e.k === 'nq' ? p.n + p.q : p[e.k]) >= e.m; },
+      f: function (e, p) { return Object.keys(e.m).every(function (k) { return p[k] >= e.m[k]; }); },
       h: function (s) {
         var x = get(s), P = plans(), me = this, sc, mx, good;
-        if (!PL.every(function (k) { return tot(P[k]) === 10; })) return head({ h: s.h, p: 'Bạn chưa chia đủ đồng xu ở màn trước. Quay lại chia nhé.' });
+        if (!PL.every(function (k) { return tot(P[k]) === 10; })) return head({ h: s.h, p: 'Bạn chưa dùng hết 10 giờ cho cả ba kế hoạch ở màn trước. Quay lại chọn nhé.' });
         sc = PL.map(function (k) { return s.ev.filter(function (e) { return me.f(e, P[k]); }).length; }); mx = Math.max.apply(null, sc); good = x.g != null && sc[x.g] === mx;
-        return head(s) + '<div class="stg">' + PL.map(function (k, i) { return '<button type="button" data-g="' + i + '" aria-pressed="' + (x.g === i) + '"' + (x.o ? ' disabled' : '') + '><b>' + k.toUpperCase() + '</b><small>' + esc(P[k].v ? dir(P[k].v).t : '') + '</small>' + bar(P[k]) + '</button>'; }).join('') + '</div>' + (x.g != null && !x.o ? btn('go', 'Xem kết quả', 'btn--soft') : '') +
+        return head(s) + '<div class="stg">' + PL.map(function (k, i) { return '<button type="button" data-g="' + i + '" aria-pressed="' + (x.g === i) + '"' + (x.o ? ' disabled' : '') + '><b>' + k.toUpperCase() + '</b><small>' + esc(P[k].v ? dir(P[k].v).t : '') + '</small><small class="stg__n">' + P[k].t + ' tháng tiền, ' + P[k].n + ' chứng chỉ, ' + P[k].q * 2 + ' người</small>' + '</button>'; }).join('') + '</div>' + (x.g != null && !x.o ? btn('go', 'Xem kết quả', 'btn--soft') : '') +
           (x.o ? '<div id="sto"><table class="stt"><thead><tr><th>Chuyện không may</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>' + s.ev.map(function (e) { return '<tr><th>' + esc(e.t) + '<small>Cần: ' + esc(e.l) + '</small></th>' + PL.map(function (k) { var y = me.f(e, P[k]); return '<td class="' + (y ? 'y' : 'n') + '">' + (y ? A.ic('check', 20) + '<span class="vh">Chịu được</span>' : '<b aria-label="Chưa chịu được">✕</b>') + '</td>'; }).join('') + '</tr>'; }).join('') + '<tr class="t"><th>Chịu được</th>' + sc.map(function (n) { return '<td><b>' + n + '/5</b></td>'; }).join('') + '</tr></tbody></table><p class="cap">' + esc(s.note) + '</p>' + shinSay((Math.min.apply(null, sc) === mx ? 'Ba kế hoạch chịu được như nhau. ' : good ? 'Bạn đoán đúng. ' : 'Bạn đoán ' + PL[x.g].toUpperCase() + ', nhưng ' + PL.filter(function (k, i) { return sc[i] === mx; }).map(function (k) { return k.toUpperCase(); }).join(' và ') + ' chịu được nhiều hơn. ') + s.after) + '<p class="lt">Kế hoạch A chưa lo được chuyện nào? Bạn chọn 1 chuyện sẽ lo thêm.</p><div class="sug sug--u">' + s.ev.map(function (e, i) { return me.f(e, P.a) ? '' : '<button type="button" data-e="' + i + '" aria-pressed="' + (x.e === i) + '">' + esc(e.t) + '</button>'; }).join('') + '</div></div>' : '');
       },
       w: function (s) { var x = get(s); each('[data-g]', 'click', function (b) { x.g = +at(b, 'data-g'); redo(); E.show('#go'); }); on(q('#go'), 'click', function () { x.o = 1; redo(); E.show('.stt'); }); each('[data-e]', 'click', function (b) { x.e = +at(b, 'data-e'); redo(); }); },
@@ -229,9 +216,9 @@
         var x = get(s), r = x.r || (x.r = {}), kp = x.k || (x.k = []), u = E.U(), i = u.i, z = i != null && s.items[i], g, n = Object.keys(r).length;
         if (z) {
           g = r[i]; return '<button type="button" class="btn btn--link fr__b" id="bk">' + A.ic('back', 18) + ' Các thẻ</button><article class="dkc"><header>' + A.pic(z.pic, 48) + '<div><h1>' + esc(z.t) + '</h1><small>' + esc(z.who) + '</small></div></header><p>' + esc(z.p) + '</p><p class="fr__q">Bạn sẽ làm gì?</p><div class="dko">' + z.o.map(function (o, k) { return '<button type="button" data-o="' + k + '" aria-pressed="' + (g === k) + '"' + (g == null ? '' : ' disabled') + '><b>' + esc(o[0]) + '</b>' + (g == null ? '' : '<small>' + esc(o[1]) + '</small>') + '</button>'; }).join('') + '</div>' +
-            (g == null ? '' : '<div id="dkr"><p class="fr__w"><small>' + (z.a < 0 ? 'Họ nghĩ gì' : 'Người đó đã làm gì') + '</small>' + esc(z.r) + '</p>' + src(z.s) + src(z.s2) + '<div class="dkk"><small>Cách rút ra</small><b>' + esc(z.k) + '</b><button type="button" id="kp" aria-pressed="' + (kp.indexOf(i) >= 0) + '">' + (kp.indexOf(i) >= 0 ? 'Đã giữ' : 'Giữ cách này') + '</button></div>' + btn('ok', n < s.items.length ? 'Rút thẻ khác' : 'Về các thẻ', 'btn--soft') + '</div>') + '</article>';
+            (g == null ? '' : '<div id="dkr"><p class="fr__w"><small>' + (z.a < 0 ? 'Họ nghĩ gì' : 'Người đó đã làm gì') + '</small>' + esc(z.r) + '</p>' + src(z.s) + src(z.s2) + '<div class="dkk"><small>Cách rút ra</small><b>' + esc(z.k) + '</b><button type="button" id="kp" aria-pressed="' + (kp.indexOf(i) >= 0) + '">' + (kp.indexOf(i) >= 0 ? 'Đã giữ' : 'Mình sẽ dùng cách này') + '</button></div>' + btn('ok', n < s.items.length ? 'Rút thẻ khác' : 'Về các thẻ', 'btn--soft') + '</div>') + '</article>';
         }
-        return head(s) + '<p class="cap">Đã rút ' + n + ' thẻ. Đã giữ ' + kp.length + ' cách.</p><div class="dkg">' + s.items.map(function (y, k) { var o = r[k] != null; return '<button type="button" data-i="' + k + '" class="' + (o ? 'dn' : '') + '">' + (o ? A.pic(y.pic, 40) + '<b>' + esc(y.t) + '</b>' + (kp.indexOf(k) >= 0 ? '<em>Đã giữ</em>' : '') : '<i>?</i><b>Thẻ ' + (k + 1) + '</b>') + '</button>'; }).join('') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '');
+        return head(s) + (has((d().feel || {}).worry) ? '<div class="qbox"><small>Ở ga 5, bạn lo nhất điều này</small><p>' + esc(d().feel.worry) + '</p></div>' : '') + '<p class="cap">Đã rút ' + n + ' thẻ. Đã giữ ' + kp.length + ' cách.</p><div class="dkg">' + s.items.map(function (y, k) { var o = r[k] != null; return '<button type="button" data-i="' + k + '" class="' + (o ? 'dn' : '') + '">' + (o ? A.pic(y.pic, 40) + '<b>' + esc(y.t) + '</b>' + (kp.indexOf(k) >= 0 ? '<em>Đã giữ</em>' : '') : '<i>?</i><b>Thẻ ' + (k + 1) + '</b>') + '</button>'; }).join('') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) {
         var x = get(s), u = E.U();
@@ -266,15 +253,6 @@
       ok: function (s) { return (get(s).d || []).length === s.items.length; }
     };
 
-    K.kit = {
-      h: function (s) {
-        var x = get(s), D = E.stepOf(17, 'dk17'), k = (d().dk17 || {}).k || [], w = (d().feel || {}).worry;
-        return head(s) + (has(w) ? '<div class="qbox"><small>Ở ga 5, bạn viết điều mình lo nhất</small><p>' + esc(w) + '</p></div>' : '') + s.f.map(function (f) { return area(f.l, x[f.k], f.ph, f.k); }).join('') + (k.length ? '<p class="lt">Cách bạn đã giữ lại</p><div class="kts">' + k.map(function (i) { var z = D.items[i]; return '<div>' + A.pic(z.pic, 34) + '<p><small>' + esc(z.t) + '</small><b>' + esc(z.k) + '</b></p></div>'; }).join('') + '</div>' : '');
-      },
-      w: function (s) { typing(get(s)); },
-      ok: function (s) { var x = get(s); return s.f.every(function (f) { return has(x[f.k]); }); },
-      val: function (s, x) { return s.f.map(function (f) { return x[f.k] ? f.l + ': ' + x[f.k] : ''; }).filter(Boolean).join('\n'); }
-    };
     return K;
   };
 })(window);

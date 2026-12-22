@@ -33,12 +33,6 @@ var CDKS_P2 = {
   },
   /* lý do ở ga 1 gần với điều nào ở ga 6 */
   why: { nganh: ['nghe'], kythuat: ['moi', 'nghe'], tien: ['tien'], dai: ['dai'], ve: ['tien', 'nghe', 'dan'], nha: ['nha', 'tien'], doi: ['nguoi', 'khoe'] },
-  /* công ty ở ga 1: [câu khi khớp, câu khi không khớp, các điều công ty đó có] */
-  offer1: {
-    A: ['Công ty đó trả lương cao và có người chỉ việc, đúng với điều bạn cần.', 'Công ty đó mạnh về lương và người chỉ việc, nhưng hai điều này không nằm trong 3 điều hôm nay.', ['tien', 'nguoi']],
-    B: ['Công ty đó cho bạn học thiết kế từ năm 2, hợp với điều bạn cần.', 'Công ty đó mạnh về học nghề và tiếng Nhật, nhưng hai điều này không nằm trong 3 điều hôm nay.', ['nghe', 'dai']],
-    C: ['Công ty đó cho bạn làm thiết kế ngay, hợp với điều bạn cần.', 'Công ty đó cho làm thiết kế ngay nhưng ít người chỉ việc. Điều này không nằm trong 3 điều hôm nay.', ['nghe', 'dan', 'moi']]
-  },
   stones: {
     ht: { c: 'ng', pic: 'wrench', t: 'Học việc ở hiện trường hoặc xưởng', r: [['max', 2, 'Học việc ở hiện trường kéo dài sau năm 2 thì công ty phải giải thích rõ khi gia hạn visa. Bạn hỏi kế hoạch đào tạo.']] },
     a: { c: 'ng', r: [['ht', 0, 'Bạn cần học việc ở hiện trường trước, hoặc trong cùng năm.']] },
@@ -78,19 +72,18 @@ Object.keys(CDKS_P2.values).forEach(function (k) { var v = CDKS_P2.values[k]; v.
 
 /* ===================== 6 · Vừa ===================== */
 CDKS_ACTS[6] = {
-  t: 'Ba điều quan trọng nhất với bạn', sub: 'So từng cặp, bỏ bớt, rồi thử xem bạn giữ được đến đâu', min: 12, lv: 'Vừa',
+  t: 'Ba điều quan trọng nhất với bạn', sub: 'So từng cặp, bỏ bớt, rồi thử xem bạn giữ được đến đâu', min: 8, lv: 'Vừa',
   steps: [
-    { k: 'duel', key: 'duelA', h: 'Bạn chọn công ty nào?', p: 'Trong mỗi cặp, công ty nào cũng có điểm tốt.', end: 'Nhóm 1 xong', need: 'Bạn chọn đủ 6 cặp nhé.', g: ['tien', 'nghe', 'khoe', 'nguoi'],
+    { k: 'duel', key: 'duelA', h: 'Bạn chọn công ty nào?', p: 'Trong mỗi cặp, công ty nào cũng có điểm tốt.', end: 'Bốn điều bạn giữ lại', need: 'Bạn chọn đủ 8 cặp nhé.',
+      /* hai nhóm, mỗi nhóm 4 điều và 4 cặp: 2 cặp đầu, cặp giữa hai điều thắng, rồi cặp chọn điều đứng thứ hai. Máy lấy câu trong pairs theo cặp đang so. */
+      gs: [['tien', 'nghe', 'khoe', 'nguoi'], ['nha', 'dai', 'dan', 'moi']],
       pairs: [
         [{ v: 'tien', t: '26 man, làm việc bạn đã quen' }, { v: 'nghe', t: '22 man, có người dạy việc khó' }],
         [{ v: 'khoe', t: 'Đúng giờ là về, ít nói chuyện với nhau' }, { v: 'nguoi', t: 'Cả nhóm thân nhau, hay ở lại giúp nhau đến tối' }],
         [{ v: 'nghe', t: 'Dự án khó, có tháng về muộn liên tục' }, { v: 'khoe', t: 'Việc vừa sức, cuối tuần luôn được nghỉ' }],
         [{ v: 'nguoi', t: 'Đồng nghiệp hay giúp nhau, lương thấp hơn 3 man' }, { v: 'tien', t: 'Lương cao hơn 3 man, mỗi người một việc riêng' }],
         [{ v: 'tien', t: 'Thêm 4 man mỗi tháng nhờ tăng ca' }, { v: 'khoe', t: 'Gần như ngày nào cũng về trước 19 giờ' }],
-        [{ v: 'nghe', t: 'Học được người rất giỏi, nhưng người đó khó tính' }, { v: 'nguoi', t: 'Mọi người vui vẻ, việc ít khi khó' }]
-      ] },
-    { k: 'duel', key: 'duelB', h: 'Bốn điều nữa', p: 'Vẫn so từng cặp. Bạn nghĩ đến 5 năm tới.', end: 'Nhóm 2 xong', need: 'Bạn chọn đủ 6 cặp nhé.', g: ['nha', 'dai', 'dan', 'moi'],
-      pairs: [
+        [{ v: 'nghe', t: 'Học được người rất giỏi, nhưng người đó khó tính' }, { v: 'nguoi', t: 'Mọi người vui vẻ, việc ít khi khó' }],
         [{ v: 'nha', t: 'Về thăm nhà 2 lần mỗi năm, hợp đồng ký từng năm' }, { v: 'dai', t: 'Hợp đồng không thời hạn, mỗi năm về 1 lần' }],
         [{ v: 'dan', t: 'Dẫn nhóm 4 người, làm việc đã quen' }, { v: 'moi', t: 'Thử công nghệ mới, làm một mình' }],
         [{ v: 'dai', t: 'Công ty 60 năm tuổi, lên vị trí mới chậm' }, { v: 'dan', t: 'Công ty mới 5 năm, được phụ trách sớm' }],
@@ -98,27 +91,26 @@ CDKS_ACTS[6] = {
         [{ v: 'nha', t: 'Chủ nhật nghỉ, gọi về nhà đều, chưa được phụ trách' }, { v: 'dan', t: 'Được phụ trách một nhóm, cuối tuần hay có việc gấp' }],
         [{ v: 'dai', t: 'Làm sản phẩm đã bán đều 20 năm' }, { v: 'moi', t: 'Làm sản phẩm mới, chưa biết có bán được không' }]
       ] },
-    { k: 'cut4', key: 'top', from: ['duelA', 'duelB'], h: 'Còn 4 điều, chỉ giữ 3', p: 'Bạn bấm vào một điều để xem mình mất gì nếu bỏ nó.', h2: 'Ba điều của bạn', p2: 'Điều quan trọng nhất đặt ở trên. Bấm mũi tên để đổi chỗ.', need: 'Bạn bỏ 1 điều và viết lý do nhé.' },
-    { k: 'price', key: 'price', h: 'Bao nhiêu thì bạn đồng ý bỏ?', p: 'Một công ty đề nghị trả thêm, đổi lại bạn mất điều này. Kéo đến mức bạn bắt đầu đồng ý.', need: 'Bạn kéo cả 3 thanh nhé.' },
-    { k: 'sign3', key: 'sign6', h: 'Nhìn vào đâu để biết công ty có điều này?', p: 'Ba chỗ nhìn đều có ích. Bạn chọn chỗ đáng tin nhất.', need: 'Bạn trả lời cho cả 3 điều nhé.', after: 'Ba câu tiếng Nhật này đã vào Sổ. Bạn sẽ dùng khi tập phỏng vấn ở Phần 3.',
-      word: { ja: '優先順位', yomi: 'ゆうせんじゅんい', vi: 'thứ tự ưu tiên', note: 'Ở công ty, cấp trên hay hỏi: 優先順位は何ですか。(Việc nào làm trước?)' } },
-    { k: 'recall', key: 'say6', h: 'So với lúc bắt đầu', p: 'Màu xanh là chỗ khớp nhau.', l: 'Khi chọn công ty, mình ưu tiên điều gì, và chấp nhận thiếu điều gì?', ph: 'Ví dụ: Mình ưu tiên được dạy nghề. Hai năm đầu lương thấp hơn bạn bè cũng được.', need: 'Bạn viết 1 câu nhé.',
+    { k: 'cut4', key: 'top', from: 'duelA', h: 'Còn 4 điều, chỉ giữ 3', p: 'Bạn bấm vào một điều để xem mình mất gì nếu bỏ nó.', h2: 'Ba điều của bạn', p2: 'Điều quan trọng nhất đặt ở trên. Bấm mũi tên để đổi chỗ.', need: 'Bạn bỏ 1 điều và viết lý do nhé.',
       reads: [{ t: 'Một kỹ sư người Malaysia đổi việc và những thứ phải bỏ lại', m: 2, p: [
         'Một bạn người Malaysia học Hóa phân tích ở Đại học Khoa học Malaysia. Bạn sang Nhật phỏng vấn 6 ngày, nghĩ là mình trượt, nhưng tên bạn nằm ở cuối danh sách đậu.',
         'Công ty đầu tiên giao bạn việc nghiên cứu, phát triển. Có người kèm riêng, có ngày không tăng ca, có bạn cùng nước ở chung ký túc xá. Bạn làm ở đó khoảng 3,5 năm.',
         'Sau đó bạn chuyển sang một công ty lớn trong ngành bán dẫn, ngành bạn từng thực tập. Đổi lại, bạn phải học việc lại từ đầu, xa bạn bè, và nhà máy nằm ở vùng quê, đi đâu cũng cần lái xe.',
         'Bạn có đúng ngành mình muốn, và mất những thứ đang quen. Lúc đổi việc, bạn biết rõ mình đang đổi cái gì.'],
-        q: 'Nếu là bạn, bạn có đổi không? Điều nào trong 3 điều quan trọng nhất của bạn quyết định?', s: ['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/'] }] }
+        q: 'Nếu là bạn, bạn có đổi không? Điều nào trong 3 điều quan trọng nhất của bạn quyết định?', s: ['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/'] }] },
+    { k: 'price', key: 'price', h: 'Bao nhiêu thì bạn đồng ý bỏ?', p: 'Một công ty đề nghị trả thêm, đổi lại bạn mất điều này. Kéo đến mức bạn bắt đầu đồng ý.', need: 'Bạn kéo cả 3 thanh nhé.' },
+    { k: 'sign3', key: 'sign6', h: 'Nhìn vào đâu để biết công ty có điều này?', p: 'Ba chỗ nhìn đều có ích. Bạn chọn chỗ đáng tin nhất.', need: 'Bạn trả lời cho cả 3 điều nhé.', after: 'Ba câu tiếng Nhật này đã vào Sổ. Bạn sẽ dùng khi tập phỏng vấn ở ga 13.',
+      word: { ja: '優先順位', yomi: 'ゆうせんじゅんい', vi: 'thứ tự ưu tiên', note: 'Ở công ty, cấp trên hay hỏi: 優先順位は何ですか。(Việc nào làm trước?)' } }
   ],
-  saved: [['top', 'Ba điều quan trọng nhất'], ['price', 'Mức bạn đồng ý đổi'], ['sign6', 'Câu sẽ hỏi công ty'], ['say6', 'Điều bạn ưu tiên']],
+  saved: [['top', 'Ba điều quan trọng nhất'], ['price', 'Mức bạn đồng ý đổi'], ['sign6', 'Câu sẽ hỏi công ty']],
   src: [['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/']]
 };
 
 /* ===================== 7 · Vừa ===================== */
 CDKS_ACTS[7] = {
-  t: 'Bạn của 10 năm sau', sub: 'Xem 4 kỹ sư đã đi đến đâu, rồi tự làm trang bìa về mình', min: 12, lv: 'Vừa',
+  t: 'Bạn của 10 năm sau', sub: 'Xem 4 kỹ sư đã đi đến đâu, rồi tự làm trang bìa về mình', min: 7, lv: 'Vừa',
   steps: [
-    { k: 'match', key: 'match', h: 'Ai đã đi đến đâu?', p: 'Hai kỹ sư người Việt và hai kỹ sư người Trung Quốc, đều là chuyện thật. Bấm một người, rồi bấm công việc của người đó nhiều năm sau.', need: 'Bạn ghép đủ 4 người nhé.', ord: [2, 0, 3, 1],
+    { k: 'match', key: 'match', h: 'Ai đã đi đến đâu?', p: 'Hai kỹ sư người Việt và hai kỹ sư người Trung Quốc, đều là chuyện thật. Bấm một người, rồi bấm công việc của người đó nhiều năm sau.', need: 'Bạn ghép đủ 4 người và trả lời câu hỏi nhé.', ord: [2, 0, 3, 1],
       who: [
         { n: 'Yu Zhuo (喩卓)', pic: 'gear', s: 'Tốt nghiệp kỹ thuật ở Nhật, quản lý sản xuất ở nhà máy dây điện ô tô', e: 'Tổng giám đốc nhà máy linh kiện ô tô ở Hồ Bắc', ep: 'office', r: 'Người Trung Quốc, công ty mẹ là Hoyo Seiko', no: 'Yu Zhuo về làm cho nhà máy của công ty Nhật ở nước mình. Công ty đang tìm người bản địa lên thay người Nhật.',
           p: [['Đầu tiên', 'Học đại học kỹ thuật ở Nhật, rồi quản lý sản xuất ở một công ty Nhật tại Thượng Hải.'], ['Tiếp theo', 'Sang công ty con của Hoyo Seiko. Lần lượt phụ trách tài chính, hành chính, rồi bộ phận quản lý.'], ['2018', 'Lên Tổng giám đốc, sau khoảng 2 năm.'], ['Sau đó', 'Mở thêm một công ty ở Vũ Hán. Khách hàng Nhật giảm từ hơn 80% xuống 50%, nên ít phụ thuộc hơn.']] },
@@ -128,14 +120,13 @@ CDKS_ACTS[7] = {
           p: [['Đầu tiên', 'Học xong cao học ở Nhật, làm ở 2 công ty xây dựng.'], ['2019', 'Vào PAL Kozo, thiết kế kết cấu thép bằng mô hình 3D.'], ['Bây giờ', 'Là chủ nhiệm (主任), vẽ khung cho một nhà máy lớn ở Mỹ.'], ['Sắp tới', 'Đang ôn bằng kiến trúc sư cấp 2, rồi cấp 1, và muốn lên trưởng phòng.']] },
         { n: 'Anh Bùi Trung Kiên', pic: 'cap', s: 'Học cơ khí ở Đại học Osaka, vào hãng dược Nipro Pharma', e: 'Trưởng phòng kỹ thuật thiết bị ở nhà máy Hải Phòng', ep: 'factory', r: 'Du học sinh, không phải học viên Esuhai', no: 'Công ty của anh Kiên là hãng dược và có nhà máy ở Việt Nam.',
           p: [['2012', 'Vào khoa Kỹ thuật, Đại học Osaka.'], ['2016', 'Vào Nipro Pharma, làm ở trụ sở tại Nhật.'], ['2020', 'Được cử sang nhà máy ở Hải Phòng.'], ['2025', 'Trưởng phòng Kỹ thuật thiết bị (設備技術課長).']] }
-      ], after: 'Bốn người, bốn kết quả khác nhau. Màn sau có một câu hỏi về điểm chung.' },
-    { k: 'quiz', key: 'q72', h: 'Bốn người có điểm gì chung?', p: 'Bạn nhớ lại 4 con đường vừa ghép.', q: 'Câu nào đúng với cả 4 người?', need: 'Bạn chọn 1 câu nhé.',
+      ], quiz: { key: 'q72', q: 'Câu nào đúng với cả 4 người?',
       opts: [
         { t: 'Họ chọn đúng công việc ngay từ công ty đầu tiên.', w: 'Ba trong bốn người đã đổi chỗ làm: Yu Zhuo, anh Dũng và Darelihan.' },
         { t: 'Sau nhiều năm, việc họ làm đã khác việc lúc đầu.', ok: 1, w: 'Người đổi sản phẩm, người đổi vị trí, người đổi cả nước làm việc. Điều họ học ở việc đầu tiên vẫn dùng được.' },
         { t: 'Họ đều lên làm quản lý.', w: 'Yu Zhuo và anh Kiên làm quản lý. Anh Dũng và Darelihan làm thiết kế. Giỏi chuyên môn cũng là một hướng đi.' },
         { t: 'Họ đều giữ nguyên mục tiêu ban đầu.', w: 'Bài viết về họ không nói như vậy. Anh Dũng bắt đầu với màn hình LCD, sau đó thiết kế thiết bị cho nhà máy lọc dầu.' }
-      ], after: 'Trang bìa bạn sắp làm không phải lời hứa. Nó giúp bạn biết bây giờ nên bắt đầu từ đâu, và sau này đổi vẫn được.' },
+      ], after: 'Trang bìa bạn sắp làm không phải lời hứa. Nó giúp bạn biết bây giờ nên bắt đầu từ đâu, và sau này đổi vẫn được.' } },
     { k: 'cover', key: 'cover', h: 'Trang bìa về bạn, 10 năm sau', p: 'Một tạp chí kỹ thuật viết về bạn. Bạn chọn từng phần, trang bìa đổi theo.', need: 'Bạn chọn nơi làm, vị trí, tít lớn và con số nhé.',
       places: [
         { v: 'site', t: 'Công trường', bg: 'day', sc: [['crane', 10, 2, 2.1], ['digger', 160, 52, 1.4], ['blueprint', 246, 16, .8]] },
@@ -150,9 +141,8 @@ CDKS_ACTS[7] = {
       units: ['công trình', 'sản phẩm', 'bản vẽ', 'người trong nhóm', 'kỹ sư trẻ đã kèm', 'năm với một nghề'],
       colors: [['#2149A6', '#FFC93C', 'Xanh và vàng'], ['#18203F', '#F6963F', 'Đen và cam'], ['#0F6237', '#FFE08A', 'Xanh lá và vàng nhạt'], ['#8E2F20', '#FFE3C2', 'Đỏ gạch và kem'], ['#4B2F96', '#9CE0C0', 'Tím và xanh ngọc']],
       voice: { cap: 'Góc nhìn người đi trước', ja: 'マネージャーは、自分でやった方が早いと言って、自分で仕事をしてしまったらマネージャーではない。', vi: 'Người quản lý mà nói ‘tự làm cho nhanh’ rồi làm luôn việc của nhân viên, thì không còn là quản lý nữa.', who: 'Anh Bùi Trung Kiên (ブイ・チュン・キェン), Trưởng phòng Kỹ thuật thiết bị, Nipro Pharma Việt Nam', d: 'JETRO, 8/7/2025', u: 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/4235ab9a7309a812.html' } },
-    { k: 'mirror', key: 'mirror', h: 'Ba điều của bạn có trên trang bìa không?', p: 'Bạn nhìn trang bìa và trả lời cho từng điều ở ga 6.', need: 'Bạn trả lời cho cả 3 điều nhé.' },
-    { k: 'two', key: 'ask7', h: 'Phóng viên hỏi bạn 2 câu', p: 'Bạn trả lời như đang ở 10 năm sau.', need: 'Bạn trả lời cả 2 câu nhé.',
-      f: [{ k: 'a', pic: 'scale', l: 'Để đến được đây, bạn đã bỏ qua điều gì?', ph: 'Ví dụ: Ba năm đầu tôi ít đi chơi, vì tối nào cũng học.' }, { k: 'b', pic: 'team', l: 'Ai giúp bạn nhiều nhất, và giúp việc gì?', ph: 'Ví dụ: Người chỉ việc năm đầu. Người đó bắt tôi vẽ lại cho đến khi đúng.' }],
+    { k: 'two', key: 'ask7', h: 'Phóng viên hỏi bạn một câu', p: 'Bạn trả lời như đang ở 10 năm sau.', need: 'Bạn trả lời câu này nhé.',
+      f: [{ k: 'a', pic: 'scale', l: 'Để đến được đây, bạn đã bỏ qua điều gì, và ai đã giúp bạn?', ph: 'Ví dụ: Ba năm đầu tôi ít đi chơi, vì tối nào cũng học. Người chỉ việc năm đầu bắt tôi vẽ lại cho đến khi đúng.' }],
       reads: [{ t: 'Mục tiêu 5 đến 10 năm của anh Hà Ngọc Bách', m: 2, p: [
         'Ở ga 1, bạn đã đọc chuyện 20 lần phỏng vấn của anh Hà Ngọc Bách. Đây là phần sau của chuyện đó.',
         'Anh làm ở Nhật 2,5 năm. Anh gợi ý với Giám đốc về việc mở chi nhánh tại Đà Nẵng, và sau đó về nước giữ vai trò chủ chốt ở chi nhánh này. Lúc mới mở, công việc gặp khá nhiều khó khăn.',
@@ -160,13 +150,13 @@ CDKS_ACTS[7] = {
         'Mục tiêu của anh không dừng ở vị trí của riêng anh. Nó nói rõ anh sẽ giúp được ai.'],
         q: 'Mục tiêu 10 năm của bạn có giúp được ai khác ngoài bạn không?', s: ['Esuhai: chuyện anh Hà Ngọc Bách', 'https://esuhai.vn/news/3E5F0/ban-nan-chi-vi-rot-phong-van-xem-ngay-ky-luc-gia-20-lan-rot-phong-van-di-nhat-nay-nhe.html'] }] }
   ],
-  saved: [['cover', 'Trang bìa 10 năm sau'], ['mirror', 'Điều chưa có trên trang bìa'], ['ask7', 'Trả lời phóng viên']],
+  saved: [['cover', 'Trang bìa 10 năm sau'], ['ask7', 'Trả lời phóng viên']],
   src: [['JETRO: anh Bùi Trung Kiên ở Nipro Pharma', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/4235ab9a7309a812.html'], ['JFC: tập chuyện công ty ra nước ngoài, 10/2025', 'https://www.jfc.go.jp/n/findings/pdf/jirei_251030.pdf'], ['JETRO Kyushu: công ty PAL Kozo, 2024', 'https://www.jetro.go.jp/ext_images/hrportal/region/kyusyu/pdf/03.pdf'], ['Esuhai: chuyện anh Nguyễn Ngọc Dũng, anh Hà Ngọc Bách']]
 };
 
 /* ===================== 8 · Khó ===================== */
 CDKS_ACTS[8] = {
-  t: 'Kế hoạch 5 năm, bản đầu', sub: 'Sửa một kế hoạch có lỗi, xếp kế hoạch của bạn, rồi thử cho một mốc bị trễ', min: 15, lv: 'Khó',
+  t: 'Kế hoạch 5 năm, bản đầu', sub: 'Sửa một kế hoạch có lỗi, xếp kế hoạch của bạn, rồi thử cho một mốc bị trễ', min: 11, lv: 'Khó',
   steps: [
     { k: 'clash', key: 'clash', h: 'Kế hoạch này sai ở đâu?', p: 'Bốn mốc đang đặt sai năm. Bạn tìm và chuyển sang năm làm được.', need: 'Bạn sửa hết 4 lỗi nhé.', who: 'Minh, kỹ sư xây dựng. Lúc bay đã có N3, lương 23 man.', note: '施工管理 (せこうかんり) là chứng chỉ quản lý thi công, thi 2 kỳ.',
       lanes: [[1, 'Năm 1'], [2, 'Năm 2'], [3, 'Năm 3'], [4, 'Năm 4'], [5, 'Năm 5'], [6, 'Sau năm 5']],
@@ -181,45 +171,28 @@ CDKS_ACTS[8] = {
         { id: 'kem', pic: 'team', at: 4, t: 'Kèm một kỹ sư mới sang', why: 'Minh đã làm chắc việc này 3 năm.' },
         { id: 'vt', pic: 'house', at: 5, t: 'Xin vĩnh trú', fix: [6], why: 'Đúng. Thông thường cần ở Nhật đủ 10 năm. Tiếng Nhật và thu nhập cũng được xét.', hint: 'Thông thường, vĩnh trú cần ở Nhật bao nhiêu năm?' }
       ], after: 'Bốn lỗi này giống nhau ở một điểm: có việc phải xong trước, hoặc phải đủ thời gian. Khi xếp kế hoạch của mình, bạn hỏi: “Muốn làm việc này, mình cần có gì trước?”' },
-    { k: 'trade', key: 'wait8', h: 'Công ty nói bạn phải chờ', p: 'Bạn muốn phụ trách công việc từ năm 3. Trưởng phòng nói: “Ở đây thường phải từ năm 5.” Bạn làm gì?', need: 'Bạn chọn 1 cách và viết lý do nhé.', ph: 'Bạn sẽ nói gì với Trưởng phòng?', ql: 'Trưởng phòng hỏi lại', ms: ['Được giao việc sớm', 'Công ty tin bạn', 'Học thêm được nhiều'],
-      opts: [
-        { v: 'step', pic: 'docpen', m: [3, 4, 3], t: 'Xin nhận một phần nhỏ trước', g: 'Bạn có việc để chứng minh, công ty ít rủi ro.', l: 'Bạn làm thêm việc mà chưa có chức danh hay lương mới.', q: 'Phần nào em làm được ngay mà không cần tôi kiểm tra lại từ đầu?' },
-        { v: 'cert', pic: 'docok', m: [2, 5, 4], t: 'Theo lịch công ty, thi chứng chỉ', g: 'Chứng chỉ là của bạn, đi công ty nào cũng dùng được.', l: 'Hai năm tới vẫn làm việc cũ. Buổi tối phải học.', q: 'Em định thi chứng chỉ nào, vào tháng mấy?' },
-        { v: 'ask', pic: 'talk', m: [3, 3, 2], t: 'Hỏi rõ vì sao là năm 5', g: 'Biết điều kiện thật thì bạn biết cần làm gì.', l: 'Hỏi không khéo thì dễ bị hiểu là nóng vội.', q: 'Em nghĩ mình còn thiếu điều gì so với người đang phụ trách?' },
-        { v: 'move', pic: 'exit', m: [4, 1, 3], t: 'Tìm công ty cho làm sớm hơn', g: 'Có thể được giao việc sớm hơn 1–2 năm.', l: 'Phải bắt đầu lại với người mới. Đổi công ty phải báo Cục Xuất nhập cảnh.', q: 'Nếu công ty mới cũng nói như vậy, em làm thế nào?' }
-      ],
+    { k: 'plan5', key: 'plan', min: 7, h: 'Kế hoạch 5 năm của bạn', p: 'Xếp ít nhất 7 mốc, năm nào cũng có. Máy báo ngay chỗ mâu thuẫn.', need: 'Bạn xem 3 dòng kiểm tra ở cuối nhé.', tabs: [['ng', 'Nghề'], ['jp', 'Bằng cấp'], ['gt', 'Giấy tờ'], ['ts', 'Cuộc sống'], ['own', 'Tự viết']],
       voice: { ja: '外国人は早くキャリアアップしたいという思いが強い', vi: 'Người nước ngoài rất muốn được lên vị trí cao hơn sớm.', who: 'Ông Nishimura Yoshiharu (西村嘉治), Giám đốc công ty xây dựng Nishimuragumi, Fukui. Ở công ty này, từ năm 5 kỹ sư mới phụ giúp người chỉ huy công trường và hướng đến chứng chỉ cấp 1. Công ty đang xem lại lộ trình này', d: 'JETRO, 8/10/2024', u: 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/213554e6c84444c7.html' } },
-    { k: 'plan5', key: 'plan', min: 7, h: 'Kế hoạch 5 năm của bạn', p: 'Xếp ít nhất 7 mốc, năm nào cũng có. Máy báo ngay chỗ mâu thuẫn.', need: 'Bạn xem 3 dòng kiểm tra ở cuối nhé.', tabs: [['ng', 'Nghề'], ['jp', 'Bằng cấp'], ['gt', 'Giấy tờ'], ['ts', 'Cuộc sống'], ['own', 'Tự viết']] },
-    { k: 'slip', key: 'slip', h: 'Mốc nào không được trễ?', p: 'Trong kế hoạch của bạn, nếu một mốc trễ 1 năm thì mốc nào kéo theo nhiều mốc khác nhất? Bấm vào mốc bạn đoán.', h2: 'Thử cho từng mốc bị trễ', p2: 'Bấm thêm ít nhất 2 mốc nữa để so. Bạn cũng có thể đổi số năm trễ.', need: 'Bạn thử ít nhất 3 mốc nhé.',
-      word: { ja: '計画', yomi: 'けいかく', vi: 'kế hoạch', note: 'Câu hay gặp ở công ty: 計画より 遅れて います。(Đang trễ hơn kế hoạch.)' } },
-    { k: 'two', key: 'guard8', h: 'Giữ mốc quan trọng nhất', p: 'Chọn mốc mà bạn không muốn bị trễ nhất.', need: 'Bạn viết cả 2 ô nhé.',
-      f: [{ k: 'a', pic: 'calendar', l: 'Trong 3 tháng tới, mình làm gì cho mốc này?', ph: 'Ví dụ: Học xong bài 35, mỗi tuần làm 1 đề nghe N4.' }, { k: 'b', pic: 'swap', l: 'Nếu vẫn trễ 1 năm, mình đổi điều gì?', ph: 'Ví dụ: Dời việc gặp khách hàng sang năm 4, vẫn thi chứng chỉ đúng hạn.' }],
+    { k: 'slip', key: 'slip', h: 'Mốc nào không được trễ?', p: 'Trong kế hoạch của bạn, nếu một mốc trễ 1 năm thì mốc nào kéo theo nhiều mốc khác nhất? Bấm vào mốc bạn đoán.', h2: 'Thử cho từng mốc bị trễ', p2: 'Bấm thêm ít nhất 2 mốc nữa để so. Bạn cũng có thể đổi số năm trễ.', need: 'Bạn thử ít nhất 3 mốc, rồi viết việc cần làm nhé.', gk: 'guard8', gl: 'Trong 3 tháng tới, bạn làm gì để mốc này không trễ?', gp: 'Ví dụ: Học xong bài 35, mỗi tuần làm 1 đề nghe N4.',
       reads: [{ t: 'Năm điều nên biết trước khi xếp 5 năm', m: 3, p: [
         'JLPT ở Nhật có 2 kỳ mỗi năm, chủ nhật đầu tiên của tháng 7 và tháng 12. Trễ một kỳ là chậm khoảng nửa năm.',
         'Visa Kỹ sư được cấp 3 tháng, 1 năm, 3 năm hoặc 5 năm. Từ 1/10/2026, lệ phí gia hạn tại quầy là 33.000 yên cho 1 năm, 64.000 yên cho 3 năm, 75.000 yên cho 5 năm.',
         'Thuế cư trú tính theo thu nhập của năm trước, nên người mới đi làm thường bắt đầu bị trừ từ tháng 6 của năm thứ hai. Lương 21 man thì khoảng 6.500 yên mỗi tháng.',
         'Chứng chỉ 施工管理 cấp 2 có 2 kỳ. Theo quy định mới từ 2024, kỳ 2 cần 3 năm kinh nghiệm tính từ sau khi đậu kỳ 1. Ai đậu kỳ 1 trễ thì kỳ 2 cũng trễ theo.',
         'Vĩnh trú thường cần ở Nhật đủ 10 năm. Hướng dẫn mới, phần lớn áp dụng cho hồ sơ nộp từ 1/4/2027, xét thêm tiếng Nhật và thu nhập của gia đình. Đủ 10 năm chưa chắc đã được.'],
-        q: 'Trong 5 điều này, điều nào làm kế hoạch của bạn phải đổi?', s: ['Bộ Đất đai, Hạ tầng Nhật Bản: thi 施工管理 từ 2024', 'https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo13_hh_000001_00176.html'] }] }
+        q: 'Trong 5 điều này, điều nào làm kế hoạch của bạn phải đổi?', s: ['Bộ Đất đai, Hạ tầng Nhật Bản: thi 施工管理 từ 2024', 'https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo13_hh_000001_00176.html'] }],
+      word: { ja: '計画', yomi: 'けいかく', vi: 'kế hoạch', note: 'Câu hay gặp ở công ty: 計画より 遅れて います。(Đang trễ hơn kế hoạch.)' } }
   ],
-  saved: [['plan', 'Kế hoạch 5 năm, bản đầu'], ['slip', 'Mốc không được trễ'], ['guard8', 'Cách giữ mốc đó'], ['wait8', 'Khi công ty nói phải chờ']],
+  saved: [['plan', 'Kế hoạch 5 năm, bản đầu'], ['slip', 'Mốc không được trễ']],
   src: [['Bộ Đất đai, Hạ tầng Nhật Bản: thi 施工管理 từ 2024', 'https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo13_hh_000001_00176.html'], ['Agaroot: điều kiện thi kỳ 2', 'https://www.agaroot.jp/kentikusekou/column/2nd-class-qualification-to-take-the-exam/'], ['Financial Field: thuế cư trú năm thứ hai', 'https://financial-field.com/income/entry-301258/2'], ['Tokyo: các tư cách lưu trú và thời hạn', 'https://www.hataraku.metro.tokyo.lg.jp/shiryo/12%20status_of_residence_2.pdf'], ['JETRO: công ty Nishimuragumi', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/213554e6c84444c7.html'], ['Tikme: việc theo năm của từng ngành', 'https://tikme.com/visa/ky-su']]
 };
 
 /* ===================== 9 · Khó ===================== */
 CDKS_ACTS[9] = {
-  t: 'Viết mục tiêu cho rõ', sub: 'Viết sao cho ba người đọc đều hiểu giống nhau', min: 13, lv: 'Khó',
+  t: 'Viết mục tiêu cho rõ', sub: 'Viết sao cho ba người đọc đều hiểu giống nhau', min: 9, lv: 'Khó',
   steps: [
-    { k: 'judge', key: 'judge', h: 'Đạt hay chưa đạt?', p: 'Ba người đọc cùng một mục tiêu và cùng một kết quả, nhưng nói khác nhau.', h2: 'Hai mục tiêu đã rõ', need: 'Bạn sửa cả 2 mục tiêu nhé.', who: [['Bạn', 'cap'], ['Trưởng phòng', 'office'], ['Giáo viên', 'board']],
+    { k: 'judge', key: 'judge', h: 'Đạt hay chưa đạt?', p: 'Ba người đọc cùng một mục tiêu và cùng một kết quả, nhưng nói khác nhau.', need: 'Bạn sửa đến khi cả ba nói giống nhau nhé.', who: [['Bạn', 'cap'], ['Trưởng phòng', 'office'], ['Giáo viên', 'board']],
       items: [
-        { v: 'Mình sẽ giỏi tiếng Nhật hơn.', pic: 'jp', rec: ['Thi N3 tháng 7: 92 điểm. Điểm đậu là 95.', '20 trên 26 tuần có học đủ từ mới.'], good: 'Đạt từ 95 điểm N3, kỳ thi tháng 7, xem bằng giấy báo điểm.',
-          first: [['y', 'Mình nói được nhiều hơn trước. Mình thấy đạt.'], ['q', 'Giỏi hơn là sao? Đến bao giờ?'], ['n', 'Em ấy trượt N3 mà.']],
-          slots: [
-            { l: '1. Con số', o: [{ t: 'học 2 giờ mỗi ngày', v: 'y', s: 'Ngày nào mình cũng học 2 giờ. Vậy là đạt, dù thi trượt?' }, { t: 'đạt từ 95 điểm N3', ok: 1 }, { t: 'nói được với người Nhật', v: 'y', s: 'Hôm qua mình hỏi đường được rồi. Đạt!' }] },
-            { l: '2. Hạn', o: [{ t: 'trong năm nay', v: 'q', s: 'Tháng 12 còn một kỳ thi. Vậy bây giờ kết luận hay chờ?' }, { t: 'càng sớm càng tốt', v: 'q', s: 'Không có ngày thì tôi không biết lúc nào nên hỏi em.' }, { t: 'kỳ thi tháng 7', ok: 1 }] },
-            { l: '3. Cách kiểm tra', o: [{ t: 'giấy báo điểm của kỳ thi', ok: 1 }, { t: 'ứng dụng báo đã học hết bài', v: 'q', s: 'Học hết bài chưa chắc đã nhớ. Cô chưa kết luận được.' }, { t: 'mình tự thấy tiến bộ', v: 'q', s: 'Em thấy tiến bộ, nhưng cô không xem được điều đó.' }] }
-          ],
-          end: ['n', ['92 điểm, thiếu 3 điểm. Chưa đạt.', '92 điểm, thiếu 3 điểm. Chưa đạt.', '92 điểm, thiếu 3 điểm. Chưa đạt.']], done: 'Cả ba nói giống nhau. Mục tiêu rõ không có nghĩa là đạt. Nó cho bạn biết mình thiếu đúng 3 điểm, và cần sửa phần nào trước kỳ tháng 12.' },
         { v: 'Mình sẽ vẽ nhanh hơn và ít lỗi hơn.', pic: 'blueprint', rec: ['Tháng 1: vẽ 12 bản, 5 bản bị trả lại.', 'Tháng 6: vẽ 20 bản, 6 bản bị trả lại.'], good: 'Dưới 25% số bản vẽ bị trả lại, tính riêng tháng 6, đếm theo phiếu trả lại.',
           first: [['y', 'Mình vẽ được 20 bản. Nhanh hơn hẳn!'], ['n', 'Bị trả lại 6 bản, nhiều hơn tháng 1.'], ['q', 'Hai con số cho hai kết luận ngược nhau.']],
           slots: [
@@ -232,18 +205,18 @@ CDKS_ACTS[9] = {
     { k: 'pace', key: 'pace', hrs: { n3: [950, 1700], n2: [1600, 2800] }, h: 'Kỳ thi nào thì bạn kịp?', p: 'Mục tiêu có hạn rồi thì phải đủ giờ. Kéo 3 thanh để xem bạn đến kỳ thi với bao nhiêu giờ học.', need: 'Bạn chọn một mức kịp rồi bấm Chọn mức này nhé.',
       after: 'Bạn mang con số này sang màn sau để viết mục tiêu. Nếu bạn đang học cả ngày ở trường, tính luôn giờ học trên lớp.',
       src: 'Người chưa biết chữ Hán thường học 950–1.700 giờ để đậu N3 và 1.600–2.800 giờ để đậu N2. Đây là số người học tự kể (2010–2015), mỗi người mỗi khác.',
-      reads: [{ t: 'Từ số 0 đến N1 sau khoảng một năm', m: 2, p: [
-        'Một bạn người Trung Quốc học kỹ thuật bắt đầu học tiếng Nhật vào mùa hè năm thứ hai đại học, và đậu N1 sau khoảng một năm. Lúc đó bạn còn đi học, chưa đi làm.',
-        'Bạn thuộc hai bảng chữ trong 5 ngày: 3 ngày học, 2 ngày ôn. Sau đó mỗi ngày học 3 giờ, học từ vựng trước, rồi học cách dùng trong câu.',
-        'Bạn có một lợi thế lớn: đã biết chữ Hán. Người Việt thường cần nhiều thời gian hơn. Khó nhất với bạn lại là các bài có nhiều chữ Katakana.',
-        'Có N1 rồi, bạn vẫn trượt hai công ty. Một nơi có bài thi SPI (toán, suy luận) mà bạn chưa ôn. Một nơi báo trượt chỉ nửa giờ sau buổi phỏng vấn. Bạn tập phỏng vấn thử, rồi được công ty mình muốn nhất nhận.'],
-        q: 'Bạn chưa đi làm ở Nhật, nên bây giờ là lúc bạn có nhiều giờ học nhất. Mỗi ngày bạn dành được mấy giờ?', s: ['FAST OFFER: kỹ sư người Trung Quốc kể chuyện', 'https://fastoffer.co.jp/candidates-stories/chinese-mechanical-engineer-in-japan-determination-led-to-jlpt-n1-certification/'] }] },
+      reads: [{ t: 'Hai kỹ sư kiểm tra cầu ở Kochi, mỗi tối học 1 đến 3 giờ', m: 2, p: [
+        'Nguyễn Thị Kiều Tiên và Lê Thị Loan Anh học Đại học Xây dựng Miền Tây. Hai bạn học tiếng Nhật 13 tháng, trong đó có 5 tháng phải chờ vì dịch, rồi sang Nhật tháng 12/2020.',
+        'Công ty của hai bạn ở Kochi quản lý cầu và công trình hạ tầng. Khoảng 70% thời gian hai bạn vẽ bản vẽ ở văn phòng, 30% đi hiện trường kiểm tra cầu. Bản vẽ hai bạn làm là phần cần sửa chữa của từng cây cầu.',
+        'Giám đốc công ty nói hai bạn biết CAD từ trước, nên sớm trở thành người làm việc chính.',
+        'Đi làm cả ngày, buổi tối mỗi bạn vẫn học 1 đến 3 giờ. Lúc bài viết đăng, bạn Tiên đang chuẩn bị thi N2 vào tháng 7/2022.'],
+        q: 'Sau một ngày làm việc, bạn học được mấy giờ? Con số đó có khớp với thanh “Mỗi ngày” bạn vừa kéo không?', s: ['KOKORO, 23/6/2022: hai kỹ sư người Việt ở Kochi', 'https://www.kokoro-vj.org/vi/post_18851'] }] },
     { k: 'goal', key: 'goal', h: 'Mục tiêu đầu tiên của bạn', p: 'Lấy một mốc gần nhất trong kế hoạch 5 năm. Máy kiểm tra từng phần khi bạn viết.', need: 'Bạn viết đến khi đủ 5 dấu xanh, và ghi tên người kiểm tra giúp nhé.', phg: 'Ví dụ: Đạt từ 95 điểm N3, từng phần từ 19 điểm.', phw: 'Ví dụ: Làm 1 đề thi thử và ôn 40 từ mỗi ngày.',
       how: [{ v: 'giay', t: 'Giấy báo điểm hoặc chứng chỉ' }, { v: 'thu', t: 'Bài thi thử có chấm điểm' }, { v: 'ky', t: 'Giáo viên hoặc cấp trên xác nhận' }, { v: 'thay', t: 'Mình tự thấy đã đạt', no: 1 }],
       word: { ja: '目標', yomi: 'もくひょう', vi: 'mục tiêu', note: 'Tập nói: 7月に N3に 合格します。(Tháng 7 em sẽ đậu N3.)' } }
   ],
   saved: [['pace', 'Kỳ thi và giờ học'], ['goal', 'Mục tiêu đầu tiên']],
-  src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['FAST OFFER: kỹ sư người Trung Quốc kể chuyện', 'https://fastoffer.co.jp/candidates-stories/chinese-mechanical-engineer-in-japan-determination-led-to-jlpt-n1-certification/']]
+  src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['KOKORO, 23/6/2022: hai kỹ sư người Việt ở Kochi', 'https://www.kokoro-vj.org/vi/post_18851']]
 };
 
 (function () {
@@ -252,10 +225,10 @@ CDKS_ACTS[9] = {
   G.arr[7] = 'Đèn LED xanh dương ra đời ở đảo Shikoku này. Ở đây bạn làm trang bìa về mình 10 năm sau.';
   G.arr[8] = 'Gần Himeji có cầu treo Akashi Kaikyo. Ở đây bạn xếp kế hoạch 5 năm, bản đầu.';
   G.arr[9] = 'Osaka có công ty xây dựng hơn 1.400 tuổi. Ở đây bạn viết mục tiêu đầu tiên.';
-  G.parts[6] = [['So từng cặp', 'Tám điều, mười hai cặp', 1, 2, 4], ['Giữ gì, bỏ gì', 'Chọn 3 điều, rồi thử xem bao nhiêu thì bạn đổi', 3, 4, 4], ['Dùng 3 điều để chọn công ty', 'Nhìn vào đâu, và hỏi câu gì', 5, 6, 4]];
-  G.parts[7] = [['Bốn kỹ sư, bốn kết quả', 'Ghép người với công việc nhiều năm sau', 1, 2, 4], ['Trang bìa về bạn', 'Tự làm, rồi lưu thành ảnh', 3, 3, 4], ['Phóng viên hỏi bạn', 'So với 3 điều ở ga 6, trả lời 2 câu', 4, 5, 4]];
-  G.parts[8] = [['Sửa kế hoạch có lỗi', 'Bốn mốc đặt sai năm, và một lần phải chờ', 1, 2, 5], ['Kế hoạch của bạn', 'Xếp ít nhất 7 mốc vào 5 năm', 3, 3, 5], ['Nếu một mốc bị trễ', 'Tìm mốc không được trễ, và cách giữ', 4, 5, 5]];
-  G.parts[9] = [['Đạt hay chưa đạt?', 'Sửa 2 mục tiêu để ba người nói giống nhau', 1, 1, 5], ['Tính giờ học', 'Kỳ thi nào thì bạn kịp?', 2, 2, 3], ['Mục tiêu đầu tiên', 'Viết, kiểm tra, rồi lưu thành ảnh', 3, 3, 5]];
+  G.parts[6] = [['So từng cặp', 'Tám điều, tám cặp', 1, 1, 3], ['Giữ gì, bỏ gì', 'Chọn 3 điều, rồi thử xem bao nhiêu thì bạn đổi', 2, 3, 3], ['Dùng 3 điều để chọn công ty', 'Nhìn vào đâu, và hỏi câu gì', 4, 4, 2]];
+  G.parts[7] = [['Bốn kỹ sư, bốn kết quả', 'Ghép người với công việc nhiều năm sau', 1, 1, 3], ['Trang bìa về bạn', 'Tự làm, lưu thành ảnh, trả lời phóng viên', 2, 3, 4]];
+  G.parts[8] = [['Sửa kế hoạch có lỗi', 'Bốn mốc đặt sai năm', 1, 1, 3], ['Kế hoạch của bạn', 'Xếp ít nhất 7 mốc vào 5 năm', 2, 2, 5], ['Nếu một mốc bị trễ', 'Tìm mốc không được trễ, và cách giữ', 3, 3, 3]];
+  G.parts[9] = [['Đạt hay chưa đạt?', 'Sửa một mục tiêu để ba người nói giống nhau', 1, 1, 3], ['Tính giờ học', 'Kỳ thi nào thì bạn kịp?', 2, 2, 2], ['Mục tiêu đầu tiên', 'Viết, kiểm tra, rồi lưu thành ảnh', 3, 3, 4]];
   G.keep[6] = { k: ['Bạn có 3 điều cần giữ, và biết điều nào mình chịu thiếu trong vài năm.', 'Điều quan trọng phải kèm một chỗ để nhìn và một câu để hỏi, không chỉ dựa vào lời giới thiệu.', 'Thứ tự này có thể đổi. Mỗi năm bạn nên xem lại một lần.'], do: 'Hỏi một người đang đi làm: “Điều gì anh chị từng nghĩ là quan trọng, nhưng bây giờ thì không?”', eng: 'Nhiều hãng bỏ động cơ quay vì thành trong bị mòn. Mazda chọn đúng lỗi đó để giải quyết trước, và năm 1967 đã bán được xe.' };
   G.keep[7] = { k: ['Việc sau 10 năm thường khác việc lúc đầu. Điều bạn học ở việc đầu tiên vẫn dùng được.', 'Lên quản lý và giỏi chuyên môn là hai hướng khác nhau, hướng nào cũng được.', 'Muốn có trang bìa đó, bạn phải bỏ qua một số điều và cần người giúp.'], do: 'Cho một người thân xem trang bìa, rồi hỏi: “Phần nào giống mình nhất?”', eng: 'Ông Nakamura vào làm năm 1979, đến năm 1993 mới có LED xanh dương đủ sáng để bán. Đó là 14 năm.' };
   G.keep[8] = { k: ['Mốc nào cũng có điều kiện. Trước khi đặt, bạn hỏi mình cần có gì trước.', 'Có mốc trễ một năm sẽ kéo theo nhiều mốc khác. Bạn bắt đầu mốc đó sớm nhất.', 'Đây là bản đầu. Bạn sẽ sửa lại ở ga 18.'], do: 'Hỏi thầy cô hoặc một người đang ở Nhật: “Trong kế hoạch này, chỗ nào khó làm được nhất?”', eng: 'Động đất năm 1995 làm hai tháp cầu Akashi xa nhau thêm khoảng 1 m. Kỹ sư tính lại phần còn thiếu, và cầu vẫn mở năm 1998.' };

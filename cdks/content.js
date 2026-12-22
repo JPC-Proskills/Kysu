@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.10.0';
+var CDKS_VER = '0.11.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -46,11 +46,88 @@ var CDKS_FIELDS = [
   { v: 'it', pic: 'code', t: 'IT', a: 'Phát triển và bảo trì hệ thống', b: 'Phân tích yêu cầu công việc, đề xuất giải pháp' }
 ];
 
+/* ga 5: một ngày làm việc, ba nơi. by: ngành nào vào nơi nào. Mỗi mốc giờ: t = tình huống, o = 3 cách, e = chỉ số đổi (t tay nghề, n tiếng Nhật, s sức khỏe, c tin cậy), r = kết quả */
+var CDKS_DAY21 = { h: 21, bg: 'night', sc: [['phone', 118, 14, 1.75], ['heart', 34, 46, 1.1], ['docpen', 232, 48, 1.1]], t: 'Gia đình gọi. Hôm nay bạn mệt và hơi nản.', o: [
+        { t: 'Kể thật là hôm nay mệt', e: { s: 1 }, r: 'Bạn nhẹ người hơn. Gia đình có thể lo, nên bạn kể thêm một điều đã làm được nhé.' },
+        { t: 'Nói mọi chuyện đều ổn', e: { s: -1, c: 0 }, r: 'Gia đình yên tâm. Nhưng nếu lần nào cũng vậy, lúc khó thật sẽ không ai biết.' },
+        { t: 'Hẹn mai gọi, ghi 3 dòng về việc hôm nay', e: { t: 1, s: 1 }, r: 'Ngày mai bạn có việc để hỏi leader. Đổi lại, gia đình phải chờ thêm một hôm.' } ] };
+var CDKS_DAY = {
+  by: { xd: 'ct', cd: 'ct', nh: 'ct', ck: 'xg', dt: 'xg', mt: 'xg', rd: 'xg', it: 'vp' },
+  ct: { t: 'Công trường', pic: 'crane', slots: [
+    { h: 8, bg: 'day', sc: [['board', 92, 8, 1.75], ['team', 10, 62, 1.1], ['crane', 226, 30, 1.5]], t: 'Họp sáng. Chỉ huy nói nhanh 4 điểm an toàn hôm nay. Bạn nghe rõ 2 điểm.', o: [
+      { t: 'Hỏi lại ngay trước cả đội', e: { n: 1, t: 1, s: -1 }, r: 'Bạn nắm đủ 4 điểm, vài người khác cũng được nghe lại. Nhưng cả đội vào việc muộn hơn.' },
+      { t: 'Họp xong, đọc lại 4 điểm cho chỉ huy sửa', e: { n: 1, c: 1, s: -1 }, r: 'Chỉ huy biết bạn hiểu đến đâu. Nhưng lúc đó còn ba người khác đang chờ chỉ huy.' },
+      { t: 'Xem hình trên bảng an toàn rồi tự hiểu', e: { t: 1, c: -1 }, r: 'Bảng có hình nên bạn hiểu nhanh. Nhưng điểm vừa đổi sáng nay thì chưa có trên bảng.' } ] },
+    { h: 10, bg: 'day', sc: [['blueprint', 92, 12, 1.9], ['caliper', 10, 60, 1.1], ['phone', 246, 56, 1]], t: 'Bạn chụp ảnh cốt thép trước khi đổ bê tông. Có một chỗ đo được không giống bản vẽ.', o: [
+      { t: 'Chụp đủ, ghi số đo vào ảnh, chưa nói gì', e: { t: 1, c: -1 }, r: 'Hồ sơ của bạn đúng và đủ. Nhưng đổ bê tông xong thì không sửa được nữa.' },
+      { t: 'Gọi chỉ huy đến xem', e: { c: 1, n: 1, s: -1 }, r: 'Chỉ huy quyết định có phải sửa không. Nhưng đội thép phải dừng, và họ không vui.' },
+      { t: 'Nhờ đội thép chỉnh lại luôn', e: { t: 1, n: 1, c: -1 }, r: 'Chỗ đó được chỉnh nhanh. Nhưng bạn giao việc cho đội khác mà chưa hỏi chỉ huy.' } ] },
+    { h: 12, bg: 'food', sc: [['bento', 104, 24, 1.75], ['water', 16, 34, 1], ['calendar', 246, 46, .95]], t: 'Nghỉ trưa một tiếng, ngoài trời 33 độ. 13 giờ họp với các đội thi công.', o: [
+      { t: 'Ăn cùng đội thi công', e: { n: 1, c: 1, s: -1 }, r: 'Bạn quen người trước khi họp. Nhưng nghe tiếng Nhật suốt giờ nghỉ cũng mệt.' },
+      { t: 'Vào phòng mát ngủ 20 phút', e: { s: 2 }, r: 'Bạn tỉnh táo và đỡ mệt vì nắng. Đổi lại, bạn vào họp mà chưa chuẩn bị gì.' },
+      { t: 'Xem trước bản vẽ phần buổi chiều', e: { n: 1, t: 1, s: -2 }, r: 'Bạn theo được cuộc họp. Nhưng chiều nắng mà không nghỉ thì rất dễ mệt.' } ] },
+    { h: 15, bg: 'dusk', sc: [['digger', 88, 26, 1.8], ['water', 16, 14, 1], ['phone', 246, 54, 1]], t: 'Trời sắp mưa, còn một phần ba chưa đổ bê tông. Chỉ huy đang nghe điện thoại.', o: [
+      { t: 'Bảo đội làm nhanh hơn cho kịp', e: { t: 1, c: -1 }, r: 'Có thể xong trước cơn mưa. Nhưng làm vội dễ có lỗi, và bạn chưa có quyền quyết định.' },
+      { t: 'Cho dừng, chờ chỉ huy nghe xong', e: { c: 1, t: -1 }, r: 'Không ai làm sai. Nhưng xe bê tông phải đứng chờ, và bạn chưa đưa ra nhận định nào.' },
+      { t: 'Xem dự báo, tính phần còn lại, đưa 2 cách', e: { t: 1, c: 1, s: -1 }, r: 'Chỉ huy quyết định được ngay. Nhưng nếu mưa đến sớm, mấy phút bạn chuẩn bị là quá lâu.' } ] },
+    { h: 17, bg: 'dusk', sc: [['docpen', 96, 22, 1.8], ['jp', 14, 26, 1], ['exit', 240, 48, 1.05]], t: 'Hết giờ. Còn nhật ký và 60 tấm ảnh phải sắp xếp. 18 giờ 30 bạn có lớp tiếng Nhật.', o: [
+      { t: 'Về nghỉ, sáng mai làm', e: { s: 2, c: -1 }, r: 'Bạn giữ được sức cho cả tuần. Nhưng sáng mai chỉ huy hỏi ảnh thì bạn chưa có.' },
+      { t: 'Ở lại làm xong cùng chỉ huy', e: { t: 2, c: 1, s: -2, n: -1 }, r: 'Chỉ huy chỉ cho bạn cách viết nhật ký. Nhưng bạn lỡ buổi học. Nhớ hỏi rõ công ty về giờ làm thêm.' },
+      { t: 'Viết nhật ký 20 phút rồi đi học', e: { n: 1, c: 1, s: -2 }, r: 'Được cả hai, mỗi thứ một nửa. Bạn sẽ rất mệt, và không thể làm vậy mỗi ngày.' } ] },
+    CDKS_DAY21
+  ] },
+  xg: { t: 'Xưởng, nhà máy', pic: 'factory', slots: [{ h: 8, bg: 'shop', sc: [['board', 92, 8, 1.75], ['team', 10, 62, 1.1], ['gear', 236, 66, 1]], t: 'Leader giao 4 việc. Bạn nghe rõ 2, nghe lõm bõm 1, và bỏ lỡ 1.', o: [
+        { t: 'Hỏi lại ngay trong lúc họp', e: { n: 1, t: 1, s: -1 }, r: 'Bạn nắm đủ 4 việc ngay. Nhưng cả nhóm phải dừng để chờ bạn.' },
+        { t: 'Sau họp, nhắc lại 4 việc cho leader sửa', e: { n: 1, c: 1, s: -1 }, r: 'Leader biết bạn hiểu đến đâu. Nhưng bạn giữ leader lại đúng lúc đang vội nhất.' },
+        { t: 'Làm 2 việc chắc chắn trước, hỏi sau', e: { t: 1, c: -1 }, r: 'Bạn bắt đầu nhanh. Nhưng nếu việc thứ tư là việc gấp, bạn sẽ biết quá muộn.' } ] },
+      { h: 10, bg: 'shop', sc: [['caliper', 88, 12, 2.1], ['jig', 8, 66, 1], ['docok', 252, 62, 1]], t: 'Bạn đo 50 chi tiết, và biết một cách nhanh hơn quy trình.', o: [
+        { t: 'Đo đúng quy trình, chưa nói gì', e: { c: 1 }, r: 'An toàn. Nhưng công ty không biết bạn có cách tốt hơn, và bạn dễ quên luôn.' },
+        { t: 'Đo đúng, giờ nghỉ viết đề xuất', e: { t: 1, c: 1, s: -2 }, r: 'Vẫn đúng quy trình và có cái để trao đổi. Đổi lại bạn mất giờ nghỉ.' },
+        { t: 'Đo thử 10 cái bằng cả hai cách, đưa số liệu', e: { t: 2, c: -1 }, r: 'Có số liệu thì dễ thuyết phục. Nhưng bạn đã làm khác quy trình khi chưa xin phép.' } ] },
+      { h: 12, bg: 'food', sc: [['bento', 104, 24, 1.75], ['moon', 16, 14, .8], ['calendar', 246, 46, .95]], t: 'Nghỉ 45 phút. Tối qua bạn ngủ 5 tiếng. 13 giờ họp với phòng thiết kế.', o: [
+        { t: 'Ăn cùng phòng thiết kế', e: { n: 1, c: 1, s: -1 }, r: 'Bạn quen người trước khi họp. Nhưng nghe tiếng Nhật suốt giờ nghỉ cũng mệt.' },
+        { t: 'Ăn nhanh rồi ngủ 20 phút', e: { s: 2 }, r: 'Bạn tỉnh táo khi họp. Đổi lại, bạn vào họp mà chưa chuẩn bị gì.' },
+        { t: 'Tra trước 8 từ trong tài liệu họp', e: { n: 1, t: 1, s: -2 }, r: 'Bạn theo được cuộc họp. Buổi chiều sẽ rất buồn ngủ.' } ] },
+      { h: 15, bg: 'shop', sc: [['micro', 96, 8, 1.9], ['stop', 22, 60, .9], ['phone', 244, 54, 1]], t: 'Chi tiết lệch 0,02 mm, đúng bằng giới hạn. Leader bận họp thêm 30 phút.', o: [
+        { t: 'Cho qua, ghi lại số đo', e: { t: 1, c: -1 }, r: 'Đúng theo bản vẽ. Nhưng số đo sát giới hạn có thể là dấu hiệu máy đang lệch dần.' },
+        { t: 'Dừng máy, chờ leader ra', e: { c: 1, t: -1 }, r: 'Không ra thêm hàng lỗi. Nhưng dây chuyền đứng 30 phút, và bạn chưa đưa ra được nhận định nào.' },
+        { t: 'Chạy tiếp, 5 cái đo 1, nhắn leader', e: { t: 1, c: 1, s: -1 }, r: 'Kịp tiến độ và có số liệu. Nhưng nếu máy lệch nhanh, bạn phải chịu trách nhiệm về vài cái lỗi.' } ] },
+      { h: 17, bg: 'dusk', sc: [['jig', 96, 24, 1.8], ['jp', 14, 26, 1], ['exit', 240, 48, 1.05]], t: 'Hết giờ. Nhóm gá đồ thiếu một người. 18 giờ 30 bạn có lớp tiếng Nhật.', o: [
+        { t: 'Về nghỉ', e: { s: 2, c: -1 }, r: 'Bạn giữ được sức cho cả tuần. Bạn bỏ qua cả buổi học lẫn cơ hội học việc.' },
+        { t: 'Ở lại phụ gá đồ', e: { t: 2, c: 1, s: -2, n: -1 }, r: 'Bạn học được việc mà giờ chính không ai dạy. Nhưng bạn lỡ buổi học. Nhớ hỏi rõ công ty về giờ làm thêm.' },
+        { t: 'Phụ 20 phút rồi xin đi học', e: { n: 1, c: 1, s: -2 }, r: 'Được cả hai, mỗi thứ một nửa. Bạn sẽ rất mệt, và không thể làm vậy mỗi ngày.' } ] },
+    CDKS_DAY21
+  ] },
+  vp: { t: 'Văn phòng kỹ thuật', pic: 'laptop', slots: [
+    { h: 9, bg: 'day', sc: [['board', 92, 8, 1.75], ['team', 10, 62, 1.1], ['laptop', 240, 62, 1]], t: 'Họp ngắn đầu ngày. Trưởng nhóm đổi thứ tự 3 việc của bạn. Bạn không chắc việc nào làm trước.', o: [
+      { t: 'Hỏi lại ngay trong lúc họp', e: { n: 1, t: 1, s: -1 }, r: 'Bạn biết ngay thứ tự đúng. Nhưng cả nhóm phải dừng để chờ bạn.' },
+      { t: 'Họp xong, nhắn lại thứ tự bạn hiểu', e: { n: 1, c: 1, s: -1 }, r: 'Có chữ để đối chiếu. Nhưng nhóm chat nhiều tin, 30 phút sau mới có người trả lời.' },
+      { t: 'Làm việc chắc chắn nhất trước, hỏi sau', e: { t: 1, c: -1 }, r: 'Bạn bắt đầu nhanh. Nhưng nếu việc gấp là việc khác, bạn sẽ biết quá muộn.' } ] },
+    { h: 10, bg: 'day', sc: [['pc', 96, 14, 1.9], ['magnify', 14, 60, 1.1], ['docok', 250, 60, 1]], t: 'Bạn kiểm tra phần việc của một đồng nghiệp vào trước 5 năm, và thấy một chỗ có vẻ sai.', o: [
+      { t: 'Gửi một câu hỏi, không nói là sai', e: { n: 1, c: 1, t: -1 }, r: 'Người đó dễ trả lời. Nhưng câu hỏi quá nhẹ thì có khi họ trả lời cho xong.' },
+      { t: 'Tự thử lại, rồi báo kèm kết quả', e: { t: 2, s: -1 }, r: 'Có kết quả thì dễ nói chuyện. Nhưng bạn mất gần cả buổi sáng cho một chỗ.' },
+      { t: 'Ghi vào sổ, chờ thêm vài lần nữa', e: { s: 1, c: -1 }, r: 'Bạn tránh được một lần nói nhầm. Nhưng nếu đúng là sai, lỗi sẽ đi tiếp đến khách hàng.' } ] },
+    { h: 12, bg: 'food', sc: [['bento', 104, 24, 1.75], ['phone', 16, 34, 1], ['calendar', 246, 46, .95]], t: 'Nghỉ một tiếng. Mọi người ăn tại bàn, ít ai nói chuyện. 13 giờ họp với khách hàng.', o: [
+      { t: 'Rủ một người trong phòng đi ăn', e: { n: 1, c: 1, s: -1 }, r: 'Bạn có người để hỏi khi cần. Nhưng cả giờ nghỉ bạn phải tìm chuyện để nói.' },
+      { t: 'Ra ngoài đi bộ, không nhìn màn hình', e: { s: 2 }, r: 'Bạn tỉnh táo hơn cho buổi chiều. Đổi lại, bạn vào họp mà chưa chuẩn bị gì.' },
+      { t: 'Đọc trước tài liệu, tra 8 từ', e: { n: 1, t: 1, s: -2 }, r: 'Bạn theo được cuộc họp. Buổi chiều mắt và đầu đều mỏi.' } ] },
+    { h: 15, bg: 'day', sc: [['doc', 100, 12, 1.8], ['talk', 14, 56, 1.1], ['office', 236, 40, 1.2]], t: 'Khách hàng nói phần này không giống điều họ muốn. Tài liệu có một câu hiểu được hai cách.', o: [
+      { t: 'Nhận sửa ngay theo ý khách hàng', e: { c: 1, t: -1 }, r: 'Khách hàng hài lòng. Nhưng câu trong tài liệu vẫn còn đó, lần sau dễ gặp lại.' },
+      { t: 'Chỉ ra câu đó, hỏi lại ý của họ', e: { n: 1, t: 1, s: -1 }, r: 'Hai bên hiểu giống nhau. Nhưng nói không khéo thì giống như bạn đang đổ lỗi.' },
+      { t: 'Báo trưởng nhóm, nhờ trả lời giúp', e: { c: 1, n: -1 }, r: 'An toàn cho công ty. Nhưng bạn mất một lần tự nói chuyện với khách hàng.' } ] },
+    { h: 17, bg: 'dusk', sc: [['laptop', 96, 22, 1.8], ['jp', 14, 26, 1], ['exit', 240, 48, 1.05]], t: 'Hết giờ. Một đồng nghiệp còn kẹt một lỗi, sáng mai phải giao. 18 giờ 30 bạn có lớp tiếng Nhật.', o: [
+      { t: 'Về nghỉ', e: { s: 2, c: -1 }, r: 'Bạn giữ được sức cho cả tuần. Bạn bỏ qua cả buổi học lẫn cơ hội học việc.' },
+      { t: 'Ở lại cùng tìm lỗi', e: { t: 2, c: 1, s: -2, n: -1 }, r: 'Bạn học được cách người giỏi tìm lỗi. Nhưng bạn lỡ buổi học. Nhớ hỏi rõ công ty về giờ làm thêm.' },
+      { t: 'Xem cùng 20 phút rồi đi học', e: { n: 1, c: 1, s: -2 }, r: 'Được cả hai, mỗi thứ một nửa. Bạn sẽ rất mệt, và không thể làm vậy mỗi ngày.' } ] },
+    CDKS_DAY21
+  ] }
+};
+
 var CDKS_ACTS = {
 
   /* ===================== 1 · Làm quen ===================== */
   1: {
-    t: 'Mục tiêu của bạn', sub: 'Vì sao bạn chọn Nhật, và bạn chấp nhận đổi điều gì?', min: 8, lv: 'Làm quen',
+    t: 'Mục tiêu của bạn', sub: 'Vì sao bạn chọn Nhật, và còn bao lâu nữa thì bay?', min: 8, lv: 'Làm quen',
     steps: [
       { k: 'read', h: 'Chào [Tên]!', p: 'Học xong khóa này, bạn mang về 3 thứ:',
         tiles: [['docok', 'Cách tự kiểm tra một lời mời làm việc'], ['office', 'Cách công ty Nhật nhìn một kỹ sư'], ['plan', 'Kế hoạch 5 năm trên 1 trang']],
@@ -73,39 +150,39 @@ var CDKS_ACTS = {
           { v: 'doi', pic: 'swap', t: 'Muốn đổi môi trường', rep: 'Bạn nên viết rõ mình không muốn gặp lại điều gì. Đổi nước chưa chắc đã hết điều đó.' },
           { v: 'khac', pic: 'pen', t: 'Lý do khác', own: 1, rep: 'Bạn viết càng cụ thể thì càng dễ chọn công ty.' }
         ] },
-      { k: 'weigh', key: 'offer1', h: 'Bạn chọn công ty nào?', p: 'Kéo 4 thanh theo mức quan trọng với bạn. Thứ hạng của 3 công ty đổi ngay.', need: 'Bạn chọn 1 công ty và viết lý do nhé.', ph: 'Vì sao bạn chấp nhận phần mất này?',
-        w: [['l', 'Lương', 'coins'], ['t', 'Làm thiết kế sớm', 'cad'], ['n', 'Dùng nhiều tiếng Nhật', 'jp'], ['h', 'Có người chỉ việc', 'talk']], lv: ['Không cần', 'Hơi cần', 'Cần', 'Rất cần'],
-        opts: [
-          { v: 'A', t: 'Công ty A', bg: 'shop', sc: [['factory', 20, 14, 1.65], ['robot', 142, 40, 1.35], ['team', 236, 58, 1]], m: { l: 5, t: 1, n: 2, h: 5 }, f: ['25 man', 'Lập trình, chạy máy', '4 người Việt cùng phòng'], l: 'Chưa có kế hoạch cho làm thiết kế.', q: 'Sau 3 năm, bạn sẽ ghi gì vào CV ngoài vận hành máy?' },
-          { v: 'B', t: 'Công ty B', bg: 'day', sc: [['office', 24, 12, 1.7], ['jig', 150, 60, 1], ['cad', 230, 52, 1.1]], m: { l: 2, t: 3, n: 5, h: 4 }, f: ['20 man', 'Năm 1 ở xưởng, năm 2 học thiết kế', 'Bạn là người nước ngoài duy nhất'], l: 'Lương thấp nhất. Năm đầu dễ cô đơn.', q: 'Mỗi tháng ít hơn công ty A 5 man, bạn có gửi tiền về nhà được như dự định không?' },
-          { v: 'C', t: 'Công ty C', bg: 'day', sc: [['valley', -10, 30, 1.6], ['rural', 90, 20, 1.6], ['blueprint', 228, 50, 1.1]], m: { l: 4, t: 5, n: 3, h: 1 }, f: ['23 man', 'Làm thiết kế ngay', '15 người, ở nông thôn'], l: 'Ít người chỉ việc, không có lớp tiếng Nhật.', q: 'Nếu bản vẽ của bạn sai, ai phát hiện trước khi đem đi gia công?' }
-        ], src: 'Ba công ty do khóa đặt ra, cả ba đều đúng visa. 1 man là 10.000 yên, theo khoảng lương của Tikme.' },
+      { k: 'road', key: 'road', h: 'Từ hôm nay đến ngày bay', p: 'Tiếng Nhật của bạn đang ở đâu?', need: 'Bạn chọn mức tiếng Nhật và bước cần cố nhiều nhất nhé.',
+        /* m: [ít nhất, nhiều nhất] số tháng đào tạo theo Tikme; at = bước bạn đang đứng */
+        opts: [{ v: 'n0', t: 'Mới bắt đầu', m: [12, 18], at: 0 }, { v: 'n4', t: 'Khoảng N4', m: [8, 12], at: 0 }, { v: 'n3', t: 'Đã có N3', d: 'và có kinh nghiệm làm việc', m: [4, 6], at: 1 }],
+        stops: [
+          ['jp', 'Học tiếng Nhật đến N3', 'Phần lớn công ty muốn kỹ sư từ N3 trở lên. Đây là bước dài nhất.', 'Ga 9 giúp bạn tính số giờ học còn thiếu.'],
+          ['blueprint', 'Tiếng Nhật và kỹ thuật trong nghề', 'Từ trong nghề, bản vẽ theo chuẩn JIS, CAD, 5S, Kaizen.', 'Ga 11 cho bạn tập nghe câu nói thật ở chỗ làm.'],
+          ['talk', 'CV và phỏng vấn', 'Công ty hỏi về việc bạn từng làm, và nghe cách bạn trả lời.', 'Ga 13 bạn tập tự giới thiệu và thu âm.'],
+          ['docpen', 'Nhận lời mời, xin visa', 'Bạn xem kỹ hợp đồng rồi mới ký. Sau đó công ty nộp hồ sơ ở Nhật, bạn chuẩn bị giấy tờ của mình.', 'Ga 3 và ga 4 dành cho bước này.'],
+          ['plane', 'Bay sang Nhật', 'Ngày đầu đi làm. Từ đây kế hoạch 5 năm bắt đầu chạy.', 'Ga 5 cho bạn thử một ngày làm việc.']
+        ],
+        ask: 'Bước nào bạn sẽ phải cố nhiều nhất?', cap: 'Số tháng là thời gian đào tạo theo Tikme. Thời gian chờ phỏng vấn và chờ visa của mỗi người mỗi khác, bạn hỏi thêm thầy cô.', src: ['Tikme: chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su'] },
       { k: 'level', key: 'clear0', art: 'years', h: 'Bạn đã có kế hoạch 5 năm chưa?', p: 'Kéo đến mức đúng với bạn hôm nay. Cuối khóa mình hỏi lại.', need: 'Bạn chọn một mức nhé.',
         lv: ['Chưa nghĩ đến', 'Có nghĩ, chưa viết ra', 'Biết ngành, chưa biết vị trí cụ thể', 'Có mốc cho 1–2 năm đầu', 'Có mốc cho cả 5 năm và cách kiểm tra'],
         rep: ['Phần 1 cho bạn thông tin, Phần 2 giúp bạn viết ra.', 'Viết ra thì mới thấy chỗ còn thiếu. Bạn sẽ viết ở ga 8.', 'Ga 5 cho bạn xem việc của từng ngành theo năm.', 'Bạn đã đi trước nhiều người. Hãy dùng khóa này để kiểm tra lại các mốc.', 'Bạn thử tìm một thông tin trong Phần 1 có thể làm kế hoạch phải đổi.'] },
-      { k: 'seal', key: 'letter', h: 'Viết cho chính bạn lúc nản', p: 'Nếu có lúc muốn dừng, bạn cần nhớ điều gì? Viết 1 đến 3 câu.', need: 'Bạn viết rồi bấm Cất lại nhé.',
-        ph: 'Ví dụ: Mình đã bỏ công việc cũ để đi. Trước khi dừng, hãy nói với thầy cô một lần đã.', btn: 'Cất lại', after: 'Đã cất. Bạn sẽ mở ra đọc lại ở ga 12, khi học về cách vượt lúc nản.',
+      { k: 'sign', key: 'sign', h: 'Lời nhắn lúc nản, và chữ ký', p: 'Nếu có lúc muốn dừng, bạn cần nhớ điều gì? Viết 1 đến 3 câu rồi ký tên. Bạn sẽ đọc lại ở ga 12.', need: 'Bạn viết lời nhắn và ký tên nhé.',
+        let: 'letter', ph: 'Ví dụ: Mình đã bỏ công việc cũ để đi. Trước khi dừng, hãy nói với thầy cô một lần đã.', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
         reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', m: 2, p: [
           'Anh Hà Ngọc Bách học Bách khoa Đà Nẵng, sau đó vào lớp KS5. Lúc đầu anh nghĩ mình có bằng đại học thì việc học và phỏng vấn sẽ không khó.',
           'Thực tế anh đi phỏng vấn 20 lần mới đậu, và học hơn 15 tháng. Anh nói: “Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.”',
           'Thời gian chờ lâu có một mặt tốt. Trước khi bay, anh đã đạt N2. Sang Nhật, anh không phải vừa làm vừa học lại tiếng Nhật cơ bản, nên có nhiều thời gian cho chuyên môn.',
           'Về bằng cấp, anh nói: “...bằng cấp chỉ là một điều kiện cần! Bởi, có những việc mà người có bằng cấp lại không thể làm được mà những người không có bằng lại có thể làm tốt hơn, giỏi hơn.”',
           'Sau 2,5 năm ở Nhật, anh về Việt Nam và giữ vai trò chủ chốt ở chi nhánh Đà Nẵng của công ty Nhật nơi anh từng làm.'],
-          q: 'Nếu bạn trượt 5 lần liên tiếp, bạn sẽ đổi điều gì ở lần thứ 6?', s: ['Esuhai: chuyện anh Hà Ngọc Bách', 'https://esuhai.vn/news/3E5F0/ban-nan-chi-vi-rot-phong-van-xem-ngay-ky-luc-gia-20-lan-rot-phong-van-di-nhat-nay-nhe.html'] }] },
-      { k: 'sign', key: 'sign', h: 'Ký tên', p: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.', need: 'Bạn ký tên hoặc bấm Dùng tên của mình nhé.',
-        word: { ja: '設計', yomi: 'せっけい', vi: 'thiết kế', note: 'Từ này dùng cho bản vẽ, và cả cho kế hoạch nghề nghiệp: キャリア設計.' } }
+          q: 'Nếu bạn trượt 5 lần liên tiếp, bạn sẽ đổi điều gì ở lần thứ 6?', s: ['Esuhai: chuyện anh Hà Ngọc Bách', 'https://esuhai.vn/news/3E5F0/ban-nan-chi-vi-rot-phong-van-xem-ngay-ky-luc-gia-20-lan-rot-phong-van-di-nhat-nay-nhe.html'] }] }
     ],
-    saved: [['pf', 'Kinh nghiệm và ngành'], ['why', 'Hai lý do chính'], ['offer1', 'Công ty bạn chọn và lý do'], ['clear0', 'Mức độ rõ về 5 năm tới']],
-    src: [['Tikme: lương theo ngành kỹ sư', 'https://tikme.com/visa/ky-su'], ['Esuhai: chuyện anh Hà Ngọc Bách', 'https://esuhai.vn/news/3E5F0/ban-nan-chi-vi-rot-phong-van-xem-ngay-ky-luc-gia-20-lan-rot-phong-van-di-nhat-nay-nhe.html']]
+    saved: [['pf', 'Kinh nghiệm và ngành'], ['why', 'Hai lý do chính'], ['road', 'Đường đến ngày bay'], ['clear0', 'Mức độ rõ về 5 năm tới']],
+    src: [['Tikme: chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su'], ['Tikme: visa Kỹ sư', 'https://tikme.com/visa/ky-su'], ['Esuhai: chuyện anh Hà Ngọc Bách', 'https://esuhai.vn/news/3E5F0/ban-nan-chi-vi-rot-phong-van-xem-ngay-ky-luc-gia-20-lan-rot-phong-van-di-nhat-nay-nhe.html']]
   },
 
   /* ===================== 2 · Vừa ===================== */
   2: {
-    t: 'Kỹ sư giải quyết vấn đề thế nào?', sub: 'Đọc số liệu, chọn cách xử lý, báo cáo một câu', min: 12, lv: 'Vừa',
+    t: 'Kỹ sư giải quyết vấn đề thế nào?', sub: 'Đọc số liệu, tìm nguyên nhân, báo cáo một tin nhắn', min: 9, lv: 'Vừa',
     steps: [
-      { k: 'age', key: 'age', h: 'Người lập trình trò chơi này bao nhiêu tuổi?', p: 'Người này trước đó chưa từng học lập trình.', need: 'Bạn đoán một số rồi bấm Xem đáp án nhé.', min: 10, max: 100, ans: 81,
-        after: 'Đáp án: 81 tuổi. Đó là cô Masako Wakamiya, người Nhật.' },
-      { k: 'video', h: 'Xem clip về cô Wakamiya', p: 'Dài khoảng 3 phút. Khi xem, bạn tìm 3 điều:', tiles: [['magnify', 'Vấn đề gì?'], ['team', 'Ai gặp?'], ['bulb', 'Còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
+      { k: 'video', key: 'age', h: 'Người lập trình trò chơi này bao nhiêu tuổi?', p: 'Người này trước đó chưa từng học lập trình.', need: 'Bạn đoán một số rồi bấm Xem đáp án nhé.', min: 10, max: 100, ans: 81, after: 'Đáp án: 81 tuổi. Đó là cô Masako Wakamiya, người Nhật.', p2: 'Clip dài khoảng 3 phút. Khi xem, bạn tìm 3 điều:', tiles: [['magnify', 'Vấn đề gì?'], ['team', 'Ai gặp?'], ['bulb', 'Còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
         gist: ['Vấn đề: điện thoại có rất ít trò chơi hợp với người lớn tuổi.', 'Người gặp vấn đề: chính cô và bạn bè cùng tuổi.', 'Còn thiếu: cô chưa biết lập trình, nên mua sách tự học và hỏi thầy qua mạng.'] },
       { k: 'lab', key: 'q21', h: 'Lỗi tăng. Do ca đêm hay do thép?', p: 'Leader nói: “Ca đêm làm ẩu.” Bạn tự kiểm tra. Bấm vào cửa sổ để đổi ca, bấm vào cuộn thép để đổi lô.', need: 'Bạn xem số liệu rồi chọn 1 kết luận nhé.', views: 4,
         data: { dA: [2000, 24], dB: [800, 28], nA: [500, 6], nB: [1500, 53] },
@@ -116,20 +193,7 @@ var CDKS_ACTS = {
           { t: 'Lỗi đi cùng lô B. Ca đêm lỗi nhiều hơn vì dùng nhiều lô B hơn.', ok: 1, w: 'Đúng với mọi cách lọc, và chưa nói quá điều số liệu chứng minh được.' },
           { t: 'Số liệu quá ít, chưa kết luận được gì.', w: 'Thận trọng là tốt. Nhưng gần 5.000 sản phẩm và chênh gần 3 lần là đủ để chỉ ra nên kiểm tra ở đâu trước.' }
         ], after: 'Khi hai nhóm có thành phần khác nhau, so tỷ lệ gộp rất dễ sai. Bạn cần tách số liệu ra rồi mới so.' },
-      { k: 'trade', key: 'act2', h: 'Bạn làm việc nào trước?', p: 'Bây giờ là 13 giờ. 15 giờ bạn phải báo cáo. Bạn chỉ kịp làm một việc. Bấm từng hình để xem.', need: 'Bạn chọn 1 việc và viết lý do nhé.', ph: 'Bạn sẽ trả lời Trưởng phòng thế nào?', ql: 'Trưởng phòng hỏi lại', ms: ['Chặn hàng lỗi', 'Rõ nguyên nhân', 'Đỡ tốn công'],
-        opts: [
-          { v: 'stop', pic: 'stop', m: [4, 2, 4], t: 'Ngừng lô B, quay lại lô A', g: 'Nếu đúng do lô B, lỗi giảm ngay.', l: 'Chưa chứng minh được gì. Kho lô A có thể không đủ.', q: 'Nếu quay lại lô A mà vẫn lỗi thì sao?' },
-          { v: 'test', pic: 'test', m: [1, 4, 2], t: 'Chạy thử 200 cái mỗi lô', g: 'Cùng một máy, nên loại được ảnh hưởng của máy và người.', l: 'Mất gần 2 giờ, trong lúc đó xưởng vẫn ra hàng lỗi.', q: '200 cái có đủ để thấy khác biệt giữa 1,2% và 3,5% không?' },
-          { v: 'check', pic: 'magnify', m: [5, 1, 1], t: 'Kiểm tra hết hàng lô B', g: 'Khách hàng không nhận phải hàng lỗi.', l: 'Tốn người. Nguyên nhân vẫn còn nguyên.', q: 'Ngày mai vẫn còn lô B, em định kiểm tra hết mãi sao?' },
-          { v: 'ask', pic: 'phone', m: [1, 3, 5], t: 'Hỏi nhà cung cấp thép', g: 'Có số liệu độ dày, độ cứng thì dễ tìm nguyên nhân gốc.', l: 'Phải chờ. Họ có thể chưa nhận là lỗi của họ.', q: 'Trong lúc chờ họ trả lời, xưởng làm gì?' }
-        ],
-        reads: [{ t: 'なぜなぜ分析: hỏi “vì sao” 5 lần', m: 3, p: [
-          'Nhiều công ty sản xuất ở Nhật dùng cách này, nổi tiếng nhất là Toyota. Khi có lỗi, bạn hỏi “vì sao” liên tục cho đến khi gặp một nguyên nhân mà mình sửa được.',
-          'Ví dụ: Vì sao sản phẩm bị nứt? Vì thép cứng hơn bình thường. Vì sao dùng thép cứng hơn? Vì lô B có độ cứng khác lô A. Vì sao không ai phát hiện? Vì khi nhập kho chỉ đo độ dày. Vì sao chỉ đo độ dày? Vì phiếu kiểm tra không có mục độ cứng.',
-          'Câu trả lời cuối cho bạn việc cần làm: thêm mục độ cứng vào phiếu nhập kho. Nếu dừng ở câu đầu, bạn chỉ đổi được một cuộn thép.',
-          'Có hai lỗi hay gặp. Một là dừng ở con người, ví dụ “vì bạn ấy bất cẩn”. Câu này không cho bạn việc gì để sửa. Hai là đoán: mỗi câu trả lời phải kiểm tra được bằng số liệu hoặc tận mắt xem ở hiện trường.'],
-          q: 'Lấy một lần bạn trễ hạn gần đây và hỏi “vì sao” 5 lần. Bạn dừng ở câu thứ mấy?' }] },
-      { k: 'msg', key: 'msg2', h: 'Nhắn báo cáo cho Trưởng phòng', p: 'Chọn 3 mảnh để ghép tin nhắn, rồi gửi. Trưởng phòng sẽ hỏi lại đến khi đủ ý.', need: 'Bạn sửa tin nhắn đến khi Trưởng phòng đồng ý nhé.', who: 'Trưởng phòng',
+      { k: 'msg', key: 'msg2', h: 'Nhắn báo cáo cho Trưởng phòng', p: 'Trưởng phòng hỏi vì sao lỗi tăng. Chọn 3 mảnh để ghép tin nhắn, rồi gửi.', need: 'Bạn sửa tin nhắn đến khi Trưởng phòng đồng ý nhé.', who: 'Trưởng phòng',
         parts: [
           { t: 'Số liệu', o: [['Ca đêm lỗi 3,0%, ca ngày 1,9%.', 'Hai ca có dùng cùng một lô thép không?'], ['Lô B lỗi 3,5%, lô A 1,2%, ca nào cũng vậy.', ''], ['Tỷ lệ lỗi tăng mạnh so với trước.', 'Tăng bao nhiêu? Ở lô nào, ca nào?']] },
           { t: 'Nhận định', o: [['Nguyên nhân là thép lô B.', 'Em chắc chưa? Khuôn và máy thì sao?'], ['Em chưa rõ nguyên nhân.', 'Vậy em nghĩ nên kiểm tra chỗ nào trước?'], ['Em nghi do thép, chưa loại trừ khuôn và máy.', '']] },
@@ -138,9 +202,15 @@ var CDKS_ACTS = {
         done: { ja: '了解です。17時に待っています。', yomi: 'りょうかいです。じゅうしちじに まっています。', vi: 'Tôi hiểu rồi. 17 giờ tôi chờ kết quả.' },
         after: 'Tin nhắn đủ 3 phần: số liệu đã tách theo lô, điều đang đoán được nói rõ là đoán, và giờ báo lại.',
         word: { ja: '不良率', yomi: 'ふりょうりつ', vi: 'tỷ lệ lỗi', note: 'Lô B lỗi 3,5%: Bロットの不良率は3.5％です。' },
-        voice: { ja: '図面を描いたり、新製品を開発したりできる大卒・理科系の人材が欲しいですね。日本語力もある程度必要だと思います。', vi: 'Tôi muốn có người tốt nghiệp đại học khối khoa học kỹ thuật, biết vẽ bản vẽ và phát triển sản phẩm mới. Tôi nghĩ cũng cần tiếng Nhật ở một mức nhất định.', who: 'Ông Nozaki Yasunobu, Giám đốc công ty Fujiya, sản xuất dụng cụ cầm tay ở Osaka', d: 'Phỏng vấn tháng 11/2020', u: 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/fujiya.pdf' } },
-      { k: 'two', key: 'prob', h: 'Vấn đề bạn muốn giải quyết', p: 'Một vấn đề có thật bạn từng thấy khi học hoặc đi làm. Phỏng vấn rất hay hỏi câu này.', need: 'Bạn điền cả ba ô nhé.',
-        f: [{ k: 'a', pic: 'magnify', l: 'Vấn đề gì, ở đâu?', ph: 'Ví dụ: xưởng cũ ghi số đo bằng tay, mỗi tuần sai vài chỗ' }, { k: 'b', pic: 'team', l: 'Ai bị ảnh hưởng?', ph: 'Ví dụ: người kiểm tra phải đo lại, trễ giao hàng' }, { k: 'c', pic: 'bulb', l: 'Mình còn thiếu gì để giải quyết?', ph: 'Ví dụ: chưa biết kết nối thước đo với máy tính' }],
+        voice: { cap: 'Góc nhìn người Nhật giao việc', ja: 'ミスは誰にでも起こります。それを隠して後々大きな問題になるよりは正直に報告をしてどのような対応をすべきなのか相談をしましょう。', vi: 'Ai cũng có lúc sai. Thay vì giấu rồi sau này thành chuyện lớn, hãy báo thật và cùng bàn xem nên xử lý thế nào.', who: 'Suzuki Takamasa (鈴木孝政), công ty thiết kế OGN, viết về việc làm cùng kỹ sư người Việt', d: '3/11/2025', u: 'https://www.ogncorp.com/no17/' },
+        reads: [{ t: 'なぜなぜ分析: hỏi “vì sao” 5 lần', m: 3, p: [
+          'Nhiều công ty sản xuất ở Nhật dùng cách này, nổi tiếng nhất là Toyota. Khi có lỗi, bạn hỏi “vì sao” liên tục cho đến khi gặp một nguyên nhân mà mình sửa được.',
+          'Ví dụ: Vì sao sản phẩm bị nứt? Vì thép cứng hơn bình thường. Vì sao dùng thép cứng hơn? Vì lô B có độ cứng khác lô A. Vì sao không ai phát hiện? Vì khi nhập kho chỉ đo độ dày. Vì sao chỉ đo độ dày? Vì phiếu kiểm tra không có mục độ cứng.',
+          'Câu trả lời cuối cho bạn việc cần làm: thêm mục độ cứng vào phiếu nhập kho. Nếu dừng ở câu đầu, bạn chỉ đổi được một cuộn thép.',
+          'Có hai lỗi hay gặp. Một là dừng ở con người, ví dụ “vì bạn ấy bất cẩn”. Câu này không cho bạn việc gì để sửa. Hai là đoán: mỗi câu trả lời phải kiểm tra được bằng số liệu hoặc tận mắt xem ở hiện trường.'],
+          q: 'Lấy một lần bạn trễ hạn gần đây và hỏi “vì sao” 5 lần. Bạn dừng ở câu thứ mấy?' }] },
+      { k: 'two', key: 'prob', h: 'Vấn đề bạn muốn giải quyết', p: 'Một vấn đề có thật bạn từng thấy khi học hoặc đi làm. Phỏng vấn rất hay hỏi câu này.', need: 'Bạn viết 1 đến 2 câu nhé.',
+        f: [{ k: 'a', pic: 'magnify', l: 'Vấn đề gì, ở đâu, ai bị ảnh hưởng?', ph: 'Ví dụ: xưởng cũ ghi số đo bằng tay, mỗi tuần sai vài chỗ. Người kiểm tra phải đo lại, nên giao hàng trễ.' }],
         reads: [{ t: 'Anh Nguyễn Ngọc Dũng: từ màn hình LCD đến máy trao đổi nhiệt', m: 3, p: [
           'Anh Dũng học lớp KS1, sang Nhật tháng 9/2009. Ba năm đầu anh làm ở phòng nghiên cứu, phát triển của Panasonic: 2 năm thiết kế màn hình LCD, 1 năm thiết kế máy giặt.',
           'Sau đó anh chuyển sang thiết kế máy trao đổi nhiệt dạng tấm cho nhà máy điện, nhà máy lọc dầu và tàu lớn. Đây là một sản phẩm khác hẳn. Thứ anh mang theo được là cách thiết kế và tiếng Nhật.',
@@ -148,17 +218,17 @@ var CDKS_ACTS = {
           'Tháng 12/2013 anh đạt N1. Cách học của anh: tra từng chữ kanji trong từ mới; viết lại 10 đến 15 lần cho đến khi không cần mở sách; mỗi mẫu ngữ pháp đặt một câu mình thích; viết sẵn các đoạn ngắn về chủ đề hay gặp rồi mới đi nói chuyện.'],
           q: 'Nếu phải đổi sang một sản phẩm hoàn toàn khác, kỹ năng nào của bạn vẫn dùng được?', s: ['Esuhai: thư của anh Nguyễn Ngọc Dũng', 'https://esuhai.vn/news/3DBA0/ky-su-nguyen-ngoc-dung-khong-ngung-no-luc-de-thanh-cong.html'] }] }
     ],
-    saved: [['act2', 'Cách bạn xử lý và lý do'], ['msg2', 'Báo cáo của bạn'], ['prob', 'Vấn đề bạn muốn giải quyết']],
-    src: [['Clip về cô Wakamiya', 'https://www.youtube.com/watch?v=UFYJ2DE9wlM'], ['Cục Kinh tế Kansai: phỏng vấn công ty Fujiya, 11/2020', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/fujiya.pdf'], ['Esuhai: thư của anh Nguyễn Ngọc Dũng', 'https://esuhai.vn/news/3DBA0/ky-su-nguyen-ngoc-dung-khong-ngung-no-luc-de-thanh-cong.html'], ['Số liệu xưởng dập do khóa đặt ra để luyện tập', '']]
+    saved: [['msg2', 'Báo cáo của bạn'], ['prob', 'Vấn đề bạn muốn giải quyết']],
+    src: [['Clip về cô Wakamiya', 'https://www.youtube.com/watch?v=UFYJ2DE9wlM'], ['Công ty OGN: Suzuki Takamasa viết về việc làm cùng kỹ sư người Việt, 3/11/2025', 'https://www.ogncorp.com/no17/'], ['Esuhai: thư của anh Nguyễn Ngọc Dũng', 'https://esuhai.vn/news/3DBA0/ky-su-nguyen-ngoc-dung-khong-ngung-no-luc-de-thanh-cong.html'], ['Số liệu xưởng dập do khóa đặt ra để luyện tập', '']]
   },
 
   /* ===================== 3 · Khó ===================== */
   3: {
-    t: 'Visa Kỹ sư: duyệt hay từ chối?', sub: 'So các hồ sơ gần giống nhau, tìm điểm quyết định', min: 14, lv: 'Khó',
+    t: 'Visa Kỹ sư: duyệt hay từ chối?', sub: 'So các hồ sơ gần giống nhau, rồi tự hỏi công ty bằng tiếng Nhật', min: 9, lv: 'Khó',
     steps: [
       { k: 'read', h: 'Bạn là người xét visa', p: 'Trong mỗi cặp hồ sơ, chỉ một hồ sơ được duyệt. Bạn nhớ 3 điều kiện này:', tiles: [['bulb', 'Việc cần chuyên môn'], ['link', 'Việc khớp ngành học'], ['yen', 'Lương ngang người Nhật']],
         word: { ja: '技人国', yomi: 'ぎじんこく', vi: 'tên gọi tắt của visa Kỹ sư', note: 'Tên đầy đủ: 技術・人文知識・国際業務.' } },
-      { k: 'pairs', key: 'pairs3', wide: 1, h: 'Hồ sơ nào được duyệt?', p: 'Đóng dấu 許可 (cho phép) lên một hồ sơ. Sau đó tô dòng quyết định.', need: 'Bạn làm hết 5 cặp nhé.',
+      { k: 'pairs', key: 'pairs3', wide: 1, h: 'Hồ sơ nào được duyệt?', p: 'Đóng dấu 許可 (cho phép) lên một hồ sơ. Sau đó tô dòng quyết định.', need: 'Bạn làm hết 3 cặp nhé.',
         /* rows: [mã, tên dòng, hồ sơ A, hồ sơ B]; r = dòng quyết định; near = dòng gần đúng, kèm lời giải thích */
         items: [
           { ok: 'b', pa: 'laptop', pb: 'code', rows: [['ng', 'Ngành học', 'Khối kỹ thuật', 'Phát triển hệ thống thông tin'], ['ct', 'Công ty', 'Dịch vụ máy tính', 'Sản xuất thiết bị điện'], ['vi', 'Công việc', 'Kỹ sư', 'Viết chương trình, dựng mạng cho hệ thống ở xưởng'], ['lu', 'Lương', '135.000 yên. Người Nhật cùng việc: 180.000 yên', 'Ngang người Nhật cùng việc']],
@@ -166,11 +236,7 @@ var CDKS_ACTS = {
           { ok: 'a', pa: 'gear', pb: 'chip', rows: [['ct', 'Công ty', 'Sản xuất máy công cụ', 'Gia công linh kiện điện'], ['vi', 'Công việc', 'Chỉnh máy, lập trình, chọn dao, lắp ráp', 'Gia công, lắp ráp, kiểm tra, đóng gói'], ['ai', 'Ai đang làm cùng việc này', 'Người Nhật tốt nghiệp kỹ thuật', 'Thực tập sinh']],
             r: ['ai'], near: { vi: 'Gần đúng. Cả hai đều có lắp ráp, nên chỉ nhìn tên việc thì chưa đủ. Cục xem ai đang làm cùng việc đó.' }, why: 'Việc của B, thực tập sinh cũng đang làm. Vì vậy Cục không coi đó là việc cần chuyên môn.' },
           { ok: 'b', pa: 'bento', pb: 'office', rows: [['ct', 'Nơi nhận', 'Trụ sở chuỗi nhà hàng', 'Trụ sở chuỗi siêu thị'], ['vi', 'Việc lúc đầu', 'Phục vụ, nấu ăn', 'Xếp hàng, thu ngân'], ['tg', 'Thời gian ở cửa hàng', 'Vài năm, chưa ấn định', 'Đúng 2 năm'], ['sa', 'Sau đó', 'Ai được chọn mới lên trụ sở', 'Mọi người đều chuyển lên trụ sở, giống nhân viên Nhật']],
-            r: ['tg', 'sa'], near: { vi: 'Việc lúc đầu của cả hai đều không cần chuyên môn, nên dòng này không tạo ra khác biệt.' }, why: 'Đào tạo ở cửa hàng được chấp nhận khi có thời hạn rõ và áp dụng cho mọi người.' },
-          { ok: 'a', pa: 'magnify', pb: 'wrench', rows: [['ng', 'Ngành học', 'Kỹ thuật ô tô', 'Kinh doanh'], ['ct', 'Công ty', 'Hãng ô tô', 'Sửa và độ xe máy'], ['vi', 'Công việc', 'Kiểm tra, chẩn đoán lỗi xe', 'Sửa khung, thay lốp'], ['lu', 'Lương', 'Khoảng 200.000 yên', '190.000 yên']],
-            r: ['vi'], near: { ng: 'Ngành học của B cũng yếu. Nhưng lý do Cục ghi là việc này không cần kiến thức chuyên môn.' }, why: 'Cùng là sửa xe, nhưng chẩn đoán lỗi phải dùng kiến thức đã học.' },
-          { ok: 'b', made: 1, pa: 'crane', pb: 'crane', rows: [['vi', 'Công việc chính', 'Quản lý tiến độ', 'Quản lý tiến độ, chất lượng'], ['hd', 'Hợp đồng', '3 năm, không gia hạn', 'Không thời hạn'], ['tg', 'Ở công trường', '2 năm đầu', '1 năm đầu, cùng nhân viên Nhật mới vào'], ['lu', 'Lương', 'Ngang người Nhật cùng việc', 'Ngang người Nhật cùng việc']],
-            r: ['hd', 'tg'], near: {}, why: 'Quy định không cấm 2 năm. Nhưng 2 trên 3 năm thì đào tạo chiếm phần lớn thời gian ở Nhật.' }
+            r: ['tg', 'sa'], near: { vi: 'Việc lúc đầu của cả hai đều không cần chuyên môn, nên dòng này không tạo ra khác biệt.' }, why: 'Đào tạo ở cửa hàng được chấp nhận khi có thời hạn rõ và áp dụng cho mọi người.' }
         ] },
       { k: 'sim', key: 'sim3', h: 'Ở hiện trường bao lâu thì được?', p: 'Hồ sơ này đang khó được duyệt. Bạn chỉnh cho đến khi thanh chuyển sang xanh.', need: 'Bạn chỉnh hồ sơ đến khi chuyển sang xanh nhé.', start: { t: 24, n: 3, jp: 1, pl: 0 },
         l: { t: 'Ở hiện trường', n: 'Dự kiến làm ở Nhật', jp: 'Người Nhật mới vào cũng làm như vậy', pl: 'Có kế hoạch đào tạo bằng văn bản' },
@@ -184,13 +250,12 @@ var CDKS_ACTS = {
           'Nếu đào tạo quá 1 năm, công ty phải nộp kế hoạch đào tạo. Lần đầu, visa thường chỉ được cấp 1 năm, để Cục kiểm tra sau đó bạn có chuyển sang đúng công việc hay không.',
           'Khi gia hạn, nếu bạn vẫn còn làm việc của thời gian đào tạo mà không có lý do hợp lý, visa có thể không được gia hạn. Người chịu hậu quả trực tiếp là bạn.'],
           q: 'Trong 4 điểm cần kiểm tra ở trên, điểm nào công ty dễ trả lời chung chung nhất?', s: ['Cục Xuất nhập cảnh Nhật, Phụ lục 1', 'https://www.moj.go.jp/isa/content/001413640.pdf'] }] },
-      { k: 'build', key: 'asked', h: 'Ghép 3 câu để hỏi công ty', p: 'Bấm các mảnh theo đúng thứ tự.', need: 'Bạn ghép xong cả 3 câu nhé.',
+      { k: 'talk', key: 'itv3', h: 'Phỏng vấn thử', p: 'Bấm loa, nghe rồi đọc to 3 câu này trước. Khi vào phỏng vấn, bạn có 5 lượt nói để lấy đủ 3 thông tin.', need: 'Bạn phỏng vấn đến hết nhé.', who: 'Giám đốc', max: 5, mood: 3,
         qs: [
-          { pic: 'calendar', ja: '現場の仕事はどのくらいですか。', yomi: 'げんばの しごとは どのくらいですか。', vi: 'Em làm ở hiện trường trong bao lâu ạ?', w: [['現場の', 'げんばの'], ['仕事は', 'しごとは'], ['どのくらい', ''], ['ですか。', '']] },
-          { pic: 'team', ja: '日本人の新入社員も同じ仕事をしますか。', yomi: 'にほんじんの しんにゅうしゃいんも おなじ しごとを しますか。', vi: 'Nhân viên Nhật mới vào có làm việc này không ạ?', w: [['日本人の', 'にほんじんの'], ['新入社員も', 'しんにゅうしゃいんも'], ['同じ仕事を', 'おなじ しごとを'], ['しますか。', '']] },
-          { pic: 'cad', ja: 'そのあと、どんな仕事をしますか。', yomi: 'そのあと、どんな しごとを しますか。', vi: 'Sau đó em làm việc gì ạ?', w: [['そのあと、', ''], ['どんな', ''], ['仕事を', 'しごとを'], ['しますか。', '']] }
-        ] },
-      { k: 'talk', key: 'itv3', h: 'Phỏng vấn thử', p: 'Bạn có 5 lượt nói. Hãy lấy đủ 3 thông tin và giữ không khí tốt. Đọc to câu bạn chọn nhé.', need: 'Bạn phỏng vấn đến hết nhé.', who: 'Giám đốc', max: 5, mood: 3,
+          { pic: 'calendar', ja: '現場の仕事はどのくらいですか。', yomi: 'げんばの しごとは どのくらいですか。', vi: 'Em làm ở hiện trường trong bao lâu ạ?' },
+          { pic: 'team', ja: '日本人の新入社員も同じ仕事をしますか。', yomi: 'にほんじんの しんにゅうしゃいんも おなじ しごとを しますか。', vi: 'Nhân viên Nhật mới vào có làm việc này không ạ?' },
+          { pic: 'cad', ja: 'そのあと、どんな仕事をしますか。', yomi: 'そのあと、どんな しごとを しますか。', vi: 'Sau đó em làm việc gì ạ?' }
+        ],
         goals: [['t', 'Bao lâu?', 'calendar'], ['j', 'Người Nhật?', 'team'], ['s', 'Sau đó?', 'cad']],
         /* n = các đoạn hội thoại; o = câu của bạn: m = không khí, i = thông tin có được, to = đoạn tiếp theo */
         n: {
@@ -221,12 +286,7 @@ var CDKS_ACTS = {
           { g: 's', ja: 'そのあと、どんな仕事をしますか。', yomi: 'そのあと、どんな しごとを しますか。', vi: 'Sau đó em làm việc gì ạ?', to: 'few' },
           { end: 1, ja: 'ありません。ありがとうございます。', yomi: 'ありません。ありがとうございます。', vi: 'Không ạ. Em cảm ơn.', m: 1 }
         ],
-        res: { full: 'Bạn lấy đủ thông tin để quyết định. Bạn có nhận công ty này không, và vì sao?', part: 'Bạn còn thiếu thông tin. Với chừng này, bạn chưa biết hồ sơ có đúng visa không. Thử lại với cách hỏi khác nhé.', soft: 'Có câu trả lời chưa chắc chắn. Khi bạn đoán hộ con số, người ta dễ đồng ý cho qua.' } },
-      { k: 'path', h: 'Hai người, hai con đường vào nghề', p: 'Bấm từng hình để xem mỗi chặng.',
-        who: [
-          { t: 'Anh Lê Xuân Long', sub: 'Cơ khí', n: [['mold', 'Việt Nam', 'Thiết kế khuôn. Khó thăng tiến vì yếu tiếng Anh, anh chọn học tiếng Nhật.'], ['gear', 'Hơn 2 năm đầu', 'Gia công linh kiện chính xác. Anh hiểu một chi tiết được làm ra thế nào.'], ['digger', 'Chuyển việc', 'Sang công ty làm máy xúc.'], ['parking', 'Sau đó', 'Thiết kế hệ thống nhà xe thông minh. Sau 3 tháng làm quen, anh nhận dự án đầu tiên.']] },
-          { t: 'Chị Nguyễn Thị Yến Thanh', sub: 'Xây dựng', n: [['cap', 'Việt Nam', 'Học xây dựng và tiếng Nhật, rồi đi làm khoảng 1 năm.'], ['laptop', '5 tháng', 'Làm thử từ Việt Nam, có phiên dịch hỗ trợ.'], ['blueprint', 'Sang Tokyo', 'Thiết kế thiết bị hạ tầng, đi xem công trường và nhà máy.'], ['bridge', 'Từ 2/2025', 'Vào nhóm thiết kế cầu.']] }
-        ], after: 'Cả hai đều dành thời gian ở xưởng hoặc công trường để hiểu sản phẩm được làm ra thế nào.',
+        res: { full: 'Bạn lấy đủ thông tin để quyết định. Bạn có nhận công ty này không, và vì sao?', part: 'Bạn còn thiếu thông tin. Với chừng này, bạn chưa biết hồ sơ có đúng visa không. Thử lại với cách hỏi khác nhé.', soft: 'Có câu trả lời chưa chắc chắn. Khi bạn đoán hộ con số, người ta dễ đồng ý cho qua.' },
         reads: [
           { t: 'Anh Long: vì sao thiết kế cần hiểu gia công', m: 3, p: [
             'Anh Long học Cơ khí chế tạo máy ở Đại học Công nghiệp TP.HCM. Trước khi đi Nhật, anh làm ở một công ty thiết kế khuôn tại Bình Dương. Anh thấy mình khó thăng tiến vì tiếng Anh yếu, nên chọn học tiếng Nhật.',
@@ -243,24 +303,24 @@ var CDKS_ACTS = {
             q: 'Ngoài chuyên môn, điều gì ở bạn mà một kỹ sư Nhật không có?', s: ['JETRO, 19/3/2025: công ty I.S.S.', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/d025a91175252425.html'] }
         ] }
     ],
-    saved: [['asked', 'Ba câu hỏi công ty'], ['itv3', 'Thông tin bạn lấy được khi phỏng vấn thử']],
+    saved: [['itv3', 'Thông tin bạn lấy được khi phỏng vấn thử']],
     src: [['Cục Xuất nhập cảnh Nhật: ví dụ được duyệt và bị từ chối (Phụ lục 3)', 'https://www.moj.go.jp/isa/content/001413912.pdf'], ['Cục Xuất nhập cảnh Nhật: quy định về đào tạo (Phụ lục 1)', 'https://www.moj.go.jp/isa/content/001413640.pdf'], ['Cục Kinh tế Kansai: phỏng vấn công ty Shinei Seiki, 8/2021', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/shinneiseiki.pdf'], ['Esuhai: chuyện anh Lê Xuân Long', 'https://esuhai.vn/news/3EED5/le-xuan-long-chang-ky-su-dam-me-nganh-thiet-ke-may-moc-chon-nhat-ban-la-noi-phat-trien-su-nghiep.html'], ['JETRO, 19/3/2025: công ty I.S.S.', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/d025a91175252425.html']]
   },
 
   /* ===================== 4 · Khó ===================== */
   4: {
-    t: 'Đọc một lời mời làm việc', sub: 'Từ phóng sự NHK đến cách tự kiểm tra hợp đồng', min: 14, lv: 'Khó',
+    t: 'Đọc một lời mời làm việc', sub: 'Tin trên báo Nhật, giấy mời làm việc, và số tiền còn lại mỗi tháng', min: 10, lv: 'Khó',
     steps: [
-      { k: 'pair', h: 'Cùng một loại visa, hai công việc khác nhau', p: 'Đây là chuyện của hai người Việt trong phóng sự NHK.', a: { t: 'Người thứ nhất', d: 'Lập trình cho máy làm chi tiết của thiết bị y tế và tên lửa.' }, b: { t: 'Người thứ hai', d: 'Phải đi dọn vệ sinh ở nhà hàng, khách sạn.' }, after: 'Cả hai đều có bằng cấp và visa hợp lệ. Vậy điều gì làm nên khác biệt? Bạn thử đoán trước khi xem.' },
-      { k: 'video', h: 'Xem phóng sự của NHK', p: 'Khi xem, bạn tìm lúc mà người thứ hai còn có thể làm khác đi.', ext: 'Xem từ 1:05 đến 4:01, khoảng 3 phút, rồi quay lại đây.', yt: 'coHMpWAbFNY', start: 65, end: 241, title: 'Phóng sự của NHK WORLD-JAPAN', from: 'NHK WORLD-JAPAN, 17/4/2025', subs: 1,
+      { k: 'video', h: 'Cùng một loại visa, hai công việc khác nhau', p: 'Hai người Việt, đều có bằng cấp và visa Kỹ sư. Một người lập trình máy. Một người phải đi dọn vệ sinh. Khi xem, bạn tìm lúc mà người thứ hai còn có thể làm khác đi.', ext: 'Xem từ 1:05 đến 4:01, khoảng 3 phút, rồi quay lại đây.', yt: 'coHMpWAbFNY', start: 65, end: 241, title: 'Phóng sự của NHK WORLD-JAPAN', from: 'NHK WORLD-JAPAN, 17/4/2025', subs: 1,
         gist: ['Có người làm đúng ngành kỹ thuật, công ty rất cần họ.', 'Có người đóng phí cao cho môi giới, rồi bị giao việc không đúng ngành.', 'Khi mất việc, người đó không biết hỏi ai.'] },
-      { k: 'trade', key: 'turn', h: 'Nếu là người thứ hai, bạn làm khác đi ở đâu?', p: 'Bấm từng hình để xem. Chọn cách mà bạn thật sự làm được.', need: 'Bạn chọn 1 cách và viết lý do nhé.', ph: 'Vì sao bạn làm được cách này?', ms: ['Tránh mất tiền', 'Đi sớm', 'Tự lo được'],
-        opts: [
-          { v: 'fee', pic: 'nofee', m: [5, 1, 2], t: 'Phí cao thì dừng, tìm nơi khác', g: 'Không mang nợ, sau này dễ quyết định.', l: 'Chờ thêm nhiều tháng, trong khi bạn bè đã đi.', q: 'Làm sao bạn biết mức phí nào là bất thường?' },
-          { v: 'ask', pic: 'docpen', m: [3, 3, 3], t: 'Bắt ghi rõ việc trước khi ký', g: 'Có giấy tờ để đối chiếu khi bị giao việc khác.', l: 'Công ty có thể chọn người ít hỏi hơn.', q: 'Nếu họ chỉ hứa miệng, bạn có ký không?' },
-          { v: 'jp', pic: 'jp', m: [3, 1, 5], t: 'Tự nói được rồi mới đi', g: 'Tự hỏi, tự thương lượng, tự nhờ giúp được.', l: 'Đi muộn 6 đến 12 tháng, tốn thêm chi phí học.', q: 'Mức nào thì bạn coi là tự nói được?' },
-          { v: 'out', pic: 'exit', m: [1, 5, 4], t: 'Bị giao sai việc thì đổi công ty', g: 'Việc sai không kéo dài đến lần gia hạn visa.', l: 'Còn nợ và yếu tiếng Nhật thì rất khó đổi. Nghỉ quá 3 tháng không lý do, visa có thể bị thu hồi.', q: 'Bạn cần chuẩn bị gì trước để có thể đi được ngay?' }
-        ] },
+      { k: 'news', key: 'news4', h: 'Báo Nhật nói gì về kỹ sư nước ngoài?', p: 'Ba tin mới. Mỗi tin bị che một chỗ, bạn đoán trước rồi mở ra.', need: 'Bạn mở đủ 3 tin nhé.',
+        reads: [{ t: 'Công ty đánh giá tiếng Nhật thế nào sau khi bạn vào làm?', m: 3, p: [
+          'Fujikoso là công ty làm thiết bị tự động hóa ở tỉnh Ehime, có 73 nhân viên, khoảng 1 phần 10 là người nước ngoài. Công ty nhận người ở mức khoảng N3.',
+          'Sau khi vào làm, nhân viên nước ngoài học tiếng Nhật 2 buổi mỗi tuần, mỗi buổi khoảng 4 giờ, ngay trong giờ làm việc. Lớp học không nhằm luyện thi. Họ tập nghe điện thoại của khách hàng và những việc dùng thật ở công ty.',
+          'Công ty nói rõ với nhân viên: việc học này là một phần công việc và được tính vào đánh giá.',
+          'Ngành xây dựng cũng cần tiếng Nhật. Báo cáo ngày 31/3/2026 của Bộ Đất đai, Hạ tầng Nhật giới thiệu 15 công ty xây dựng muốn tuyển kỹ sư nước ngoài, 13 công ty yêu cầu từ N3 trở lên.',
+          'Có một khó khăn ít người nói trước: tiếng địa phương. Ở công ty xây dựng Uematsu, tỉnh Saga, một nhân viên người Việt kể rằng khó khăn đầu tiên là phương ngữ Saga.'],
+          q: 'Trong 6 tháng tới, bạn sẽ luyện phần nào trước: nghe, nói, hay từ chuyên ngành? Vì sao?', s: ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'] }] },
       { k: 'offer', key: 'offer4', h: 'Tìm chỗ cần hỏi lại', p: 'Bấm để tô vàng những dòng bạn muốn hỏi lại trước khi ký.', need: 'Bạn chọn ít nhất 3 dòng rồi bấm Xem nhận xét nhé.', head: 'Lời mời làm việc', job: 'Kỹ sư cơ khí', made: 'Giấy này do khóa soạn để luyện tập.',
         rows: [
           { l: 'Ký hợp đồng với', v: 'Công ty X (dịch vụ nhân lực)', hot: 1, w: 'Đây là hình thức phái cử: bạn ký với X nhưng làm ở công ty khác. Hình thức này hợp pháp. Bạn phải biết tên công ty nơi mình làm thật. Khi xin visa, cả hai công ty đều phải nộp bản cam kết.' },
@@ -272,71 +332,31 @@ var CDKS_ACTS = {
           { l: 'Khoản khác', v: 'Đặt cọc 3.000 USD, trả lại sau 2 năm', hot: 1, w: 'Tiền cọc làm bạn khó nghỉ khi có chuyện. Đừng đóng khi chưa rõ căn cứ. Hỏi lại thầy cô trước.' },
           { l: 'Đào tạo', v: '6 tháng ở xưởng cùng nhân viên mới người Nhật', hot: 0, w: 'Có thời hạn và người Nhật cũng làm. Đúng điều kiện bạn học ở ga 3.' }
         ], after: 'Một lời mời có chỗ chưa rõ thì chưa hẳn là xấu. Cách công ty trả lời khi bạn hỏi mới cho bạn biết nhiều nhất.' },
-      { k: 'quiz', key: 'q41', h: 'Công ty Nhật tìm gì nhất ở khối kỹ thuật?', p: 'Khảo sát tháng 12/2023, hỏi các công ty Nhật cần gì ở du học sinh khối kỹ thuật.', q: 'Theo bạn, điều nào đứng đầu?', need: 'Bạn chọn 1 câu trả lời nhé.',
-        opts: [
-          { t: 'Kiến thức chuyên môn', pic: 'bulb', w: 'Không nằm trong hai mục đứng đầu.' },
-          { t: 'Năng lực giao tiếp', pic: 'talk', n: 46.8, w: 'Đứng thứ hai.' },
-          { t: 'Năng lực tiếng Nhật', pic: 'jp', n: 55, ok: 1, w: 'Đứng đầu. Ở khối xã hội thì giao tiếp mới đứng đầu.' },
-          { t: 'Tinh thần chịu khó', pic: 'pulse', w: 'Không nằm trong hai mục đứng đầu.' }
-        ], crowd: { t: 'Số công ty cần tiếng Nhật mức công việc nâng cao, trên 100 công ty', a: ['Lúc nhận vào', 44, '44,1%'], b: ['Sau khi vào làm', 59, '59,4%'] }, after: 'N3 giúp bạn vào được. Sau khi vào, yêu cầu còn tăng.',
-        voice: { ja: 'ただ、戦力になってもらうにはやはり日本語も必要なので、入社後は週1回、日本語の先生に来てもらって社内で日本語教室を開いています。', vi: 'Nhưng muốn họ làm được việc thật sự thì vẫn cần tiếng Nhật. Vì vậy sau khi vào làm, mỗi tuần một buổi, công ty mời giáo viên tiếng Nhật đến mở lớp ngay tại công ty.', who: 'Ông Nishijima Daisuke, Giám đốc công ty Nakano Seisakusho ở Osaka. 25 trên 70 nhân viên là người Việt', d: 'Phỏng vấn tháng 9/2020', u: 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/nakano.pdf' },
-        reads: [{ t: 'Công ty đánh giá tiếng Nhật thế nào sau khi bạn vào làm?', m: 3, p: [
-          'Fujikoso là công ty làm thiết bị tự động hóa ở tỉnh Ehime, có 73 nhân viên, khoảng 1 phần 10 là người nước ngoài. Công ty nhận người ở mức khoảng N3.',
-          'Sau khi vào làm, nhân viên nước ngoài học tiếng Nhật 2 buổi mỗi tuần, mỗi buổi khoảng 4 giờ, ngay trong giờ làm việc. Lớp học không nhằm luyện thi. Họ tập nghe điện thoại của khách hàng và những việc dùng thật ở công ty.',
-          'Công ty nói rõ với nhân viên: việc học này là một phần công việc và được tính vào đánh giá.',
-          'Ngành xây dựng cũng cần tiếng Nhật. Báo cáo ngày 31/3/2026 của Bộ Đất đai, Hạ tầng Nhật giới thiệu 15 công ty xây dựng muốn tuyển kỹ sư nước ngoài, 13 công ty yêu cầu từ N3 trở lên.',
-          'Có một khó khăn ít người nói trước: tiếng địa phương. Ở công ty xây dựng Uematsu, tỉnh Saga, một nhân viên người Việt kể rằng khó khăn đầu tiên là phương ngữ Saga.'],
-          q: 'Trong 6 tháng tới, bạn sẽ luyện phần nào trước: nghe, nói, hay từ chuyên ngành? Vì sao?', s: ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'] }] },
+      { k: 'net', key: 'net4', h: 'Mỗi tháng bạn còn lại bao nhiêu?', p: 'Kéo 4 thanh theo cuộc sống bạn định sống. Phần còn lại là tiền để dành và tiền phòng khi ốm.', need: 'Bạn xem cả năm thứ hai, và kéo để số còn lại không bị âm nhé.',
+        l: { l: ['Lương', 20, 30], h: ['Tiền nhà', 2, 7], a: ['Ăn uống, đi lại, điện thoại', 4, 10], g: ['Gửi về nhà', 0, 12] }, start: { l: 23, h: 4, a: 6, g: 8 },
+        cap: 'Tính theo tỷ lệ của mức lương 23 man. Tiền nhà, ăn uống là số bạn tự đặt. Số trừ thật tùy tỉnh, công ty và thu nhập năm trước. 1 man là 10.000 yên.', src: ['axxis, 14/4/2026: lương 23 man bị trừ những khoản nào', 'https://axxis.co.jp/magazine/59237'] },
       { k: 'card3', key: 'card', max: 3, h: 'Ba điều bạn sẽ hỏi trước khi ký', p: 'Chỉ được hỏi 3 điều. Chọn điều mà nếu hiểu sai, bạn thiệt hại lớn nhất.', need: 'Bạn chọn đủ 3 điều nhé.', head: 'Trước khi ký, mình sẽ hỏi', pics: ['office', 'wrench', 'calendar', 'yen', 'wallet', 'nofee', 'docpen', 'phone'],
         opts: ['Mình ký với công ty nào, làm ở đâu', 'Công việc hằng ngày và tỷ lệ thời gian', 'Thời gian ở hiện trường, sau đó làm gì', 'Lương cơ bản và cách tính làm thêm', 'Số tiền còn lại mỗi tháng', 'Mọi khoản phí và tiền cọc', 'Hợp đồng bao lâu, điều kiện gia hạn', 'Số điện thoại để gọi khi có chuyện'],
         after: 'Bạn thử giải thích với một người bạn vì sao 5 điều còn lại xếp sau.',
-        reads: [{ t: 'Quy định tiếng Nhật từ 15/4/2026', m: 1, p: [
-          'Người làm việc chủ yếu bằng ngôn ngữ, như phiên dịch hoặc tiếp khách, phải chứng minh tiếng Nhật ở mức B2, ví dụ JLPT N2.',
-          'Kỹ sư làm kỹ thuật là chính không nằm trong nhóm được nêu tên. Tuy vậy, Cục Xuất nhập cảnh vẫn có thể yêu cầu thêm giấy tờ.'], s: ['Kyodo, đăng trên Akita Sakigake, 3/4/2026', 'https://www.sakigake.jp/news/article/20260403CO0174/'] }] }
+        word: { ja: '手取り', yomi: 'てどり', vi: 'tiền thật sự nhận về', note: 'Câu để hỏi: 手取りは いくらですか。' } }
     ],
-    saved: [['turn', 'Điều bạn sẽ làm khác đi'], ['offer4', 'Những dòng bạn muốn hỏi lại'], ['card', 'Ba điều hỏi trước khi ký']],
-    src: [['NHK WORLD-JAPAN, 17/4/2025', 'https://www.youtube.com/watch?v=coHMpWAbFNY'], ['Kankeiren, 2/2025: dẫn khảo sát của Disco, 12/2023', 'https://kankeiren.or.jp/geppou/202502rensai.pdf'], ['Cục Kinh tế Kansai: phỏng vấn công ty Nakano Seisakusho, 9/2020', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/nakano.pdf'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'], ['Cục Kinh tế Kyushu, 3/2023: công ty xây dựng Uematsu, trang 5', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'], ['Bộ Đất đai, Hạ tầng Nhật, 31/3/2026, trang 55', 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/002003879.pdf'], ['Kyodo, đăng trên Akita Sakigake, 3/4/2026', 'https://www.sakigake.jp/news/article/20260403CO0174/'], ['Cục Xuất nhập cảnh Nhật', 'https://www.moj.go.jp/isa/applications/status/gijinkoku.html']]
+    saved: [['offer4', 'Những dòng bạn muốn hỏi lại'], ['net4', 'Tiền mỗi tháng'], ['card', 'Ba điều hỏi trước khi ký']],
+    src: [['NHK WORLD-JAPAN, 17/4/2025', 'https://www.youtube.com/watch?v=coHMpWAbFNY'], ['Kyodo, đăng trên Kumanichi, 16/10/2026', 'https://kumanichi.com/articles/2047152'], ['Nikkei, 26/11/2026', 'https://ngc.nikkei.com/hclab/article/DGXZQOCD205JB020112026000000/?n_cid=TPRN0002'], ['axxis, 14/4/2026: các khoản trừ từ lương 23 man', 'https://axxis.co.jp/magazine/59237'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'], ['Cục Kinh tế Kyushu, 3/2023: công ty xây dựng Uematsu, trang 5', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'], ['Bộ Đất đai, Hạ tầng Nhật, 31/3/2026, trang 55', 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/002003879.pdf'], ['Kyodo, đăng trên Akita Sakigake, 3/4/2026', 'https://www.sakigake.jp/news/article/20260403CO0174/'], ['Cục Xuất nhập cảnh Nhật', 'https://www.moj.go.jp/isa/applications/status/gijinkoku.html']]
   },
 
   /* ===================== 5 · Khó ===================== */
   5: {
-    t: 'Năm đầu làm kỹ sư ở Nhật', sub: 'Một ngày, 6 quyết định, 4 chỉ số không thể cùng tăng', min: 14, lv: 'Khó',
+    t: 'Năm đầu làm kỹ sư ở Nhật', sub: 'Một ngày, 6 quyết định, 4 chỉ số không thể cùng tăng', min: 11, lv: 'Khó',
     steps: [
-      { k: 'guard', key: 'guard', h: 'Ngày thứ 30 của bạn ở Nhật', p: 'Bạn là kỹ sư mới ở xưởng cơ khí. Hôm nay có 6 quyết định, mỗi quyết định làm chỉ số này tăng thì chỉ số kia giảm. Bạn muốn giữ chỉ số nào bằng mọi giá?', need: 'Bạn chọn 1 chỉ số nhé.',
-        opts: [['t', 'Tay nghề', 'wrench'], ['n', 'Tiếng Nhật', 'jp'], ['s', 'Sức khỏe', 'pulse'], ['c', 'Tin cậy', 'shield']], note: 'Tin cậy là mức công ty dám giao việc cho bạn. Ngành khác thì việc khác, nhưng lúc phải chọn thì khá giống.',
+      { k: 'day', key: 'day', h: 'Ngày thứ 30 của bạn ở Nhật', p: 'Hôm nay có 6 quyết định. Được chỉ số này thì mất chỉ số kia. Bạn muốn giữ chỉ số nào bằng mọi giá?', need: 'Bạn đi hết 6 mốc giờ nhé.', drag: 'Kéo kim đồng hồ đến', where: 'Bạn làm việc ở đâu?', go: 'Bắt đầu ngày làm việc', note: 'Tin cậy là mức công ty dám giao việc cho bạn.',
+        bars: [['t', 'Tay nghề', 'wrench'], ['n', 'Tiếng Nhật', 'jp'], ['s', 'Sức khỏe', 'pulse'], ['c', 'Tin cậy', 'shield']], start: { t: 2, n: 2, s: 6, c: 3 }, from: 7, vers: CDKS_DAY,
+        after: 'Nếu ngày nào cũng như hôm nay, sau 3 tháng điều gì sẽ xảy ra?',
         reads: [{ t: 'Hết giờ làm, ba kỹ sư ở SOLIZE làm gì?', m: 1, p: [
           'SOLIZE là công ty Nhật chuyên thiết kế 3D, phân tích và in 3D. Ba kỹ sư nước ngoài ở đây kể về cuộc sống của mình.',
           'May, người Myanmar, vào công ty năm 2019. Cuối tuần May tập yoga và đi ăn ngoài. Vào làm là kỹ sư CAD, nhưng May được giao sang nhóm thử nghiệm. Học công nghệ mới thì vất vả, nhưng cấp trên và đồng nghiệp đi trước giúp nhiều.',
           'Mahmoud, người Ai Cập, vào năm 2020. Công ty cho tự chọn giờ bắt đầu làm, nên tan làm là đi tập kickboxing. Ngày nghỉ thì đi câu cá ở Kanagawa.',
           'Aurélien, người Pháp, từng làm một năm ở nhà máy điện hạt nhân ở Pháp. Vào công ty năm 2023, Aurélien học tiếng Nhật qua phim, và cuối tuần đi leo núi với bạn.'], q: 'Bạn muốn giữ thói quen nào của mình khi sang Nhật?', s: ['Connect Times: kỹ sư nước ngoài ở SOLIZE', 'http://media.connectiu.com/workinjapan/solize'] }] },
-      { k: 'day', key: 'day', h: 'Một ngày ở xưởng', need: 'Bạn đi hết 6 mốc giờ nhé.', drag: 'Kéo kim đồng hồ đến', bars: [['t', 'Tay nghề', 'wrench'], ['n', 'Tiếng Nhật', 'jp'], ['s', 'Sức khỏe', 'pulse'], ['c', 'Tin cậy', 'shield']], start: { t: 2, n: 2, s: 6, c: 3 }, from: 7,
-        slots: [
-          { h: 8, bg: 'shop', sc: [['board', 92, 8, 1.75], ['team', 10, 62, 1.1], ['gear', 236, 66, 1]], t: 'Leader giao 4 việc. Bạn nghe rõ 2, nghe lõm bõm 1, và bỏ lỡ 1.', o: [
-            { t: 'Hỏi lại ngay trong lúc họp', e: { n: 1, t: 1, s: -1 }, r: 'Bạn nắm đủ 4 việc ngay. Nhưng cả nhóm phải dừng để chờ bạn.' },
-            { t: 'Sau họp, nhắc lại 4 việc cho leader sửa', e: { n: 1, c: 1, s: -1 }, r: 'Leader biết bạn hiểu đến đâu. Nhưng bạn giữ leader lại đúng lúc đang vội nhất.' },
-            { t: 'Làm 2 việc chắc chắn trước, hỏi sau', e: { t: 1, c: -1 }, r: 'Bạn bắt đầu nhanh. Nhưng nếu việc thứ tư là việc gấp, bạn sẽ biết quá muộn.' } ] },
-          { h: 10, bg: 'shop', sc: [['caliper', 88, 12, 2.1], ['jig', 8, 66, 1], ['docok', 252, 62, 1]], t: 'Bạn đo 50 chi tiết, và biết một cách nhanh hơn quy trình.', o: [
-            { t: 'Đo đúng quy trình, chưa nói gì', e: { c: 1 }, r: 'An toàn. Nhưng công ty không biết bạn có cách tốt hơn, và bạn dễ quên luôn.' },
-            { t: 'Đo đúng, giờ nghỉ viết đề xuất', e: { t: 1, c: 1, s: -2 }, r: 'Vẫn đúng quy trình và có cái để trao đổi. Đổi lại bạn mất giờ nghỉ.' },
-            { t: 'Đo thử 10 cái bằng cả hai cách, đưa số liệu', e: { t: 2, c: -1 }, r: 'Có số liệu thì dễ thuyết phục. Nhưng bạn đã làm khác quy trình khi chưa xin phép.' } ] },
-          { h: 12, bg: 'food', sc: [['bento', 104, 24, 1.75], ['moon', 16, 14, .8], ['calendar', 246, 46, .95]], t: 'Nghỉ 45 phút. Tối qua bạn ngủ 5 tiếng. 13 giờ họp với phòng thiết kế.', o: [
-            { t: 'Ăn cùng phòng thiết kế', e: { n: 1, c: 1, s: -1 }, r: 'Bạn quen người trước khi họp. Nhưng nghe tiếng Nhật suốt giờ nghỉ cũng mệt.' },
-            { t: 'Ăn nhanh rồi ngủ 20 phút', e: { s: 2 }, r: 'Bạn tỉnh táo khi họp. Đổi lại, bạn vào họp mà chưa chuẩn bị gì.' },
-            { t: 'Tra trước 8 từ trong tài liệu họp', e: { n: 1, t: 1, s: -2 }, r: 'Bạn theo được cuộc họp. Buổi chiều sẽ rất buồn ngủ.' } ] },
-          { h: 15, bg: 'shop', sc: [['micro', 96, 8, 1.9], ['stop', 22, 60, .9], ['phone', 244, 54, 1]], t: 'Chi tiết lệch 0,02 mm, đúng bằng giới hạn. Leader bận họp thêm 30 phút.', o: [
-            { t: 'Cho qua, ghi lại số đo', e: { t: 1, c: -1 }, r: 'Đúng theo bản vẽ. Nhưng số đo sát giới hạn có thể là dấu hiệu máy đang lệch dần.' },
-            { t: 'Dừng máy, chờ leader ra', e: { c: 1, t: -1 }, r: 'Không ra thêm hàng lỗi. Nhưng dây chuyền đứng 30 phút, và bạn chưa đưa ra được nhận định nào.' },
-            { t: 'Chạy tiếp, 5 cái đo 1, nhắn leader', e: { t: 1, c: 1, s: -1 }, r: 'Kịp tiến độ và có số liệu. Nhưng nếu máy lệch nhanh, bạn phải chịu trách nhiệm về vài cái lỗi.' } ] },
-          { h: 17, bg: 'dusk', sc: [['jig', 96, 24, 1.8], ['jp', 14, 26, 1], ['exit', 240, 48, 1.05]], t: 'Hết giờ. Nhóm gá đồ thiếu một người. 18 giờ 30 bạn có lớp tiếng Nhật.', o: [
-            { t: 'Về nghỉ', e: { s: 2, c: -1 }, r: 'Bạn giữ được sức cho cả tuần. Bạn bỏ qua cả buổi học lẫn cơ hội học việc.' },
-            { t: 'Ở lại phụ gá đồ', e: { t: 2, c: 1, s: -2, n: -1 }, r: 'Bạn học được việc mà giờ chính không ai dạy. Nhưng bạn lỡ buổi học. Nhớ hỏi rõ công ty về giờ làm thêm.' },
-            { t: 'Phụ 20 phút rồi xin đi học', e: { n: 1, c: 1, s: -2 }, r: 'Được cả hai, mỗi thứ một nửa. Bạn sẽ rất mệt, và không thể làm vậy mỗi ngày.' } ] },
-          { h: 21, bg: 'night', sc: [['phone', 118, 14, 1.75], ['heart', 34, 46, 1.1], ['docpen', 232, 48, 1.1]], t: 'Gia đình gọi. Hôm nay bạn mệt và hơi nản.', o: [
-            { t: 'Kể thật là hôm nay mệt', e: { s: 1 }, r: 'Bạn nhẹ người hơn. Gia đình có thể lo, nên bạn kể thêm một điều đã làm được nhé.' },
-            { t: 'Nói mọi chuyện đều ổn', e: { s: -1, c: 0 }, r: 'Gia đình yên tâm. Nhưng nếu lần nào cũng vậy, lúc khó thật sẽ không ai biết.' },
-            { t: 'Hẹn mai gọi, ghi 3 dòng về việc hôm nay', e: { t: 1, s: 1 }, r: 'Ngày mai bạn có việc để hỏi leader. Đổi lại, gia đình phải chờ thêm một hôm.' } ] }
-        ], after: 'Nếu ngày nào cũng như hôm nay, sau 3 tháng điều gì sẽ xảy ra?' },
-      { k: 'video', h: 'Hết giờ làm, anh Thiệu làm gì?', p: 'Lúc 17 giờ bạn chọn: “{day17}”. Còn anh Hoàng Văn Thiệu, sang Nhật năm 2009 bằng visa Kỹ sư, đã làm khác. Đoạn này dài hơn 1 phút.', yt: 'pkCX1Z-8Oxs', start: 359, end: 434, title: 'Anh Hoàng Văn Thiệu kể chuyện đi làm ở Nhật', from: 'Anh Hoàng Văn Thiệu, lớp KS3, từng làm ở Toyama và Hiroshima, nay là Phó Giám đốc KATO MP Việt Nam',
+      { k: 'video', h: 'Hết giờ làm, anh Thiệu làm gì?', p: 'Lúc 17 giờ bạn chọn: “{day17}”. Đây là cách của anh Hoàng Văn Thiệu, sang Nhật năm 2009 bằng visa Kỹ sư. Đoạn này dài hơn 1 phút.', yt: 'pkCX1Z-8Oxs', start: 359, end: 434, title: 'Anh Hoàng Văn Thiệu kể chuyện đi làm ở Nhật', from: 'Anh Hoàng Văn Thiệu, lớp KS3, từng làm ở Toyama và Hiroshima, nay là Phó Giám đốc KATO MP Việt Nam',
         gist: ['Hết giờ, anh ở lại phụ những đồng nghiệp lớn tuổi bê đồ, gá đồ lên máy.', 'Nhờ vậy anh học được việc và học được cách nói ngắn của người trong xưởng.', 'Anh được giao bản vẽ từ dễ đến khó.'],
         word: { ja: '段取り', yomi: 'だんどり', vi: 'chuẩn bị trước khi làm', note: 'Ví dụ: chuẩn bị dao, đồ gá và bản vẽ trước khi chạy máy.' } },
       { k: 'trade', key: 'senior', h: 'Tháng thứ ba, bạn vẫn chỉ được giao việc đo', need: 'Bạn chọn 1 cách và viết lý do nhé.', ph: 'Bạn sẽ mở lời với leader bằng câu nào?', ql: 'Trưởng phòng có thể hỏi',
@@ -357,8 +377,8 @@ var CDKS_ACTS = {
           'Theo công ty, người được chọn làm trưởng dự án phải có kiến thức về thiết bị và kinh nghiệm, không phân biệt quốc tịch.'],
           q: 'Trong 5 năm đó, theo bạn giai đoạn nào quyết định nhất? Bạn cần có gì để đi được như vậy?', s: ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'] }] },
       { k: 'field', key: 'field', h: 'Ngành của bạn sẽ làm gì trong 6 năm đầu?', p: 'Chọn ngành, rồi kéo thanh để xem từng năm.', need: 'Bạn chọn ngành và kéo thanh đến năm 6 nhé.', src: 'Theo Tikme. Lương là số ước tính, 1 man là 10.000 yên.', la: '20–25 man/tháng', lb: '4,3–5,3 triệu yên/năm' },
-      { k: 'two', key: 'feel', h: 'Bạn rút ra điều gì?', p: 'Trên lớp, thầy cô sẽ hỏi thêm về 3 câu này.', need: 'Bạn điền cả ba ô nhé.',
-        f: [{ k: 'like', pic: 'heart', l: 'Phần việc mình thấy hợp', ph: 'Ví dụ: tìm nguyên nhân lỗi bằng số liệu' }, { k: 'worry', pic: 'pulse', l: 'Điều mình lo nhất, và vì sao', ph: 'Ví dụ: không theo kịp họp sáng, vì mình nghe yếu' }, { k: 'do', pic: 'calendar', l: 'Một việc mình bắt đầu từ tuần này', ph: 'Ví dụ: mỗi ngày nghe 10 phút, chép lại 3 câu' }] }
+      { k: 'two', key: 'feel', h: 'Bạn rút ra điều gì?', p: 'Trên lớp, thầy cô sẽ hỏi thêm về 2 câu này.', need: 'Bạn điền cả hai ô nhé.',
+        f: [{ k: 'like', pic: 'heart', l: 'Phần việc mình thấy hợp', ph: 'Ví dụ: tìm nguyên nhân lỗi bằng số liệu' }, { k: 'worry', pic: 'pulse', l: 'Điều mình lo nhất, và vì sao', ph: 'Ví dụ: không theo kịp họp sáng, vì mình nghe yếu' }] }
     ],
     saved: [['day', 'Sáu quyết định trong ngày'], ['senior', 'Cách bạn xử lý khi chỉ được giao việc đo'], ['field', 'Ngành bạn đã xem'], ['feel', 'Điều bạn rút ra']],
     src: [['Clip anh Hoàng Văn Thiệu', 'https://www.youtube.com/watch?v=pkCX1Z-8Oxs'], ['Tikme: visa Kỹ sư', 'https://tikme.com/visa/ky-su'], ['Esuhai: chuyện anh Hoàng Văn Thiệu', 'https://esuhai.vn/news/3F6C7/myroad-cuu-ky-su-hoang-van-thieu-tu-nhung-ngay-chat-vat-chi-co-10-ngan-trong-tui-den-pho-giam-doc-cong-ty-co-khi.html'], ['Cục Kinh tế Kansai: phỏng vấn công ty Nakano Seisakusho, 9/2020', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/nakano.pdf'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html']]
@@ -377,20 +397,20 @@ var CDKS_GA = {
     2: 'Tỉnh Kagoshima là nơi phóng tàu Hayabusa2. Ở đây bạn tập tìm nguyên nhân một lỗi trong xưởng.',
     3: 'Kumamoto làm ra cảm biến ảnh cho điện thoại. Ở đây bạn thử làm người xét visa Kỹ sư.',
     4: 'Nagasaki có cần trục hơn 100 tuổi. Ở đây bạn tập đọc một lời mời làm việc.',
-    5: 'Vùng này có hãng robot Yaskawa. Ở đây bạn thử một ngày làm kỹ sư ở xưởng.',
+    5: 'Vùng này có hãng robot Yaskawa. Ở đây bạn thử một ngày làm kỹ sư.',
   },
   parts: {
-    1: [['Vì sao bạn chọn Nhật', 'Kinh nghiệm, ngành và hai lý do chính', 1, 3, 3], ['Chọn một công ty', 'Ba công ty, công ty nào cũng có điểm mất', 4, 4, 2], ['Năm năm tới', 'Đo mức độ rõ, viết lời nhắn, ký tên', 5, 7, 3]],
-    2: [['Người lập trình 81 tuổi', 'Đoán tuổi, rồi xem clip', 1, 2, 4], ['Tìm nguyên nhân lỗi', 'Tự lọc số liệu trong xưởng', 3, 4, 5], ['Báo cáo Trưởng phòng', 'Ghép tin nhắn, viết vấn đề của bạn', 5, 6, 3]],
-    3: [['Xét hồ sơ visa', 'Đóng dấu cho phép hoặc từ chối', 1, 3, 6], ['Hỏi công ty bằng tiếng Nhật', 'Ghép 3 câu, rồi phỏng vấn thử', 4, 5, 6], ['Hai con đường vào nghề', 'Chuyện của hai kỹ sư người Việt', 6, 6, 2]],
-    4: [['Hai người, hai công việc', 'Phóng sự NHK về người Việt ở Nhật', 1, 3, 6], ['Đọc lời mời làm việc', 'Tô những dòng cần hỏi lại', 4, 4, 4], ['Ba điều hỏi trước khi ký', 'Lưu thành ảnh để mang theo', 5, 6, 4]],
-    5: [['Một ngày ở xưởng', 'Sáu quyết định, bốn chỉ số', 1, 2, 6], ['Sau giờ làm và tháng thứ ba', 'Clip anh Thiệu và một tình huống khó', 3, 4, 5], ['Sáu năm đầu của ngành bạn', 'Xem từng năm, rồi viết điều rút ra', 5, 6, 3]]
+    1: [['Vì sao bạn chọn Nhật', 'Kinh nghiệm, ngành và hai lý do chính', 1, 3, 3], ['Đường đến ngày bay', 'Năm bước, và bạn đang ở bước nào', 4, 4, 2], ['Năm năm tới', 'Đo mức độ rõ, viết lời nhắn, ký tên', 5, 6, 3]],
+    2: [['Người lập trình 81 tuổi', 'Đoán tuổi, rồi xem clip', 1, 1, 3], ['Tìm nguyên nhân lỗi', 'Tự lọc số liệu trong xưởng', 2, 2, 3], ['Báo cáo Trưởng phòng', 'Ghép tin nhắn, viết vấn đề của bạn', 3, 4, 3]],
+    3: [['Xét hồ sơ visa', 'Đóng dấu cho phép hoặc từ chối', 1, 3, 5], ['Hỏi công ty bằng tiếng Nhật', 'Đọc to 3 câu, rồi phỏng vấn thử', 4, 4, 4]],
+    4: [['Kỹ sư nước ngoài trên báo Nhật', 'Phóng sự NHK và ba tin mới', 1, 2, 4], ['Lời mời làm việc và tiền lương', 'Tô dòng cần hỏi, tính tiền còn lại', 3, 4, 4], ['Ba điều hỏi trước khi ký', 'Lưu thành ảnh để mang theo', 5, 5, 2]],
+    5: [['Một ngày làm việc', 'Sáu quyết định, bốn chỉ số, theo ngành của bạn', 1, 1, 4], ['Sau giờ làm và tháng thứ ba', 'Clip anh Thiệu và một tình huống khó', 2, 3, 4], ['Sáu năm đầu của ngành bạn', 'Xem từng năm, rồi viết điều rút ra', 4, 5, 3]]
   },
   keep: {
-    1: { k: ['Lý do đi Nhật phải là của bạn. Lúc nản, bạn cần nhớ lại lý do đó.', 'Không công ty nào tốt ở mọi mặt. Bạn cần biết mình chấp nhận mất điều gì.', 'Chưa có kế hoạch 5 năm cũng không sao. Bạn sẽ viết xong ở cuối khóa.'], do: 'Kể hai lý do của bạn cho một người thân, rồi hỏi người đó nghĩ gì.', eng: 'Hãng Nippura tự làm keo để dán tấm acrylic dày 60 cm. Khi chưa có cách làm sẵn, kỹ sư phải tự tìm cách.' },
-    2: { k: ['Nghe một lời giải thích, bạn kiểm tra bằng số liệu rồi mới tin.', 'So hai nhóm thì tách số liệu ra trước: ca nào, lô nào.', 'Báo cáo tốt có 3 phần: số liệu, điều đang đoán, giờ báo lại.'], do: 'Chọn một vấn đề ở trường hoặc chỗ làm, rồi ghi số liệu trong 3 ngày.', eng: 'Mục tiêu của Hayabusa2 là 0,1 gam đất đá, thực tế mang về khoảng 5,4 gam. Mục tiêu có con số thì mới biết mình đạt hay chưa.' },
-    3: { k: ['Visa Kỹ sư cần 3 điều: việc cần chuyên môn, khớp ngành học, lương ngang người Nhật.', 'Vẫn có thể ra hiện trường lúc đầu, nếu đó là đào tạo, có thời hạn và người Nhật mới vào cũng làm.', 'Khi phỏng vấn, bạn hỏi 3 điều: bao lâu, người Nhật có làm không, sau đó làm gì.'], do: 'Đọc to 3 câu tiếng Nhật bạn vừa ghép, mỗi ngày 5 phút.', eng: 'Sony chuyển dây dẫn ra phía sau cảm biến, nên ánh sáng vào nhiều hơn. Có khi chỉ đổi cách sắp xếp là giải được bài toán.' },
-    4: { k: ['Cùng một loại visa, công việc có thể rất khác nhau. Bạn cần xem việc cụ thể.', 'Chỗ nào chưa rõ thì hỏi trước khi ký. Cách công ty trả lời cho bạn biết nhiều điều.', 'N3 giúp bạn vào được công ty. Sau khi vào, yêu cầu tiếng Nhật còn tăng.'], do: 'Nhờ một người bạn đóng vai công ty, rồi tập hỏi 3 điều bạn đã chọn.', eng: 'Cần trục ở Nagasaki được hạ xuống để kiểm tra trước khi tính cách giữ gìn. Kỹ sư kiểm tra trước, không đợi đến lúc hỏng.' },
-    5: { k: ['Việc nào cũng có cái được và cái mất. Bạn cần biết mình muốn giữ điều gì.', 'Những việc ngoài phần được giao cũng giúp bạn học nghề. Anh Thiệu học được nhiều khi ở lại phụ đồng nghiệp.', 'Muốn được giao việc khó hơn, bạn vừa làm chắc việc đang có, vừa nói rõ mong muốn.'], do: 'Mỗi tối, ghi một việc bạn làm tốt và một việc bạn muốn làm khác đi.', eng: 'Hãng Yaskawa làm động cơ điện từ năm 1915, đến năm 1977 mới bán robot chạy điện. Hãng làm robot dựa trên nghề mình đã giỏi.' }
+    1: { k: ['Lý do đi Nhật phải là của bạn. Lúc nản, bạn cần nhớ lại lý do đó.', 'Từ hôm nay đến ngày bay có 5 bước. Bước tiếng Nhật dài nhất, nên bắt đầu từ bây giờ.', 'Chưa có kế hoạch 5 năm cũng không sao. Bạn sẽ viết xong ở cuối khóa.'], do: 'Kể hai lý do đi Nhật cho một người thân, rồi hỏi người đó nghĩ gì.', eng: 'Hãng Nippura tự làm keo để dán tấm acrylic dày 60 cm. Khi chưa có cách làm sẵn, kỹ sư phải tự tìm cách.' },
+    2: { k: ['Nghe một lời giải thích, bạn kiểm tra bằng số liệu rồi mới tin.', 'So hai nhóm thì tách số liệu ra trước: ca nào, lô nào.', 'Báo cáo tốt có 3 phần: số liệu, điều đang đoán, giờ báo lại.'], do: 'Chọn một vấn đề ở trường hoặc chỗ làm, ghi số liệu trong 3 ngày.', eng: 'Mục tiêu của Hayabusa2 là 0,1 gam đất đá, thực tế mang về khoảng 5,4 gam. Mục tiêu có con số thì mới biết mình đạt hay chưa.' },
+    3: { k: ['Visa Kỹ sư cần 3 điều: việc cần chuyên môn, khớp ngành học, lương ngang người Nhật.', 'Vẫn có thể ra hiện trường lúc đầu, nếu đó là đào tạo, có thời hạn và người Nhật mới vào cũng làm.', 'Khi phỏng vấn, bạn hỏi 3 điều: bao lâu, người Nhật có làm không, sau đó làm gì.'], do: 'Đọc to 3 câu hỏi công ty bằng tiếng Nhật, mỗi ngày 5 phút.', eng: 'Sony chuyển dây dẫn ra phía sau cảm biến, nên ánh sáng vào nhiều hơn. Có khi chỉ đổi cách sắp xếp là giải được bài toán.' },
+    4: { k: ['Cùng một loại visa, công việc có thể rất khác nhau. Bạn cần xem việc cụ thể.', 'Chỗ nào chưa rõ thì hỏi trước khi ký. Cách công ty trả lời cho bạn biết nhiều điều.', 'Lương ghi trên giấy khác với tiền nhận về. Tính số còn lại trước khi hứa gửi về nhà bao nhiêu.'], do: 'Nhờ một người bạn đóng vai công ty, tập hỏi 3 điều cần hỏi trước khi ký.', eng: 'Cần trục ở Nagasaki được hạ xuống để kiểm tra trước khi tính cách giữ gìn. Kỹ sư kiểm tra trước, không đợi đến lúc hỏng.' },
+    5: { k: ['Việc nào cũng có cái được và cái mất. Bạn cần biết mình muốn giữ điều gì.', 'Ở lại phụ đồng nghiệp giúp bạn học nghề nhanh. Nhưng bạn cần hỏi rõ: giờ đó có tính lương làm thêm không?', 'Muốn được giao việc khó hơn, bạn vừa làm chắc việc đang có, vừa nói rõ mong muốn.'], do: 'Mỗi tối, ghi một việc làm tốt và một việc muốn làm khác đi.', eng: 'Hãng Yaskawa làm động cơ điện từ năm 1915, đến năm 1977 mới bán robot chạy điện. Hãng làm robot dựa trên nghề mình đã giỏi.' }
   }
 };

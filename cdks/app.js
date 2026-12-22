@@ -14,10 +14,11 @@
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { D.addEventListener(n, stop, { passive: false }); });
   D.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) stop(e); }, { passive: false });
   D.addEventListener('contextmenu', function (e) { if (touch && !field(e.target) && !(e.target.closest && e.target.closest('.cardimg'))) stop(e); });
-  /* bàn phím mở thì ẩn thanh đáy để không che ô viết */
+  /* bàn phím mở thì ẩn thanh đáy để không che ô viết; đóng bàn phím thì hiện lại ngay, dù con trỏ vẫn ở trong ô */
   if (touch) {
-    D.addEventListener('focusin', function (e) { if (field(e.target)) H.classList.add('kb'); });
-    D.addEventListener('focusout', function () { setTimeout(function () { if (!field(D.activeElement)) H.classList.remove('kb'); }, 120); });
+    var VV = W.visualViewport, kb = function () { H.classList.toggle('kb', !!field(D.activeElement) && (VV ? VV.height * VV.scale < W.innerHeight - 120 : true)); };
+    D.addEventListener('focusin', kb); D.addEventListener('focusout', function () { setTimeout(kb, 120); });
+    if (VV) VV.addEventListener('resize', kb);
   }
 
   /* ---------- cài lên màn hình chính ---------- */

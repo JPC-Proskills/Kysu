@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.10.0.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.11.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -11,7 +11,9 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 - Khởi động (thăm ga) có ở cả 19 ga: địa điểm, văn hóa, chuyện kỹ thuật Nhật Bản, 1 câu đoán.
 - Ga 1 đến 19 có đủ các chặng và đúc kết. Clip xem ngay trong bài, riêng clip NHK mở trên YouTube vì NHK không cho nhúng.
 - Tab Kỹ thuật (`#/tg`): 23 thành tựu kỹ thuật từ năm 578 đến nay, lọc theo 8 ngành của học viên.
-- Mỗi ga có bài đọc thêm (bấm mới mở). Ga 2 đến 5, 7, 8, 10, 11, 13, 16 và 19 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
+- Mỗi ga có bài đọc thêm (bấm mới mở). Ga 2, 3, 5, 7, 8, 10, 11, 16 và 19 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
+- Khóa có 73 màn, khoảng 190 phút. Mỗi ga 7 đến 14 phút.
+- Sổ có Việc đang làm: nhiều nhất 3 việc một lúc, lấy từ mục tiêu, kế hoạch và đúc kết của từng ga.
 - Bài làm lưu trên máy của người học (localStorage), không gửi đi đâu.
 
 ## Cấu trúc
@@ -20,13 +22,15 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 |---|---|
 | `index.html` | Chuyển vào `cdks/` |
 | `cdks/content.js` | Chữ chung và ga 1 đến 5, câu hỏi, clip, nguồn. Sửa lời ở đây |
+| `cdks/news.js` | Ba tin báo ở ga 4 (`CDKS_NEWS`). Có tin mới thì thay ở đây, kèm nguồn và ngày |
+| `cdks/kinds-p1.js` | Kiểu màn của Phần 1: đường đến ngày bay, tin báo, tiền còn lại mỗi tháng |
 | `cdks/content-p2.js` | Chữ của Phần 2 (ga 6 đến 9), 8 điều để so ở ga 6, các mốc và điều kiện của kế hoạch 5 năm ở ga 8 |
 | `cdks/kinds-p2.js` | Kiểu màn của Phần 2: so cặp, bìa tạp chí, bảng 5 năm, tính giờ học, kiểm tra mục tiêu |
-| `cdks/content-p3.js` | Chữ của Phần 3 (ga 10 đến 13), nguồn khảo sát và lời các công ty, từ trong nghề theo 8 ngành |
-| `cdks/kinds-p3.js` | Kiểu màn của Phần 3: đoán số liệu, 6 công ty, làm Giám đốc, nghe rồi làm, ghép bài giới thiệu, thu âm (tiếng không lưu, không gửi đi) |
+| `cdks/content-p3.js` | Chữ của Phần 3 (ga 10 đến 13), nguồn khảo sát và lời các công ty, từ trong nghề và tình huống nghe theo 8 ngành |
+| `cdks/kinds-p3.js` | Kiểu màn của Phần 3: đoán số liệu, đọc lời công ty, làm Giám đốc, nghe rồi làm, ghép bài giới thiệu, thu âm (tiếng không lưu, không gửi đi) |
 | `cdks/content-p4.js` | Chữ của Phần 4 (ga 14 đến 17): năm hướng đi với người thật, thẻ khó khăn, số điện thoại cần gọi, nguồn |
 | `cdks/content-p5.js` | Chữ của Phần 5 (ga 18 và 19): câu hỏi xem lại kế hoạch, cách chia 90 giây, câu tiếng Nhật cho trang kế hoạch, nguồn |
-| `cdks/kinds-p4.js` | Kiểu màn của Phần 4: xếp lịch tuần, tuần bận, 3 vé, chia đồng xu, rút thẻ, ghép số điện thoại |
+| `cdks/kinds-p4.js` | Kiểu màn của Phần 4: xếp lịch tuần, tuần bận, 3 vé, chia giờ chuẩn bị cho kế hoạch A, B, C, rút thẻ, ghép số điện thoại |
 | `cdks/kinds-p5.js` | Kiểu màn của Phần 5: xem lại từng điểm, sửa kế hoạch, kéo để so hai bản, chia giây, trang kế hoạch thành ảnh, tập nói có đồng hồ |
 | `cdks/engine.js` | Bộ máy: các kiểu màn, chuyển màn, trang chính, Sổ của bạn |
 | `cdks/art.js` | Hình vẽ SVG: Shin, đồng hồ, phong bì |
@@ -51,6 +55,8 @@ Rồi mở http://localhost:8000. Không mở thẳng file `index.html`, vì You
 ## Khi sửa
 
 - Đổi số phiên bản ở `CDKS_VER` (content.js) và `?v=` trong `cdks/index.html`, để điện thoại không giữ bản cũ.
+- Một màn có hai phần nối tiếp thì đặt phần sau vào `sub` của bước. Làm xong phần trên, phần dưới mới hiện.
+- Một người hoặc một clip chỉ dùng ở tối đa 2 ga.
 - Lời trong khóa: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ. Người học đã tốt nghiệp đại học, có cả nam và nữ, có người từng đi làm.
 - Lựa chọn phải gần nhau, hoặc được cái này thì mất cái kia. Câu về quy định và số liệu có đáp án kèm lý do.
 - Ưu tiên hình và thao tác trên hình. Chữ dài thì để trong bài đọc thêm.

@@ -13,7 +13,7 @@ var CDKS_SRC5 = {
 
 /* ===================== 18 · Khó ===================== */
 CDKS_ACTS[18] = {
-  t: 'Kế hoạch 5 năm, bản cuối', sub: 'Kiểm tra bản đầu, sửa, rồi xem bạn đã đổi gì', min: 15, lv: 'Khó',
+  t: 'Kế hoạch 5 năm, bản cuối', sub: 'Kiểm tra bản đầu, sửa, rồi xem bạn đã đổi gì', min: 12, lv: 'Khó',
   steps: [
     { k: 'audit', key: 'aud18', h: 'Kế hoạch cũ có còn đúng không?', p: 'Bạn viết kế hoạch ở ga 8. Sau đó bạn biết thêm nhiều điều. Bạn so từng điều với kế hoạch.', need: 'Bạn xem hết từng điều nhé.',
       o: [['keep', 'Vẫn đúng'], ['move', 'Cần dời năm'], ['add', 'Cần thêm hoặc bỏ mốc']],
@@ -33,11 +33,11 @@ CDKS_ACTS[18] = {
         'Kế hoạch của hai người đều đổi khi họ biết thêm về công việc, hoặc công ty biết thêm về họ.'],
         q: 'Thông tin nào, nếu có, sẽ làm bạn đổi kế hoạch lần nữa?', s: CDKS_SRC5.jica }] },
     { k: 'level2', key: 'clear18', h: 'Bây giờ bạn rõ đến mức nào?', p: 'Ở ga 1 bạn đã trả lời câu này. Bạn chọn lại theo hôm nay, đừng cố chọn cao hơn.', need: 'Bạn chọn một mức nhé.',
-      up: 'Bạn rõ hơn {n} mức so với ga 1. Phần rõ thêm đang nằm trong Sổ của bạn.', eq: 'Bạn chọn cùng mức với ga 1. Có thể lúc đó bạn chưa thấy hết chỗ khó. Bây giờ bạn đã có một bản kế hoạch để sửa.', dn: 'Bạn chọn thấp hơn ga 1. Chuyện này hay gặp: biết nhiều hơn thì mới thấy chỗ mình chưa chắc.' },
-    { k: 'vow', key: 'vow18', h: 'Lời hứa của bạn ở ga 1', p: 'Bạn đã ký tên dưới câu này. Kế hoạch 5 năm giờ đã viết xong.', need: 'Bạn đóng dấu, rồi điền đủ 3 phần nhé.', txt: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.', st: 'Đã làm',
+      up: 'Bạn rõ hơn {n} mức so với ga 1. Phần rõ thêm đang nằm trong Sổ của bạn.', eq: 'Bạn chọn cùng mức với ga 1. Có thể lúc đó bạn chưa thấy hết chỗ khó. Bây giờ bạn đã có một bản kế hoạch để sửa.', dn: 'Bạn chọn thấp hơn ga 1. Chuyện này hay gặp: biết nhiều hơn thì mới thấy chỗ mình chưa chắc.',
+      sub: { k: 'vow', key: 'vow18', h: 'Lời hứa của bạn ở ga 1', p: 'Bạn đã ký tên dưới câu này. Kế hoạch 5 năm giờ đã viết xong.', need: 'Bạn đóng dấu, rồi điền đủ 3 phần nhé.', txt: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.', st: 'Đã làm',
       h2: 'Giữ kế hoạch sau khóa học', p2: 'Trong một nghiên cứu với 149 người ở Mỹ, có 5 nhóm. Sau 4 tuần, nhóm viết mục tiêu và mỗi tuần báo tiến độ cho một người bạn đạt kết quả cao nhất.', s: 'goal',
       l1: 'Mỗi tuần mình báo tiến độ cho', ph1: 'Tên một người', l2: 'Vào', l3: 'Mình mở lại cả kế hoạch này khi',
-      re: ['Có kết quả phỏng vấn', 'Còn 1 tháng nữa là bay', 'Đủ 1 năm ở Nhật'], after: 'Kế hoạch này là bản cuối của khóa, không phải bản cuối của bạn. Có thông tin mới thì bạn sửa tiếp.' }
+      re: ['Có kết quả phỏng vấn', 'Còn 1 tháng nữa là bay', 'Đủ 1 năm ở Nhật'], after: 'Kế hoạch này là bản cuối của khóa, không phải bản cuối của bạn. Có thông tin mới thì bạn sửa tiếp.' } }
   ],
   saved: [['fin18', 'Kế hoạch 5 năm, bản cuối'], ['wip18', 'Thay đổi quan trọng nhất'], ['clear18', 'Mức độ rõ, so với ga 1'], ['vow18', 'Cách giữ kế hoạch']],
   src: [CDKS_SRC5.jica, CDKS_SRC5.chuo, CDKS_SRC5.goal]
@@ -45,7 +45,7 @@ CDKS_ACTS[18] = {
 
 /* ===================== 19 · Khó ===================== */
 CDKS_ACTS[19] = {
-  t: 'Kế hoạch 1 trang', sub: 'Làm một trang kế hoạch, rồi tập trình bày trong 90 giây', min: 16, lv: 'Khó',
+  t: 'Kế hoạch 1 trang', sub: 'Làm một trang kế hoạch, rồi tập trình bày trong 90 giây', min: 14, lv: 'Khó',
   steps: [
     { k: 'split90', key: 'sp19', h: 'Chia 90 giây', p: 'Bài nói có 5 phần. Kéo các vạch để chia giờ, đến khi cả ba người nghe đều hài lòng.', need: 'Bạn chia đến khi cả 3 người đều gật đầu nhé.', st: [30, 8, 42, 6, 4],
       ps: [['me', 'Mình là ai', '#2C5BC4'], ['why', 'Vì sao chọn hướng này', '#7A55D3'], ['ms', 'Các mốc chính', '#C46A12'], ['now', 'Việc đang làm', '#137A45'], ['help', 'Điều cần giúp', '#B03A6A']],
@@ -70,7 +70,7 @@ CDKS_ACTS[19] = {
         q: 'Câu nào trong trang kế hoạch của bạn nói được với cấp trên ngay năm đầu?', s: CDKS_SRC5.iij }] },
     { k: 'talk90', key: 'tk19', h: 'Tập nói với đồng hồ', p: 'Đứng lên và nói thành tiếng. Hết một phần thì bấm sang phần tiếp theo.', need: 'Bạn nói hết 5 phần ít nhất 1 lần nhé.', low: 45,
       cue: { me: 'Tên, ngành, bạn từng làm gì', help: 'Nói rõ một việc, và nhờ ai' }, good: 'Bạn nói gần đúng giờ. Lần sau bạn thử nói mà không nhìn chữ.', long: 'Bạn nói quá 90 giây. Bạn cắt bớt ở phần dài hơn dự kiến nhiều nhất: {p}.', short: 'Bạn nói xong sớm. Bạn thêm một ví dụ ở phần: {p}.' },
-    { k: 'askback', key: 'qa19', h: 'Người nghe hỏi lại', p: 'Bốn câu hỏi lấy từ kế hoạch của bạn. Lật từng thẻ, thử trả lời thành tiếng, rồi tự chấm.', need: 'Bạn lật đủ 4 thẻ và viết 1 câu trả lời nhé.',
+    { k: 'askback', key: 'qa19', h: 'Người nghe hỏi lại', p: 'Bốn câu hỏi lấy từ kế hoạch của bạn. Lật thẻ, trả lời thành tiếng trong 20 giây, rồi tự chấm.', need: 'Bạn lật đủ 4 thẻ, và viết câu trả lời cho câu còn lúng túng nhé.',
       l: 'Câu trả lời của bạn', tip: 'Trả lời thẳng trước, rồi đến lý do, rồi một ví dụ.', ph: 'Ví dụ: Em vẫn thi lại kỳ sau. Trong lúc đó em làm việc ở xưởng, chưa gặp khách hàng. Năm ngoái em trượt N4 một lần rồi đậu.', after: 'Trên lớp, nếu gặp câu chưa trả lời được, bạn nói: “Em chưa nghĩ đến điều này, em sẽ tìm hiểu.” Câu đó tốt hơn trả lời cho có.',
       voice: { ja: '本人の希望と会社の要求をすり合わせながら、本人がやりがいを持って働くことのできる仕事と職場環境を提供したいと思います。', vi: 'Chúng tôi muốn vừa nghe nguyện vọng của nhân viên, vừa so với điều công ty cần, để giao công việc và môi trường mà người đó thấy đáng làm.', who: 'Công ty sản xuất Kaneda Corporation ở Okayama, 38 người, trong đó có 15 người nước ngoài', d: 'JETRO', u: 'https://www.jetro.go.jp/ext_images/hrportal/region/chugoku/pdf/02.pdf' } }
   ],
@@ -82,8 +82,8 @@ CDKS_ACTS[19] = {
   var G = CDKS_GA;
   G.arr[18] = 'Aomori có hầm Seikan chạy dưới đáy biển. Ở đây bạn sửa kế hoạch 5 năm lần cuối.';
   G.arr[19] = 'Ga cuối ở Hokkaido. Gần Sapporo có nhà máy chip 2 nm. Ở đây bạn làm trang kế hoạch và tập trình bày.';
-  G.parts[18] = [['Kiểm tra kế hoạch cũ', 'So với những điều bạn biết thêm sau ga 8', 1, 1, 4], ['Sửa và so hai bản', 'Sửa trên bản sao, rồi kéo để thấy chỗ đã đổi', 2, 3, 7], ['Lời hứa ở ga 1', 'Xem lại mức độ rõ và chữ ký của bạn', 4, 5, 4]];
-  G.parts[19] = [['Chia 90 giây', 'Năm phần, ba người nghe', 1, 1, 3], ['Trang kế hoạch', 'Làm xong thì lưu thành ảnh', 2, 2, 6], ['Tập trình bày', 'Nói với đồng hồ, rồi trả lời câu hỏi', 3, 4, 7]];
+  G.parts[18] = [['Kiểm tra kế hoạch cũ', 'So với những điều bạn biết thêm sau ga 8', 1, 1, 3], ['Sửa và so hai bản', 'Sửa trên bản sao, rồi kéo để thấy chỗ đã đổi', 2, 3, 5], ['Lời hứa ở ga 1', 'Xem lại mức độ rõ và chữ ký của bạn', 4, 4, 4]];
+  G.parts[19] = [['Chia 90 giây', 'Năm phần, ba người nghe', 1, 1, 3], ['Trang kế hoạch', 'Làm xong thì lưu thành ảnh', 2, 2, 5], ['Tập trình bày', 'Nói với đồng hồ, rồi trả lời câu hỏi', 3, 4, 6]];
   G.keep[18] = { k: ['Sửa kế hoạch khi có thông tin mới là việc bình thường.', 'Dời một mốc thì xem các mốc sau có phải dời theo không.', 'Có một người để báo tiến độ mỗi tuần thì dễ giữ kế hoạch hơn.'], do: 'Gửi tin đầu tiên cho người bạn đã chọn: tuần này mình làm gì.', eng: 'Nước biển luôn thấm vào hầm Seikan. Kỹ sư biết trước điều đó, nên làm sẵn ba trạm bơm. Kế hoạch của bạn cũng sẽ có chỗ trễ, và bạn đã chuẩn bị cách sửa.' };
   G.keep[19] = { k: ['Người nghe chỉ nhớ vài điều. Bạn chọn trước điều muốn họ nhớ.', 'Việc bạn đang làm bây giờ khiến người khác tin vào kế hoạch.', 'Nói rõ mình cần giúp gì thì người khác mới giúp được.'], do: 'Gửi trang kế hoạch cho thầy cô, rồi tập nói thêm 2 lần trước buổi trình bày.', eng: 'Hãng Rapidus đặt hạn sản xuất chip 2 nm vào năm 2027, và báo Nhật nói có thể chậm. Có hạn rõ ràng nên ai cũng biết đang chậm bao nhiêu. Kế hoạch của bạn cũng cần như vậy.' };
 })();

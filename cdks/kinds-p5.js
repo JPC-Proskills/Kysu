@@ -20,7 +20,7 @@
     function dir(v) { return E.find(DIR, v); }
     function plan1() { var p = (d().plan || {}).p || {}, o = {}, k; for (k in p) if (PL.stone(k).t) o[k] = p[k]; return o; } /* đổi ngành sau ga 8 thì có mốc không còn chữ */
     function hasPlan() { return Object.keys(plan1()).length > 0; }
-    function noPlan(s) { return head({ h: s.h }) + shinSay('Màn này dùng kế hoạch bạn xếp ở ga 8. Bạn xếp xong rồi quay lại nhé.') + '<a class="btn btn--soft" href="#/8/3">Đến kế hoạch ở ga 8</a>'; }
+    function noPlan(s) { return head({ h: s.h }) + shinSay('Màn này dùng kế hoạch bạn xếp ở ga 8. Bạn xếp xong rồi quay lại nhé.') + '<a class="btn btn--soft" href="#/8/2">Đến kế hoạch ở ga 8</a>'; }
     /* bản cuối bắt đầu là bản sao của bản đầu */
     function fin() { var x = d().fin18 || (d().fin18 = {}), k; if (!x.p) { x.p = {}; for (k in plan1()) x.p[k] = plan1()[k]; } if (!x.own) x.own = {}; if (!x.t) x.t = {}; for (k in x.p) if (!PL.stone(k).t) delete x.p[k]; return x; }
     function where(p, l) { return l.map(function (k) { return [PL.stone(k), p[k] == null ? 'chưa có' : YR[p[k]]]; }); }
@@ -38,7 +38,7 @@
         for (i = 1; i <= 5; i++) { c = Object.keys(p).filter(function (k) { return p[k] === i; }).length; if (c > n) { n = c; y = i; } }
         l.push(['week', 'Mỗi tuần: ' + w.jp + ' giờ tiếng Nhật, ' + w.ng + ' giờ học nghề.', where(p, Object.keys(p).filter(function (k) { return p[k] === y; }))]);
       }
-      if (has((x.kit17 || {}).a)) l.push(['hard', x.kit17.a.trim(), where(p, Object.keys(p).filter(function (k) { return p[k] === 1; }))]);
+      if (x.dk17 && (x.dk17.k || []).length) l.push(['hard', (function (z) { return z.t + '. Cách của bạn: ' + low(z.k) + '.'; })(E.stepOf(17, 'dk17').items[x.dk17.k[0]]), where(p, Object.keys(p).filter(function (k) { return p[k] === 1; }))]);
       return l;
     }
     K.audit = {
@@ -125,7 +125,7 @@
       },
       w: function (s) {
         var x = get(s), me = this;
-        function rf() { redo(); if (me.ok(s)) E.show('.shin'); }
+        function rf() { redo(); if (me.ok(s)) E.show('#vwe .shin'); }
         on(q('#sl'), 'click', function () { x.st = 1; redo(); q('.vw').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
         on(q('#vn'), 'input', function () { x.n = this.value; E.save(); E.nav(); q('#vwe').innerHTML = me.ok(s) ? shinSay(s.after, 'proud') : ''; });
         each('[data-d]', 'click', function (b) { x.d = +at(b, 'data-d'); rf(); }); each('[data-r]', 'click', function (b) { x.r = +at(b, 'data-r'); rf(); });
@@ -244,22 +244,22 @@
         ['Người nhà', 'house', 'Mỗi ngày con làm gì cho kế hoạch này? Kể thử hôm qua đi.']
       ];
     }
+    /* chấm "còn lúng túng" câu nào thì viết câu trả lời cho câu đó; có nhiều câu thì lấy câu chấm sau cùng, bấm để đổi */
     K.askback = {
       h: function (s) {
-        var x = get(s), r = x.r || (x.r = {}), u = E.U(), l = asks(), n = Object.keys(r).length, hard;
-        hard = l.map(function (z, i) { return i; }).filter(function (i) { return !r[i]; }); if (!hard.length) hard = [0, 1, 2, 3];
+        var x = get(s), r = x.r || (x.r = {}), u = E.U(), l = asks(), n = Object.keys(r).length, hard = l.map(function (z, i) { return i; }).filter(function (i) { return r[i] === 0; });
         return head(s) + '<div class="qbk">' + l.map(function (z, i) { var o = r[i] != null || u['o' + i]; return '<article class="' + (o ? 'on' : '') + (r[i] === 1 ? ' y' : r[i] === 0 ? ' n' : '') + '">' + (o ? '<header>' + A.pic(z[1], 34) + '<small>' + esc(z[0]) + '</small></header><p>' + esc(z[2]) + '</p><div><button type="button" data-i="' + i + '" data-v="1" aria-pressed="' + (r[i] === 1) + '">Trả lời được</button><button type="button" data-i="' + i + '" data-v="0" aria-pressed="' + (r[i] === 0) + '">Còn lúng túng</button></div>' : '<button type="button" class="qbk__f" data-o="' + i + '">' + A.pic(z[1], 44) + '<b>' + esc(z[0]) + '</b><small>Bấm để nghe câu hỏi</small></button>') + '</article>'; }).join('') + '</div>' +
-          (n >= 4 ? '<div id="qbw"><p class="lt">Câu nào khó nhất với bạn?</p><div class="tch">' + hard.map(function (i) { return '<button type="button" data-h="' + i + '" aria-pressed="' + (x.h === i) + '">' + esc(l[i][2]) + '</button>'; }).join('') + '</div>' + (x.h != null ? '<p class="cap">' + esc(s.tip) + '</p>' + area(s.l, x.w, s.ph, 'w', 320) : '') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '') : '');
+          (n >= 4 ? '<div id="qbw">' + (hard.length ? (hard.length > 1 ? '<p class="lt">Bạn viết trước cho câu nào?</p><div class="tch">' + hard.map(function (i) { return '<button type="button" data-h="' + i + '" aria-pressed="' + (x.h === i) + '">' + esc(l[i][2]) + '</button>'; }).join('') + '</div>' : '') + '<p class="cap">' + esc(s.tip) + '</p>' + area(s.l, x.w, s.ph, 'w', 320) : '') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '') : '');
       },
       w: function (s) {
         var x = get(s), u = E.U();
         each('[data-o]', 'click', function (b) { u['o' + at(b, 'data-o')] = 1; E.draw(1); });
-        each('[data-v]', 'click', function (b) { var i = +at(b, 'data-i'), nw = Object.keys(x.r).length; x.r[i] = +at(b, 'data-v'); if (x.h != null && Object.keys(x.r).some(function (k) { return !x.r[k]; }) && x.r[x.h]) x.h = null; redo(); if (nw < 4 && Object.keys(x.r).length === 4) E.show('#qbw'); });
+        each('[data-v]', 'click', function (b) { var i = +at(b, 'data-i'), nw = Object.keys(x.r).length, k; x.r[i] = +at(b, 'data-v'); if (!x.r[i]) x.h = i; else if (x.h === i) { x.h = null; for (k in x.r) if (x.r[k] === 0) x.h = +k; } x.q = x.h == null ? '' : asks()[x.h][2]; redo(); if (nw < 4 && Object.keys(x.r).length === 4) E.show(x.h == null ? '.shin' : '#qbw'); });
         each('[data-h]', 'click', function (b) { x.h = +at(b, 'data-h'); x.q = asks()[x.h][2]; redo(); E.show('.fl'); });
         each('textarea', 'input', function (t) { x.w = t.value; E.save(); E.nav(); });
       },
       rev: function (s) { return Object.keys(get(s).r || {}).length >= 4; },
-      ok: function (s) { var x = get(s); return Object.keys(x.r || {}).length >= 4 && x.h != null && has(x.w); },
+      ok: function (s) { var x = get(s), r = x.r || {}, k = Object.keys(r); return k.length >= 4 && (k.every(function (i) { return r[i]; }) || has(x.w)); },
       val: function (s, x) { return x.w && x.q ? x.q + '\n' + x.w : ''; }
     };
     return K;
