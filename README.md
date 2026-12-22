@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.7.1.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.8.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -9,9 +9,9 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 - Chạy như ứng dụng trên điện thoại: thanh điều hướng ở đáy gộp với tiến độ bài, không phóng to, không kéo xuống để tải lại, cài được lên màn hình chính, mở được khi mất mạng (clip và âm đọc thì cần mạng hoặc giọng đọc của máy).
 - Trang chính là bản đồ Nhật Bản có 19 ga, từ Okinawa đến Sapporo. Vào ga mới có cảnh tàu vào ga, rồi trang ga: banner, khởi động, các chặng, đúc kết.
 - Khởi động (thăm ga) có ở cả 19 ga: địa điểm, văn hóa, chuyện kỹ thuật Nhật Bản, 1 câu đoán.
-- Ga 1 đến 9 có đủ các chặng và đúc kết. Clip xem ngay trong bài, riêng clip NHK mở trên YouTube vì NHK không cho nhúng. Ga 10 đến 19 hiện chữ "Đang làm".
+- Ga 1 đến 13 có đủ các chặng và đúc kết. Clip xem ngay trong bài, riêng clip NHK mở trên YouTube vì NHK không cho nhúng. Ga 14 đến 19 hiện chữ "Đang làm".
 - Tab Kỹ thuật (`#/tg`): 23 thành tựu kỹ thuật từ năm 578 đến nay, lọc theo 8 ngành của học viên.
-- Mỗi ga có bài đọc thêm (bấm mới mở). Ga 2 đến 5, 7 và 8 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
+- Mỗi ga có bài đọc thêm (bấm mới mở). Ga 2 đến 5, 7, 8, 10, 11 và 13 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
 - Bài làm lưu trên máy của người học (localStorage), không gửi đi đâu.
 
 ## Cấu trúc
@@ -22,6 +22,8 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/content.js` | Chữ chung và ga 1 đến 5, câu hỏi, clip, nguồn. Sửa lời ở đây |
 | `cdks/content-p2.js` | Chữ của Phần 2 (ga 6 đến 9), 8 điều để so ở ga 6, các mốc và điều kiện của kế hoạch 5 năm ở ga 8 |
 | `cdks/kinds-p2.js` | Kiểu màn của Phần 2: so cặp, bìa tạp chí, bảng 5 năm, tính giờ học, kiểm tra mục tiêu |
+| `cdks/content-p3.js` | Chữ của Phần 3 (ga 10 đến 13), nguồn khảo sát và lời các công ty, từ trong nghề theo 8 ngành |
+| `cdks/kinds-p3.js` | Kiểu màn của Phần 3: đoán số liệu, 6 công ty, làm Giám đốc, nghe rồi làm, ghép bài giới thiệu, thu âm (tiếng không lưu, không gửi đi) |
 | `cdks/engine.js` | Bộ máy: các kiểu màn, chuyển màn, trang chính, Sổ của bạn |
 | `cdks/art.js` | Hình vẽ SVG: Shin, đồng hồ, phong bì |
 | `cdks/pics.js` | Bộ hình nghề, giấy tờ, xưởng, cảnh, Giám đốc. Thêm hình mới ở đây |

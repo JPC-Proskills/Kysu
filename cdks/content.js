@@ -1,6 +1,6 @@
 /* =========================================================
    CDKS · NỘI DUNG (content.js)
-   Mọi chữ học viên đọc nằm ở đây, riêng ga 6 đến 9 nằm ở content-p2.js. Muốn sửa lời thì sửa hai file này.
+   Mọi chữ học viên đọc nằm ở đây, riêng ga 6 đến 9 nằm ở content-p2.js, ga 10 đến 13 ở content-p3.js. Muốn sửa lời thì sửa ba file này.
    Người học: đã tốt nghiệp đại học, có bạn đi làm 1–4 năm, có bạn từng dẫn nhóm; cả nam và nữ.
    Cách viết: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ. Không dùng từ chỉ hướng đến nam.
    Độ khó tăng dần. Lựa chọn phải gần nhau, hoặc được cái này thì mất cái kia.
@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.7.1';
+var CDKS_VER = '0.8.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -364,12 +364,8 @@ var CDKS_ACTS = {
     src: [['Clip anh Hoàng Văn Thiệu', 'https://www.youtube.com/watch?v=pkCX1Z-8Oxs'], ['Tikme: visa Kỹ sư', 'https://tikme.com/visa/ky-su'], ['Esuhai: chuyện anh Hoàng Văn Thiệu', 'https://esuhai.vn/news/3F6C7/myroad-cuu-ky-su-hoang-van-thieu-tu-nhung-ngay-chat-vat-chi-co-10-ngan-trong-tui-den-pho-giam-doc-cong-ty-co-khi.html'], ['Cục Kinh tế Kansai: phỏng vấn công ty Nakano Seisakusho, 9/2020', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/nakano.pdf'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html']]
   },
 
-  /* ===================== 6–19: mới có tên và mô tả ===================== */
-  /* 6 đến 9 nằm ở content-p2.js */
-  10: { t: 'Công ty cần gì ở kỹ sư?', sub: 'Bạn làm Giám đốc và chọn 1 trong 3 ứng viên' },
-  11: { t: 'Kỹ sư dùng tiếng Nhật làm gì?', sub: 'Nghe 4 tình huống ở xưởng' },
-  12: { t: 'Học đến N3 và cách vượt lúc nản', sub: 'Mở lại lời nhắn bạn viết ở ga 1' },
-  13: { t: 'Giới thiệu bản thân 60 giây', sub: 'Thu âm, nghe lại, thu lần hai' },
+  /* ===================== 14–19: mới có tên và mô tả ===================== */
+  /* 6 đến 9 nằm ở content-p2.js, 10 đến 13 ở content-p3.js */
   14: { t: 'Lịch một tuần vừa làm vừa học', sub: 'Xếp giờ làm, học, ngủ, nghỉ vào 7 ngày' },
   15: { t: 'Năm hướng đi sau này', sub: 'Chọn 3 hướng để tìm hiểu kỹ' },
   16: { t: 'Kế hoạch A, B, C', sub: 'Chia 10 đồng xu cho tiền, tay nghề, mối quan hệ' },
@@ -389,10 +385,6 @@ var CDKS_GA = {
     3: 'Kumamoto làm ra cảm biến ảnh cho điện thoại. Ở đây bạn thử làm người xét visa Kỹ sư.',
     4: 'Nagasaki có cần trục hơn 100 tuổi. Ở đây bạn tập đọc một lời mời làm việc.',
     5: 'Vùng này có hãng robot Yaskawa. Ở đây bạn thử một ngày làm kỹ sư ở xưởng.',
-    10: 'Nara có công trình gỗ lâu đời nhất thế giới. Bạn ghé xem nhé.',
-    11: 'Ở Kyoto, một kỹ sư công ty đã nhận giải Nobel. Bạn ghé xem nhé.',
-    12: 'Tỉnh Mie có nhà máy làm bộ nhớ flash. Bạn ghé xem nhé.',
-    13: 'Vùng Nagoya có Toyota và hãng làm ra mã QR. Bạn ghé xem nhé.',
     14: 'Gần đây có bể nước khổng lồ nằm dưới lòng núi. Bạn ghé xem nhé.',
     15: 'Tỉnh Shizuoka là quê ông Honda Soichiro. Bạn ghé xem nhé.',
     16: 'Ở Tokyo, bạn xem Shinkansen và máy Walkman đầu tiên nhé.',
