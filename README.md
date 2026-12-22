@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.2.0.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.3.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -18,7 +18,8 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `index.html` | Chuyển vào `cdks/` |
 | `cdks/content.js` | Toàn bộ chữ, câu hỏi, clip, nguồn. Sửa lời ở đây |
 | `cdks/engine.js` | Bộ máy: các kiểu màn, chuyển màn, trang chính, Sổ của bạn |
-| `cdks/art.js` | Hình vẽ SVG |
+| `cdks/art.js` | Hình vẽ SVG: Shin, đồng hồ, phong bì |
+| `cdks/pics.js` | Bộ hình nghề, giấy tờ, xưởng, cảnh, Giám đốc. Thêm hình mới ở đây |
 | `cdks/store.js` | Lưu bài. Có `window.PS` thì dùng lõi Proskills Hub |
 | `cdks/cdks.css` | Kiểu dáng |
 | `core/shin.js` | Gà Shin, chép nguyên từ Proskills Hub |
@@ -38,4 +39,5 @@ Rồi mở http://localhost:8000. Không mở thẳng file `index.html`, vì You
 - Đổi số phiên bản ở `CDKS_VER` (content.js) và `?v=` trong `cdks/index.html`, để điện thoại không giữ bản cũ.
 - Lời trong khóa: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ. Người học đã tốt nghiệp đại học, có cả nam và nữ, có người từng đi làm.
 - Lựa chọn phải gần nhau, hoặc được cái này thì mất cái kia. Câu về quy định và số liệu có đáp án kèm lý do.
+- Ưu tiên hình và thao tác trên hình. Chữ dài thì để trong bài đọc thêm.
 - Thao tác kéo luôn có cách bấm thay thế.
