@@ -327,6 +327,41 @@
   T.tart = function (v) { return '<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (K[v] || re(0, 0, 120, 100, 0, '#E9F0FC') + '<g transform="translate(28 18)">' + P[v] + '</g>') + '</svg>'; };
   /* mọi thành tựu theo năm, cho dòng thời gian */
   T.line = function () { var l = [], n; for (n = 1; n <= N; n++) { T.stops[n].tech.concat(T.stops[n].ex || []).forEach(function (x) { l.push({ n: n, x: x }); }); } return l.sort(function (a, b) { return a.x.y - b.x.y; }); };
+  /* tàu và đường ray lúc vào ga: chép từ Career Design 01 */
+  T.bigTrain = function () {
+    var w = [40, 62, 138, 160].map(function (x) {
+      return '<g class="wh"><circle cx="' + x + '" cy="72" r="7.2" fill="#FFC93C" stroke="#E2A41E" stroke-width="1.4"/><path d="M' + (x - 4.6) + ' 72h9.2M' + x + ' 67.4v9.2" stroke="#E2A41E" stroke-width="1.3" stroke-linecap="round"/><circle cx="' + x + '" cy="72" r="2.2" fill="#fff"/></g>';
+    }).join('');
+    var win = [24, 54, 84].map(function (x) {
+      return '<rect x="' + x + '" y="25" width="23" height="13" rx="4.5" style="fill:var(--c)"/><path d="M' + (x + 4) + ' 36.5l6-10h4.5l-6 10z" fill="#fff" opacity=".28"/>';
+    }).join('');
+    return '<svg class="arv__tr" viewBox="0 0 200 84" aria-hidden="true"><defs>' +
+      '<linearGradient id="arrB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F1F4FA"/><stop offset="1" stop-color="#E1E7F2"/></linearGradient>' +
+      '<radialGradient id="arrL"><stop offset="0" stop-color="#FFF3B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF3B8" stop-opacity="0"/></radialGradient>' +
+      '<clipPath id="arrC"><path d="M26 16H148C171 16 187 30 193 50C195 57 191 62 184 62H26C15 62 8 55 8 44V34C8 24 16 16 26 16Z"/></clipPath></defs>' +
+      '<path d="M66 15.5h12" stroke="#B9C3D8" stroke-width="3" stroke-linecap="round"/><path d="M64 15l8-8 8 8M68 7h8" fill="none" stroke="#8D97B0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M18 62H186C186 66 183 68.5 179 68.5H25C21 68.5 18 66 18 62Z" fill="#2B3553"/>' +
+      '<rect x="31" y="64.5" width="40" height="5" rx="2.5" fill="#3A4466"/><rect x="129" y="64.5" width="40" height="5" rx="2.5" fill="#3A4466"/>' + w +
+      '<path d="M26 16H148C171 16 187 30 193 50C195 57 191 62 184 62H26C15 62 8 55 8 44V34C8 24 16 16 26 16Z" fill="url(#arrB)" stroke="#C9D2E4" stroke-width="1"/>' +
+      '<g clip-path="url(#arrC)"><rect x="0" y="45" width="200" height="6.5" fill="#FFC93C"/><rect x="0" y="51.5" width="200" height="2.6" style="fill:var(--c)"/></g>' +
+      '<path d="M30 19.5H146" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>' + win +
+      '<rect x="118" y="22" width="16" height="21" rx="3.5" fill="none" stroke="#C9D2E4" stroke-width="1.1"/><rect x="121.5" y="25" width="9" height="8" rx="2.5" style="fill:var(--c)" opacity=".85"/>' +
+      '<path d="M148 25C162 25 174 31 181 41H156C151.5 41 148 38.5 148 35Z" style="fill:var(--c-d)"/><path d="M155 39l7-12h4l-7 12z" fill="#fff" opacity=".25"/>' +
+      '<circle cx="187" cy="53.5" r="9" fill="url(#arrL)"/><ellipse cx="187" cy="53.5" rx="3.2" ry="2.2" fill="#FFF6CF"/>' +
+      '<ellipse cx="11.5" cy="50" rx="1.6" ry="2.2" fill="#F06A5A"/></svg>';
+  };
+  T.rail = function () {
+    return '<svg class="arv__rail" width="100%" height="34" aria-hidden="true"><defs>' +
+      '<pattern id="arrS" width="22" height="34" patternUnits="userSpaceOnUse"><rect x="5" y="10.5" width="12" height="4" rx="2" fill="#fff" fill-opacity=".32"/></pattern>' +
+      '<pattern id="arrT" width="9" height="34" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="25" r="1.5" fill="#FFC93C" fill-opacity=".85"/></pattern></defs>' +
+      '<rect x="0" y="0" width="100%" height="34" fill="url(#arrS)"/><rect x="0" y="19" width="100%" height="15" rx="0" fill="#fff" fill-opacity=".08"/>' +
+      '<rect x="0" y="0" width="100%" height="34" fill="url(#arrT)"/><line x1="0" y1="8" x2="100%" y2="8" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/></svg>';
+  };
+  T.bigShip = '<svg class="arv__tr" viewBox="0 0 200 84" aria-hidden="true"><path d="M62 20h70l12 26H50z" fill="#fff"/><path d="M88 4h20v18H88z" fill="#C2402C"/><path d="M88 4h20v5H88z" fill="#18203F"/><path d="M68 27h12v9H66zM86 27h12v9H86zM104 27h12v9h-12zM122 27h9l4 9h-13z" fill="#79AEE6"/><path d="M10 44h182l-24 32H30z" fill="#fff"/><path d="M20 58h162l-14 18H30z" fill="#2C5BC4"/><path d="M16 52h172" stroke="#FFC93C" stroke-width="4"/></svg>';
+  T.waves = '<svg class="arv__rail" width="100%" height="34" aria-hidden="true"><defs><pattern id="arvW" width="40" height="34" patternUnits="userSpaceOnUse"><path d="M0 9q10-8 20 0t20 0v25H0z" fill="#79AEE6"/><path d="M0 21q10-6 20 0t20 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></pattern></defs><rect width="100%" height="34" fill="url(#arvW)"/></svg>';
+  /* cảnh rộng chỉ có địa điểm, dùng lúc tàu vào ga và trên banner */
+  var EX = { 14: [[70, 9, '#B9C9E6'], [78, 40, '#EEF4FC']], 15: [[82, 18, '#79AEE6']] }; /* nối mép hình ra hết chiều ngang: y, cao, màu */
+  T.wide = function (n) { var s = T.stops[n], x = s.hot[0]; return '<svg class="gs" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + BG[s.bg] + (EX[n] || []).map(function (e) { return re(0, x[2] + (e[0] - 50) * x[3], 320, e[1] * x[3], 0, e[2]); }).join('') + '<g transform="translate(' + (x[1] - 60 * x[3]) + ' ' + (x[2] - 50 * x[3]) + ') scale(' + x[3] + ')">' + L[n] + '</g></svg>'; };
   T.scene = function (n) {
     var s = T.stops[n]; return '<svg class="gs" viewBox="0 0 320 200" aria-hidden="true">' + BG[s.bg] + s.hot.map(function (x) { if (x[0] === 'T') return '<svg x="' + (x[1] - 41) + '" y="' + (x[2] - 34) + '" width="82" height="68" viewBox="0 0 120 100">' + K[s.tech[x[3]].v] + '</svg><rect x="' + (x[1] - 41) + '" y="' + (x[2] - 34) + '" width="82" height="68" rx="6" fill="none" stroke="#fff" stroke-width="4"/>'; var c = x[0] === 'L', w = c ? 120 : 64, t = c ? 100 : 64; return '<g transform="translate(' + (x[1] - w * x[3] / 2) + ' ' + (x[2] - t * x[3] / 2) + ') scale(' + x[3] + ')">' + (c ? L[n] : '<circle cx="32" cy="32" r="37" fill="#fff" opacity=".82"/>' + P[x[0]]) + '</g>'; }).join('') + '</svg>';
   };

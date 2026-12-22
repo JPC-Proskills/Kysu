@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.5.0';
+var CDKS_VER = '0.6.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -54,21 +54,21 @@ var CDKS_ACTS = {
     steps: [
       { k: 'read', h: 'Chào [Tên]!', p: 'Học xong khóa này, bạn mang về 3 thứ:',
         tiles: [['docok', 'Cách tự kiểm tra một lời mời làm việc'], ['office', 'Cách công ty Nhật nhìn một kỹ sư'], ['plan', 'Kế hoạch 5 năm trên 1 trang']],
-        note: 'Có 19 hoạt động, khó dần. Câu về quy định và số liệu có đáp án. Câu về bạn thì không có đúng sai, nhưng cần lý do.' },
+        note: 'Có 19 ga, khó dần. Câu về quy định và số liệu có đáp án. Câu về bạn thì không có đúng sai, nhưng cần lý do.' },
       { k: 'profile', key: 'pf', h: 'Bạn đang ở đâu trong nghề?', p: 'Tình huống trong khóa sẽ thay đổi theo lựa chọn này.', need: 'Bạn chọn kinh nghiệm và ngành nhé.', fl: 'Ngành của bạn',
         opts: [
           { v: 'new', pic: 'cap', t: 'Mới tốt nghiệp', rep: 'Bạn chưa có kinh nghiệm để so sánh, nên hãy đọc kỹ các chuyện thật trong khóa.' },
           { v: 'y2', pic: 'laptop', t: 'Đi làm 1–2 năm', rep: 'Bạn đã biết công ty Việt Nam làm việc thế nào. Khóa sẽ có nhiều chỗ để bạn so sánh.' },
-          { v: 'y4', pic: 'blueprint', t: 'Đi làm từ 3 năm', rep: 'Sang Nhật, kinh nghiệm này có thể chưa được tính ngay. Hoạt động 5 có một tình huống về chuyện đó.' },
-          { v: 'lead', pic: 'team', t: 'Từng là Teamleader', rep: 'Bạn quen giao việc cho người khác. Ở Nhật, thời gian đầu bạn sẽ là người nhận việc. Hoạt động 5 có một tình huống về chuyện đó.' }
+          { v: 'y4', pic: 'blueprint', t: 'Đi làm từ 3 năm', rep: 'Sang Nhật, kinh nghiệm này có thể chưa được tính ngay. Ga 5 có một tình huống về chuyện đó.' },
+          { v: 'lead', pic: 'team', t: 'Từng là Teamleader', rep: 'Bạn quen giao việc cho người khác. Ở Nhật, thời gian đầu bạn sẽ là người nhận việc. Ga 5 có một tình huống về chuyện đó.' }
         ] },
       { k: 'stamp', key: 'why', max: 2, h: 'Hai lý do chính khiến bạn chọn Nhật là gì?', p: 'Giữ lại 2 lý do mà nếu thiếu, bạn sẽ không đi.', need: 'Bạn chọn đủ 2 lý do nhé.',
         opts: [
-          { v: 'nganh', pic: 'gear', t: 'Được làm đúng ngành', rep: 'Bạn cần biết việc nào được tính là đúng ngành. Hoạt động 3 nói kỹ phần này.' },
+          { v: 'nganh', pic: 'gear', t: 'Được làm đúng ngành', rep: 'Bạn cần biết việc nào được tính là đúng ngành. Ga 3 nói kỹ phần này.' },
           { v: 'kythuat', pic: 'robot', t: 'Học công nghệ Nhật', rep: 'Vậy ai dạy việc cho bạn quan trọng hơn tên công ty.' },
           { v: 'tien', pic: 'coins', t: 'Thu nhập cao hơn', rep: 'Lương khởi điểm của kỹ sư mới không chênh nhau nhiều. Lương từ năm 4 mới khác nhau rõ, tùy việc bạn làm được.' },
           { v: 'dai', pic: 'house', t: 'Sống lâu dài ở Nhật', rep: 'Việc gia hạn visa và vĩnh trú phụ thuộc vào công việc, thu nhập và cả tiếng Nhật.' },
-          { v: 've', pic: 'plane', t: 'Có vốn, có nghề rồi về nước', rep: 'Anh Hoàng Văn Thiệu đi theo hướng này. Bạn sẽ gặp anh ở hoạt động 5.' },
+          { v: 've', pic: 'plane', t: 'Có vốn, có nghề rồi về nước', rep: 'Anh Hoàng Văn Thiệu đi theo hướng này. Bạn sẽ gặp anh ở ga 5.' },
           { v: 'nha', pic: 'heart', t: 'Lo cho gia đình', rep: 'Bạn nên tính sẵn mỗi tháng gửi bao nhiêu, và giữ lại bao nhiêu để học.' },
           { v: 'doi', pic: 'swap', t: 'Muốn đổi môi trường', rep: 'Bạn nên viết rõ mình không muốn gặp lại điều gì. Đổi nước chưa chắc đã hết điều đó.' },
           { v: 'khac', pic: 'pen', t: 'Lý do khác', own: 1, rep: 'Bạn viết càng cụ thể thì càng dễ chọn công ty.' }
@@ -82,9 +82,9 @@ var CDKS_ACTS = {
         ], src: 'Ba công ty do khóa đặt ra, cả ba đều đúng visa. 1 man là 10.000 yên, theo khoảng lương của Tikme.' },
       { k: 'level', key: 'clear0', art: 'years', h: 'Bạn đã có kế hoạch 5 năm chưa?', p: 'Kéo đến mức đúng với bạn hôm nay. Cuối khóa mình hỏi lại.', need: 'Bạn chọn một mức nhé.',
         lv: ['Chưa nghĩ đến', 'Có nghĩ, chưa viết ra', 'Biết ngành, chưa biết vị trí cụ thể', 'Có mốc cho 1–2 năm đầu', 'Có mốc cho cả 5 năm và cách kiểm tra'],
-        rep: ['Phần 1 cho bạn thông tin, Phần 2 giúp bạn viết ra.', 'Viết ra thì mới thấy chỗ còn thiếu. Bạn sẽ viết ở hoạt động 8.', 'Hoạt động 5 cho bạn xem việc của từng ngành theo năm.', 'Bạn đã đi trước nhiều người. Hãy dùng khóa này để kiểm tra lại các mốc.', 'Bạn thử tìm một thông tin trong Phần 1 có thể làm kế hoạch phải đổi.'] },
+        rep: ['Phần 1 cho bạn thông tin, Phần 2 giúp bạn viết ra.', 'Viết ra thì mới thấy chỗ còn thiếu. Bạn sẽ viết ở ga 8.', 'Ga 5 cho bạn xem việc của từng ngành theo năm.', 'Bạn đã đi trước nhiều người. Hãy dùng khóa này để kiểm tra lại các mốc.', 'Bạn thử tìm một thông tin trong Phần 1 có thể làm kế hoạch phải đổi.'] },
       { k: 'seal', key: 'letter', h: 'Viết cho chính bạn lúc nản', p: 'Nếu có lúc muốn dừng, bạn cần nhớ điều gì? Viết 1 đến 3 câu.', need: 'Bạn viết rồi bấm Cất lại nhé.',
-        ph: 'Ví dụ: Mình đã bỏ công việc cũ để đi. Trước khi dừng, hãy nói với thầy cô một lần đã.', btn: 'Cất lại', after: 'Đã cất. Bạn sẽ mở ra đọc lại ở hoạt động 12, khi học về cách vượt lúc nản.',
+        ph: 'Ví dụ: Mình đã bỏ công việc cũ để đi. Trước khi dừng, hãy nói với thầy cô một lần đã.', btn: 'Cất lại', after: 'Đã cất. Bạn sẽ mở ra đọc lại ở ga 12, khi học về cách vượt lúc nản.',
         reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', m: 2, p: [
           'Anh Hà Ngọc Bách học Bách khoa Đà Nẵng, sau đó vào lớp KS5. Lúc đầu anh nghĩ mình có bằng đại học thì việc học và phỏng vấn sẽ không khó.',
           'Thực tế anh đi phỏng vấn 20 lần mới đậu, và học hơn 15 tháng. Anh nói: “Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.”',
@@ -270,7 +270,7 @@ var CDKS_ACTS = {
           { l: 'Thử việc', v: '3 tháng, lương không đổi', hot: 0, w: 'Bình thường. Nhiều công ty Nhật có 3 đến 6 tháng thử việc.' },
           { l: 'Khấu trừ', v: 'Thuế, bảo hiểm, tiền nhà 35.000 yên', hot: 0, w: 'Các khoản này thường gặp. Bạn vẫn nên hỏi số tiền còn lại mỗi tháng.' },
           { l: 'Khoản khác', v: 'Đặt cọc 3.000 USD, trả lại sau 2 năm', hot: 1, w: 'Tiền cọc làm bạn khó nghỉ khi có chuyện. Đừng đóng khi chưa rõ căn cứ. Hỏi lại thầy cô trước.' },
-          { l: 'Đào tạo', v: '6 tháng ở xưởng cùng nhân viên mới người Nhật', hot: 0, w: 'Có thời hạn và người Nhật cũng làm. Đúng điều kiện bạn học ở hoạt động 3.' }
+          { l: 'Đào tạo', v: '6 tháng ở xưởng cùng nhân viên mới người Nhật', hot: 0, w: 'Có thời hạn và người Nhật cũng làm. Đúng điều kiện bạn học ở ga 3.' }
         ], after: 'Một lời mời có chỗ chưa rõ thì chưa hẳn là xấu. Cách công ty trả lời khi bạn hỏi mới cho bạn biết nhiều nhất.' },
       { k: 'quiz', key: 'q41', h: 'Công ty Nhật tìm gì nhất ở khối kỹ thuật?', p: 'Khảo sát tháng 12/2023, hỏi các công ty Nhật cần gì ở du học sinh khối kỹ thuật.', q: 'Theo bạn, điều nào đứng đầu?', need: 'Bạn chọn 1 câu trả lời nhé.',
         opts: [
@@ -371,7 +371,7 @@ var CDKS_ACTS = {
   9: { t: 'Viết mục tiêu cho rõ', sub: 'Thêm con số, thời hạn và cách đo' },
   10: { t: 'Công ty cần gì ở kỹ sư?', sub: 'Bạn làm Giám đốc và chọn 1 trong 3 ứng viên' },
   11: { t: 'Kỹ sư dùng tiếng Nhật làm gì?', sub: 'Nghe 4 tình huống ở xưởng' },
-  12: { t: 'Học đến N3 và cách vượt lúc nản', sub: 'Mở lại lời nhắn bạn viết ở hoạt động 1' },
+  12: { t: 'Học đến N3 và cách vượt lúc nản', sub: 'Mở lại lời nhắn bạn viết ở ga 1' },
   13: { t: 'Giới thiệu bản thân 60 giây', sub: 'Thu âm, nghe lại, thu lần hai' },
   14: { t: 'Lịch một tuần vừa làm vừa học', sub: 'Xếp giờ làm, học, ngủ, nghỉ vào 7 ngày' },
   15: { t: 'Năm hướng đi sau này', sub: 'Chọn 3 hướng để tìm hiểu kỹ' },
@@ -379,4 +379,46 @@ var CDKS_ACTS = {
   17: { t: 'Khi gặp khó khăn', sub: 'Rút thẻ tình huống và chọn cách xử lý' },
   18: { t: 'Kế hoạch 5 năm, bản cuối', sub: 'So với bản đầu xem bạn đã đổi gì' },
   19: { t: 'Kế hoạch 1 trang', sub: 'Tập trình bày trong 90 giây' }
+};
+
+/* ---------- MỖI GA (0.6.0) ----------
+   arr: lời Shin lúc tàu vào ga. parts: các chặng của ga, [tên, một câu mô tả, màn đầu, màn cuối, số phút], số màn theo CDKS_ACTS[n].steps.
+   keep: đúc kết cuối ga. k: 3 điều chính, do: việc trong tuần này, eng: điều rút ra từ chuyện kỹ thuật của ga.
+   Ga mới có hoạt động thì thêm parts và keep cho ga đó. */
+var CDKS_GA = {
+  arr: {
+    1: 'Ga đầu tiên ở Okinawa. Ở đây bạn trả lời: vì sao mình chọn Nhật?',
+    2: 'Tỉnh Kagoshima là nơi phóng tàu Hayabusa2. Ở đây bạn tập tìm nguyên nhân một lỗi trong xưởng.',
+    3: 'Kumamoto làm ra cảm biến ảnh cho điện thoại. Ở đây bạn thử làm người xét visa Kỹ sư.',
+    4: 'Nagasaki có cần trục hơn 100 tuổi. Ở đây bạn tập đọc một lời mời làm việc.',
+    5: 'Vùng này có hãng robot Yaskawa. Ở đây bạn thử một ngày làm kỹ sư ở xưởng.',
+    6: 'Hãng Mazda ở Hiroshima làm ra động cơ quay. Bạn ghé xem nhé.',
+    7: 'Đèn LED xanh dương ra đời ở đảo Shikoku này. Bạn ghé xem nhé.',
+    8: 'Gần Himeji có cầu treo Akashi Kaikyo. Bạn ghé xem nhé.',
+    9: 'Osaka có công ty xây dựng hơn 1.400 tuổi. Bạn ghé xem nhé.',
+    10: 'Nara có công trình gỗ lâu đời nhất thế giới. Bạn ghé xem nhé.',
+    11: 'Ở Kyoto, một kỹ sư công ty đã nhận giải Nobel. Bạn ghé xem nhé.',
+    12: 'Tỉnh Mie có nhà máy làm bộ nhớ flash. Bạn ghé xem nhé.',
+    13: 'Vùng Nagoya có Toyota và hãng làm ra mã QR. Bạn ghé xem nhé.',
+    14: 'Gần đây có bể nước khổng lồ nằm dưới lòng núi. Bạn ghé xem nhé.',
+    15: 'Tỉnh Shizuoka là quê ông Honda Soichiro. Bạn ghé xem nhé.',
+    16: 'Ở Tokyo, bạn xem Shinkansen và máy Walkman đầu tiên nhé.',
+    17: 'Hãng Hitachi ra đời ở tỉnh Ibaraki, ngay cạnh tỉnh này. Bạn ghé xem nhé.',
+    18: 'Aomori có hầm Seikan chạy dưới đáy biển. Bạn ghé xem nhé.',
+    19: 'Ga cuối ở Hokkaido. Gần Sapporo có nhà máy chip 2 nm. Bạn ghé xem nhé.'
+  },
+  parts: {
+    1: [['Vì sao bạn chọn Nhật', 'Kinh nghiệm, ngành và hai lý do chính', 1, 3, 3], ['Chọn một công ty', 'Ba công ty, công ty nào cũng có điểm mất', 4, 4, 2], ['Năm năm tới', 'Đo mức độ rõ, viết lời nhắn, ký tên', 5, 7, 3]],
+    2: [['Người lập trình 81 tuổi', 'Đoán tuổi, rồi xem clip', 1, 2, 4], ['Tìm nguyên nhân lỗi', 'Tự lọc số liệu trong xưởng', 3, 4, 5], ['Báo cáo Trưởng phòng', 'Ghép tin nhắn, viết vấn đề của bạn', 5, 6, 3]],
+    3: [['Xét hồ sơ visa', 'Đóng dấu cho phép hoặc từ chối', 1, 3, 6], ['Hỏi công ty bằng tiếng Nhật', 'Ghép 3 câu, rồi phỏng vấn thử', 4, 5, 6], ['Hai con đường vào nghề', 'Chuyện của hai kỹ sư người Việt', 6, 6, 2]],
+    4: [['Hai người, hai công việc', 'Phóng sự NHK về người Việt ở Nhật', 1, 3, 6], ['Đọc lời mời làm việc', 'Tô những dòng cần hỏi lại', 4, 4, 4], ['Ba điều hỏi trước khi ký', 'Lưu thành ảnh để mang theo', 5, 6, 4]],
+    5: [['Một ngày ở xưởng', 'Sáu quyết định, bốn chỉ số', 1, 2, 6], ['Sau giờ làm và tháng thứ ba', 'Clip anh Thiệu và một tình huống khó', 3, 4, 5], ['Sáu năm đầu của ngành bạn', 'Xem từng năm, rồi viết điều rút ra', 5, 6, 3]]
+  },
+  keep: {
+    1: { k: ['Lý do đi Nhật phải là của bạn. Lúc nản, bạn cần nhớ lại lý do đó.', 'Không công ty nào tốt ở mọi mặt. Bạn cần biết mình chấp nhận mất điều gì.', 'Chưa có kế hoạch 5 năm cũng không sao. Bạn sẽ viết xong ở cuối khóa.'], do: 'Kể hai lý do của bạn cho một người thân, rồi hỏi người đó nghĩ gì.', eng: 'Hãng Nippura tự làm keo để dán tấm acrylic dày 60 cm. Khi chưa có cách làm sẵn, kỹ sư phải tự tìm cách.' },
+    2: { k: ['Nghe một lời giải thích, bạn kiểm tra bằng số liệu rồi mới tin.', 'So hai nhóm thì tách số liệu ra trước: ca nào, lô nào.', 'Báo cáo tốt có 3 phần: số liệu, điều đang đoán, giờ báo lại.'], do: 'Chọn một vấn đề ở trường hoặc chỗ làm, rồi ghi số liệu trong 3 ngày.', eng: 'Mục tiêu của Hayabusa2 là 0,1 gam đất đá, thực tế mang về khoảng 5,4 gam. Mục tiêu có con số thì mới biết mình đạt hay chưa.' },
+    3: { k: ['Visa Kỹ sư cần 3 điều: việc cần chuyên môn, khớp ngành học, lương ngang người Nhật.', 'Vẫn có thể ra hiện trường lúc đầu, nếu đó là đào tạo, có thời hạn và người Nhật mới vào cũng làm.', 'Khi phỏng vấn, bạn hỏi 3 điều: bao lâu, người Nhật có làm không, sau đó làm gì.'], do: 'Đọc to 3 câu tiếng Nhật bạn vừa ghép, mỗi ngày 5 phút.', eng: 'Sony chuyển dây dẫn ra phía sau cảm biến, nên ánh sáng vào nhiều hơn. Có khi chỉ đổi cách sắp xếp là giải được bài toán.' },
+    4: { k: ['Cùng một loại visa, công việc có thể rất khác nhau. Bạn cần xem việc cụ thể.', 'Chỗ nào chưa rõ thì hỏi trước khi ký. Cách công ty trả lời cho bạn biết nhiều điều.', 'N3 giúp bạn vào được công ty. Sau khi vào, yêu cầu tiếng Nhật còn tăng.'], do: 'Nhờ một người bạn đóng vai công ty, rồi tập hỏi 3 điều bạn đã chọn.', eng: 'Cần trục ở Nagasaki được hạ xuống để kiểm tra trước khi tính cách giữ gìn. Kỹ sư kiểm tra trước, không đợi đến lúc hỏng.' },
+    5: { k: ['Việc nào cũng có cái được và cái mất. Bạn cần biết mình muốn giữ điều gì.', 'Những việc ngoài phần được giao cũng giúp bạn học nghề. Anh Thiệu học được nhiều khi ở lại phụ đồng nghiệp.', 'Muốn được giao việc khó hơn, bạn vừa làm chắc việc đang có, vừa nói rõ mong muốn.'], do: 'Mỗi tối, ghi một việc bạn làm tốt và một việc bạn muốn làm khác đi.', eng: 'Hãng Yaskawa làm động cơ điện từ năm 1915, đến năm 1977 mới bán robot chạy điện. Hãng làm robot dựa trên nghề mình đã giỏi.' }
+  }
 };

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Career Design cho Kỹ sư · Proskills",
+  "short_name": "Career Kỹ sư",
+  "description": "Khóa học cho kỹ sư chuẩn bị sang Nhật: hiểu visa Kỹ sư, xác định mục tiêu, lập kế hoạch 5 năm.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6FE",
+  "theme_color": "#F4F6FE",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
