@@ -228,7 +228,7 @@
     /* kế hoạch của mình */
     var MS = P2.stones;
     function fld() { return (d().pf || {}).f || d().field || 'ck'; }
-    function stone(k) { var m = MS[k], f = P2.field[fld()], p = d().plan || {}; if (/^own/.test(k)) return { t: ((p.own || {})[k] || '').trim() || 'Mốc tự viết', pic: 'pen', c: 'ts' }; return { t: k === 'a' ? f[0] : k === 'b' ? f[1] : k === 'cc1' ? f[2] : k === 'cc2' ? f[3] : m.t, pic: k === 'a' || k === 'b' ? E.find(W.CDKS_FIELDS, fld()).pic : m.pic, c: m.c }; }
+    function stone(k) { var m = MS[k], f = P2.field[fld()], p = d().plan || {}; if (/^own/.test(k)) return { t: ((p.own || {})[k] || ((d().fin18 || {}).own || {})[k] || '').trim() || 'Mốc tự viết', pic: 'pen', c: 'ts' }; return { t: k === 'a' ? f[0] : k === 'b' ? f[1] : k === 'cc1' ? f[2] : k === 'cc2' ? f[3] : m.t, pic: k === 'a' || k === 'b' ? E.find(W.CDKS_FIELDS, fld()).pic : m.pic, c: m.c }; }
     function kset() { return Object.keys(MS).filter(function (k) { return k !== 'cc2' || P2.field[fld()][3]; }); }
     function scan(p) { /* no = phải sửa, wa = nên xem lại */
       var no = [], wa = [], y, n, k; Object.keys(p).forEach(function (k) {
@@ -238,7 +238,8 @@
       for (y = 1; y <= 5; y++) { n = Object.keys(p).filter(function (z) { return p[z] === y; }).length; if (n > 3) wa.push([null, 'Năm ' + y + ' có ' + n + ' mốc. Bạn vẫn đi làm cả tuần, nên giữ 3 mốc thôi.']); } return { no: no, wa: wa };
     }
     function gaps(p) { var l = [], y; for (y = 1; y <= 5; y++) if (!Object.keys(p).some(function (k) { return p[k] === y; })) l.push(y); return l; }
-    function planVal() { var p = (d().plan || {}).p || {}, h = [], y; for (y = 0; y <= 5; y++) { var l = Object.keys(p).filter(function (k) { return p[k] === y; }).map(function (k) { return stone(k).t; }); if (l.length) h.push((y ? 'Năm ' + y : 'Trước khi bay') + ': ' + l.join('; ')); } return h.join('\n'); }
+    function planVal(s, x) { var p = (x || d().plan || {}).p || {}, h = [], y; for (y = 0; y <= 5; y++) { var l = Object.keys(p).filter(function (k) { return p[k] === y; }).map(function (k) { return stone(k).t; }); if (l.length) h.push((y ? 'Năm ' + y : 'Trước khi bay') + ': ' + l.join('; ')); } return h.join('\n'); }
+    W.CDKS_PLAN = { stone: stone, kset: kset, scan: scan, gaps: gaps, chip: chip, lanesH: lanesH, lanesW: lanesW, val: planVal, cat: function (k) { return (MS[k] || {}).c; } }; /* ga 18 và 19 dùng lại */
     K.plan5 = {
       st: function (s) { var x = get(s); if (!x.p) x.p = {}; if (!x.own) x.own = {}; return x; },
       h: function (s) {

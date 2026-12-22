@@ -1,6 +1,6 @@
 /* =========================================================
    CDKS · NỘI DUNG (content.js)
-   Mọi chữ học viên đọc nằm ở đây, riêng ga 6 đến 9 nằm ở content-p2.js, ga 10 đến 13 ở content-p3.js, ga 14 đến 17 ở content-p4.js. Muốn sửa lời thì sửa bốn file này.
+   Mọi chữ học viên đọc nằm ở đây, riêng ga 6 đến 9 nằm ở content-p2.js, ga 10 đến 13 ở content-p3.js, ga 14 đến 17 ở content-p4.js, ga 18 và 19 ở content-p5.js. Muốn sửa lời thì sửa năm file này.
    Người học: đã tốt nghiệp đại học, có bạn đi làm 1–4 năm, có bạn từng dẫn nhóm; cả nam và nữ.
    Cách viết: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ. Không dùng từ chỉ hướng đến nam.
    Độ khó tăng dần. Lựa chọn phải gần nhau, hoặc được cái này thì mất cái kia.
@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.9.0';
+var CDKS_VER = '0.10.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -364,10 +364,7 @@ var CDKS_ACTS = {
     src: [['Clip anh Hoàng Văn Thiệu', 'https://www.youtube.com/watch?v=pkCX1Z-8Oxs'], ['Tikme: visa Kỹ sư', 'https://tikme.com/visa/ky-su'], ['Esuhai: chuyện anh Hoàng Văn Thiệu', 'https://esuhai.vn/news/3F6C7/myroad-cuu-ky-su-hoang-van-thieu-tu-nhung-ngay-chat-vat-chi-co-10-ngan-trong-tui-den-pho-giam-doc-cong-ty-co-khi.html'], ['Cục Kinh tế Kansai: phỏng vấn công ty Nakano Seisakusho, 9/2020', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/nakano.pdf'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html']]
   },
 
-  /* ===================== 18–19: mới có tên và mô tả ===================== */
-  /* 6 đến 9 nằm ở content-p2.js, 10 đến 13 ở content-p3.js, 14 đến 17 ở content-p4.js */
-  18: { t: 'Kế hoạch 5 năm, bản cuối', sub: 'So với bản đầu xem bạn đã đổi gì' },
-  19: { t: 'Kế hoạch 1 trang', sub: 'Tập trình bày trong 90 giây' }
+  /* 6 đến 9 nằm ở content-p2.js, 10 đến 13 ở content-p3.js, 14 đến 17 ở content-p4.js, 18 và 19 ở content-p5.js */
 };
 
 /* ---------- MỖI GA (0.6.0) ----------
@@ -381,8 +378,6 @@ var CDKS_GA = {
     3: 'Kumamoto làm ra cảm biến ảnh cho điện thoại. Ở đây bạn thử làm người xét visa Kỹ sư.',
     4: 'Nagasaki có cần trục hơn 100 tuổi. Ở đây bạn tập đọc một lời mời làm việc.',
     5: 'Vùng này có hãng robot Yaskawa. Ở đây bạn thử một ngày làm kỹ sư ở xưởng.',
-    18: 'Aomori có hầm Seikan chạy dưới đáy biển. Bạn ghé xem nhé.',
-    19: 'Ga cuối ở Hokkaido. Gần Sapporo có nhà máy chip 2 nm. Bạn ghé xem nhé.'
   },
   parts: {
     1: [['Vì sao bạn chọn Nhật', 'Kinh nghiệm, ngành và hai lý do chính', 1, 3, 3], ['Chọn một công ty', 'Ba công ty, công ty nào cũng có điểm mất', 4, 4, 2], ['Năm năm tới', 'Đo mức độ rõ, viết lời nhắn, ký tên', 5, 7, 3]],
