@@ -12,7 +12,9 @@
     };
     return '<svg class="ic" width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>';
   };
-  A.shin = function (mood, fit) { return W.PSShin ? W.PSShin.svg(mood || 'hi', { stg: 2, fit: fit || 'work' }) : ''; };
+  /* Shin đeo kính tròn, không đội mũ công trường: kỹ sư có cả thiết kế, IT, nghiên cứu */
+  var GL = '<g fill="rgba(255,255,255,.25)" stroke="#1A3A85" stroke-width="1.9" stroke-linecap="round"><circle cx="42" cy="55" r="6.7"/><circle cx="58" cy="55" r="6.7"/><path d="M48.6 54.4q1.4-1.3 2.8 0M35.4 54l-3.4-1.4M64.6 54l3.4-1.4" fill="none"/></g>';
+  A.shin = function (mood) { return W.PSShin ? W.PSShin.svg(mood || 'hi', { stg: 2, fit: 'none' }).replace('<g transform="translate(50 62)', GL + '<g transform="translate(50 62)') : ''; };
   A.env = function (state) { /* closed · open · letter */
     return '<svg viewBox="0 0 300 200" class="env env--' + state + '" aria-hidden="true">' +
       '<rect x="20" y="40" width="260" height="150" rx="10" fill="#E9C98B"/>' +
@@ -23,22 +25,24 @@
   };
   A.game = function () {
     var doll = function (x, y, c, h) { return '<path d="M' + (x - 13) + ' ' + (y + 24) + 'q0-20 13-20t13 20z" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="8" fill="#FCE8D2"/><path d="M' + (x - 8) + ' ' + y + 'a8 8 0 0116 0q-8-6-16 0z" fill="#2A2118"/>' + (h ? '<path d="M' + (x - 5) + ' ' + (y - 9) + 'h10l-5-6z" fill="#E5A50A"/>' : ''); };
-    return '<svg viewBox="0 0 300 180" class="art" aria-hidden="true"><rect x="40" y="8" width="220" height="164" rx="18" fill="#1E2E36"/><rect x="54" y="20" width="192" height="140" rx="6" fill="#FFF6E6"/>' +
+    return '<svg viewBox="0 0 300 180" class="art" aria-hidden="true"><rect x="40" y="8" width="220" height="164" rx="18" fill="#18203F"/><rect x="54" y="20" width="192" height="140" rx="6" fill="#FFF6E6"/>' +
       '<path d="M96 60h108v34h16v34h16v32H64v-32h16V94h16z" fill="#C8442F"/><path d="M96 60h108v6H96zM80 94h140v6H80zM64 128h172v6H64z" fill="#A63320"/>' +
       doll(130, 36, '#2C5BC4', 1) + doll(170, 36, '#D24E7A', 1) + doll(110, 71, '#fff') + doll(150, 71, '#fff') + '<circle cx="190" cy="80" r="14" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/>' + doll(95, 105, '#22906A') + doll(150, 105, '#E5A50A') + doll(205, 105, '#7A55D3') + '</svg>';
   };
-  A.people = function (c, kind) {
-    return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M22 110q0-40 38-40t38 40z" fill="' + c + '"/><circle cx="60" cy="46" r="22" fill="#FCE3C8"/><path d="M38 44a22 22 0 0144 0q-22-12-44 0z" fill="#2A2118"/>' +
-      (kind === 'eng' ? '<path d="M36 40a24 24 0 0148 0z" fill="#FFC93C"/><path d="M32 40h56" stroke="#D99A0B" stroke-width="5" stroke-linecap="round"/><rect x="66" y="80" width="30" height="22" rx="3" fill="#fff" stroke="#1E2E36" stroke-width="2.5"/><path d="M72 88h18M72 95h11" stroke="#0B6E7F" stroke-width="2.5"/>' : '<path d="M96 40v66" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/><path d="M86 100h20l4 10H82z" fill="#E5A50A"/>') + '</svg>';
+  /* hình công việc, không vẽ người để không gắn với nam hay nữ */
+  A.job = function (k) {
+    return '<svg viewBox="0 0 140 100" aria-hidden="true">' + (k === 'cnc' ?
+      '<rect x="14" y="16" width="112" height="72" rx="8" fill="#4472D6"/><rect x="24" y="26" width="64" height="46" rx="5" fill="#E9F0FC"/><path d="M52 26h12v16l-6 8-6-8z" fill="#4A5275"/><path d="M34 72V60h44v12z" fill="#A9B8DA"/><path d="M50 60v-7h16v7z" fill="#FFC93C"/><rect x="96" y="28" width="22" height="26" rx="3" fill="#18203F"/><path d="M101 35h12M101 41h8M101 47h10" stroke="#7FE0B0" stroke-width="2.6" stroke-linecap="round"/><circle cx="101" cy="66" r="3.6" fill="#FFC93C"/><circle cx="112" cy="66" r="3.6" fill="#fff"/>' :
+      '<path d="M40 48h44l-6 42H46z" fill="#A9B8DA"/><path d="M36 42h52v9H36z" fill="#7A82A3"/><path d="M44 42a18 16 0 0136 0" fill="none" stroke="#4A5275" stroke-width="4"/><path d="M112 10L98 66" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/><path d="M86 64l26 6-2 20H76z" fill="#E5A50A"/><path d="M86 90l4-14M97 90l3-12" stroke="#B57D05" stroke-width="2.4"/>') + '</svg>';
   };
   /* mặt đồng hồ: kim ngắn chỉ giờ h, vạch cam là giờ cần đến */
   A.clock = function (h, target) {
     var i, t = '', a, r;
     for (i = 1; i <= 12; i++) { a = i * Math.PI / 6; t += '<text x="' + (110 + 80 * Math.sin(a)).toFixed(1) + '" y="' + (116 - 80 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" class="ck__n">' + i + '</text>'; }
     r = (target % 12) * 30;
-    return '<svg viewBox="0 0 220 220" class="ck" id="ck" role="img" aria-label="Đồng hồ ' + h + ' giờ"><circle cx="110" cy="110" r="104" fill="#fff" stroke="#1E2E36" stroke-width="6"/>' + t +
+    return '<svg viewBox="0 0 220 220" class="ck" id="ck" role="img" aria-label="Đồng hồ ' + h + ' giờ"><circle cx="110" cy="110" r="104" fill="#fff" stroke="#18203F" stroke-width="6"/>' + t +
       (target !== h ? '<g transform="rotate(' + r + ' 110 110)"><circle cx="110" cy="58" r="15" fill="#FFE9B0" stroke="#D98A0B" stroke-width="3" stroke-dasharray="5 4"/></g>' : '') +
-      '<g id="ckh" transform="rotate(' + (h % 12) * 30 + ' 110 110)"><path d="M110 110V62" stroke="#0B6E7F" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="58" r="11" fill="#0B6E7F"/></g><circle cx="110" cy="110" r="8" fill="#1E2E36"/></svg>';
+      '<g id="ckh" transform="rotate(' + (h % 12) * 30 + ' 110 110)"><path d="M110 110V62" stroke="#2C5BC4" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="58" r="11" fill="#2C5BC4"/></g><circle cx="110" cy="110" r="8" fill="#18203F"/></svg>';
   };
   W.CDKS_ART = A;
 })(window);

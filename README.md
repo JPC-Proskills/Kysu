@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.1.1.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.2.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -8,6 +8,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 
 - Hoạt động 1 đến 5 chạy đầy đủ, clip xem ngay trong bài. Riêng clip NHK mở trên YouTube, vì NHK không cho nhúng.
 - Hoạt động 6 đến 19 mới có tên và mô tả, hiện chữ "Đang làm".
+- Mỗi hoạt động có bài đọc thêm (bấm mới mở). Hoạt động 2 đến 5 có lời của lãnh đạo công ty Nhật, kèm nguồn và ngày.
 - Bài làm lưu trên máy của người học (localStorage), không gửi đi đâu.
 
 ## Cấu trúc
@@ -35,5 +36,6 @@ Rồi mở http://localhost:8000. Không mở thẳng file `index.html`, vì You
 ## Khi sửa
 
 - Đổi số phiên bản ở `CDKS_VER` (content.js) và `?v=` trong `cdks/index.html`, để điện thoại không giữ bản cũ.
-- Lời trong khóa: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ.
+- Lời trong khóa: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ. Người học đã tốt nghiệp đại học, có cả nam và nữ, có người từng đi làm.
+- Lựa chọn phải gần nhau, hoặc được cái này thì mất cái kia. Câu về quy định và số liệu có đáp án kèm lý do.
 - Thao tác kéo luôn có cách bấm thay thế.
