@@ -103,38 +103,38 @@ CDKS_ACTS[6] = {
     { k: 'sign3', key: 'sign6', h: 'Nhìn vào đâu để biết công ty có điều này?', p: 'Ba chỗ nhìn đều có ích. Bạn chọn chỗ đáng tin nhất.', need: 'Bạn trả lời cho cả 3 điều nhé.', after: 'Ba câu tiếng Nhật này đã vào Sổ. Bạn sẽ dùng khi tập phỏng vấn ở Phần 3.',
       word: { ja: '優先順位', yomi: 'ゆうせんじゅんい', vi: 'thứ tự ưu tiên', note: 'Ở công ty, cấp trên hay hỏi: 優先順位は何ですか。(Việc nào làm trước?)' } },
     { k: 'recall', key: 'say6', h: 'So với lúc bắt đầu', p: 'Màu xanh là chỗ khớp nhau.', l: 'Khi chọn công ty, mình ưu tiên điều gì, và chấp nhận thiếu điều gì?', ph: 'Ví dụ: Mình ưu tiên được dạy nghề. Hai năm đầu lương thấp hơn bạn bè cũng được.', need: 'Bạn viết 1 câu nhé.',
-      reads: [{ t: 'Anh Lê Xuân Long đổi việc để được làm thiết kế', m: 2, p: [
-        'Anh Lê Xuân Long học Cơ khí Chế tạo máy ở Đại học Công nghiệp TP.HCM, từng thiết kế khuôn ở Bình Dương. Anh vào lớp KS7 của Esuhai tháng 8/2014.',
-        'Công ty đầu tiên ở Nhật làm tiện, phay chi tiết chính xác cao cho ô tô và máy khoan y khoa. Đó là việc gia công, chưa phải thiết kế. Anh làm ở đó hơn 2 năm.',
-        'Anh nhận ra điều mình thích nhất là thiết kế máy, nên anh đổi việc. Sau một công ty làm máy xúc, anh vào công ty thiết kế và gia công hệ thống nhà xe thông minh. Ba tháng sau, anh cùng một đồng nghiệp nhận các dự án thiết kế đầu tiên.',
-        'Anh không xem hơn 2 năm gia công là uổng phí. Theo anh, thời gian đó giúp anh hiểu sản phẩm được làm ra thế nào, và điều này có ích cho việc thiết kế về sau.'],
-        q: 'Nếu phải làm việc chưa đúng ý trong 2 năm, bạn muốn học được gì từ 2 năm đó?', s: ['Esuhai: chuyện anh Lê Xuân Long'] }] }
+      reads: [{ t: 'Một kỹ sư người Malaysia đổi việc và những thứ phải bỏ lại', m: 2, p: [
+        'Một bạn người Malaysia học Hóa phân tích ở Đại học Khoa học Malaysia. Bạn sang Nhật phỏng vấn 6 ngày, nghĩ là mình trượt, nhưng tên bạn nằm ở cuối danh sách đậu.',
+        'Công ty đầu tiên giao bạn việc nghiên cứu, phát triển. Có người kèm riêng, có ngày không tăng ca, có bạn cùng nước ở chung ký túc xá. Bạn làm ở đó khoảng 3,5 năm.',
+        'Sau đó bạn chuyển sang một công ty lớn trong ngành bán dẫn, ngành bạn từng thực tập. Đổi lại, bạn phải học việc lại từ đầu, xa bạn bè, và nhà máy nằm ở vùng quê, đi đâu cũng cần lái xe.',
+        'Bạn có đúng ngành mình muốn, và mất những thứ đang quen. Lúc đổi việc, bạn biết rõ mình đang đổi cái gì.'],
+        q: 'Nếu là bạn, bạn có đổi không? Điều nào trong 3 điều quan trọng nhất của bạn quyết định?', s: ['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/'] }] }
   ],
   saved: [['top', 'Ba điều quan trọng nhất'], ['price', 'Mức bạn đồng ý đổi'], ['sign6', 'Câu sẽ hỏi công ty'], ['say6', 'Điều bạn ưu tiên']],
-  src: [['Esuhai: chuyện anh Lê Xuân Long']]
+  src: [['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/']]
 };
 
 /* ===================== 7 · Vừa ===================== */
 CDKS_ACTS[7] = {
   t: 'Bạn của 10 năm sau', sub: 'Xem 4 kỹ sư đã đi đến đâu, rồi tự làm trang bìa về mình', min: 12, lv: 'Vừa',
   steps: [
-    { k: 'match', key: 'match', h: 'Ai đã đi đến đâu?', p: 'Bốn kỹ sư người Việt, đều là chuyện thật. Bấm một người, rồi bấm công việc của người đó nhiều năm sau.', need: 'Bạn ghép đủ 4 người nhé.', ord: [2, 0, 3, 1],
+    { k: 'match', key: 'match', h: 'Ai đã đi đến đâu?', p: 'Hai kỹ sư người Việt và hai kỹ sư người Trung Quốc, đều là chuyện thật. Bấm một người, rồi bấm công việc của người đó nhiều năm sau.', need: 'Bạn ghép đủ 4 người nhé.', ord: [2, 0, 3, 1],
       who: [
-        { n: 'Anh Hoàng Văn Thiệu', pic: 'gear', s: '2009, kỹ sư cơ khí ở Toyama', e: 'Phó Giám đốc công ty góp vốn cùng bạn bè', ep: 'office', r: 'Cựu học viên Esuhai, lớp KS3', no: 'Anh Thiệu về nước năm 2014. Bạn tìm việc hợp với một người có nhiều bạn cùng nghề ở Nhật.',
-          p: [['2009', 'Sang Toyama ngày 20/5, làm cơ khí. Sau đó chuyển đến Hiroshima.'], ['2014', 'Về Việt Nam, đi làm và tích lũy kinh nghiệm.'], ['Sau đó', 'Gặp lại những người quen ở Nhật, cùng góp vốn lập KATO Group.'], ['Nay', 'Phó Giám đốc KATO MP Việt Nam.']] },
+        { n: 'Yu Zhuo (喩卓)', pic: 'gear', s: 'Tốt nghiệp kỹ thuật ở Nhật, quản lý sản xuất ở nhà máy dây điện ô tô', e: 'Tổng giám đốc nhà máy linh kiện ô tô ở Hồ Bắc', ep: 'office', r: 'Người Trung Quốc, công ty mẹ là Hoyo Seiko', no: 'Yu Zhuo về làm cho nhà máy của công ty Nhật ở nước mình. Công ty đang tìm người bản địa lên thay người Nhật.',
+          p: [['Đầu tiên', 'Học đại học kỹ thuật ở Nhật, rồi quản lý sản xuất ở một công ty Nhật tại Thượng Hải.'], ['Tiếp theo', 'Sang công ty con của Hoyo Seiko. Lần lượt phụ trách tài chính, hành chính, rồi bộ phận quản lý.'], ['2018', 'Lên Tổng giám đốc, sau khoảng 2 năm.'], ['Sau đó', 'Mở thêm một công ty ở Vũ Hán. Khách hàng Nhật giảm từ hơn 80% xuống 50%, nên ít phụ thuộc hơn.']] },
         { n: 'Anh Nguyễn Ngọc Dũng', pic: 'pc', s: '2009, thiết kế màn hình LCD ở Panasonic', e: 'Thiết kế máy trao đổi nhiệt cho nhà máy lọc dầu', ep: 'aircon', r: 'Cựu học viên Esuhai, lớp KS1', no: 'Anh Dũng luôn làm thiết kế, nhưng sản phẩm thì đã đổi hẳn.',
           p: [['2009', 'Vào phòng nghiên cứu, thiết kế của Panasonic: 2 năm với màn hình, 1 năm với máy giặt.'], ['Tiếp theo', 'Chuyển sang thiết kế máy trao đổi nhiệt, sống ở Higashi Osaka.'], ['12/2013', 'Đạt N1.'], ['Sau đó', 'Tham gia các dự án lọc dầu ở nước ngoài và ở Việt Nam.']] },
-        { n: 'Anh Lê Xuân Long', pic: 'jig', s: 'Đứng máy tiện, phay chi tiết ô tô', e: 'Kỹ sư thiết kế hệ thống nhà xe thông minh', ep: 'parking', r: 'Cựu học viên Esuhai, lớp KS7', no: 'Anh Long đổi việc sau hơn 2 năm, vì muốn được thiết kế máy.',
-          p: [['Đầu tiên', 'Tiện, phay chi tiết chính xác, hơn 2 năm.'], ['Tiếp theo', 'Sang công ty làm máy xúc.'], ['Sau đó', 'Vào công ty làm nhà xe thông minh, bắt đầu từ bản vẽ chi tiết.'], ['3 tháng sau', 'Nhận các dự án thiết kế đầu tiên cùng một đồng nghiệp.']] },
+        { n: 'Darelihan (ダレリハン)', pic: 'bridge', s: 'Học cao học ở Nhật, làm ở 2 công ty xây dựng', e: 'Chủ nhiệm thiết kế kết cấu thép, vẽ khung nhà máy ở Mỹ', ep: 'cad', r: 'Người Trung Quốc, công ty PAL Kozo ở Nagasaki', no: 'Darelihan luôn làm trong ngành xây dựng. Bạn tìm việc gần với ngành này.',
+          p: [['Đầu tiên', 'Học xong cao học ở Nhật, làm ở 2 công ty xây dựng.'], ['2019', 'Vào PAL Kozo, thiết kế kết cấu thép bằng mô hình 3D.'], ['Bây giờ', 'Là chủ nhiệm (主任), vẽ khung cho một nhà máy lớn ở Mỹ.'], ['Sắp tới', 'Đang ôn bằng kiến trúc sư cấp 2, rồi cấp 1, và muốn lên trưởng phòng.']] },
         { n: 'Anh Bùi Trung Kiên', pic: 'cap', s: 'Học cơ khí ở Đại học Osaka, vào hãng dược Nipro Pharma', e: 'Trưởng phòng kỹ thuật thiết bị ở nhà máy Hải Phòng', ep: 'factory', r: 'Du học sinh, không phải học viên Esuhai', no: 'Công ty của anh Kiên là hãng dược và có nhà máy ở Việt Nam.',
           p: [['2012', 'Vào khoa Kỹ thuật, Đại học Osaka.'], ['2016', 'Vào Nipro Pharma, làm ở trụ sở tại Nhật.'], ['2020', 'Được cử sang nhà máy ở Hải Phòng.'], ['2025', 'Trưởng phòng Kỹ thuật thiết bị (設備技術課長).']] }
       ], after: 'Bốn người, bốn kết quả khác nhau. Màn sau có một câu hỏi về điểm chung.' },
     { k: 'quiz', key: 'q72', h: 'Bốn người có điểm gì chung?', p: 'Bạn nhớ lại 4 con đường vừa ghép.', q: 'Câu nào đúng với cả 4 người?', need: 'Bạn chọn 1 câu nhé.',
       opts: [
-        { t: 'Họ chọn đúng công việc ngay từ công ty đầu tiên.', w: 'Anh Thiệu, anh Dũng và anh Long đều đã đổi chỗ làm.' },
+        { t: 'Họ chọn đúng công việc ngay từ công ty đầu tiên.', w: 'Ba trong bốn người đã đổi chỗ làm: Yu Zhuo, anh Dũng và Darelihan.' },
         { t: 'Sau nhiều năm, việc họ làm đã khác việc lúc đầu.', ok: 1, w: 'Người đổi sản phẩm, người đổi vị trí, người đổi cả nước làm việc. Điều họ học ở việc đầu tiên vẫn dùng được.' },
-        { t: 'Họ đều lên làm quản lý.', w: 'Anh Thiệu và anh Kiên làm quản lý. Anh Dũng và anh Long làm thiết kế. Giỏi chuyên môn cũng là một hướng đi.' },
-        { t: 'Họ đều giữ nguyên mục tiêu ban đầu.', w: 'Bài viết về họ không nói như vậy. Anh Long chỉ thấy rõ mình thích thiết kế máy sau hơn 2 năm làm gia công.' }
+        { t: 'Họ đều lên làm quản lý.', w: 'Yu Zhuo và anh Kiên làm quản lý. Anh Dũng và Darelihan làm thiết kế. Giỏi chuyên môn cũng là một hướng đi.' },
+        { t: 'Họ đều giữ nguyên mục tiêu ban đầu.', w: 'Bài viết về họ không nói như vậy. Anh Dũng bắt đầu với màn hình LCD, sau đó thiết kế thiết bị cho nhà máy lọc dầu.' }
       ], after: 'Trang bìa bạn sắp làm không phải lời hứa. Nó giúp bạn biết bây giờ nên bắt đầu từ đâu, và sau này đổi vẫn được.' },
     { k: 'cover', key: 'cover', h: 'Trang bìa về bạn, 10 năm sau', p: 'Một tạp chí kỹ thuật viết về bạn. Bạn chọn từng phần, trang bìa đổi theo.', need: 'Bạn chọn nơi làm, vị trí, tít lớn và con số nhé.',
       places: [
@@ -161,7 +161,7 @@ CDKS_ACTS[7] = {
         q: 'Mục tiêu 10 năm của bạn có giúp được ai khác ngoài bạn không?', s: ['Esuhai: chuyện anh Hà Ngọc Bách', 'https://esuhai.vn/news/3E5F0/ban-nan-chi-vi-rot-phong-van-xem-ngay-ky-luc-gia-20-lan-rot-phong-van-di-nhat-nay-nhe.html'] }] }
   ],
   saved: [['cover', 'Trang bìa 10 năm sau'], ['mirror', 'Điều chưa có trên trang bìa'], ['ask7', 'Trả lời phóng viên']],
-  src: [['JETRO: anh Bùi Trung Kiên ở Nipro Pharma', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/4235ab9a7309a812.html'], ['Tikme: hành trình anh Hoàng Văn Thiệu', 'https://tikme.com/cau-chuyen-thanh-cong/danh-sach'], ['Esuhai: chuyện anh Nguyễn Ngọc Dũng, anh Lê Xuân Long, anh Hà Ngọc Bách']]
+  src: [['JETRO: anh Bùi Trung Kiên ở Nipro Pharma', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/4235ab9a7309a812.html'], ['JFC: tập chuyện công ty ra nước ngoài, 10/2025', 'https://www.jfc.go.jp/n/findings/pdf/jirei_251030.pdf'], ['JETRO Kyushu: công ty PAL Kozo, 2024', 'https://www.jetro.go.jp/ext_images/hrportal/region/kyusyu/pdf/03.pdf'], ['Esuhai: chuyện anh Nguyễn Ngọc Dũng, anh Hà Ngọc Bách']]
 };
 
 /* ===================== 8 · Khó ===================== */
@@ -232,19 +232,18 @@ CDKS_ACTS[9] = {
     { k: 'pace', key: 'pace', hrs: { n3: [950, 1700], n2: [1600, 2800] }, h: 'Kỳ thi nào thì bạn kịp?', p: 'Mục tiêu có hạn rồi thì phải đủ giờ. Kéo 3 thanh để xem bạn đến kỳ thi với bao nhiêu giờ học.', need: 'Bạn chọn một mức kịp rồi bấm Chọn mức này nhé.',
       after: 'Bạn mang con số này sang màn sau để viết mục tiêu. Nếu bạn đang học cả ngày ở trường, tính luôn giờ học trên lớp.',
       src: 'Người chưa biết chữ Hán thường học 950–1.700 giờ để đậu N3 và 1.600–2.800 giờ để đậu N2. Đây là số người học tự kể (2010–2015), mỗi người mỗi khác.',
-      reads: [{ t: 'Anh Nguyễn Ngọc Dũng học đến N1 thế nào?', m: 3, p: [
-        'Anh Nguyễn Ngọc Dũng, lớp KS1 của Esuhai, sang Nhật tháng 9/2009, sống ở Higashi Osaka, và đạt N1 tháng 12/2013. Suốt thời gian đó anh vẫn đi làm kỹ sư thiết kế.',
-        'Từ vựng: anh tìm xem từ đó gồm chữ Hán nào. Anh kẻ bảng từ mới cho mỗi bài, in ra, rồi viết đi viết lại đến khi không cần mở sách. Trung bình 10 đến 15 lần thì nhớ lâu.',
-        'Ngữ pháp: với mỗi mẫu câu, anh đặt một câu mình thấy vui. Khi cần dùng mẫu đó, anh nhớ lại đúng câu ấy.',
-        'Nói: anh viết trước các bài ngắn về giới thiệu bản thân, sở thích, cách làm việc. Khi nói chuyện với người Nhật, anh đã có sẵn ý.',
-        'Anh khuyên nên học thật tốt khi còn ở Việt Nam, vì sang Nhật bạn vừa làm vừa học, thời gian ít hơn nhiều.'],
-        q: 'Cách nào ở trên có con số để bạn biết mình đã làm đủ?', s: ['Esuhai: chuyện anh Nguyễn Ngọc Dũng'] }] },
+      reads: [{ t: 'Từ số 0 đến N1 sau khoảng một năm', m: 2, p: [
+        'Một bạn người Trung Quốc học kỹ thuật bắt đầu học tiếng Nhật vào mùa hè năm thứ hai đại học, và đậu N1 sau khoảng một năm. Lúc đó bạn còn đi học, chưa đi làm.',
+        'Bạn thuộc hai bảng chữ trong 5 ngày: 3 ngày học, 2 ngày ôn. Sau đó mỗi ngày học 3 giờ, học từ vựng trước, rồi học cách dùng trong câu.',
+        'Bạn có một lợi thế lớn: đã biết chữ Hán. Người Việt thường cần nhiều thời gian hơn. Khó nhất với bạn lại là các bài có nhiều chữ Katakana.',
+        'Có N1 rồi, bạn vẫn trượt hai công ty. Một nơi có bài thi SPI (toán, suy luận) mà bạn chưa ôn. Một nơi báo trượt chỉ nửa giờ sau buổi phỏng vấn. Bạn tập phỏng vấn thử, rồi được công ty mình muốn nhất nhận.'],
+        q: 'Bạn chưa đi làm ở Nhật, nên bây giờ là lúc bạn có nhiều giờ học nhất. Mỗi ngày bạn dành được mấy giờ?', s: ['FAST OFFER: kỹ sư người Trung Quốc kể chuyện', 'https://fastoffer.co.jp/candidates-stories/chinese-mechanical-engineer-in-japan-determination-led-to-jlpt-n1-certification/'] }] },
     { k: 'goal', key: 'goal', h: 'Mục tiêu đầu tiên của bạn', p: 'Lấy một mốc gần nhất trong kế hoạch 5 năm. Máy kiểm tra từng phần khi bạn viết.', need: 'Bạn viết đến khi đủ 5 dấu xanh, và ghi tên người kiểm tra giúp nhé.', phg: 'Ví dụ: Đạt từ 95 điểm N3, từng phần từ 19 điểm.', phw: 'Ví dụ: Làm 1 đề thi thử và ôn 40 từ mỗi ngày.',
       how: [{ v: 'giay', t: 'Giấy báo điểm hoặc chứng chỉ' }, { v: 'thu', t: 'Bài thi thử có chấm điểm' }, { v: 'ky', t: 'Giáo viên hoặc cấp trên xác nhận' }, { v: 'thay', t: 'Mình tự thấy đã đạt', no: 1 }],
       word: { ja: '目標', yomi: 'もくひょう', vi: 'mục tiêu', note: 'Tập nói: 7月に N3に 合格します。(Tháng 7 em sẽ đậu N3.)' } }
   ],
   saved: [['pace', 'Kỳ thi và giờ học'], ['goal', 'Mục tiêu đầu tiên']],
-  src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['Esuhai: chuyện anh Nguyễn Ngọc Dũng']]
+  src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['FAST OFFER: kỹ sư người Trung Quốc kể chuyện', 'https://fastoffer.co.jp/candidates-stories/chinese-mechanical-engineer-in-japan-determination-led-to-jlpt-n1-certification/']]
 };
 
 (function () {

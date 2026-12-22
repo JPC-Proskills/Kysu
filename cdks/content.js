@@ -1,6 +1,6 @@
 /* =========================================================
    CDKS · NỘI DUNG (content.js)
-   Mọi chữ học viên đọc nằm ở đây, riêng ga 6 đến 9 nằm ở content-p2.js, ga 10 đến 13 ở content-p3.js. Muốn sửa lời thì sửa ba file này.
+   Mọi chữ học viên đọc nằm ở đây, riêng ga 6 đến 9 nằm ở content-p2.js, ga 10 đến 13 ở content-p3.js, ga 14 đến 17 ở content-p4.js. Muốn sửa lời thì sửa bốn file này.
    Người học: đã tốt nghiệp đại học, có bạn đi làm 1–4 năm, có bạn từng dẫn nhóm; cả nam và nữ.
    Cách viết: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ. Không dùng từ chỉ hướng đến nam.
    Độ khó tăng dần. Lựa chọn phải gần nhau, hoặc được cái này thì mất cái kia.
@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.8.0';
+var CDKS_VER = '0.9.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -304,11 +304,11 @@ var CDKS_ACTS = {
     steps: [
       { k: 'guard', key: 'guard', h: 'Ngày thứ 30 của bạn ở Nhật', p: 'Bạn là kỹ sư mới ở xưởng cơ khí. Hôm nay có 6 quyết định, mỗi quyết định làm chỉ số này tăng thì chỉ số kia giảm. Bạn muốn giữ chỉ số nào bằng mọi giá?', need: 'Bạn chọn 1 chỉ số nhé.',
         opts: [['t', 'Tay nghề', 'wrench'], ['n', 'Tiếng Nhật', 'jp'], ['s', 'Sức khỏe', 'pulse'], ['c', 'Tin cậy', 'shield']], note: 'Tin cậy là mức công ty dám giao việc cho bạn. Ngành khác thì việc khác, nhưng lúc phải chọn thì khá giống.',
-        reads: [{ t: 'Lịch thật của một kỹ sư thiết kế', m: 1, p: [
-          'Anh Lê Xuân Long kể về một ngày của mình ở công ty thiết kế nhà xe thông minh.',
-          '7 giờ thức dậy và đi làm. 9 giờ kiểm tra email và lịch công việc. Sau đó anh tự kiểm tra bản vẽ, nhờ đồng nghiệp kiểm tra lại, đưa sếp đóng dấu, rồi gửi khách hàng.',
-          'Tiếp theo là vẽ bản vẽ chi tiết, bản vẽ lắp ráp. Cuối ngày anh lập bảng theo dõi tiến độ. 18 giờ kết thúc nếu không tăng ca.',
-          'Một bản vẽ phải qua ba lần kiểm tra: người vẽ, đồng nghiệp và cấp trên. Nếu bạn quen tự quyết ở công ty cũ, đây sẽ là chỗ phải đổi thói quen.'], s: ['Esuhai: chuyện anh Lê Xuân Long', 'https://esuhai.vn/news/3EED5/le-xuan-long-chang-ky-su-dam-me-nganh-thiet-ke-may-moc-chon-nhat-ban-la-noi-phat-trien-su-nghiep.html'] }] },
+        reads: [{ t: 'Hết giờ làm, ba kỹ sư ở SOLIZE làm gì?', m: 1, p: [
+          'SOLIZE là công ty Nhật chuyên thiết kế 3D, phân tích và in 3D. Ba kỹ sư nước ngoài ở đây kể về cuộc sống của mình.',
+          'May, người Myanmar, vào công ty năm 2019. Cuối tuần May tập yoga và đi ăn ngoài. Vào làm là kỹ sư CAD, nhưng May được giao sang nhóm thử nghiệm. Học công nghệ mới thì vất vả, nhưng cấp trên và đồng nghiệp đi trước giúp nhiều.',
+          'Mahmoud, người Ai Cập, vào năm 2020. Công ty cho tự chọn giờ bắt đầu làm, nên tan làm là đi tập kickboxing. Ngày nghỉ thì đi câu cá ở Kanagawa.',
+          'Aurélien, người Pháp, từng làm một năm ở nhà máy điện hạt nhân ở Pháp. Vào công ty năm 2023, Aurélien học tiếng Nhật qua phim, và cuối tuần đi leo núi với bạn.'], q: 'Bạn muốn giữ thói quen nào của mình khi sang Nhật?', s: ['Connect Times: kỹ sư nước ngoài ở SOLIZE', 'http://media.connectiu.com/workinjapan/solize'] }] },
       { k: 'day', key: 'day', h: 'Một ngày ở xưởng', need: 'Bạn đi hết 6 mốc giờ nhé.', drag: 'Kéo kim đồng hồ đến', bars: [['t', 'Tay nghề', 'wrench'], ['n', 'Tiếng Nhật', 'jp'], ['s', 'Sức khỏe', 'pulse'], ['c', 'Tin cậy', 'shield']], start: { t: 2, n: 2, s: 6, c: 3 }, from: 7,
         slots: [
           { h: 8, bg: 'shop', sc: [['board', 92, 8, 1.75], ['team', 10, 62, 1.1], ['gear', 236, 66, 1]], t: 'Leader giao 4 việc. Bạn nghe rõ 2, nghe lõm bõm 1, và bỏ lỡ 1.', o: [
@@ -364,12 +364,8 @@ var CDKS_ACTS = {
     src: [['Clip anh Hoàng Văn Thiệu', 'https://www.youtube.com/watch?v=pkCX1Z-8Oxs'], ['Tikme: visa Kỹ sư', 'https://tikme.com/visa/ky-su'], ['Esuhai: chuyện anh Hoàng Văn Thiệu', 'https://esuhai.vn/news/3F6C7/myroad-cuu-ky-su-hoang-van-thieu-tu-nhung-ngay-chat-vat-chi-co-10-ngan-trong-tui-den-pho-giam-doc-cong-ty-co-khi.html'], ['Cục Kinh tế Kansai: phỏng vấn công ty Nakano Seisakusho, 9/2020', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/nakano.pdf'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html']]
   },
 
-  /* ===================== 14–19: mới có tên và mô tả ===================== */
-  /* 6 đến 9 nằm ở content-p2.js, 10 đến 13 ở content-p3.js */
-  14: { t: 'Lịch một tuần vừa làm vừa học', sub: 'Xếp giờ làm, học, ngủ, nghỉ vào 7 ngày' },
-  15: { t: 'Năm hướng đi sau này', sub: 'Chọn 3 hướng để tìm hiểu kỹ' },
-  16: { t: 'Kế hoạch A, B, C', sub: 'Chia 10 đồng xu cho tiền, tay nghề, mối quan hệ' },
-  17: { t: 'Khi gặp khó khăn', sub: 'Rút thẻ tình huống và chọn cách xử lý' },
+  /* ===================== 18–19: mới có tên và mô tả ===================== */
+  /* 6 đến 9 nằm ở content-p2.js, 10 đến 13 ở content-p3.js, 14 đến 17 ở content-p4.js */
   18: { t: 'Kế hoạch 5 năm, bản cuối', sub: 'So với bản đầu xem bạn đã đổi gì' },
   19: { t: 'Kế hoạch 1 trang', sub: 'Tập trình bày trong 90 giây' }
 };
@@ -385,10 +381,6 @@ var CDKS_GA = {
     3: 'Kumamoto làm ra cảm biến ảnh cho điện thoại. Ở đây bạn thử làm người xét visa Kỹ sư.',
     4: 'Nagasaki có cần trục hơn 100 tuổi. Ở đây bạn tập đọc một lời mời làm việc.',
     5: 'Vùng này có hãng robot Yaskawa. Ở đây bạn thử một ngày làm kỹ sư ở xưởng.',
-    14: 'Gần đây có bể nước khổng lồ nằm dưới lòng núi. Bạn ghé xem nhé.',
-    15: 'Tỉnh Shizuoka là quê ông Honda Soichiro. Bạn ghé xem nhé.',
-    16: 'Ở Tokyo, bạn xem Shinkansen và máy Walkman đầu tiên nhé.',
-    17: 'Hãng Hitachi ra đời ở tỉnh Ibaraki, ngay cạnh tỉnh này. Bạn ghé xem nhé.',
     18: 'Aomori có hầm Seikan chạy dưới đáy biển. Bạn ghé xem nhé.',
     19: 'Ga cuối ở Hokkaido. Gần Sapporo có nhà máy chip 2 nm. Bạn ghé xem nhé.'
   },

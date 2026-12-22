@@ -16,6 +16,7 @@ var CDKS_SRC = {
   dai: ['Daijob: khảo sát người nước ngoài nghỉ việc ở Nhật, 8/2021', 'https://www.daijob.com/uploads/pdfs/a4ebf7-7d94-4f3ea.pdf'],
   shim: ['JETRO: Shimane Denko tuyển 8 kỹ sư, 7/9/2026', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/60ce0ed483a62636.html'],
   clip: ['Clip anh Hoàng Văn Thiệu', 'https://www.youtube.com/watch?v=pkCX1Z-8Oxs'],
+  fast: ['FAST OFFER: kỹ sư người Myanmar kể chuyện, 15/3/2024', 'https://fastoffer.co.jp/candidates-stories/bridging-cultures-a-myanmar-graduates-pursuit-of-a-japanese-work-dream/'],
   jlpt: ['Coto Academy: điểm đậu JLPT từng cấp', 'https://cotoacademy.com/ja/jlpt-passing-score/']
 };
 
@@ -206,9 +207,12 @@ CDKS_ACTS[12] = {
 CDKS_ACTS[13] = {
   t: 'Giới thiệu bản thân 60 giây', sub: 'Bỏ câu thừa, ghép bài tiếng Nhật, thu âm hai lần', min: 15, lv: 'Khó',
   steps: [
-    { k: 'video', h: 'Vì sao anh Thiệu trượt?', p: 'Anh từng thuộc 5 người điểm cao nhất trong lớp 90 người, mà phỏng vấn đâu cũng trượt. Đoạn này hơn 1 phút.', tiles: [['coins', 'Anh đòi gì?'], ['magnify', 'Công ty thấy gì?'], ['docpen', 'Anh đổi gì?']], yt: 'pkCX1Z-8Oxs', start: 50, end: 117, title: 'Anh Hoàng Văn Thiệu kể chuyện phỏng vấn lúc mới ra trường', from: 'Anh Hoàng Văn Thiệu, lớp KS3, nay là Phó Giám đốc KATO MP Việt Nam',
-      gist: ['Mới ra trường, anh tự nhận mình “ảo tưởng sức mạnh”: điểm cao, lại biết một chút tiếng Nhật.', 'Anh đòi mức lương khá cao, và gần như phỏng vấn công ty nào cũng trượt.', 'Anh làm lại CV khác, rồi vào được một công ty Nhật trong khu công nghiệp.', 'Sau đó anh đổi việc nhiều lần, một năm mà chưa có kết quả gì.'],
-      note: 'Anh có điểm cao thật. Nhưng công ty cần biết anh làm được gì cho họ.' },
+    { k: 'tries', key: 'try13', h: 'Trượt hai lần, rồi đậu', p: 'Một bạn nữ người Myanmar học đóng tàu, từng làm 4 năm ở chi nhánh một công ty Nhật. Năm 2023, bạn ấy phỏng vấn 3 công ty. Bạn thử đoán từng lần.', need: 'Bạn đoán đủ 3 lần nhé.', s: 'fast',
+      st: [
+        { y: 'Lần 1: công ty xây dựng', p: 'Một người bạn đã đậu ở đây, nên bạn ấy cũng nộp.', q: 'Vì sao bạn ấy trượt?', o: ['Tiếng Nhật mới có N3', 'Ngành học không khớp với việc', 'Chưa đi làm nhiều năm'], a: 1, w: 'Công ty nói chuyên ngành của bạn ấy không hợp với việc cần tuyển. Cả tuần sau bạn ấy không làm được gì.' },
+        { y: 'Lần 2: việc phải gặp khách hàng', p: 'Công ty cần người nói chuyện tốt với khách.', q: 'Vì sao bạn ấy trượt?', o: ['Quá hồi hộp nên nói được rất ít', 'Chưa tìm hiểu về công ty', 'Chưa làm việc với khách bao giờ'], a: 0, w: 'Bạn ấy run, không nói được nhiều, nên công ty không thấy được khả năng thật.' },
+        { y: 'Lần 3: hãng làm cần cẩu, máy xúc', ok: 1, p: 'Bạn ấy đã mất tự tin. Hồ sơ lúc đầu cũng bị loại vì ngành học quá riêng.', q: 'Điều gì giúp bạn ấy qua vòng hồ sơ?', o: ['Học thêm lên N2', 'Nhờ người quen trong công ty', 'Viết rõ đã học những gì'], a: 2, w: 'Bạn ấy viết rõ mình học cả máy móc và điện, không chỉ đóng tàu. Trước buổi phỏng vấn, bạn ấy tập nói với bạn bè và người hướng dẫn. Lần này đậu.' }
+      ], after: 'Giữa ba lần, kiến thức của bạn ấy gần như vẫn vậy. Lần cuối khác ở chỗ bạn ấy nói rõ mình đã học gì, và đã tập nói trước. Hai màn sau bạn làm đúng hai việc đó.' },
     { k: 'trim', key: 'tr13', h: 'Bài này dài quá', p: 'Đây là bài của Minh, kỹ sư cơ khí. Bạn bỏ bớt câu để còn tối đa 60 giây.', need: 'Bạn bỏ bớt đến khi còn tối đa 60 giây, và giữ đủ 4 ý nhé.', max: 60,
       keys: [['ten', 'Tên, ngành'], ['lam', 'Đã làm được gì, có con số'], ['vi', 'Vì sao là công ty này'], ['sau', 'Sau này muốn làm gì']],
       items: [
@@ -260,7 +264,7 @@ CDKS_ACTS[13] = {
         q: 'Nếu chỉ được mang theo 1 thứ để cho công ty xem, bạn mang gì?', s: ['Cục Kinh tế Kyushu, 3/2023', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'] }] }
   ],
   saved: [['pr13', 'Bài giới thiệu 60 giây'], ['rc13', 'Hai lần thu âm'], ['aq13', 'Câu sẽ hỏi công ty']],
-  src: [CDKS_SRC.clip, CDKS_SRC.kyu, CDKS_SRC.dai]
+  src: [CDKS_SRC.fast, CDKS_SRC.kyu, CDKS_SRC.dai]
 };
 
 (function () {
@@ -272,7 +276,7 @@ CDKS_ACTS[13] = {
   G.parts[10] = [['Công ty nhìn vào đâu', 'Đoán số liệu, rồi nghe 6 công ty thật', 1, 2, 6], ['Bạn là Giám đốc', 'Ba ứng viên, ba câu hỏi, chọn một người', 3, 3, 4], ['Sau khi vào công ty', 'Năm 1, năm 3, năm 5 và về sau', 4, 5, 6]];
   G.parts[11] = [['Nghe rồi làm theo', 'Bốn tình huống ở xưởng', 1, 1, 4], ['Từ trong nghề', 'Từ quen nhưng nghĩa khác', 2, 3, 4], ['Nhắc lại và hỏi lại', 'Rồi chọn việc cần tập trước', 4, 5, 5]];
   G.parts[12] = [['Điểm đậu và giờ học', 'Ai đậu N3, và chia giờ mỗi tuần', 1, 2, 5], ['Lúc anh Thiệu muốn nghỉ', 'Clip hơn 3 phút và một câu hỏi', 3, 4, 5], ['Ngày nản của bạn', 'Mở lời nhắn ở ga 1, viết kế hoạch', 5, 6, 4]];
-  G.parts[13] = [['Nói gì, bỏ gì', 'Chuyện anh Thiệu trượt phỏng vấn', 1, 2, 5], ['Bài tiếng Nhật của bạn', 'Chọn từng câu, nghe thử', 3, 3, 4], ['Thu âm hai lần', 'Rồi chọn câu hỏi lại công ty', 4, 5, 6]];
+  G.parts[13] = [['Nói gì, bỏ gì', 'Vì sao trượt hai lần, và bỏ câu thừa', 1, 2, 5], ['Bài tiếng Nhật của bạn', 'Chọn từng câu, nghe thử', 3, 3, 4], ['Thu âm hai lần', 'Rồi chọn câu hỏi lại công ty', 4, 5, 6]];
   G.keep[10] = { k: ['Mỗi công ty nhìn một chỗ khác nhau. Bạn cần biết công ty đó đang thiếu gì.', 'Một chuyện thật có con số giúp bạn hơn nhiều tính từ như chăm chỉ, hòa đồng.', 'Vào công ty rồi thì yêu cầu còn tăng: tiếng Nhật, phối hợp, rồi giúp được người khác.'], do: 'Kể chuyện thật của bạn cho một người nghe, rồi hỏi: “Bạn nhớ được con số nào?”', eng: 'Ở chùa Horyu-ji, thợ chỉ thay phần gỗ đã hỏng và giữ phần còn tốt. Bạn cũng không cần đổi hết con người mình, chỉ cần sửa đúng chỗ còn thiếu.' };
   G.keep[11] = { k: ['Ở chỗ làm, hiểu đúng một câu quan trọng hơn biết nhiều câu.', 'JLPT không dạy từ trong nghề. Bạn phải tự ghi lại và hỏi.', 'Nhận việc xong thì nhắc lại con số, giờ và số lượng.'], do: 'Mỗi buổi học, dùng 〜で いいですか ít nhất một lần.', eng: 'Ông Tanaka trộn nhầm hai chất nhưng vẫn đo và ghi lại. Có nhầm lẫn thì kiểm tra và nói ra, đừng giấu đi.' };
   G.keep[12] = { k: ['Đậu N3 cần tổng 95 điểm, và mỗi phần từ 19 điểm.', 'Lúc khó, việc đầu tiên là nói với một người.', 'Kế hoạch cho ngày nản phải viết lúc mình còn khỏe.'], do: 'Gửi kế hoạch ngày nản cho người bạn đã ghi tên.', eng: 'Bộ nhớ flash ra đời năm 1987, đến 2025 thì xếp được 332 lớp. Kỹ sư thêm từng lớp một qua nhiều năm, và việc học của bạn cũng cần đều như vậy.' };
