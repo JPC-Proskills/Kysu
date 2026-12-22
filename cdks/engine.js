@@ -2,11 +2,11 @@
    CDKS · BỘ MÁY (engine.js) — ES5, không thư viện.
    Mỗi màn có một kiểu (k). K[k] = { h: vẽ, w: gắn thao tác, ok: đã làm xong chưa }.
    Thêm kiểu mới: thêm một mục vào K, không đụng các kiểu khác.
-   Địa chỉ: #/ trang chính · #/so Sổ của bạn · #/3/2 hoạt động 3 màn 2 (nút quay lại của máy dùng được).
+   Địa chỉ: #/ trang chính (bản đồ) · #/ga/3 trang ga 3 · #/so Sổ của bạn · #/3/2 hoạt động 3 màn 2 (nút quay lại của máy dùng được).
    ========================================================= */
 (function (W, D) {
   'use strict';
-  var A = W.CDKS_ART, ST = W.CDKS_STORE, ACTS = W.CDKS_ACTS, PARTS = W.CDKS_PARTS, TOTAL = 19;
+  var A = W.CDKS_ART, ST = W.CDKS_STORE, ACTS = W.CDKS_ACTS, PARTS = W.CDKS_PARTS, TR = W.CDKS_TRIP, TOTAL = 19;
   var S = ST.load(), APP = D.getElementById('app'), cur = { v: 'home' }, U = {}; /* U = trạng thái tạm của màn, mất khi rời màn */
   if (S.d.rev !== 2) { S.d = { rev: 2, f: {} }; S.done = {}; S.pos = {}; } /* bài từ 0.2.0 khác bản cũ, nên bắt đầu lại, chỉ giữ tên */
   if (!S.d.f) S.d.f = {}; /* cờ "đã làm" của từng màn: f['3.2'] */
@@ -415,7 +415,7 @@
   function drawAct() {
     var a = ACTS[cur.a], s = step(), n = steps().length;
     D.title = a.t + ' · Career Design cho Kỹ sư';
-    APP.innerHTML = '<header class="top"><a href="#/" class="ib" aria-label="Về trang chính">' + A.ic('close') + '</a><div class="top__m"><small>Hoạt động ' + cur.a + '. ' + esc(a.t) + '</small><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + cur.s + '"><u style="width:' + cur.s / n * 100 + '%"></u></div></div><span class="top__n">' + cur.s + '/' + n + '</span></header>' +
+    APP.innerHTML = '<header class="top"><a href="#/" class="ib" aria-label="Về trang chính">' + A.ic('close') + '</a><div class="top__m"><small>Ga ' + esc(TR.stops[cur.a].ga) + ' · ' + cur.a + '. ' + esc(a.t) + '</small><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + cur.s + '"><u style="width:' + cur.s / n * 100 + '%"></u></div></div><span class="top__n">' + cur.s + '/' + n + '</span></header>' +
       '<section class="scr k-' + s.k + '">' + K[s.k].h(s) + extra(s) + '</section><footer class="bot">' + btn('prv', A.ic('back'), 'btn--soft btn--i') + btn('nxt', cur.s === n ? 'Xong' : 'Tiếp') + '</footer>';
     q('#prv').setAttribute('aria-label', 'Quay lại');
     on(q('#prv'), 'click', function () { go(cur.s > 1 ? '#/' + cur.a + '/' + (cur.s - 1) : '#/'); });
@@ -440,44 +440,112 @@
     return String(v);
   }
   function savedH(a) { return (ACTS[a].saved || []).map(function (x) { var v = val(a, x[0]); return v ? '<div class="sv"><small>' + esc(x[1]) + '</small><p>' + esc(v).replace(/\n/g, '<br>') + '</p></div>' : ''; }).join(''); }
+  /* ---------- hành trình: bản đồ, trang ga, đi tàu, đóng dấu (hình và lời ở trip.js) ---------- */
+  var RM = !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), MR = null, MV = null, MT = 0, X = TR.txt; /* MR = vùng đang xem (-1 là cả nước), MV = khung nhìn hiện tại, MT = đợt chuyển động đang chạy */
+  function ready(n) { return !!(ACTS[n] && ACTS[n].steps); }
+  function stopNow() { for (var i = 1; i <= TOTAL; i++) if (!S.done[i]) return i; return TOTAL; }
+  function partOf(n) { for (var i = 0; i < PARTS.length; i++) if (PARTS[i].acts.indexOf(n) >= 0) return i; return 0; }
+  function actHref(n) { return '#/' + n + '/' + Math.min(S.pos[n] || 1, ACTS[n].steps.length); }
+  function doneN() { return Object.keys(S.done).length; }
+  function stampH(n) { return TR.stamp(n, (S.d.st || {})[n] || S.done[n]); }
+  function pct(v, p) { return 'left:' + ((p[0] - v[0]) / v[2] * 100).toFixed(2) + '%;top:' + ((p[1] - v[1]) / v[3] * 100).toFixed(2) + '%'; }
+  function mapH(c) {
+    var i, h = '<div class="nb" id="nb"><div class="nb__m"></div>';
+    for (i = 1; i <= TOTAL; i++) h += '<a class="pn pn--' + TR.stops[i].lb + (S.done[i] ? ' dn' : '') + (i === c ? ' cur' : '') + '" data-n="' + i + '" href="#/ga/' + i + '" aria-label="Ga ' + i + ', ' + esc(TR.stops[i].at) + '"><i>' + TR.art(i) + '</i><u>' + (S.done[i] ? A.ic('check', 13) : i) + '</u><b>' + esc(TR.stops[i].ga) + '</b></a>';
+    return h + TR.parts.map(function (t, k) { return '<button type="button" class="rg" data-rg="' + k + '">' + esc(t) + '</button>'; }).join('') + '<span class="trn" id="trn">' + TR.train + '</span></div>';
+  }
+  function place(v) {
+    MV = v; q('.nb__s').setAttribute('viewBox', v.join(' ')); qa('.pn', APP).forEach(function (e) { e.style.cssText = pct(v, TR.xy(+e.getAttribute('data-n'))); });
+    qa('.rg', APP).forEach(function (e, k) { e.style.cssText = pct(v, TR.rg[k]); }); var t = q('#trn'); if (t) { t.style.cssText = pct(v, TR.xy(stopNow())); t.classList.toggle('dw', TR.stops[stopNow()].lb === 't'); }
+  }
+  function sides(v) { qa('.pn--r', APP).forEach(function (e) { e.classList.toggle('flip', (1 - (TR.xy(+e.getAttribute('data-n'))[0] - v[0]) / v[2]) * q('#nb').clientWidth < 116); }); } /* tên ga sát mép phải thì chuyển xuống dưới */
+  function ratio() { var e = q('#nb'); return e.clientWidth / e.clientHeight; }
+  function anim(ms, fn, end) { var id = ++MT, t0 = 0; function f(t) { if (id !== MT) return; t0 = t0 || t; var k = Math.min(1, (t - t0) / ms); fn(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k < 1) W.requestAnimationFrame(f); else if (end) end(); } if (RM) { fn(1); if (end) end(); } else W.requestAnimationFrame(f); }
+  function region(k, quick) {
+    var e = q('#nb'), a = MV, b = TR.view(k < 0 ? null : PARTS[k].acts, ratio()); MR = k; sides(b);
+    e.className = 'nb' + (k < 0 ? ' nb--all' : ''); qa('.pn', APP).forEach(function (x) { var i = k < 0 || PARTS[k].acts.indexOf(+x.getAttribute('data-n')) >= 0; x.classList.toggle('far', !i); x.tabIndex = k >= 0 && i ? 0 : -1; });
+    qa('.rgs button', APP).forEach(function (x) { var o = +x.getAttribute('data-r') === k; x.setAttribute('aria-pressed', o); if (o && x.parentNode.scrollTo) x.parentNode.scrollTo({ left: x.offsetLeft - x.parentNode.clientWidth / 2 + x.offsetWidth / 2, behavior: quick ? 'auto' : 'smooth' }); });
+    q('#nbh').textContent = k < 0 ? X.hint : X.zoom; q('#lst').innerHTML = k < 0 ? PARTS.map(function (p, i) { return partH(i); }).join('') : partH(k);
+    if (quick || !a) { MT++; place(b); } else anim(650, function (z) { place(a.map(function (v, i) { return v + (b[i] - v) * z; })); });
+  }
+  function partH(k) {
+    var c = stopNow(), H = W.CDKS_HOME;
+    return '<h2>' + esc(PARTS[k].t) + '</h2><ol class="acts">' + PARTS[k].acts.map(function (n) { var a = ACTS[n], r = ready(n), dn = S.done[n]; return '<li class="' + (dn ? 'dn' : '') + (n === c ? ' cur' : '') + (r ? '' : ' off') + '"><a href="#/ga/' + n + '"><i class="th">' + TR.art(n) + '<u>' + (dn ? A.ic('check', 13) : n) + '</u></i><span><em>Ga ' + esc(TR.stops[n].ga) + '</em><b>' + esc(a.t) + '</b><small>' + (r ? a.min + '&nbsp;phút' + (a.lv ? ', mức ' + a.lv.toLowerCase() : '') : esc(H.soon)) + '</small></span></a></li>'; }).join('') + '</ol>';
+  }
+  function speakB(x) { return '<button type="button" class="spk" data-say="' + esc(x[5] || x[4]) + '" aria-label="Nghe ' + esc(x[6]) + '">' + A.ic('sound') + '</button>'; }
+  function drawGa() {
+    var n = cur.a, s = TR.stops[n], a = ACTS[n], r = ready(n), sn = (S.d.gs = S.d.gs || {})[n] || {}, g = (S.d.gq = S.d.gq || {})[n], h = U.h == null ? null : s.hot[U.h], k = s.ask, pv = TR.stops[n - 1], nx = TR.stops[n + 1], c = Object.keys(sn).length;
+    if (n > 1 && !RM && S.done[n - 1] && !(S.d.tv = S.d.tv || {})[n]) { drawRide(n); return; }
+    D.title = 'Ga ' + s.ga + ' · Career Design cho Kỹ sư';
+    APP.innerHTML = '<header class="top"><a href="#/" class="ib" aria-label="Về bản đồ">' + A.ic('back') + '</a><div class="top__m"><b>' + esc(s.at) + '</b></div><span class="top__n">Ga ' + n + '/' + TOTAL + '</span></header><section class="scr ga">' +
+      '<div class="eki"><div class="eki__t">' + (S.done[n] ? '<span class="eki__s">' + stampH(n) + '</span>' : '') + '<small lang="ja">' + s.kana + '</small><h1 lang="ja">' + s.jp + '</h1><p><button type="button" class="spk" data-say="' + s.kana + '" aria-label="Nghe tên ga">' + A.ic('sound') + '</button>' + esc(s.ga) + '</p></div><div class="eki__b"><span>' + (pv ? '‹ ' + esc(pv.ga) : '') + '</span><i></i><span>' + (nx ? esc(nx.ga) + ' ›' : '') + '</span></div></div>' +
+      '<div class="gsw">' + TR.scene(n) + s.hot.map(function (x, i) { return '<button type="button" class="gp' + (i ? '' : ' gp--l') + (sn[i] ? ' on' : '') + (U.h === i ? ' at' : '') + '" data-h="' + i + '" style="left:' + x[1] / 3.2 + '%;top:' + (i ? x[2] / 2 : x[2] / 2 - 6) + '%" aria-label="' + esc(x[6]) + '"><i></i></button>'; }).join('') + '</div>' +
+      (h ? '<div class="gc" role="status"><div class="gc__h">' + speakB(h) + '<div><b lang="ja">' + h[4] + '</b>' + (h[5] ? '<small lang="ja">' + h[5] + '</small>' : '') + '</div><em>' + esc(h[6]) + '</em></div><p>' + esc(h[7]) + '</p></div>' : '<p class="gt">' + esc(X.tap) + '</p>') +
+      '<div class="gd" aria-label="Đã xem ' + c + ' trên 3">' + [0, 1, 2].map(function (i) { return '<i class="' + (sn[i] ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+      '<div class="gq"><small>' + esc(X.ask) + '</small><h2>' + esc(k.q) + '</h2>' + k.o.map(function (o, i) { return '<button type="button" class="gqo' + (g == null ? '' : i === k.a ? ' ok' : i === g ? ' no' : ' dim') + '" data-g="' + i + '"' + (g == null ? '' : ' disabled') + '>' + esc(o) + (g != null && i === k.a ? A.ic('check', 20) : '') + '</button>'; }).join('') + (g == null ? '' : '<p class="gq__w"><b>' + (g === k.a ? 'Bạn đoán đúng.' : 'Đáp án: ' + esc(k.o[k.a]) + '.') + '</b> ' + esc(k.w) + '</p>') + '</div>' +
+      '<details class="more"><summary>Nguồn của ga này</summary><ul class="ls">' + s.src.map(function (x) { return '<li><a target="_blank" rel="noopener" href="' + x[1] + '">' + esc(x[0]) + '</a></li>'; }).join('') + '</ul></details>' + (r ? '' : '<p class="gt">' + esc(X.soon) + '</p>') + '</section>' +
+      '<footer class="bot"><a class="btn btn--soft btn--i" href="#/" aria-label="Về bản đồ">' + A.ic('home') + '</a>' + (r ? '<a class="btn btn--go" href="' + (S.done[n] ? '#/' + n + '/1' : actHref(n)) + '">' + (S.done[n] ? 'Xem lại hoạt động ' : S.pos[n] ? 'Học tiếp hoạt động ' : 'Vào hoạt động ') + n + '</a>' : '<a class="btn" href="#/">Về bản đồ</a>') + '</footer>';
+    each('.gp', 'click', function (e) { U.h = +e.getAttribute('data-h'); sn[U.h] = 1; S.d.gs[n] = sn; save(); draw(1); show('.gc'); });
+    each('.gqo', 'click', function (e) { S.d.gq[n] = +e.getAttribute('data-g'); save(); draw(1); show('.gq__w'); });
+  }
+  /* tàu chạy từ ga trước tới ga này, mỗi chặng chỉ chạy một lần */
+  function drawRide(n) {
+    var a = TR.stops[n - 1], b = TR.stops[n], v, p, L, t;
+    function end() { MT++; S.d.tv[n] = 1; save(); draw(); }
+    D.title = 'Đi đến ga ' + b.ga + ' · Career Design cho Kỹ sư';
+    APP.innerHTML = '<section class="ride" id="ride"><p>' + esc(n === 2 ? X.ship : X.from) + ' <b>' + esc(a.ga) + '</b> ' + esc(X.to) + '</p><h1>' + esc(b.ga) + '</h1><div class="nb nb--r" id="nb"><div class="nb__m"></div>' + [n - 1, n].map(function (i) { return '<span class="pn pn--' + TR.stops[i].lb + (i === n ? ' cur' : ' dn') + '" data-n="' + i + '"><i>' + TR.art(i) + '</i><b>' + esc(TR.stops[i].ga) + '</b></span>'; }).join('') + '<span class="trn" id="trn">' + (n === 2 ? TR.ship : TR.train) + '</span></div><button type="button" class="btn btn--link">' + esc(X.skip) + '</button></section>';
+    v = TR.view([n - 1, n], ratio()); q('.nb__m').innerHTML = TR.svg(v, n - 1); place(v); sides(v);
+    p = D.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', TR.leg(n)); p.setAttribute('class', 'nb__r nb__r--g'); q('.nb__s').appendChild(p); L = p.getTotalLength(); t = q('#trn');
+    function at(z) { var o = p.getPointAtLength(L * z), w = p.getPointAtLength(Math.min(L, L * z + 4)); p.style.strokeDasharray = L * z + ' ' + L; t.style.cssText = pct(v, [o.x, o.y]); t.classList.toggle('back', w.x < o.x - .5); }
+    at(0); on(q('#ride'), 'click', end); anim(2600, at, function () { var id = MT; W.setTimeout(function () { if (id === MT && cur.v === 'ga') end(); }, 450); });
+  }
   function drawEnd() {
-    var a = ACTS[cur.a], nx = ACTS[cur.a + 1], has = nx && nx.steps;
-    D.title = 'Xong hoạt động ' + cur.a + ' · Career Design cho Kỹ sư';
-    APP.innerHTML = '<section class="scr end"><div class="end__s">' + A.shin('cheer') + '</div><h1>Xong hoạt động ' + cur.a + '</h1><p class="p">Shin đã lưu những điều này vào Sổ của bạn.</p>' + savedH(cur.a) +
+    var n = cur.a, a = ACTS[n], s = TR.stops[n], nx = TR.stops[n + 1], ok = (S.d.st = S.d.st || {})[n];
+    D.title = 'Xong hoạt động ' + n + ' · Career Design cho Kỹ sư';
+    APP.innerHTML = '<section class="scr end"><h1>Xong hoạt động ' + n + '</h1><div class="end__g"><div class="end__s">' + A.shin('cheer') + '</div><div class="std' + (ok ? U.st ? ' hit' : '' : ' std--e') + '">' + (ok ? stampH(n) : '<span>Ga<b>' + esc(s.ga) + '</b></span>') + '</div></div>' +
+      (ok ? '<p class="p">' + esc(X.done) + '</p>' : btn('stp', X.stamp + ' ' + esc(s.ga), 'btn--go')) + '<p class="p end__p">Shin đã lưu những điều này vào Sổ của bạn.</p>' + savedH(n) +
       (a.src ? '<details class="more"><summary>Nguồn của hoạt động này</summary><ul class="ls">' + a.src.map(function (x) { return '<li>' + (x[1] ? '<a target="_blank" rel="noopener" href="' + x[1] + '">' + esc(x[0]) + '</a>' : esc(x[0])) + '</li>'; }).join('') + '</ul></details>' : '') + '</section>' +
-      '<footer class="bot"><a class="btn btn--soft btn--i" href="#/" aria-label="Về trang chính">' + A.ic('home') + '</a><a class="btn" href="' + (has ? '#/' + (cur.a + 1) + '/1' : '#/') + '">' + (has ? 'Hoạt động ' + (cur.a + 1) : 'Về trang chính') + '</a></footer>';
+      '<footer class="bot"><a class="btn btn--soft btn--i" href="#/" aria-label="Về bản đồ">' + A.ic('home') + '</a><a class="btn" href="' + (nx ? '#/ga/' + (n + 1) : '#/') + '">' + (nx ? 'Đi tiếp đến ga ' + esc(nx.ga) : 'Về bản đồ') + '</a></footer>';
+    on(q('#stp'), 'click', function () { S.d.st[n] = Date.now(); save(); U.st = 1; draw(1); U.st = 0; });
   }
   function drawHome() {
     D.title = 'Career Design cho Kỹ sư · Proskills';
-    var H = W.CDKS_HOME, n = Object.keys(S.done).length, nx = 0, i;
+    var H = W.CDKS_HOME, n = doneN(), c = stopNow(), s = TR.stops[c], first = MR == null, r;
     if (!S.name) {
       APP.innerHTML = '<section class="hero hero--n"><div class="hero__s">' + A.shin('welcome') + '</div><h1>' + esc(H.title) + '</h1><form id="nf"><label for="nm">' + esc(H.askName) + '</label><input id="nm" maxlength="24" autocomplete="given-name" placeholder="Tên của bạn"><button class="btn btn--go">Bắt đầu</button></form></section>';
       on(q('#nf'), 'submit', function (e) { e.preventDefault(); var v = q('#nm').value.trim(); if (!v) { say('Bạn gõ tên để Shin gọi nhé.'); return; } S.name = v; save(); draw(); }); return;
     }
-    for (i = 1; i <= TOTAL; i++) if (ACTS[i].steps && !S.done[i]) { nx = i; break; }
-    APP.innerHTML = '<div class="home"><div class="hero__t"><span>Proskills · Học phần 2</span><a href="#/so" class="ib" aria-label="Sổ của bạn">' + A.ic('book') + '</a></div><section class="hero"><div class="hero__b"><p class="hero__l">' + esc(H.lab) + '</p><div class="hero__g"><div><h1>' + esc(H.title) + '</h1><p>' + tx(H.hi) + '</p></div><div class="hero__s">' + A.shin(n ? 'cheer' : 'hi') + '</div></div><ol>' + H.qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><div class="prog"><u style="width:' + n / TOTAL * 100 + '%"></u></div><p class="hero__p">Đã xong ' + n + ' trên ' + TOTAL + ' hoạt động</p></div><div class="hero__f">' +
-      (nx ? '<a class="btn btn--go" href="#/' + nx + '/' + Math.min(S.pos[nx] || 1, ACTS[nx].steps.length) + '">' + (n || S.pos[nx] ? 'Học tiếp hoạt động ' : 'Bắt đầu hoạt động ') + nx + '</a>' : '<a class="btn btn--go" href="#/so">Xem Sổ của bạn</a>') + '</div></section></div><div class="map">' +
-      PARTS.map(function (p) { return '<h2>' + esc(p.t) + '</h2><ol class="acts">' + p.acts.map(function (k) { var a = ACTS[k], r = !!a.steps, dn = S.done[k], c = '<i>' + (dn ? A.ic('check', 20) : k) + '</i><span><b>' + esc(a.t) + '</b><small>' + esc(a.sub) + (r ? ' ·&nbsp;' + a.min + '&nbsp;phút' + (a.lv ? ' ·&nbsp;' + a.lv : '') : '') + '</small></span>'; return '<li class="' + (dn ? 'dn' : '') + (k === nx ? ' cur' : '') + (r ? '' : ' off') + '">' + (r ? '<a href="#/' + k + '/1">' + c + '</a>' : '<div>' + c + '<em>' + esc(H.soon) + '</em></div>') + '</li>'; }).join('') + '</ol>'; }).join('') +
-      '</div><p class="foot">Bản chạy thử ' + W.CDKS_VER + '. Bài làm chỉ lưu trên máy này.</p>';
+    APP.innerHTML = '<div class="home"><div class="hero__t"><span>Proskills · Học phần 2</span><a href="#/so" class="ib" aria-label="Sổ của bạn">' + A.ic('book') + '</a></div><section class="hero"><div class="hero__b"><p class="hero__l">' + esc(H.lab) + '</p><div class="hero__g"><div><h1>' + esc(H.title) + '</h1>' + (n ? '' : '<p>' + tx(H.hi) + '</p>') + '</div><div class="hero__s">' + A.shin(n ? 'cheer' : 'hi') + '</div></div>' + (n ? '' : '<ol>' + H.qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>') + '<div class="prog"><u style="width:' + n / TOTAL * 100 + '%"></u></div><p class="hero__p">Đã qua ' + n + ' trên ' + TOTAL + ' ga</p></div><div class="hero__f">' +
+      '<a class="btn btn--go" href="' + (ready(c) && S.pos[c] ? actHref(c) : '#/ga/' + c) + '">' + (n === TOTAL ? 'Xem lại ga ' + esc(s.ga) : ready(c) && S.pos[c] ? 'Học tiếp hoạt động ' + c : n ? 'Đi tiếp đến ga ' + esc(s.ga) : 'Bắt đầu ở ga ' + esc(s.ga)) + '</a></div></section></div>' +
+      '<section class="trip"><h2>' + esc(X.title) + '</h2><div class="rgs" role="group" aria-label="Chọn vùng">' + [X.all].concat(TR.parts).map(function (t, i) { return '<button type="button" data-r="' + (i - 1) + '" aria-pressed="false">' + esc(t) + '</button>'; }).join('') + '</div>' + mapH(c) + '<p class="nb__h" id="nbh"></p></section><div class="map" id="lst"></div><p class="foot">' + esc(X.note) + '<br>Bản chạy thử ' + W.CDKS_VER + '. Bài làm chỉ lưu trên máy này.</p>';
+    MV = null; q('.nb__m').innerHTML = TR.svg(TR.view(null, ratio()), c);
+    /* lần đầu mở: cho thấy cả nước rồi phóng tới vùng đang học */
+    if (first) { r = partOf(c); region(-1, 1); if (RM) region(r, 1); else (function (id) { W.setTimeout(function () { if (cur.v === 'home' && MR === -1 && id === MT && q('#nb')) region(r); }, 1300); })(MT); } else region(MR, 1);
+    each('.rgs button', 'click', function (e) { region(+e.getAttribute('data-r')); });
+    each('.rg', 'click', function (e, ev) { ev.stopPropagation(); region(+e.getAttribute('data-rg')); });
+    on(q('#nb'), 'click', function (e) { if (MR >= 0) return; e.preventDefault(); var b = this.getBoundingClientRect(), x = MV[0] + (e.clientX - b.left) / b.width * MV[2], y = MV[1] + (e.clientY - b.top) / b.height * MV[3], m = 1e12, k = 0, i, p, d; for (i = 1; i <= TOTAL; i++) { p = TR.xy(i); d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < m) { m = d; k = i; } } region(partOf(k)); });
   }
+  on(W, 'resize', function () { if (q('#nb') && cur.v === 'home' && MR != null) { MT++; place(TR.view(MR < 0 ? null : PARTS[MR].acts, ratio())); } });
   function drawBook() {
     D.title = 'Sổ của bạn · Career Design cho Kỹ sư'; var t = '', rd = '', i, x;
     for (i = 1; i <= TOTAL; i++) if (ACTS[i].steps) { if (S.done[i]) rd += ACTS[i].steps.map(function (z) { return readsH(z.reads); }).join(''); x = savedH(i); if (x) t += '<h2>Hoạt động ' + i + '. ' + esc(ACTS[i].t) + '</h2>' + x; }
     if (rd) rd = '<h2>Bài đọc thêm</h2>' + rd;
-    APP.innerHTML = '<header class="top"><a href="#/" class="ib" aria-label="Về trang chính">' + A.ic('back') + '</a><div class="top__m"><b>Sổ của bạn</b></div></header><section class="scr book">' + (t ? '<p class="p">Những điều ' + tx('[Tên]') + ' đã viết và chọn.</p>' + t + rd : shinSay('Sổ còn trống. Làm xong hoạt động 1, câu trả lời của bạn sẽ nằm ở đây.')) + '<div class="danger">' + btn('wipe', U.w ? 'Bấm lần nữa để xóa hết' : 'Xóa bài làm và học lại từ đầu', 'btn--link') + '</div></section>';
-    on(q('#wipe'), 'click', function () { if (!U.w) { U.w = 1; draw(1); return; } S = ST.clear(); S.d.rev = 2; S.d.f = {}; go('#/'); });
+    APP.innerHTML = '<header class="top"><a href="#/" class="ib" aria-label="Về trang chính">' + A.ic('back') + '</a><div class="top__m"><b>Sổ của bạn</b></div></header><section class="scr book">' + '<h2 class="h2--t">' + esc(X.stamps) + '</h2><div class="sts">' + stampsH() + '</div>' + (t ? '<p class="p">Những điều ' + tx('[Tên]') + ' đã viết và chọn.</p>' + t + rd : shinSay('Sổ còn trống. Làm xong hoạt động 1, câu trả lời của bạn sẽ nằm ở đây.')) + '<div class="danger">' + btn('wipe', U.w ? 'Bấm lần nữa để xóa hết' : 'Xóa bài làm và học lại từ đầu', 'btn--link') + '</div></section>';
+    on(q('#wipe'), 'click', function () { if (!U.w) { U.w = 1; draw(1); return; } S = ST.clear(); S.d.rev = 2; S.d.f = {}; MR = null; go('#/'); });
   }
+  function stampsH() { var h = '', i; for (i = 1; i <= TOTAL; i++) h += '<a href="#/ga/' + i + '" aria-label="Ga ' + i + ', ' + esc(TR.stops[i].at) + (S.done[i] ? ', đã qua' : '') + '">' + (S.done[i] ? stampH(i) : '<span>' + i + '</span>') + '<b>' + esc(TR.stops[i].ga) + '</b></a>'; return h; }
   function lastShin() { var l = qa('.scr:not(.k-card3) > .shin, .scr:not(.k-card3) > div > .shin', APP); return l[l.length - 1]; }
   function draw(keep) {
     APP.className = cur.v === 'act' && step().wide ? 'wide' : '';
     var y = W.pageYOffset, o = keep && lastShin(), t = o ? o.textContent : '', n, od = keep ? qa('details[open] > summary', APP).map(function (x) { return x.textContent; }) : []; hush();
-    cur.v === 'act' ? drawAct() : cur.v === 'end' ? drawEnd() : cur.v === 'so' ? drawBook() : drawHome(); if (od.length) qa('details > summary', APP).forEach(function (x) { if (od.indexOf(x.textContent) >= 0) x.parentNode.open = true; }); W.scrollTo(0, keep ? y : 0);
+    cur.v === 'act' ? drawAct() : cur.v === 'end' ? drawEnd() : cur.v === 'ga' ? drawGa() : cur.v === 'so' ? drawBook() : drawHome(); if (od.length) qa('details > summary', APP).forEach(function (x) { if (od.indexOf(x.textContent) >= 0) x.parentNode.open = true; }); W.scrollTo(0, keep ? y : 0);
     /* câu trả lời mới của Shin nằm dưới thanh nút thì cuộn cho thấy */
     n = keep && lastShin(); if (n && n.textContent !== t && n.getBoundingClientRect().bottom > W.innerHeight - 84) n.scrollIntoView({ block: 'end', behavior: 'smooth' });
   }
   function route() {
     var p = (W.location.hash || '#/').slice(2).split('/'), a = +p[0]; U = {}; if (W.speechSynthesis) W.speechSynthesis.cancel();
-    if (p[0] === 'so') cur = { v: 'so' };
+    MT++; if (p[0] === 'so') cur = { v: 'so' };
+    else if (p[0] === 'ga' && TR.stops[+p[1]] && S.name) cur = { v: 'ga', a: +p[1] };
     else if (ACTS[a] && ACTS[a].steps && S.name) { if (p[1] === 'xong') cur = { v: 'end', a: a }; else { cur = { v: 'act', a: a, s: Math.max(1, Math.min(ACTS[a].steps.length, +p[1] || 1)) }; S.pos[a] = cur.s; save(); } }
     else cur = { v: 'home' };
     draw();

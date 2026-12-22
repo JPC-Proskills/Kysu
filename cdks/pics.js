@@ -12,6 +12,7 @@
   function ci(x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>'; }
   function re(x, y, w, h, r, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + c + '"/>'; }
   function tt(x, y, s, t, c) { return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" font-weight="700" text-anchor="middle" fill="' + (c || '#fff') + '" font-family="Noto Sans JP,Hiragino Sans,sans-serif">' + t + '</text>'; }
+  A.h = { ln: ln, pa: pa, ci: ci, re: re, tt: tt };
   var paper = re(14, 7, 36, 50, 4, '#fff') + '<rect x="14" y="7" width="36" height="50" rx="4" fill="none" stroke="#A9B8DA" stroke-width="2"/>';
 
   /* kinh nghiệm */
