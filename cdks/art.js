@@ -1,0 +1,44 @@
+/* =========================================================
+   CDKS · HÌNH VẼ (art.js) — SVG tự vẽ, không dùng ảnh ngoài.
+   ========================================================= */
+(function (W) {
+  'use strict';
+  var A = {};
+  A.ic = function (n, s) {
+    var P = {
+      back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
+      book: '<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11M9 8h6"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+      sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/>', dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01"/>'
+    };
+    return '<svg class="ic" width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>';
+  };
+  A.shin = function (mood, fit) { return W.PSShin ? W.PSShin.svg(mood || 'hi', { stg: 2, fit: fit || 'work' }) : ''; };
+  A.env = function (state) { /* closed · open · letter */
+    return '<svg viewBox="0 0 300 200" class="env env--' + state + '" aria-hidden="true">' +
+      '<rect x="20" y="40" width="260" height="150" rx="10" fill="#E9C98B"/>' +
+      '<g class="env__paper"><rect x="44" y="52" width="212" height="126" rx="6" fill="#fff"/><path d="M64 82h120M64 102h170M64 122h150M64 142h90" stroke="#C9D3D9" stroke-width="6" stroke-linecap="round"/></g>' +
+      '<path d="M20 190V60l130 78 130-78v120a10 10 0 01-10 10H30a10 10 0 01-10-10z" fill="#F4DCAB"/>' +
+      '<path class="env__flap" d="M22 44h256L150 126z" fill="#DDB46A"/>' +
+      '<g class="env__seal"><circle cx="150" cy="112" r="20" fill="#C8442F"/><path d="M141 112l6 7 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+  };
+  A.game = function () {
+    var doll = function (x, y, c, h) { return '<path d="M' + (x - 13) + ' ' + (y + 24) + 'q0-20 13-20t13 20z" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="8" fill="#FCE8D2"/><path d="M' + (x - 8) + ' ' + y + 'a8 8 0 0116 0q-8-6-16 0z" fill="#2A2118"/>' + (h ? '<path d="M' + (x - 5) + ' ' + (y - 9) + 'h10l-5-6z" fill="#E5A50A"/>' : ''); };
+    return '<svg viewBox="0 0 300 180" class="art" aria-hidden="true"><rect x="40" y="8" width="220" height="164" rx="18" fill="#1E2E36"/><rect x="54" y="20" width="192" height="140" rx="6" fill="#FFF6E6"/>' +
+      '<path d="M96 60h108v34h16v34h16v32H64v-32h16V94h16z" fill="#C8442F"/><path d="M96 60h108v6H96zM80 94h140v6H80zM64 128h172v6H64z" fill="#A63320"/>' +
+      doll(130, 36, '#2C5BC4', 1) + doll(170, 36, '#D24E7A', 1) + doll(110, 71, '#fff') + doll(150, 71, '#fff') + '<circle cx="190" cy="80" r="14" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/>' + doll(95, 105, '#22906A') + doll(150, 105, '#E5A50A') + doll(205, 105, '#7A55D3') + '</svg>';
+  };
+  A.people = function (c, kind) {
+    return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M22 110q0-40 38-40t38 40z" fill="' + c + '"/><circle cx="60" cy="46" r="22" fill="#FCE3C8"/><path d="M38 44a22 22 0 0144 0q-22-12-44 0z" fill="#2A2118"/>' +
+      (kind === 'eng' ? '<path d="M36 40a24 24 0 0148 0z" fill="#FFC93C"/><path d="M32 40h56" stroke="#D99A0B" stroke-width="5" stroke-linecap="round"/><rect x="66" y="80" width="30" height="22" rx="3" fill="#fff" stroke="#1E2E36" stroke-width="2.5"/><path d="M72 88h18M72 95h11" stroke="#0B6E7F" stroke-width="2.5"/>' : '<path d="M96 40v66" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/><path d="M86 100h20l4 10H82z" fill="#E5A50A"/>') + '</svg>';
+  };
+  /* mặt đồng hồ: kim ngắn chỉ giờ h, vạch cam là giờ cần đến */
+  A.clock = function (h, target) {
+    var i, t = '', a, r;
+    for (i = 1; i <= 12; i++) { a = i * Math.PI / 6; t += '<text x="' + (110 + 80 * Math.sin(a)).toFixed(1) + '" y="' + (116 - 80 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" class="ck__n">' + i + '</text>'; }
+    r = (target % 12) * 30;
+    return '<svg viewBox="0 0 220 220" class="ck" id="ck" role="img" aria-label="Đồng hồ ' + h + ' giờ"><circle cx="110" cy="110" r="104" fill="#fff" stroke="#1E2E36" stroke-width="6"/>' + t +
+      (target !== h ? '<g transform="rotate(' + r + ' 110 110)"><circle cx="110" cy="58" r="15" fill="#FFE9B0" stroke="#D98A0B" stroke-width="3" stroke-dasharray="5 4"/></g>' : '') +
+      '<g id="ckh" transform="rotate(' + (h % 12) * 30 + ' 110 110)"><path d="M110 110V62" stroke="#0B6E7F" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="58" r="11" fill="#0B6E7F"/></g><circle cx="110" cy="110" r="8" fill="#1E2E36"/></svg>';
+  };
+  W.CDKS_ART = A;
+})(window);
