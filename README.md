@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.4.0.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.5.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -8,7 +8,8 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 
 - Hoạt động 1 đến 5 chạy đầy đủ, clip xem ngay trong bài. Riêng clip NHK mở trên YouTube, vì NHK không cho nhúng.
 - Hoạt động 6 đến 19 mới có tên và mô tả, hiện chữ "Đang làm".
-- Trang chính là bản đồ Nhật Bản có 19 ga, từ Okinawa đến Sapporo. Mỗi hoạt động là một ga ở một địa điểm nổi tiếng, có 3 điểm văn hóa để bấm xem, 1 câu đoán, 1 con dấu. Xem được cả 19 ga.
+- Trang chính là bản đồ Nhật Bản có 19 ga, từ Okinawa đến Sapporo. Mỗi hoạt động là một ga ở một địa điểm nổi tiếng, có chuyện kỹ thuật Nhật Bản của vùng đó, 1 điểm văn hóa, 1 câu đoán, 1 con dấu. Xem được cả 19 ga.
+- Dòng thời gian `#/tg`: 23 thành tựu kỹ thuật từ năm 578 đến nay, lọc theo 8 ngành của học viên.
 - Mỗi hoạt động có bài đọc thêm (bấm mới mở). Hoạt động 2 đến 5 có lời của lãnh đạo công ty Nhật, kèm nguồn và ngày.
 - Bài làm lưu trên máy của người học (localStorage), không gửi đi đâu.
 
@@ -21,7 +22,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/engine.js` | Bộ máy: các kiểu màn, chuyển màn, trang chính, Sổ của bạn |
 | `cdks/art.js` | Hình vẽ SVG: Shin, đồng hồ, phong bì |
 | `cdks/pics.js` | Bộ hình nghề, giấy tờ, xưởng, cảnh, Giám đốc. Thêm hình mới ở đây |
-| `cdks/trip.js` | Hành trình Nhật Bản: 19 ga, lời, nguồn, hình địa điểm, bản đồ, con dấu |
+| `cdks/trip.js` | Hành trình Nhật Bản: 19 ga, chuyện kỹ thuật, nguồn, hình, bản đồ, con dấu |
 | `cdks/store.js` | Lưu bài. Có `window.PS` thì dùng lõi Proskills Hub |
 | `cdks/cdks.css` | Kiểu dáng |
 | `core/shin.js` | Gà Shin, chép nguyên từ Proskills Hub |
