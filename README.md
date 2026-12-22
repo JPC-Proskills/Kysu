@@ -1,12 +1,12 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.1.0.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.1.1.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
 ## Đã có gì
 
-- Hoạt động 1 đến 5 chạy đầy đủ, clip xem ngay trong bài.
+- Hoạt động 1 đến 5 chạy đầy đủ, clip xem ngay trong bài. Riêng clip NHK mở trên YouTube, vì NHK không cho nhúng.
 - Hoạt động 6 đến 19 mới có tên và mô tả, hiện chữ "Đang làm".
 - Bài làm lưu trên máy của người học (localStorage), không gửi đi đâu.
 

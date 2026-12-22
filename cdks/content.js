@@ -4,8 +4,9 @@
    Cách viết: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ.
    [Tên] = tên học viên. need = câu nhắc khi bấm Tiếp mà chưa làm xong.
    Clip: yt = mã clip YouTube, start/end = giây bắt đầu và kết thúc.
+   ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.1.0';
+var CDKS_VER = '0.1.1';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -128,8 +129,8 @@ var CDKS_ACTS = {
   4: {
     t: 'Tin từ Nhật về visa Kỹ sư', sub: 'Vì sao có người làm tốt, có người gặp chuyện?', min: 7,
     steps: [
-      { k: 'pair', h: 'Cùng một loại visa, hai công việc khác nhau', p: 'Đây là chuyện của hai người Việt trong phóng sự NHK.', a: { t: 'Người thứ nhất', d: 'Lập trình cho máy làm chi tiết của thiết bị y tế và tên lửa.' }, b: { t: 'Người thứ hai', d: 'Phải đi dọn vệ sinh ở nhà hàng, khách sạn.' }, after: 'Vì sao lại khác nhau như vậy? Bạn xem clip ở màn tiếp theo.' },
-      { k: 'video', h: 'Xem phóng sự của NHK', p: 'Đoạn này dài khoảng 3 phút. Bạn để ý xem người thứ hai gặp chuyện từ lúc nào.', yt: 'coHMpWAbFNY', start: 65, end: 241, title: 'Phóng sự của NHK WORLD-JAPAN', from: 'NHK WORLD-JAPAN, 17/4/2025', subs: 1,
+      { k: 'pair', h: 'Cùng một loại visa, hai công việc khác nhau', p: 'Đây là chuyện của hai người Việt trong phóng sự NHK.', a: { t: 'Người thứ nhất', d: 'Lập trình cho máy làm chi tiết của thiết bị y tế và tên lửa.' }, b: { t: 'Người thứ hai', d: 'Phải đi dọn vệ sinh ở nhà hàng, khách sạn.' }, after: 'Vì sao lại khác nhau như vậy? Màn tiếp theo có phóng sự để bạn xem.' },
+      { k: 'video', h: 'Xem phóng sự của NHK', p: 'NHK không cho phát clip này trong trang khác, nên bạn xem trên YouTube. Bạn để ý xem người thứ hai gặp chuyện từ lúc nào.', ext: 'Xem từ 1:05 đến 4:01, khoảng 3 phút, rồi quay lại đây.', yt: 'coHMpWAbFNY', start: 65, end: 241, title: 'Phóng sự của NHK WORLD-JAPAN', from: 'NHK WORLD-JAPAN, 17/4/2025', subs: 1,
         gist: ['Có người làm đúng ngành kỹ thuật, công ty rất cần họ.', 'Có người đóng phí cao cho môi giới, rồi bị giao việc không đúng ngành.', 'Khi mất việc, người đó không biết hỏi ai.'] },
       { k: 'sort', key: 'sort', h: 'Chuyện này nên để ý lúc nào?', p: 'Kéo thẻ vào ô, hoặc bấm vào ô bạn chọn. Muốn đổi thì bấm vào thẻ đã xếp rồi bấm ô khác.', need: 'Bạn xếp hết 8 thẻ nhé.',
         zones: [['a', 'Trước khi ký'], ['b', 'Khi đi làm'], ['c', 'Khi có chuyện']],
