@@ -192,7 +192,7 @@ CDKS_ACTS[8] = {
     { k: 'plan5', key: 'plan', min: 7, h: 'Kế hoạch 5 năm của bạn', p: 'Xếp ít nhất 7 mốc, năm nào cũng có. Máy báo ngay chỗ mâu thuẫn.', need: 'Bạn xem 3 dòng kiểm tra ở cuối nhé.', tabs: [['ng', 'Nghề'], ['jp', 'Bằng cấp'], ['gt', 'Giấy tờ'], ['ts', 'Cuộc sống'], ['own', 'Tự viết']] },
     { k: 'slip', key: 'slip', h: 'Mốc nào không được trễ?', p: 'Trong kế hoạch của bạn, nếu một mốc trễ 1 năm thì mốc nào kéo theo nhiều mốc khác nhất? Bấm vào mốc bạn đoán.', h2: 'Thử cho từng mốc bị trễ', p2: 'Bấm thêm ít nhất 2 mốc nữa để so. Bạn cũng có thể đổi số năm trễ.', need: 'Bạn thử ít nhất 3 mốc nhé.',
       word: { ja: '計画', yomi: 'けいかく', vi: 'kế hoạch', note: 'Câu hay gặp ở công ty: 計画より 遅れて います。(Đang trễ hơn kế hoạch.)' } },
-    { k: 'two', key: 'guard8', h: 'Giữ mốc quan trọng nhất', p: 'Nghĩ đến mốc vừa kéo theo nhiều mốc khác.', need: 'Bạn viết cả 2 ô nhé.',
+    { k: 'two', key: 'guard8', h: 'Giữ mốc quan trọng nhất', p: 'Chọn mốc mà bạn không muốn bị trễ nhất.', need: 'Bạn viết cả 2 ô nhé.',
       f: [{ k: 'a', pic: 'calendar', l: 'Trong 3 tháng tới, mình làm gì cho mốc này?', ph: 'Ví dụ: Học xong bài 35, mỗi tuần làm 1 đề nghe N4.' }, { k: 'b', pic: 'swap', l: 'Nếu vẫn trễ 1 năm, mình đổi điều gì?', ph: 'Ví dụ: Dời việc gặp khách hàng sang năm 4, vẫn thi chứng chỉ đúng hạn.' }],
       reads: [{ t: 'Năm điều nên biết trước khi xếp 5 năm', m: 3, p: [
         'JLPT ở Nhật có 2 kỳ mỗi năm, chủ nhật đầu tiên của tháng 7 và tháng 12. Trễ một kỳ là chậm khoảng nửa năm.',
