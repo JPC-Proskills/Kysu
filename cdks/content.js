@@ -1,6 +1,6 @@
 /* =========================================================
    CDKS · NỘI DUNG (content.js)
-   Mọi chữ học viên đọc nằm ở đây. Muốn sửa lời thì sửa file này.
+   Mọi chữ học viên đọc nằm ở đây, riêng ga 6 đến 9 nằm ở content-p2.js. Muốn sửa lời thì sửa hai file này.
    Người học: đã tốt nghiệp đại học, có bạn đi làm 1–4 năm, có bạn từng dẫn nhóm; cả nam và nữ.
    Cách viết: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ. Không dùng từ chỉ hướng đến nam.
    Độ khó tăng dần. Lựa chọn phải gần nhau, hoặc được cái này thì mất cái kia.
@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.6.0';
+var CDKS_VER = '0.7.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -365,10 +365,7 @@ var CDKS_ACTS = {
   },
 
   /* ===================== 6–19: mới có tên và mô tả ===================== */
-  6: { t: 'Ba điều quan trọng nhất với bạn', sub: 'So từng cặp để chọn ra 3 điều' },
-  7: { t: 'Bạn của 10 năm sau', sub: 'Tự làm một trang bìa tạp chí về mình' },
-  8: { t: 'Kế hoạch 5 năm, bản đầu', sub: 'Vẽ đường 5 năm và ghi mốc từng năm' },
-  9: { t: 'Viết mục tiêu cho rõ', sub: 'Thêm con số, thời hạn và cách đo' },
+  /* 6 đến 9 nằm ở content-p2.js */
   10: { t: 'Công ty cần gì ở kỹ sư?', sub: 'Bạn làm Giám đốc và chọn 1 trong 3 ứng viên' },
   11: { t: 'Kỹ sư dùng tiếng Nhật làm gì?', sub: 'Nghe 4 tình huống ở xưởng' },
   12: { t: 'Học đến N3 và cách vượt lúc nản', sub: 'Mở lại lời nhắn bạn viết ở ga 1' },
@@ -392,10 +389,6 @@ var CDKS_GA = {
     3: 'Kumamoto làm ra cảm biến ảnh cho điện thoại. Ở đây bạn thử làm người xét visa Kỹ sư.',
     4: 'Nagasaki có cần trục hơn 100 tuổi. Ở đây bạn tập đọc một lời mời làm việc.',
     5: 'Vùng này có hãng robot Yaskawa. Ở đây bạn thử một ngày làm kỹ sư ở xưởng.',
-    6: 'Hãng Mazda ở Hiroshima làm ra động cơ quay. Bạn ghé xem nhé.',
-    7: 'Đèn LED xanh dương ra đời ở đảo Shikoku này. Bạn ghé xem nhé.',
-    8: 'Gần Himeji có cầu treo Akashi Kaikyo. Bạn ghé xem nhé.',
-    9: 'Osaka có công ty xây dựng hơn 1.400 tuổi. Bạn ghé xem nhé.',
     10: 'Nara có công trình gỗ lâu đời nhất thế giới. Bạn ghé xem nhé.',
     11: 'Ở Kyoto, một kỹ sư công ty đã nhận giải Nobel. Bạn ghé xem nhé.',
     12: 'Tỉnh Mie có nhà máy làm bộ nhớ flash. Bạn ghé xem nhé.',

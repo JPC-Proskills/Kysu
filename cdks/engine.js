@@ -36,8 +36,8 @@
   function btn(id, t, c) { return '<button type="button" class="btn ' + (c || '') + '" id="' + id + '">' + t + '</button>'; }
   /* cuộn cho thấy phần vừa hiện ra nếu nó nằm khuất */
   function show(sel) { var l = qa(sel, APP), e = l[l.length - 1], r; if (!e) return; r = e.getBoundingClientRect(); if (r.bottom > W.innerHeight - 96) e.scrollIntoView({ block: r.height > W.innerHeight - 170 ? 'start' : 'end', behavior: 'smooth' }); }
-  function voiceH(v) { return v ? '<figure class="voice"><figcaption>Góc nhìn công ty</figcaption><p lang="ja">「' + esc(v.ja) + '」</p><p>“' + esc(v.vi) + '”</p><small>' + esc(v.who) + '. ' + esc(v.d) + '. <a target="_blank" rel="noopener" href="' + v.u + '">Bài gốc</a></small></figure>' : ''; }
-  function readsH(l) { return (l || []).map(function (r) { return '<details class="read"><summary><i>' + A.ic('book', 20) + '</i><span><small>Đọc thêm, ' + r.m + ' phút</small><b>' + esc(r.t) + '</b></span></summary><div>' + r.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '') + (r.s ? '<p class="cap">Nguồn: <a target="_blank" rel="noopener" href="' + r.s[1] + '">' + esc(r.s[0]) + '</a></p>' : '') + '</div></details>'; }).join(''); }
+  function voiceH(v) { return v ? '<figure class="voice"><figcaption>' + esc(v.cap || 'Góc nhìn công ty') + '</figcaption><p lang="ja">「' + esc(v.ja) + '」</p><p>“' + esc(v.vi) + '”</p><small>' + esc(v.who) + '. ' + esc(v.d) + '. <a target="_blank" rel="noopener" href="' + v.u + '">Bài gốc</a></small></figure>' : ''; }
+  function readsH(l) { return (l || []).map(function (r) { return '<details class="read"><summary><i>' + A.ic('book', 20) + '</i><span><small>Đọc thêm, ' + r.m + ' phút</small><b>' + esc(r.t) + '</b></span></summary><div>' + r.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '') + (r.s ? '<p class="cap">Nguồn: ' + (r.s[1] ? '<a target="_blank" rel="noopener" href="' + r.s[1] + '">' + esc(r.s[0]) + '</a>' : esc(r.s[0])) + '</p>' : '') + '</div></details>'; }).join(''); }
   function extra(s) { var k = K[s.k]; return !k.rev || k.rev(s) ? voiceH(s.voice) + readsH(s.reads) : ''; }
   function speak(t) {
     var sy = W.speechSynthesis; if (!sy || !W.SpeechSynthesisUtterance) { say('Máy này chưa đọc được tiếng Nhật.'); return; }
@@ -46,17 +46,18 @@
   }
   /* kéo một phần tử; done(x, y) trả về true nếu thả đúng chỗ. Không kéo mà chỉ bấm thì gọi tap(). */
   function drag(el, o) {
-    on(el, 'pointerdown', function (e) {
+    var hd = o.h || el; /* o.h = tay nắm: chỉ kéo được từ đó, chỗ khác vẫn cuộn trang */
+    on(hd, 'pointerdown', function (e) {
       if (e.button) return; var x0 = e.clientX, y0 = e.clientY, mv = 0;
-      try { el.setPointerCapture(e.pointerId); } catch (er) {}
+      try { hd.setPointerCapture(e.pointerId); } catch (er) {}
       function m(v) { var dx = v.clientX - x0, dy = v.clientY - y0; if (!mv && Math.abs(dx) + Math.abs(dy) < 7) return; mv = 1; el.classList.add('drag'); el.style.transform = 'translate(' + dx + 'px,' + (o.lockY ? 0 : dy) + 'px)'; if (o.move) o.move(v.clientX, v.clientY, dx, dy); }
       function u(v) {
-        el.removeEventListener('pointermove', m); el.removeEventListener('pointerup', u); el.removeEventListener('pointercancel', c);
+        hd.removeEventListener('pointermove', m); hd.removeEventListener('pointerup', u); hd.removeEventListener('pointercancel', c);
         el.classList.remove('drag'); if (!mv) return; el._mv = 1; setTimeout(function () { el._mv = 0; }, 60);
         if (!o.done(v.clientX, v.clientY, v.clientX - x0, v.clientY - y0)) el.style.transform = '';
       }
-      function c() { el.removeEventListener('pointermove', m); el.removeEventListener('pointerup', u); el.removeEventListener('pointercancel', c); el.classList.remove('drag'); el.style.transform = ''; }
-      el.addEventListener('pointermove', m); el.addEventListener('pointerup', u); el.addEventListener('pointercancel', c);
+      function c() { hd.removeEventListener('pointermove', m); hd.removeEventListener('pointerup', u); hd.removeEventListener('pointercancel', c); el.classList.remove('drag'); el.style.transform = ''; }
+      hd.addEventListener('pointermove', m); hd.addEventListener('pointerup', u); hd.addEventListener('pointercancel', c);
     });
     if (o.tap) on(el, 'click', function () { if (!el._mv) o.tap(); });
   }
@@ -406,6 +407,12 @@
     }, ok: function (s) { var d = S.d[s.key] || {}; return s.slots.every(function (x, i) { return d[i] != null; }); }
   };
 
+  /* kiểu màn của các phần sau nằm ở tệp riêng, dùng chung hàm của bộ máy */
+  (function () {
+    var m = W.CDKS_MORE && W.CDKS_MORE({ A: A, S: function () { return S; }, U: function () { return U; }, RM: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), esc: esc, q: function (s, r) { return q(s, r || APP); }, qa: function (s, r) { return qa(s, r || APP); }, on: on, each: each, find: find, head: head, btn: btn, shinSay: shinSay, jpH: jpH, save: save, draw: function (k) { draw(k); }, nav: function () { nav(); }, show: show, say: say, drag: drag, inside: inside, stepOf: stepOf }), k;
+    for (k in m) K[k] = m[k];
+  })();
+
   /* ================= khung màn hình ================= */
   function steps() { return ACTS[cur.a].steps; }
   function step() { return steps()[cur.s - 1]; }
@@ -476,6 +483,7 @@
   /* bản lưu của một mục → chữ để hiện ở màn kết thúc và Sổ của bạn */
   function val(a, key) {
     var s = stepOf(a, key), v = S.d[key]; if (v == null || v === '') return '';
+    if (K[s.k].val) return K[s.k].val(s, v);
     if (key === 'why') return v.map(function (x) { return x === 'khac' ? (S.d.whyOwn || 'Lý do khác') : find(s.opts, x).t; }).join('; ');
     if (key === 'clear0') return 'Mức ' + (v + 1) + ' trên 5: ' + s.lv[v];
     if (key === 'pf') return [(find(s.opts, v.e) || {}).t, (find(W.CDKS_FIELDS, v.f) || {}).t].filter(Boolean).join('\n');

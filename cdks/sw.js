@@ -1,7 +1,7 @@
 /* CDKS · chạy được khi mất mạng. Trang và tệp không có ?v= lấy từ mạng trước, tệp có ?v= lấy từ máy trước.
    Đổi C theo CDKS_VER mỗi lần ra bản mới để xóa tệp cũ. */
-var C = 'cdks-0.6.0', V = '?v=0.6.0';
-var F = ['./', 'manifest.webmanifest', 'icons/app-192.png', '../core/shin.js?v=PS1.4.1', 'cdks.css' + V].concat(['store', 'art', 'pics', 'trip', 'app', 'content', 'engine'].map(function (n) { return n + '.js' + V; }));
+var C = 'cdks-0.7.0', V = '?v=0.7.0';
+var F = ['./', 'manifest.webmanifest', 'icons/app-192.png', '../core/shin.js?v=PS1.4.1', 'cdks.css' + V].concat(['store', 'art', 'pics', 'trip', 'app', 'content', 'content-p2', 'kinds-p2', 'engine'].map(function (n) { return n + '.js' + V; }));
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(F); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('cdks-') === 0 && n !== C; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
