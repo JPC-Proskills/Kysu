@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.14.0';
+var CDKS_VER = '0.15.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -160,12 +160,12 @@ var CDKS_ACTS = {
           ['docpen', 'Nhận lời mời làm việc và xin visa', 'Bạn đọc kỹ hợp đồng rồi mới ký. Sau đó công ty nộp hồ sơ xin visa ở Nhật, còn bạn chuẩn bị giấy tờ của mình.', 'Ga 3 và ga 4 sẽ giúp bạn chuẩn bị cho bước này.'],
           ['plane', 'Bay sang Nhật', 'Ngày đầu tiên đi làm. Kế hoạch 5 năm của bạn bắt đầu từ đây.', 'Đến ga 5, bạn sẽ được thử một ngày đi làm ở Nhật.']
         ],
-        ask: 'Bạn thấy bước nào sẽ khó nhất với mình?', cap: 'Số tháng ở trên là thời gian đào tạo theo Tikme. Thời gian chờ phỏng vấn và chờ visa thì mỗi người mỗi khác, bạn hỏi thêm thầy cô nhé.', src: ['Tikme: chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su'] },
+        ask: 'Bạn thấy bước nào sẽ khó nhất với mình?', cap: 'Số tháng ở trên là thời gian đào tạo theo Tikme. Thời gian chờ phỏng vấn và chờ visa thì mỗi người mỗi khác, bạn hỏi thêm thầy cô nhé.', tik: ['Chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su', 'Nói kỹ hơn về chương trình và thời gian đào tạo.'] },
       { k: 'level', key: 'clear0', art: 'years', h: 'Bạn đã có kế hoạch 5 năm chưa?', p: 'Bạn kéo đến mức đúng nhất với mình lúc này. Đến cuối khóa, mình sẽ hỏi lại câu này một lần nữa.', need: 'Bạn chọn một mức nhé.',
         lv: ['Chưa nghĩ đến bao giờ', 'Có nghĩ rồi nhưng chưa viết ra', 'Biết sẽ làm ngành gì, nhưng chưa biết cụ thể là việc gì', 'Đã có mục tiêu cho 1 đến 2 năm đầu', 'Đã có mục tiêu cho cả 5 năm và biết cách tự kiểm tra'],
         rep: ['Không sao cả. Phần 1 sẽ cho bạn thông tin cần biết, sang Phần 2 bạn sẽ viết ra kế hoạch của mình.', 'Khi viết ra, bạn sẽ thấy ngay mình còn thiếu chỗ nào. Đến ga 8 bạn sẽ viết nhé.', 'Đến ga 5, bạn sẽ được xem từng năm kỹ sư ngành mình làm những việc gì.', 'Bạn đã đi trước nhiều người rồi. Hãy dùng khóa này để kiểm tra xem các mục tiêu đó có hợp lý không.', 'Tốt quá. Trong Phần 1, bạn thử tìm xem có thông tin nào khiến kế hoạch của mình phải thay đổi không nhé.'] },
       { k: 'sign', key: 'sign', h: 'Viết cho chính mình lúc nản', p: 'Nếu có lúc bạn muốn bỏ cuộc, bạn cần nhớ lại điều gì? Bạn viết 1 đến 3 câu rồi ký tên. Đến ga 12, bạn sẽ đọc lại lời nhắn này.', need: 'Bạn viết lời nhắn và ký tên nhé.',
-        let: 'letter', ph: 'Ví dụ: Mình đã nghỉ việc ở công ty cũ để theo con đường này. Trước khi bỏ cuộc, hãy nói chuyện với thầy cô một lần đã.', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
+        let: 'letter', nx: 'Cất lời nhắn', ph: 'Ví dụ: Mình đã nghỉ việc ở công ty cũ để theo con đường này. Trước khi bỏ cuộc, hãy nói chuyện với thầy cô một lần đã.', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
         reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', i: 'lan20', ia: 'Bảng 20 tờ kết quả phỏng vấn: 19 tờ trượt, một người vừa dán tờ thứ 20, đậu', m: 2, p: [
           'Anh Hà Ngọc Bách học Bách khoa Đà Nẵng, sau đó vào học lớp KS5. Lúc đầu anh nghĩ mình đã có bằng đại học thì chuyện học tiếng Nhật và phỏng vấn chắc sẽ không khó.',
           'Nhưng thực tế, anh phải phỏng vấn đến 20 lần mới đậu và mất hơn 15 tháng học. Anh nói: “Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.”',
@@ -337,7 +337,7 @@ var CDKS_ACTS = {
         word: { ja: '手取り', yomi: 'てどり', vi: 'số tiền thật sự nhận được sau khi trừ các khoản', note: 'Muốn hỏi công ty, bạn nói: 手取りは いくらですか。' } }
     ],
     saved: [['offer4', 'Những dòng bạn muốn hỏi lại'], ['net4', 'Tiền mỗi tháng'], ['card', 'Ba điều cần hỏi trước khi ký']],
-    src: [['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], ['NHK WORLD-JAPAN, 17/4/2025', 'https://www.youtube.com/watch?v=coHMpWAbFNY'], ['Kyodo, đăng trên Kumanichi, 16/10/2026', 'https://kumanichi.com/articles/2047152'], ['Nikkei, 26/11/2026', 'https://ngc.nikkei.com/hclab/article/DGXZQOCD205JB020112026000000/?n_cid=TPRN0002'], ['axxis, 14/4/2026: các khoản trừ từ lương 23 man', 'https://axxis.co.jp/magazine/59237'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'], ['Cục Kinh tế Kyushu, 3/2023: công ty xây dựng Uematsu, trang 5', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'], ['Bộ Đất đai, Hạ tầng Nhật, 31/3/2026, trang 55', 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/002003879.pdf'], ['Kyodo, đăng trên Akita Sakigake, 3/4/2026', 'https://www.sakigake.jp/news/article/20260403CO0174/'], ['Cục Xuất nhập cảnh Nhật', 'https://www.moj.go.jp/isa/applications/status/gijinkoku.html']]
+    src: [['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], ['NHK WORLD-JAPAN, 17/4/2025', 'https://www.youtube.com/watch?v=coHMpWAbFNY'], ['Kyodo, đăng trên Kumanichi, 16/10/2026', 'https://kumanichi.com/articles/2047152'], ['Nikkei, 26/11/2026', 'https://ngc.nikkei.com/hclab/article/DGXZQOCD205JB020112026000000/?n_cid=TPRN0002'], ['axxis, 14/4/2026: các khoản trừ từ lương 23 man', 'https://axxis.co.jp/magazine/59237'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'], ['Cục Kinh tế Kyushu: tập chuyện công ty tuyển người nước ngoài, tháng 3/2023 (はじめての高度外国人材採用事例集), công ty Uematsu, trang 5', 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html'], ['Bộ Đất đai, Hạ tầng Nhật, 31/3/2026, trang 55', 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/002003879.pdf'], ['Kyodo, đăng trên Akita Sakigake, 3/4/2026', 'https://www.sakigake.jp/news/article/20260403CO0174/'], ['Cục Xuất nhập cảnh Nhật', 'https://www.moj.go.jp/isa/applications/status/gijinkoku.html']]
   },
 
   /* ===================== 5 · Khó ===================== */
@@ -377,7 +377,7 @@ var CDKS_ACTS = {
           'Anh nhận ra mọi người trong bộ phận ít nói chuyện với nhau, nên đề xuất công ty tổ chức hoạt động chung để mọi người gần gũi hơn. Công ty đã làm theo đề xuất này.',
           'Công ty cho biết, người được chọn làm trưởng dự án phải có kiến thức về thiết bị và có kinh nghiệm, còn là người nước nào thì không quan trọng.'],
           q: 'Trong 5 năm đó, bạn nghĩ giai đoạn nào quan trọng nhất? Để làm được như anh Hòa, bạn cần có thêm những gì?', s: ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'] }] },
-      { k: 'field', key: 'field', h: 'Trong 6 năm đầu, kỹ sư ngành bạn làm những việc gì?', p: 'Bạn chọn ngành, rồi kéo thanh để xem từng năm.', need: 'Bạn chọn ngành và kéo thanh đến năm 6 nhé.', src: 'Theo Tikme. Mức lương là con số ước tính, 1 man là 10.000 yên.', la: '20–25 man/tháng', lb: '4,3–5,3 triệu yên/năm' },
+      { k: 'field', key: 'field', tik: ['Visa Kỹ sư', 'https://tikme.com/visa/ky-su', 'Có công việc từng năm của mỗi ngành.'], h: 'Trong 6 năm đầu, kỹ sư ngành bạn làm những việc gì?', p: 'Bạn chọn ngành, rồi kéo thanh để xem từng năm.', need: 'Bạn chọn ngành và kéo thanh đến năm 6 nhé.', src: 'Theo Tikme. Mức lương là con số ước tính, 1 man là 10.000 yên.', la: '20–25 man/tháng', lb: '4,3–5,3 triệu yên/năm' },
       { k: 'two', key: 'feel', h: 'Qua ga này, bạn hiểu thêm điều gì?', p: 'Khi lên lớp, thầy cô sẽ hỏi thêm bạn về 2 câu này.', need: 'Bạn điền cả hai ô nhé.',
         f: [{ k: 'like', pic: 'heart', l: 'Phần việc mà mình thấy hợp với mình', ph: 'Ví dụ: tìm nguyên nhân gây lỗi bằng số liệu' }, { k: 'worry', pic: 'pulse', l: 'Điều mình lo nhất là gì, vì sao lo?', ph: 'Ví dụ: mình sợ không theo kịp cuộc họp sáng, vì mình nghe còn yếu' }] }
     ],
@@ -393,6 +393,7 @@ var CDKS_ACTS = {
    keep: đúc kết cuối ga. k: 3 điều chính, do: việc trong tuần này, eng: điều rút ra từ chuyện kỹ thuật của ga.
    Ga mới có hoạt động thì thêm parts và keep cho ga đó. */
 var CDKS_GA = {
+  puz: [1], /* ga có trò ghép 12 mảnh hình ở phần Khởi động (puzzle.js) */
   arr: {
     1: 'Đây là ga đầu tiên, ở Okinawa. Tại đây, bạn sẽ trả lời câu hỏi: vì sao mình chọn Nhật?',
     2: 'Tàu vũ trụ Hayabusa2 được phóng lên từ tỉnh Kagoshima. Ở ga này, bạn sẽ tập tìm nguyên nhân của một lỗi trong xưởng.',

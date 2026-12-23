@@ -40,6 +40,7 @@
     try {
       AC = AC || new (W.AudioContext || W.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
       var c = AC, t0 = c.currentTime + .03, t, gap = .22, vol = .15, i, m = k === 'done' ? [523, 659, 784, 1047] : [1047, 1319, 1568, 1319, 1760, 1568];
+      if (k === 'tick') { bell(c, t0, 1568, .3, .06); return; }
       if (k === 'stamp') { nz(c, t0, .12, .3, 'lowpass', 420); tone(c, t0, 110, .14, .2); return; }
       if (k === 'train') { /* bánh xe chậm dần, xì phanh, rồi chuông ga */
         for (t = t0 + .3; t < t0 + 1.75; t += gap) { nz(c, t, .05, vol, 'lowpass', 900); nz(c, t + gap * .3, .05, vol * .8, 'lowpass', 820); gap *= 1.17; vol *= .93; }

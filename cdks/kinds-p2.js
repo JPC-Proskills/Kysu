@@ -127,14 +127,17 @@
     function yr10() { return new Date().getFullYear() + 10; }
     function role(s, c) { return c.r === 'own' ? { t: (c.ro || '').trim() || 'Vị trí bạn tự viết', pic: 'pen' } : E.find(s.roles, c.r) || s.roles[0]; }
     function layout(s, c) {
-      var co = s.colors[c.c || 0], pl = E.find(s.places, c.p) || s.places[0], r = role(s, c), t = [], y = 256, hl = (c.h || '').trim() || s.heads[0], o = top3();
+      var co = s.colors[c.c || 0], pl = E.find(s.places, c.p) || s.places[0], r = role(s, c), t = [], y, hl = (c.h || '').trim() || s.heads[0], o = top3();
       function T(x, y, z, w, f, tx, a) { t.push({ x: x, y: y, z: z, w: w, f: f, t: tx, a: a || 'start' }); }
       T(16, 50, 42, 800, '#fff', 'KỸ SƯ'); T(284, 34, 20, 800, co[1], String(yr10()), 'end'); T(284, 50, 10.5, 600, '#fff', 'Số đặc biệt', 'end');
-      lines(hl, 23, 800, 268, 3).forEach(function (k) { T(16, y, 23, 800, '#fff', k); y += 27; });
-      T(16, y + 1, 13, 700, co[1], E.S().name || 'Bạn'); lines(r.t, 12.5, 500, 268, 1).forEach(function (k) { T(16, y + 18, 12.5, 500, '#fff', k); });
-      T(16, 384, 34, 800, co[1], String(c.n || 1)); MC.font = '800 34px ' + F; T(24 + MC.measureText(String(c.n || 1)).width, 384, 12.5, 600, '#fff', c.u || s.units[0]);
-      if (o.length) T(284, 384, 11, 600, '#fff', o.slice(0, 2).map(function (v) { return V(v).t; }).join(', '), 'end');
-      return { t: t, art: '<rect width="300" height="400" fill="' + co[0] + '"/>' + A.scene(pl.bg, pl.sc).replace('<svg class="scene"', '<svg x="0" y="64" width="300" height="141"') + '<circle cx="252" cy="196" r="33" fill="' + co[1] + '"/><circle cx="252" cy="196" r="29" fill="#fff"/><svg x="232" y="176" width="40" height="40" viewBox="0 0 64 64">' + (A.PIC[r.pic] || '') + '</svg>' };
+      /* mỗi khối một chỗ riêng: dòng chữ lớn · tên và vị trí · vạch · con số · hai điều quan trọng, nên chữ dài mấy cũng không chồng nhau */
+      var z = 23, hs = lines(hl, z, 800, 268, 9), nx, us; if (hs.length > 2) { z = 19; hs = lines(hl, z, 800, 268, 3); } y = 252;
+      hs.forEach(function (k) { T(16, y, z, 800, '#fff', k); y += z + 4; });
+      T(16, y - 2, 13, 700, co[1], E.S().name || 'Bạn'); lines(r.t, 12.5, 500, 268, 1).forEach(function (k) { T(16, y + 14, 12.5, 500, '#fff', k); });
+      T(16, 370, 32, 800, co[1], String(c.n || 1)); MC.font = '800 32px ' + F; nx = 24 + MC.measureText(String(c.n || 1)).width; us = lines(c.u || s.units[0], 12.5, 600, 284 - nx, 2);
+      us.forEach(function (k, i) { T(nx, us.length > 1 ? 357 + i * 15 : 369, 12.5, 600, '#fff', k); });
+      if (o.length) T(16, 389, 11, 600, '#fff', lines(o.slice(0, 2).map(function (v) { return V(v).t; }).join(', '), 11, 600, 268, 1)[0]);
+      return { t: t, art: '<rect width="300" height="400" fill="' + co[0] + '"/>' + A.scene(pl.bg, pl.sc).replace('<svg class="scene"', '<svg x="0" y="64" width="300" height="141"') + '<circle cx="252" cy="196" r="33" fill="' + co[1] + '"/><circle cx="252" cy="196" r="29" fill="#fff"/><svg x="232" y="176" width="40" height="40" viewBox="0 0 64 64">' + (A.PIC[r.pic] || '') + '</svg><path d="M16 339h268" stroke="' + co[1] + '" stroke-width="1.5" opacity=".7"/>' };
     }
     function coverSVG(s, c, cl) { var l = layout(s, c); return '<svg class="cv ' + (cl || '') + '" viewBox="0 0 300 400" role="img" aria-label="Trang bìa của bạn">' + l.art + l.t.map(function (x) { return '<text x="' + x.x + '" y="' + x.y + '" font-size="' + x.z + '" font-weight="' + x.w + '" fill="' + x.f + '" text-anchor="' + x.a + '">' + esc(x.t) + '</text>'; }).join('') + '</svg>'; }
     function coverPNG(s, c, cb) {

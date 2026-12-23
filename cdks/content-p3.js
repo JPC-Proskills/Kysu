@@ -7,7 +7,7 @@ var CDKS_SRC = {
   career: ['Career-tasu: khảo sát công ty về tuyển người nước ngoài, 12/2025', 'https://www.career-tasu.co.jp/wp/wp-content/uploads/2026/01/202512_kigyou-global-report.pdf'],
   stu: ['Career-tasu: khảo sát du học sinh tìm việc, 8/2025', 'https://www.career-tasu.co.jp/wp/wp-content/uploads/2025/09/gaikokujinryugakusei_202508.pdf'],
   toh: ['Cục Kinh tế Tohoku: tập chuyện người nước ngoài đi làm, 2025', 'https://www.tohoku.meti.go.jp/s_kokusai/topics/pdf/250414.pdf'],
-  kyu: ['Cục Kinh tế Kyushu: tập chuyện công ty tuyển người nước ngoài, 3/2023', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'],
+  kyu: ['Cục Kinh tế Kyushu: tập chuyện công ty tuyển người nước ngoài, tháng 3/2023 (はじめての高度外国人材採用事例集)', 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html'],
   shi1: ['Cục Kinh tế Shikoku: báo cáo 2026, phần 1', 'https://www.shikoku.meti.go.jp/03_sesakudocs/0101_jinzai/pdf/highly_skilled_foreign_report2026_1.pdf'],
   shi2: ['Cục Kinh tế Shikoku: báo cáo 2026, phần 2', 'https://www.shikoku.meti.go.jp/03_sesakudocs/0101_jinzai/pdf/highly_skilled_foreign_report2026_2.pdf'],
   jil: ['JILPT: khảo sát công ty về đào tạo nhân viên, 11/2025', 'https://www.jil.go.jp/institute/research/2025/documents/0257.pdf'],
@@ -77,8 +77,8 @@ CDKS_ACTS[10] = {
       who: [
         { n: 'Ông Takano', jn: '髙野剛', r: 'Chủ tịch xưởng kết cấu thép Takano Tekko, Miyagi', pic: 'crane', t: 'td', ja: '言葉よりも表情や振る舞いを見て、誠実さが感じられる人を採用するようにしています。', vi: 'Tôi để ý nét mặt và cách cư xử nhiều hơn là lời nói. Tôi chọn người cho tôi thấy được sự chân thành.', w: 'Ông kể rằng ai đi phỏng vấn cũng nói “có chuyện gì em cũng sẽ cố gắng”, nên nghe câu đó, ông không biết nên chọn ai.', s: 'toh' },
         { n: 'Ông Hanaoka', jn: '花岡善仁', r: 'Quản lý phòng Tổng vụ công ty tái chế Seinan Shoji, Aomori', pic: 'factory', t: 'jp', ja: '仕事に支障のないレベルの日本語ができるのが望ましいです。', vi: 'Chúng tôi cần người có tiếng Nhật đủ để làm việc không bị vướng.', w: 'Trong công ty không có ai giỏi ngoại ngữ để giúp bạn.', s: 'toh' },
-        { n: 'Công ty Samson', jn: 'サムソン', r: 'Làm nồi hơi và máy chế biến thực phẩm, Kagawa', pic: 'gear', t: 'cm', ja: '研究活動や専門分野への取り組み姿勢、日本で働くことへの意欲を直接確認できたこと', vi: 'Chúng tôi quyết định tuyển vì đã được xem tận mắt bạn ấy làm nghiên cứu, làm chuyên môn, và thấy bạn ấy thật sự muốn làm việc ở Nhật.', w: 'Công ty đã gặp kỹ sư ngay tại phòng nghiên cứu của trường đại học, trước khi phỏng vấn.', s: 'shi2' },
-        { n: 'Ông Mieno', jn: '三重野計滋', r: 'Giám đốc xưởng linh kiện chính xác Works, Fukuoka', pic: 'caliper', t: 'td', ja: '「あぁ、この人となら一緒に仕事がしたい」と思うような熱意を感じる人材', vi: 'Đó là người có nhiệt huyết đến mức khiến tôi nghĩ: “À, mình muốn làm việc cùng người này.”', w: 'Ông tuyển kỹ sư nước ngoài để sau này có người quản lý chi nhánh ở nước ngoài.', s: 'kyu' },
+        { n: 'Công ty Samson', jn: 'サムソン', r: 'Làm nồi hơi và máy chế biến thực phẩm, Kagawa', pic: 'gear', t: 'cm', ja: '研究活動や専門分野への取り組み姿勢、日本で働くことへの意欲を直接確認できたこと', vi: 'Chúng tôi quyết định tuyển vì đã được xem tận mắt bạn ấy làm nghiên cứu, làm chuyên môn, và thấy bạn ấy thật sự muốn làm việc ở Nhật.', w: 'Người được tuyển là một du học sinh, do phòng nghiên cứu ở trường đại học giới thiệu cho công ty.', s: 'shi2' },
+        { n: 'Ông Kaneko', jn: '金子昌弘', r: 'Giám đốc công ty phần mềm MSI, Yamagata', pic: 'code', t: 'td', ja: '国を超え、言葉や文化、宗教の壁を乗り越え、日本で働きたいという人たちは、得てしてモチベーションが高く、チャレンジ精神が旺盛だからです。', vi: 'Vì những người chịu vượt qua khác biệt về ngôn ngữ, văn hóa, tôn giáo để sang Nhật làm việc thường rất có động lực, và không ngại thử việc khó.', w: 'Ông thấy nhân viên trẻ trong công ty chỉ thích ổn định, ngại thử cái mới. Vì vậy, ông tuyển thêm kỹ sư nước ngoài.', s: 'toh' },
         { n: 'Xưởng đóng tàu Asakawa', jn: '浅川造船', r: 'Đóng tàu, Ehime', pic: 'bridge', t: 'jp', ja: '一定水準の日本語能力が不可欠である。', vi: 'Bắt buộc phải có tiếng Nhật ở một mức nhất định.', w: 'Trước đây, có người vì tiếng Nhật chưa đủ nên không quen được việc, và phải chuyển sang chỗ khác.', s: 'shi1' },
         { n: 'Ông Hirata', jn: '平田竜一', r: 'Phụ trách nhân sự hãng máy bơm Nikuni Asahi, vùng Tohoku', pic: 'robot', t: 'cm', ja: 'AI・IoT技術、生産技術の知識のスキルがあり、即戦力になる人材', vi: 'Chúng tôi cần người có kiến thức về AI, IoT, kỹ thuật sản xuất, và làm được việc ngay.', w: 'Công ty đang chuyển sang nhà máy thông minh nên cần đúng những kỹ năng này.', s: 'toh' }
       ],
@@ -120,9 +120,8 @@ CDKS_ACTS[10] = {
       lv: ['Chưa có', 'Có, nhưng chưa biết kể', 'Có chuyện thật để kể'], l: 'Bạn viết 1 câu chuyện thật, có con số', ph: 'Ví dụ: Nhóm em có 4 người, cùng làm một chiếc máy phân loại. Em phụ trách phần cảm biến. Trong 5 tuần, em giảm được tỷ lệ sai từ 12% xuống 3%.', after: 'Đến ga 13, bạn sẽ dùng câu chuyện này để giới thiệu bản thân.',
       word: { ja: '即戦力', yomi: 'そくせんりょく', vi: 'người vào là làm được việc ngay', note: 'Bạn hay gặp từ này trong tin tuyển người đã có kinh nghiệm. Còn trong tin tuyển người mới, công ty thường ghi là sẽ đào tạo.' },
       reads: [
-        { t: 'Vì sao có người nghỉ việc sớm?', i: 'hoitruoc', ia: 'Trước khi ký, một ứng viên đang hỏi ai sẽ chỉ việc và năm đầu làm gì', m: 2, p: [
-          'Năm 2021, trang tuyển dụng Daijob hỏi 131 người nước ngoài từng nghỉ việc sớm ở Nhật. Mỗi người có thể chọn nhiều lý do.',
-          '42% không hài lòng với cách cấp trên quản lý và chỉ dẫn. 34% thấy công việc được giao khác với những gì mình nghĩ. 31% nói đến chuyện lương, và 31% nói đến quan hệ với đồng nghiệp.',
+        { t: 'Vì sao có người nghỉ việc sớm?', ch: { t: 'Lý do nghỉ việc sớm', u: 'Cứ 100 người thì có bao nhiêu người chọn', r: [['Không hài lòng với cách cấp trên quản lý và chỉ dẫn', 42, 1], ['Công việc được giao khác với những gì mình nghĩ', 34, 1], ['Lương', 31], ['Quan hệ với đồng nghiệp', 31]], k: 'Điều bạn hỏi được trước khi ký', n: 'Daijob hỏi 131 người nước ngoài từng nghỉ việc sớm ở Nhật, năm 2021. Mỗi người được chọn nhiều lý do nên cộng lại hơn 100.' }, m: 2, p: [
+          'Lương chưa phải là lý do được chọn nhiều nhất. Nhiều người hơn nói đến cách cấp trên chỉ dẫn, và công việc khác với những gì mình nghĩ.',
           'Các công ty cũng nhận ra điều này. Trong một khảo sát tháng 12/2025, 20,1% công ty nói rằng hướng đi mà nhân viên mong muốn khác với hướng mà công ty nghĩ.',
           'Trong bốn lý do trên, có hai điều bạn hỏi được ngay từ trước khi ký: ai sẽ chỉ việc cho mình, và năm đầu mình làm việc gì cụ thể.'],
           q: 'Trong bốn lý do đó, lý do nào dễ khiến bạn muốn nghỉ việc nhất?', s: ['Daijob: khảo sát tháng 8/2021', 'https://www.daijob.com/uploads/pdfs/a4ebf7-7d94-4f3ea.pdf'] },
@@ -135,7 +134,7 @@ CDKS_ACTS[10] = {
       ] }
   ],
   saved: [['pn10', 'Công ty khó thuyết phục nhất'], ['boss10', 'Người bạn chọn khi làm Giám đốc'], ['lt10', 'Hướng đi từ năm thứ 7'], ['ev10', 'Câu chuyện thật của bạn']],
-  src: [['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], CDKS_SRC.career, CDKS_SRC.stu, CDKS_SRC.jil, CDKS_SRC.toh, CDKS_SRC.kyu, CDKS_SRC.shi1, CDKS_SRC.shi2, CDKS_SRC.shim, CDKS_SRC.gifu, CDKS_SRC.hata, CDKS_SRC.dai]
+  src: [['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], CDKS_SRC.career, CDKS_SRC.stu, CDKS_SRC.jil, CDKS_SRC.toh, CDKS_SRC.shi1, CDKS_SRC.shi2, CDKS_SRC.shim, CDKS_SRC.gifu, CDKS_SRC.hata, CDKS_SRC.dai]
 };
 
 /* ===================== 11 · Vừa ===================== */
@@ -179,7 +178,7 @@ CDKS_ACTS[11] = {
         'Bạn ấy hỏi và được cấp trên giải thích. Bạn ấy cũng góp ý rằng trong công ty, mỗi người đang dùng một kiểu nên rất dễ nhầm.',
         'Công ty xem lại, thống nhất cách dùng các từ này, và cảm ơn bạn ấy.',
         'Người mới vào hay nhìn ra những chỗ mà người làm lâu năm không còn để ý nữa. Vì vậy, một câu hỏi của bạn có thể giúp ích cho cả công ty.'],
-        q: 'Gần đây, có lần nào bạn hỏi một câu mà nhờ đó mọi người cùng hiểu rõ hơn không?', s: ['Cục Kinh tế Kyushu, 3/2023', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'] }] }
+        q: 'Gần đây, có lần nào bạn hỏi một câu mà nhờ đó mọi người cùng hiểu rõ hơn không?', s: CDKS_SRC.kyu }] }
   ],
   saved: [['jg11', 'Từ chuyên môn trong nghề'], ['jp11', 'Việc cần tập trước']],
   src: [CDKS_SRC.shi1, CDKS_SRC.kyu, ['Esutech: phỏng vấn kỹ sư tại Nhật Bản', 'https://www.youtube.com/watch?v=HHQaCJMbbCQ']]
@@ -266,7 +265,7 @@ CDKS_ACTS[13] = {
         'Giám đốc Eguchi kể vì sao ông chọn anh ấy: qua cách nói chuyện, ông thấy được sự chân thành. Ông tin rằng nếu công ty giúp đỡ, anh ấy sẽ tiến bộ.',
         'Khi anh ấy vào làm, hai bên nhắn tin và chia sẻ màn hình để trao đổi. Chỗ nào khó nói thì chỉ thẳng lên màn hình.',
         'Nếu trong hồ sơ của bạn có sản phẩm thật, nó sẽ giúp bù lại phần tiếng Nhật còn thiếu.'],
-        q: 'Nếu chỉ được mang theo 1 thứ để cho công ty xem, bạn sẽ mang gì?', s: ['Cục Kinh tế Kyushu, 3/2023', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'] }] },
+        q: 'Nếu chỉ được mang theo 1 thứ để cho công ty xem, bạn sẽ mang gì?', s: CDKS_SRC.kyu }] },
   ],
   saved: [['pr13', 'Bài giới thiệu 60 giây'], ['rc13', 'Hai lần thu âm'], ['aq13', 'Câu bạn sẽ hỏi công ty']],
   src: [['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], CDKS_SRC.fast, CDKS_SRC.kyu, CDKS_SRC.dai]

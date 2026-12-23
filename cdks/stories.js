@@ -187,16 +187,6 @@
     return t + fig({ x: 280, y: 182, s: 1.1, c: '#5C7FC9', q: 'shirt', hair: 'bob', d: -1, m: 'flat', a: [[-22, -72, -8, -98], [21, -68, 4, -64]], h: '' }) ;
   };
 
-  /* ga 10 · chưa ký vội: hỏi ai chỉ việc và năm đầu làm gì */
-  ST.hoitruoc = function () {
-    return room('#EDF2FB') + win(20, 20, 50, 58, re(0, 0, 50, 58, 0, '#CFE6FB') + re(6, 24, 16, 40, 0, '#8FA6CF') + re(26, 12, 18, 50, 0, '#A9BCE0')) + plant(300, 158, 1) +
-      fig({ x: 100, y: 208, s: 1.16, c: '#2B3A6B', q: 'suit', hair: 'bob', half: 1, d: 1, m: 'open', a: [[-22, -66, -6, -52], [27, -72, 33, -90]], over: '<g transform="rotate(18 33 -92)">' + re(31.500, -106, 3.600, 18, 1.500, OR) + '</g>' }) +
-      fig({ x: 246, y: 208, s: 1.16, c: '#6B7393', q: 'suit', tie: BL, hair: 'side', hc: '#74788A', half: 1, d: -1, m: 'smile', a: [[-22, -66, -10, -52], [22, -66, 6, -52]] }) +
-      bub(128, 10, 40, 38, 136) + bub(174, 10, 40, 38, 182) +
-      ci(141, 24, 5, S1) + pa('M132 40q0-10 9-10t9 10z', BD) + ci(155, 28, 4, S1) + pa('M148 40q0-7 7-7t7 7z', OR) + pic('calendar', 180, 15, .44) + re(184, 23, 20, 14, 0, '#fff') + tt(194, 35, 13, '1', BD) +
-      re(40, 146, 250, 8, 3, WD) + re(48, 154, 234, 36, 0, WE) + g(168, 146, 1, pa('M-26 0L-18-13h40l-4 13z', '#fff') + ln('M-13-9h26M-16-5h18', LINE, 1.800) + ln('M6-3h9', RD, 1.800));
-  };
-
   /* ga 10 · ở nhà với con hay về nước vẫn là người của phòng thiết kế */
   ST.giunguoi = function () {
     return room('#EAF1FC') + box(12, 16, 78, 58, 3, '#fff', LINE) + g(18, 22, 1, pa('M2 26h62l-9 14H12z', BL) + re(18, 14, 26, 12, 1, BM) + re(26, 4, 9, 11, 1, RD) + ln('M0 46h64', LINE, 2) + ci(33, 33, 2, '#fff') + ci(44, 33, 2, '#fff') + ci(22, 33, 2, '#fff')) +
