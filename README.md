@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.15.0.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.16.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -36,6 +36,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/shin.js` | Gà Shin, nét vẽ từ Career Design 01. Lớn dần theo số ga: trứng, gà con (1 ga), gà lớn (7 ga), đại bàng (14 ga); đổi mốc ở `at` |
 | `cdks/letter.js` | Ga 1: cảnh gấp thư, cất vào phong thư, đóng dấu sáp |
 | `cdks/puzzle.js` | Trò ghép 12 mảnh hình ở Khởi động. Ga nào có thì thêm số ga vào `CDKS_GA.puz` (content.js), đang thử ở ga 1 |
+| `cdks/photos.js`, `cdks/img/` | 39 ảnh thật trong phần dẫn giải ở Khởi động, kèm tên người chụp, giấy phép và trang gốc (Wikimedia Commons). Ảnh đã cắt và thu nhỏ, cả bộ khoảng 1,4 MB, mở ga nào mới tải ảnh ga đó |
 | `cdks/art.js` | Hình vẽ SVG: biểu tượng, đồng hồ, phong bì |
 | `cdks/pics.js` | Bộ hình nghề, giấy tờ, xưởng, cảnh, Giám đốc. Thêm hình mới ở đây |
 | `cdks/stories.js` | 18 hình cho các bài Đọc thêm. Bài đọc gọi hình bằng `i`, lời mô tả ở `ia` |
