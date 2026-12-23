@@ -453,3 +453,5 @@ blockquote{margin:16px 0;background:linear-gradient(150deg,var(--c-l),var(--c-d)
 /* ===== 0.12.0: bốn ô điều kiện visa, clip nằm trong phần xem thêm ===== */
 .tiles:has(>:nth-child(4)){grid-template-columns:repeat(2,1fr)}
 .read--v .vid{margin:4px 0 10px}
+/* 0.13.0: hình trong bài Đọc thêm */
+.story{display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px}.story text{font-family:inherit}

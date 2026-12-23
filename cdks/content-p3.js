@@ -120,13 +120,13 @@ CDKS_ACTS[10] = {
       lv: ['Chưa có', 'Có, chưa kể được', 'Có chuyện thật'], l: 'Viết 1 chuyện thật có con số', ph: 'Ví dụ: Nhóm em 4 người làm máy phân loại. Em phụ trách phần cảm biến, giảm sai từ 12% xuống 3% trong 5 tuần.', after: 'Bạn sẽ dùng chuyện này ở ga 13, lúc giới thiệu bản thân.',
       word: { ja: '即戦力', yomi: 'そくせんりょく', vi: 'người làm được việc ngay', note: 'Từ này hay có trong tin tuyển người đã đi làm. Tin tuyển người mới thì công ty thường viết là sẽ đào tạo.' },
       reads: [
-        { t: 'Vì sao có người nghỉ việc sớm?', m: 2, p: [
+        { t: 'Vì sao có người nghỉ việc sớm?', i: 'hoitruoc', ia: 'Trước khi ký, một ứng viên hỏi ai sẽ chỉ việc và năm đầu làm gì', m: 2, p: [
           'Năm 2021, trang tuyển dụng Daijob hỏi 131 người nước ngoài từng nghỉ việc sớm ở Nhật. Mỗi người được chọn nhiều lý do.',
           '42% không hài lòng với cách cấp trên quản lý và chỉ dẫn. 34% thấy việc được giao khác với việc mình nghĩ. 31% nói đến lương. 31% nói đến quan hệ với đồng nghiệp.',
           'Phía công ty cũng thấy điều này. Trong khảo sát tháng 12/2025, 20,1% công ty nói hướng đi mà nhân viên muốn khác với hướng công ty nghĩ.',
           'Hai trong bốn lý do trên có thể hỏi trước khi ký: ai chỉ việc cho mình, và việc năm đầu cụ thể là gì.'],
           q: 'Trong bốn lý do đó, lý do nào dễ làm bạn muốn nghỉ nhất?', s: ['Daijob: khảo sát tháng 8/2021', 'https://www.daijob.com/uploads/pdfs/a4ebf7-7d94-4f3ea.pdf'] },
-        { t: 'Công ty có 8 người nước ngoài, chưa ai nghỉ', m: 2, p: [
+        { t: 'Công ty có 8 người nước ngoài, chưa ai nghỉ', i: 'giunguoi', ia: 'Phòng thiết kế gọi video với một người ở nhà cùng con nhỏ và một người đang về nước', m: 2, p: [
           'Hãng Makita ở Kagawa làm động cơ diesel cho tàu thủy. Công ty có 8 nhân viên nước ngoài, 7 người ở phòng thiết kế. Một kỹ sư người Việt vào năm 2019, có N1, làm thiết kế máy.',
           'Đến nay chưa ai nghỉ việc. Có người đã kết hôn, sinh con, nghỉ thai sản rồi quay lại làm. Có người về nước một tuần mà vẫn làm việc từ xa.',
           'Công ty vẫn nói thật một nỗi lo: “Biết đâu một ngày nào đó họ về nước.” Vì vậy họ chưa biết nên xếp hướng đi lâu dài thế nào.',
@@ -174,7 +174,7 @@ CDKS_ACTS[11] = {
       reads: [{ t: 'Anh Bảo Lâm: việc của mình gần như 100% bằng tiếng Nhật', m: '33 giây', yt: 'HHQaCJMbbCQ', start: 241, end: 274, title: 'Anh Huỳnh Mai Bảo Lâm nói về tiếng Nhật trong công việc', from: 'Anh Huỳnh Mai Bảo Lâm, lớp KS15, kỹ sư ở công trường, sang Nhật năm 2019',
         gist: ['Trước khi sang Nhật, anh học 1 năm, đến N3. Có áp lực nên anh tiến bộ.', 'Nhờ vậy anh quen với chỗ làm và cuộc sống ở Nhật nhanh hơn.', 'Công việc của anh gần như 100% bằng tiếng Nhật. Anh nói nếu không học trước thì đến giờ vẫn chưa làm được.'],
         q: 'Trong 5 việc ở trên, việc nào bạn sẽ gặp ngay trong tuần đầu tiên?' },
-        { t: 'Một kỹ sư góp ý, công ty sửa lại từ trong công ty', m: 2, p: [
+        { t: 'Một kỹ sư góp ý, công ty sửa lại từ trong công ty', i: 'batu', ia: 'Một nhân viên hỏi cấp trên về ba tập hồ sơ ghi ba từ gần giống nhau', m: 2, p: [
         'Một nhân viên người Bangladesh ở xưởng Works, Fukuoka, làm quản lý chất lượng. Bạn ấy không biết khi nào thì dùng 一覧表, 台帳 và リスト. Cả ba đều gần với nghĩa “danh sách”.',
         'Bạn ấy hỏi cấp trên và được chỉ. Bạn ấy cũng nói lại rằng cách dùng trong công ty đang lộn xộn, dễ nhầm.',
         'Công ty xem lại, thống nhất các từ đang dùng, và cảm ơn bạn ấy.',
@@ -261,7 +261,7 @@ CDKS_ACTS[13] = {
         fc: 'Bạn chọn điều này ở ga 4, trước khi ký.', own: 'Câu này đi cùng điều quan trọng với bạn ở ga 6: ', pay: ' Đây là chuyện tiền, bạn nên hỏi sau một câu về công việc.',
         more: [{ ja: '入社までに、何を 勉強したら いいですか。', yomi: 'にゅうしゃまでに、なにを べんきょうしたら いいですか。', vi: 'Từ giờ đến lúc vào công ty, em nên học gì ạ?', w: 'Câu này cho thấy bạn muốn chuẩn bị. Câu trả lời cho bạn biết công ty cần gì nhất.' }],
         after: 'Nói “không có câu hỏi nào ạ” thì không sai, nhưng bạn mất dịp biết thêm về công ty.' },
-      reads: [{ t: 'Ban đầu tiếng Nhật ít, vì sao vẫn được chọn?', m: 1, p: [
+      reads: [{ t: 'Ban đầu tiếng Nhật ít, vì sao vẫn được chọn?', i: 'sanpham', ia: 'Trong buổi phỏng vấn, ứng viên mở sản phẩm của mình trên máy tính cho Giám đốc xem', m: 1, p: [
         'Công ty web ANDCO ở Saga tuyển một kỹ sư người Kyrgyzstan. Lúc phỏng vấn, tiếng Nhật của anh ấy còn ít. Hồ sơ thì đã cho thấy tay nghề.',
         'Giám đốc Eguchi nói lý do chọn: qua cách trao đổi, ông thấy được sự chân thành. Ông tin người này sẽ lớn lên nếu công ty giúp.',
         'Vào làm rồi, hai bên nói chuyện qua tin nhắn và chia sẻ màn hình. Chỗ nào khó nói thì chỉ thẳng lên màn hình.',

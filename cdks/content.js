@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.12.0';
+var CDKS_VER = '0.13.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -166,7 +166,7 @@ var CDKS_ACTS = {
         rep: ['Phần 1 cho bạn thông tin, Phần 2 giúp bạn viết ra.', 'Viết ra thì mới thấy chỗ còn thiếu. Bạn sẽ viết ở ga 8.', 'Ga 5 cho bạn xem việc của từng ngành theo năm.', 'Bạn đã đi trước nhiều người. Hãy dùng khóa này để kiểm tra lại các mốc.', 'Bạn thử tìm một thông tin trong Phần 1 có thể làm kế hoạch phải đổi.'] },
       { k: 'sign', key: 'sign', h: 'Lời nhắn lúc nản, và chữ ký', p: 'Nếu có lúc muốn dừng, bạn cần nhớ điều gì? Viết 1 đến 3 câu rồi ký tên. Bạn sẽ đọc lại ở ga 12.', need: 'Bạn viết lời nhắn và ký tên nhé.',
         let: 'letter', ph: 'Ví dụ: Mình đã bỏ công việc cũ để đi. Trước khi dừng, hãy nói với thầy cô một lần đã.', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
-        reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', m: 2, p: [
+        reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', i: 'lan20', ia: 'Bảng 20 tờ kết quả phỏng vấn: 19 tờ trượt, một người vừa dán tờ thứ 20, đậu', m: 2, p: [
           'Anh Hà Ngọc Bách học Bách khoa Đà Nẵng, sau đó vào lớp KS5. Lúc đầu anh nghĩ mình có bằng đại học thì việc học và phỏng vấn sẽ không khó.',
           'Thực tế anh đi phỏng vấn 20 lần mới đậu, và học hơn 15 tháng. Anh nói: “Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.”',
           'Thời gian chờ lâu có một mặt tốt. Trước khi bay, anh đã đạt N2. Sang Nhật, anh không phải vừa làm vừa học lại tiếng Nhật cơ bản, nên có nhiều thời gian cho chuyên môn.',
@@ -203,7 +203,7 @@ var CDKS_ACTS = {
         after: 'Tin nhắn đủ 3 phần: số liệu đã tách theo lô, điều đang đoán được nói rõ là đoán, và giờ báo lại.',
         word: { ja: '不良率', yomi: 'ふりょうりつ', vi: 'tỷ lệ lỗi', note: 'Lô B lỗi 3,5%: Bロットの不良率は3.5％です。' },
         voice: { cap: 'Góc nhìn người Nhật giao việc', ja: 'ミスは誰にでも起こります。それを隠して後々大きな問題になるよりは正直に報告をしてどのような対応をすべきなのか相談をしましょう。', vi: 'Ai cũng có lúc sai. Thay vì giấu rồi sau này thành chuyện lớn, hãy báo thật và cùng bàn xem nên xử lý thế nào.', who: 'Suzuki Takamasa (鈴木孝政), công ty thiết kế OGN, viết về việc làm cùng kỹ sư người Việt', d: '3/11/2025', u: 'https://www.ogncorp.com/no17/' },
-        reads: [{ t: 'なぜなぜ分析: hỏi “vì sao” 5 lần', m: 3, p: [
+        reads: [{ t: 'なぜなぜ分析: hỏi “vì sao” 5 lần', i: 'naze', ia: 'Năm bậc thang hỏi vì sao, từ sản phẩm bị nứt xuống đến phiếu kiểm tra có thêm mục độ cứng', m: 3, p: [
           'Nhiều công ty sản xuất ở Nhật dùng cách này, nổi tiếng nhất là Toyota. Khi có lỗi, bạn hỏi “vì sao” liên tục cho đến khi gặp một nguyên nhân mà mình sửa được.',
           'Ví dụ: Vì sao sản phẩm bị nứt? Vì thép cứng hơn bình thường. Vì sao dùng thép cứng hơn? Vì lô B có độ cứng khác lô A. Vì sao không ai phát hiện? Vì khi nhập kho chỉ đo độ dày. Vì sao chỉ đo độ dày? Vì phiếu kiểm tra không có mục độ cứng.',
           'Câu trả lời cuối cho bạn việc cần làm: thêm mục độ cứng vào phiếu nhập kho. Nếu dừng ở câu đầu, bạn chỉ đổi được một cuộn thép.',
@@ -211,7 +211,7 @@ var CDKS_ACTS = {
           q: 'Lấy một lần bạn trễ hạn gần đây và hỏi “vì sao” 5 lần. Bạn dừng ở câu thứ mấy?' }] },
       { k: 'two', key: 'prob', h: 'Vấn đề bạn muốn giải quyết', p: 'Một vấn đề có thật bạn từng thấy khi học hoặc đi làm. Phỏng vấn rất hay hỏi câu này.', need: 'Bạn viết 1 đến 2 câu nhé.',
         f: [{ k: 'a', pic: 'magnify', l: 'Vấn đề gì, ở đâu, ai bị ảnh hưởng?', ph: 'Ví dụ: xưởng cũ ghi số đo bằng tay, mỗi tuần sai vài chỗ. Người kiểm tra phải đo lại, nên giao hàng trễ.' }],
-        reads: [{ t: 'Anh Nguyễn Ngọc Dũng: từ màn hình LCD đến máy trao đổi nhiệt', m: 3, p: [
+        reads: [{ t: 'Anh Nguyễn Ngọc Dũng: từ màn hình LCD đến máy trao đổi nhiệt', i: 'doi', ia: 'Một kỹ sư ôm bản vẽ đi từ màn hình LCD và máy giặt sang máy trao đổi nhiệt', m: 3, p: [
           'Anh Dũng học lớp KS1, sang Nhật tháng 9/2009. Ba năm đầu anh làm ở phòng nghiên cứu, phát triển của Panasonic: 2 năm thiết kế màn hình LCD, 1 năm thiết kế máy giặt.',
           'Sau đó anh chuyển sang thiết kế máy trao đổi nhiệt dạng tấm cho nhà máy điện, nhà máy lọc dầu và tàu lớn. Đây là một sản phẩm khác hẳn. Thứ anh mang theo được là cách thiết kế và tiếng Nhật.',
           'Khi viết những dòng này, anh đang công tác ở Hàn Quốc để bàn kỹ thuật cho một dự án lọc dầu lớn tại Việt Nam.',
@@ -243,7 +243,7 @@ var CDKS_ACTS = {
         r: { jp: 'Chỉ người nước ngoài phải làm thì khó được chấp nhận.', big: 'Đào tạo chiếm phần lớn thời gian ở Nhật nên khó được chấp nhận.', pl: 'Quá 1 năm thì công ty phải nộp kế hoạch đào tạo.', ok: 'Đủ các điều kiện chính.' },
         after: 'Khi công ty nói “em ra hiện trường trước”, bạn hỏi đúng 4 thứ này. Đây là cách tính đơn giản để học. Cục vẫn xét từng hồ sơ.',
         voice: { ja: '日本人の補助ではなく、メインの業務を担当させるべきです。', vi: 'Nên giao cho họ công việc chính, chứ không phải chỉ phụ việc cho người Nhật.', who: 'Ông Shimada Hideki, Giám đốc công ty Shinei Seiki, gia công kim loại ở Osaka. Công ty có 28 người, 13 người làm việc bằng visa Kỹ sư', d: 'Phỏng vấn tháng 8/2021', u: 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/shinneiseiki.pdf' },
-        reads: [{ t: 'Quy định về đào tạo ở hiện trường, bản rút gọn', m: 3, p: [
+        reads: [{ t: 'Quy định về đào tạo ở hiện trường, bản rút gọn', i: 'xuong', ia: 'Hai nhân viên mới cùng được chỉ việc ở xưởng; bên dưới là đoạn đào tạo ngắn, đoạn công việc chuyên môn dài', m: 3, p: [
           'Cục Xuất nhập cảnh gọi thời gian này là 実務研修 (じつむけんしゅう). Bình thường, người có visa Kỹ sư không được làm công nhân nhà máy, công nhân công trường, phục vụ hay dọn dẹp. Trong thời gian đào tạo này thì được, nếu đủ các điều kiện dưới đây.',
           'Điều kiện thứ nhất: nhân viên Nhật tốt nghiệp đại học cũng được đào tạo như vậy. Nếu chỉ người nước ngoài phải làm mà không có lý do hợp lý, hồ sơ không được chấp nhận. Học tiếng Nhật được tính là một lý do hợp lý.',
           'Điều kiện thứ hai: thời gian này không chiếm phần lớn thời gian bạn dự kiến làm việc ở Nhật. Cục đưa ví dụ: hợp đồng chỉ 3 năm, không gia hạn, mà đào tạo 2 năm thì không được.',
@@ -291,7 +291,7 @@ var CDKS_ACTS = {
           { t: 'Anh Long: giỏi phần mềm thôi thì chưa đủ', m: '1 phút 10 giây', yt: 'a1K8plvezAY', start: 487, end: 557, title: 'Anh Lê Xuân Long nói về chuyên môn và tiếng Nhật', from: 'Anh Lê Xuân Long, kỹ sư thiết kế máy ở Tokyo, sang Nhật cuối năm 2015',
             gist: ['Phần mềm chỉ là công cụ để vẽ ra ý tưởng.', 'Không chắc chuyên môn thì bản vẽ có thể không gia công được. Gia công được cũng chưa chắc bền, chưa chắc lắp vừa.', 'Hai bên không hiểu nhau thì năng lực của bạn không dùng được.'],
             q: 'Nếu bạn muốn làm thiết kế, 2 năm ở xưởng sẽ giúp gì, và làm chậm điều gì?' },
-          { t: 'Chị Thanh: kỹ sư thiết kế cầu ở Tokyo', m: 2, p: [
+          { t: 'Chị Thanh: kỹ sư thiết kế cầu ở Tokyo', i: 'cau', ia: 'Một nữ kỹ sư cầm bản vẽ đứng trước cây cầu', m: 2, p: [
             'Chị Nguyễn Thị Yến Thanh học kỹ thuật xây dựng và tiếng Nhật ở một trường cao đẳng Việt Nam, rồi làm khoảng 1 năm ở một công ty xây dựng có liên quan đến Nhật.',
             'Khi vào công ty I.S.S. ở Tokyo, tiếng Nhật của chị còn ít. Chị làm thử khoảng 5 tháng từ Việt Nam, có phiên dịch hỗ trợ. Sang Nhật, thời gian đầu chị dùng thêm máy phiên dịch.',
             'Việc đầu tiên của chị là thiết kế thiết bị hạ tầng: tính tải trọng, bố trí giá đỡ trên bản vẽ. Công ty đưa chị đến công trường và nhà máy để hiểu công việc hơn. Tháng 2/2025, chị chuyển sang nhóm thiết kế cầu.',
@@ -310,7 +310,7 @@ var CDKS_ACTS = {
       { k: 'video', h: 'Cùng một loại visa, hai công việc khác nhau', p: 'Hai người Việt, đều có bằng cấp và visa Kỹ sư. Một người lập trình máy. Một người phải đi dọn vệ sinh. Khi xem, bạn tìm lúc mà người thứ hai còn có thể làm khác đi.', ext: 'Xem từ 1:05 đến 4:01, khoảng 3 phút, rồi quay lại đây.', yt: 'coHMpWAbFNY', start: 65, end: 241, title: 'Phóng sự của NHK WORLD-JAPAN', from: 'NHK WORLD-JAPAN, 17/4/2025', subs: 1,
         gist: ['Có người làm đúng ngành kỹ thuật, công ty rất cần họ.', 'Có người đóng phí cao cho môi giới, rồi bị giao việc không đúng ngành.', 'Khi mất việc, người đó không biết hỏi ai.'] },
       { k: 'news', key: 'news4', h: 'Báo Nhật nói gì về kỹ sư nước ngoài?', p: 'Ba tin mới. Mỗi tin bị che một chỗ, bạn đoán trước rồi mở ra.', need: 'Bạn mở đủ 3 tin nhé.',
-        reads: [{ t: 'Công ty đánh giá tiếng Nhật thế nào sau khi bạn vào làm?', m: 3, p: [
+        reads: [{ t: 'Công ty đánh giá tiếng Nhật thế nào sau khi bạn vào làm?', i: 'lop', ia: 'Lớp tiếng Nhật trong giờ làm, nhân viên tập nghe điện thoại', m: 3, p: [
           'Fujikoso là công ty làm thiết bị tự động hóa ở tỉnh Ehime, có 73 nhân viên, khoảng 1 phần 10 là người nước ngoài. Công ty nhận người ở mức khoảng N3.',
           'Sau khi vào làm, nhân viên nước ngoài học tiếng Nhật 2 buổi mỗi tuần, mỗi buổi khoảng 4 giờ, ngay trong giờ làm việc. Lớp học không nhằm luyện thi. Họ tập nghe điện thoại của khách hàng và những việc dùng thật ở công ty.',
           'Công ty nói rõ với nhân viên: việc học này là một phần công việc và được tính vào đánh giá.',
@@ -347,7 +347,7 @@ var CDKS_ACTS = {
       { k: 'day', key: 'day', h: 'Ngày thứ 30 của bạn ở Nhật', p: 'Hôm nay có 6 quyết định. Được chỉ số này thì mất chỉ số kia. Bạn muốn giữ chỉ số nào bằng mọi giá?', need: 'Bạn đi hết 6 mốc giờ nhé.', drag: 'Kéo kim đồng hồ đến', where: 'Bạn làm việc ở đâu?', go: 'Bắt đầu ngày làm việc', note: 'Tin cậy là mức công ty dám giao việc cho bạn.',
         bars: [['t', 'Tay nghề', 'wrench'], ['n', 'Tiếng Nhật', 'jp'], ['s', 'Sức khỏe', 'pulse'], ['c', 'Tin cậy', 'shield']], start: { t: 2, n: 2, s: 6, c: 3 }, from: 7, vers: CDKS_DAY,
         after: 'Nếu ngày nào cũng như hôm nay, sau 3 tháng điều gì sẽ xảy ra?',
-        reads: [{ t: 'Hết giờ làm, ba kỹ sư ở SOLIZE làm gì?', m: 1, p: [
+        reads: [{ t: 'Hết giờ làm, ba kỹ sư ở SOLIZE làm gì?', i: 'ngoaigio', ia: 'Ba người ngoài giờ làm: tập yoga, câu cá, leo núi', m: 1, p: [
           'SOLIZE là công ty Nhật chuyên thiết kế 3D, phân tích và in 3D. Ba kỹ sư nước ngoài ở đây kể về cuộc sống của mình.',
           'May, người Myanmar, vào công ty năm 2019. Cuối tuần May tập yoga và đi ăn ngoài. Vào làm là kỹ sư CAD, nhưng May được giao sang nhóm thử nghiệm. Học công nghệ mới thì vất vả, nhưng cấp trên và đồng nghiệp đi trước giúp nhiều.',
           'Mahmoud, người Ai Cập, vào năm 2020. Công ty cho tự chọn giờ bắt đầu làm, nên tan làm là đi tập kickboxing. Ngày nghỉ thì đi câu cá ở Kanagawa.',
@@ -370,7 +370,7 @@ var CDKS_ACTS = {
           { v: 'study', pic: 'cad', m: [4, 3, 1], t: 'Buổi tối học CAD, xin vẽ thử', g: 'Có sản phẩm để chứng minh.', l: 'Giảm giờ ngủ và giờ học tiếng Nhật.', q: 'Em vẽ được rồi, nhưng khách gọi điện thì em trả lời được không?' }
         ],
         voice: { ja: '単にワーカーとして働くことを求めると、本人も面白くないでしょう。', vi: 'Nếu chỉ yêu cầu họ làm như một người lao động đơn thuần thì chính họ cũng không thấy hứng thú.', who: 'Ông Nishijima Daisuke, Giám đốc công ty Nakano Seisakusho. Bốn kỹ sư người Việt vào công ty năm 2009, đến lúc phỏng vấn đã là Giám đốc, Phó Giám đốc chi nhánh Việt Nam và quản lý xưởng ở Nhật', d: 'Phỏng vấn tháng 9/2020', u: 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/nakano.pdf' },
-        reads: [{ t: 'Anh Hòa: 5 năm từ kỹ sư thiết kế đến trưởng dự án', m: 3, p: [
+        reads: [{ t: 'Anh Hòa: 5 năm từ kỹ sư thiết kế đến trưởng dự án', i: 'truongda', ia: 'Trưởng dự án trình bày tiến độ cho cả nhóm', m: 3, p: [
           'Anh Nguyễn Văn Hòa tốt nghiệp Đại học Bách khoa Hà Nội, vào công ty Fujikoso tháng 2/2019. Công ty làm thiết bị tự động hóa cho nhà máy. Năm 2024, anh trở thành trưởng dự án.',
           'Công việc hiện nay của anh: thiết kế máy bằng CAD 3D theo yêu cầu khách hàng, lập kế hoạch, quản lý tiến độ và chủ trì trao đổi với khách.',
           'Khó khăn của anh là email và điện thoại bằng tiếng Nhật, nhất là kính ngữ. Anh cũng thấy làm trưởng dự án khác hẳn việc ngồi vẽ, vì phải chịu trách nhiệm cho cả nhóm.',

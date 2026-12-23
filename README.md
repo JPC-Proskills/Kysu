@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.12.0.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.13.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -35,6 +35,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/engine.js` | Bộ máy: các kiểu màn, chuyển màn, trang chính, Sổ của bạn |
 | `cdks/art.js` | Hình vẽ SVG: Shin, đồng hồ, phong bì |
 | `cdks/pics.js` | Bộ hình nghề, giấy tờ, xưởng, cảnh, Giám đốc. Thêm hình mới ở đây |
+| `cdks/stories.js` | 19 hình cho các bài Đọc thêm. Bài đọc gọi hình bằng `i`, lời mô tả ở `ia` |
 | `cdks/trip.js` | Hành trình Nhật Bản: 19 ga, chuyện kỹ thuật, nguồn, hình, bản đồ, con dấu |
 | `cdks/app.js` | Chạy như ứng dụng: chặn phóng to, bàn phím, cài đặt, âm thanh |
 | `cdks/sw.js`, `cdks/manifest.webmanifest`, `cdks/icons/` | Cài lên màn hình chính, mở khi mất mạng. Ra bản mới thì đổi số bản trong `sw.js` |

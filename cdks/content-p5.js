@@ -26,7 +26,7 @@ CDKS_ACTS[18] = {
       } },
     { k: 'plan6', key: 'fin18', min: 6, h: 'Sửa kế hoạch của bạn', p: 'Đây là bản sao của kế hoạch ở ga 8. Bản cũ vẫn được giữ nguyên để so.', need: 'Bạn bấm vào các việc đã sửa, và xem 3 dòng kiểm tra ở cuối nhé.', tabs: [['ng', 'Nghề'], ['jp', 'Bằng cấp'], ['gt', 'Giấy tờ'], ['ts', 'Cuộc sống'], ['own', 'Tự viết']] },
     { k: 'wipe', key: 'wip18', h: 'Bản đầu và bản cuối', p: 'Kéo thanh ở giữa để so hai bản.', need: 'Bạn kéo thanh, chọn 1 thay đổi và viết lý do nhé.', ph: 'Ví dụ: Ở ga 14 mình thấy mỗi tuần chỉ có 6 giờ học, nên dời N2 sang năm 4.',
-      reads: [{ t: 'Hai người có công việc khác hẳn dự định lúc đầu', m: 2, p: [
+      reads: [{ t: 'Hai người có công việc khác hẳn dự định lúc đầu', i: 'haire', ia: 'Hai người ở công trường và ở văn phòng, đường đi của cả hai đều rẽ khác dự định', m: 2, p: [
         'Mostafa Elmankabady là kỹ sư xây dựng người Ai Cập, sang Nhật học thạc sĩ từ 2018 đến 2020 bằng chương trình của JICA. Elmankabady kể rằng lúc đó mình không thật sự tìm việc ở Nhật. Mình chỉ muốn hiểu cách người Nhật làm việc, để sau này hợp tác với công ty Nhật.',
         'Rồi Elmankabady thực tập ở công ty Kani Construction. Thực tập xong, công ty mời ở lại, và Elmankabady thành kỹ sư ở đó. Lúc trả lời phỏng vấn, Elmankabady nói tiếng Nhật của mình khoảng N5 và đang tập viết giấy tờ từng chút một.',
         'Tian Bin (田彬), người Trung Quốc, vào công ty Chuo Denki Keiki Seisakusho ở Osaka năm 2009 để phát triển thị trường Trung Quốc. Đến năm 2025, khoảng 90% công việc của Tian không còn liên quan đến nước ngoài. Tian là trưởng phòng kế hoạch, lo hồ sơ xin trợ cấp và kế hoạch ứng phó thiên tai.',
@@ -63,7 +63,7 @@ CDKS_ACTS[19] = {
         ve: [['国に ある 日本の 会社で 働きたいです。', 'くにに ある にほんの かいしゃで はたらきたいです。', 'Em muốn làm cho công ty Nhật ở nước em.'], ['国で 日本の 技術を 使いたいです。', 'くにで にほんの ぎじゅつを つかいたいです。', 'Em muốn dùng kỹ thuật Nhật ở nước em.']],
         mo: [['自分の 会社を 作りたいです。', 'じぶんの かいしゃを つくりたいです。', 'Em muốn lập công ty của mình.'], ['新しい ものを 作りたいです。', 'あたらしい ものを つくりたいです。', 'Em muốn làm ra sản phẩm mới.']]
       }, five: ['5年後、', 'ごねんご、', '5 năm sau, '], after: 'Bạn gửi ảnh này cho thầy cô trước buổi trình bày. Bạn cũng có thể in ra để dán ở bàn học.',
-      reads: [{ t: 'Nói thẳng điều mình muốn với công ty', m: 1, p: [
+      reads: [{ t: 'Nói thẳng điều mình muốn với công ty', i: 'noithang', ia: 'Một nhân viên nói kế hoạch 5 năm của mình với cấp trên', m: 1, p: [
         'Munkhbat Ariunbold, người Mông Cổ, học đại học và cao học ở Nagano. Năm nhất cao học, Ariunbold thực tập 1 tháng ở công ty xây dựng Iijima Construction, rồi vào làm luôn. Nay Ariunbold quản lý công trình: nhà thầu phụ, chi phí và tiến độ.',
         'Ariunbold thích công ty nhỏ vì nói chuyện được trực tiếp với Giám đốc. Kế hoạch của Ariunbold rất ngắn: ở lại Nhật ít nhất 5 năm nữa, và hiểu sâu hơn về ngành xây dựng Nhật.',
         'Ở công ty IT Cograph tại Tokyo, mỗi tháng nhân viên có 1 đến 2 lần nói chuyện riêng với trưởng nhóm về việc mình muốn làm sau này. Một nhân viên người Mexico nói mình muốn thử làm trưởng nhóm. Khoảng nửa năm sau khi vào công ty, người này được làm trưởng nhóm.'],

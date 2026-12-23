@@ -92,7 +92,7 @@ CDKS_ACTS[6] = {
         [{ v: 'dai', t: 'Làm sản phẩm đã bán đều 20 năm' }, { v: 'moi', t: 'Làm sản phẩm mới, chưa biết có bán được không' }]
       ] },
     { k: 'cut4', key: 'top', from: 'duelA', h: 'Còn 4 điều, chỉ giữ 3', p: 'Bạn bấm vào một điều để xem mình mất gì nếu bỏ nó.', h2: 'Ba điều của bạn', p2: 'Điều quan trọng nhất đặt ở trên. Bấm mũi tên để đổi chỗ.', need: 'Bạn bỏ 1 điều và viết lý do nhé.',
-      reads: [{ t: 'Một kỹ sư người Malaysia đổi việc và những thứ phải bỏ lại', m: 2, p: [
+      reads: [{ t: 'Một kỹ sư người Malaysia đổi việc và những thứ phải bỏ lại', i: 'doiviec', ia: 'Một người vẫy chào bạn bè ở ký túc xá trước khi lái xe đến nhà máy bán dẫn ở vùng quê', m: 2, p: [
         'Một bạn người Malaysia học Hóa phân tích ở Đại học Khoa học Malaysia. Bạn sang Nhật phỏng vấn 6 ngày, nghĩ là mình trượt, nhưng tên bạn nằm ở cuối danh sách đậu.',
         'Công ty đầu tiên giao bạn việc nghiên cứu, phát triển. Có người kèm riêng, có ngày không tăng ca, có bạn cùng nước ở chung ký túc xá. Bạn làm ở đó khoảng 3,5 năm.',
         'Sau đó bạn chuyển sang một công ty lớn trong ngành bán dẫn, ngành bạn từng thực tập. Đổi lại, bạn phải học việc lại từ đầu, xa bạn bè, và nhà máy nằm ở vùng quê, đi đâu cũng cần lái xe.',
@@ -143,7 +143,7 @@ CDKS_ACTS[7] = {
       voice: { cap: 'Góc nhìn người đi trước', ja: 'マネージャーは、自分でやった方が早いと言って、自分で仕事をしてしまったらマネージャーではない。', vi: 'Người quản lý mà nói ‘tự làm cho nhanh’ rồi làm luôn việc của nhân viên, thì không còn là quản lý nữa.', who: 'Anh Bùi Trung Kiên (ブイ・チュン・キェン), Trưởng phòng Kỹ thuật thiết bị, Nipro Pharma Việt Nam', d: 'JETRO, 8/7/2025', u: 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/4235ab9a7309a812.html' } },
     { k: 'two', key: 'ask7', h: 'Phóng viên hỏi bạn một câu', p: 'Bạn trả lời như đang ở 10 năm sau.', need: 'Bạn trả lời câu này nhé.',
       f: [{ k: 'a', pic: 'scale', l: 'Để đến được đây, bạn đã bỏ qua điều gì, và ai đã giúp bạn?', ph: 'Ví dụ: Ba năm đầu tôi ít đi chơi, vì tối nào cũng học. Người chỉ việc năm đầu bắt tôi vẽ lại cho đến khi đúng.' }],
-      reads: [{ t: 'Mục tiêu 5 đến 10 năm của anh Hà Ngọc Bách', m: 2, p: [
+      reads: [{ t: 'Mục tiêu 5 đến 10 năm của anh Hà Ngọc Bách', i: 'danang', ia: 'Một nhóm kỹ sư ở Đà Nẵng, ngoài cửa sổ là cầu Rồng', m: 2, p: [
         'Ở ga 1, bạn đã đọc chuyện 20 lần phỏng vấn của anh Hà Ngọc Bách. Đây là phần sau của chuyện đó.',
         'Anh làm ở Nhật 2,5 năm. Anh gợi ý với Giám đốc về việc mở chi nhánh tại Đà Nẵng, và sau đó về nước giữ vai trò chủ chốt ở chi nhánh này. Lúc mới mở, công việc gặp khá nhiều khó khăn.',
         'Anh đặt mục tiêu dài hạn 5 đến 10 năm: xây dựng một nhóm kỹ sư giỏi để công ty mở rộng, và tạo điều kiện cho nhân viên của mình sang Nhật học.',
@@ -174,7 +174,7 @@ CDKS_ACTS[8] = {
     { k: 'plan5', key: 'plan', min: 7, h: 'Kế hoạch 5 năm của bạn', p: 'Xếp ít nhất 7 mốc, năm nào cũng có. Máy báo ngay chỗ mâu thuẫn.', need: 'Bạn xem 3 dòng kiểm tra ở cuối nhé.', tabs: [['ng', 'Nghề'], ['jp', 'Bằng cấp'], ['gt', 'Giấy tờ'], ['ts', 'Cuộc sống'], ['own', 'Tự viết']],
       voice: { ja: '外国人は早くキャリアアップしたいという思いが強い', vi: 'Người nước ngoài rất muốn được lên vị trí cao hơn sớm.', who: 'Ông Nishimura Yoshiharu (西村嘉治), Giám đốc công ty xây dựng Nishimuragumi, Fukui. Ở công ty này, từ năm 5 kỹ sư mới phụ giúp người chỉ huy công trường và hướng đến chứng chỉ cấp 1. Công ty đang xem lại lộ trình này', d: 'JETRO, 8/10/2024', u: 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/213554e6c84444c7.html' } },
     { k: 'slip', key: 'slip', h: 'Mốc nào không được trễ?', p: 'Trong kế hoạch của bạn, nếu một mốc trễ 1 năm thì mốc nào kéo theo nhiều mốc khác nhất? Bấm vào mốc bạn đoán.', h2: 'Thử cho từng mốc bị trễ', p2: 'Bấm thêm ít nhất 2 mốc nữa để so. Bạn cũng có thể đổi số năm trễ.', need: 'Bạn thử ít nhất 3 mốc, rồi viết việc cần làm nhé.', gk: 'guard8', gl: 'Trong 3 tháng tới, bạn làm gì để mốc này không trễ?', gp: 'Ví dụ: Học xong bài 35, mỗi tuần làm 1 đề nghe N4.',
-      reads: [{ t: 'Năm điều nên biết trước khi xếp 5 năm', m: 3, p: [
+      reads: [{ t: 'Năm điều nên biết trước khi xếp 5 năm', i: 'nammoc', ia: 'Một người xem bảng kế hoạch có mốc thi JLPT, thuế, visa, chứng chỉ và vĩnh trú', m: 3, p: [
         'JLPT ở Nhật có 2 kỳ mỗi năm, chủ nhật đầu tiên của tháng 7 và tháng 12. Trễ một kỳ là chậm khoảng nửa năm.',
         'Visa Kỹ sư được cấp 3 tháng, 1 năm, 3 năm hoặc 5 năm. Từ 1/10/2026, lệ phí gia hạn tại quầy là 33.000 yên cho 1 năm, 64.000 yên cho 3 năm, 75.000 yên cho 5 năm.',
         'Thuế cư trú tính theo thu nhập của năm trước, nên người mới đi làm thường bắt đầu bị trừ từ tháng 6 của năm thứ hai. Lương 21 man thì khoảng 6.500 yên mỗi tháng.',

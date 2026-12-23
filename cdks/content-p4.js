@@ -146,12 +146,12 @@ CDKS_ACTS[16] = {
     { k: 'two', key: 'sig16', h: 'Khi nào thì đổi kế hoạch?', p: 'Bạn viết lúc đang bình tĩnh. Lúc rối thì khó quyết định đúng.', need: 'Bạn viết cả 2 câu nhé.',
       f: [{ k: 'a', pic: 'swap', l: 'Dấu hiệu nào, vào lúc nào, thì mình chuyển từ A sang B?', ph: 'Ví dụ: Hết năm 3 mà vẫn chưa được giao bản vẽ nào.' }, { k: 'b', pic: 'talk', l: 'Trước khi chuyển, mình sẽ nói với ai?', ph: 'Ví dụ: Cấp trên trực tiếp, và người giới thiệu mình vào công ty.' }],
       voice: { ja: '親会社に頼るのではなく、自分で道を切り開く気概がないと海外では事業を発展させることができません', vi: 'Ở nước ngoài, nếu chỉ dựa vào công ty mẹ mà không quyết tâm tự mở đường thì không phát triển được công việc.', who: 'Người đứng đầu công ty Soltec Kogyo (薛 章彦), nói về việc giao chi nhánh Hà Nội cho một kỹ sư người Việt', d: 'JFC, 10/2025', u: 'https://www.jfc.go.jp/n/findings/pdf/jirei_251030.pdf' },
-      reads: [{ t: 'Kỹ sư Waseem: ba lần chọn lại, ba nước', m: 2, p: [
+      reads: [{ t: 'Kỹ sư Waseem: ba lần chọn lại, ba nước', i: 'banuoc', ia: 'Một kỹ sư mang bản vẽ đi qua ba nơi: làm đường, xây nhà, và nhà chống động đất ở Nhật', m: 2, p: [
         'Fares Waseem là kỹ sư xây dựng người Syria. Tốt nghiệp xong, Waseem làm đường và cống thoát nước ở tòa thị chính khoảng 2 năm thì nội chiến nổ ra.',
         'Waseem sang Lebanon, học thêm AutoCAD, rồi làm kỹ sư kết cấu cho hơn 15 biệt thự và 5 tòa nhà. Càng làm, Waseem càng muốn học kỹ thuật chống động đất của Nhật, dù lúc đó chỉ biết một từ tiếng Nhật: どうも.',
         'Được học bổng JICA, Waseem học xong tiến sĩ ở Okinawa. Bốn công ty muốn nhận. Ngày phỏng vấn ở Yamaguchi có bão, chuyến bay bị hủy. Waseem bay vòng qua Hiroshima, và Giám đốc tự ra sân bay đón. Nay Waseem quản lý thi công ở công ty đó.',
         'Nơi sống đổi ba nước. Nhưng kiến thức về bê tông và kết cấu thì lần nào cũng dùng được.'],
-        q: 'Nếu phải đổi nơi sống, kiến thức nào của bạn vẫn dùng được?', s: CDKS_SRC4.nin }, { t: 'Anh Ahmad: thực tập sinh quay lại làm kỹ sư', m: 2, p: [
+        q: 'Nếu phải đổi nơi sống, kiến thức nào của bạn vẫn dùng được?', s: CDKS_SRC4.nin }, { t: 'Anh Ahmad: thực tập sinh quay lại làm kỹ sư', i: 'trongluccho', ia: 'Buổi tối, một người học tiếng Nhật bằng điện thoại cạnh máy; ngoài cửa sổ, máy bay chưa cất cánh', m: 2, p: [
         'Anh Ahmad người Indonesia, học cơ khí ở đại học. Trong thời gian học, anh sang Nhật làm thực tập sinh 3 năm và muốn quay lại làm việc lâu dài.',
         'Tốt nghiệp xong, anh làm vận hành máy, rồi làm phiên dịch. Dịch COVID làm đường sang Nhật đóng lại một thời gian. Có nơi hỗ trợ cũng không giúp được anh xin việc kỹ sư.',
         'Anh tự học tiếng Nhật bằng ứng dụng và YouTube. Mùa thu 2023 anh bắt đầu tìm lại, và khoảng 3 tháng sau thì công ty máy Hagio Kikai Kogyo nhận anh.',
