@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.11.0.
+Khóa e-learning thuộc Học phần 2 của chương trình Kỹ sư, Proskills. Bản chạy thử 0.12.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 

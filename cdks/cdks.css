@@ -449,3 +449,7 @@ blockquote{margin:16px 0;background:linear-gradient(150deg,var(--c-l),var(--c-d)
 .sub{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}.sub>h2{margin:0 0 6px;font-size:20px;line-height:1.35}.enm--t button{font-size:17px}
 .voice__n{font-size:15px!important;font-weight:500!important}.abc__r i small{display:block;font-size:13px;font-weight:500;line-height:1.2}.stg__n{margin-top:4px}
 @media(max-width:359px){.nv--act .nv__pg em{display:none}}
+
+/* ===== 0.12.0: bốn ô điều kiện visa, clip nằm trong phần xem thêm ===== */
+.tiles:has(>:nth-child(4)){grid-template-columns:repeat(2,1fr)}
+.read--v .vid{margin:4px 0 10px}

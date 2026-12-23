@@ -24,7 +24,7 @@
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function tx(s) { return esc(s).replace(/\[Tên\]/g, esc(S.name || 'bạn')).replace(/\{day17\}/g, function () { return esc(day17()); }); }
+  function tx(s) { return esc(s).replace(/\[Tên\]/g, esc(S.name || 'bạn')); }
   function save() { if (!ST.save(S, TOTAL)) say('Máy không cho lưu bài. Bạn thử tắt chế độ ẩn danh nhé.'); }
   function q(s, r) { return (r || D).querySelector(s); }
   function qa(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
@@ -37,7 +37,6 @@
   function find(l, v) { for (var i = 0; i < l.length; i++) if (l[i].v === v) return l[i]; return null; }
   /* bước có thể có phần nối tiếp trong cùng màn (sub): làm xong phần trên thì phần dưới hiện ra */
   function stepOf(a, key) { var o; ACTS[a].steps.forEach(function (s) { if (s.key === key) o = s; else if (s.sub && s.sub.key === key) o = s.sub; }); return o; }
-  function day17() { var s = stepOf(5, 'day'), d = S.d.day || {}, r = ''; K.day.slots(s).forEach(function (x, i) { if (x.h === 17 && d[i] != null) r = x.o[d[i]].t; }); return r || 'chưa chọn'; }
 
   /* ---------- khối dùng chung ---------- */
   function shinSay(t, mood) { return t ? '<div class="shin">' + A.shin(mood || 'hi') + '<p>' + tx(t) + '</p></div>' : ''; }
@@ -48,7 +47,8 @@
   /* cuộn cho thấy phần vừa hiện ra nếu nó nằm khuất */
   function show(sel) { var l = qa(sel, APP), e = l[l.length - 1], r; if (!e) return; r = e.getBoundingClientRect(); if (r.bottom > W.innerHeight - 96) e.scrollIntoView({ block: r.height > W.innerHeight - 170 ? 'start' : 'end', behavior: 'smooth' }); }
   function voiceH(v) { return v ? '<figure class="voice"><figcaption>' + esc(v.cap || 'Góc nhìn công ty') + '</figcaption><p lang="ja">「' + esc(v.ja) + '」</p><p>“' + esc(v.vi) + '”</p>' + (v.n ? '<p class="voice__n">' + esc(v.n) + '</p>' : '') + '<small>' + esc(v.who) + '. ' + esc(v.d) + '. <a target="_blank" rel="noopener" href="' + v.u + '">Bài gốc</a></small></figure>' : ''; }
-  function readsH(l) { return (l || []).map(function (r) { return '<details class="read"><summary><i>' + A.ic('book', 20) + '</i><span><small>Đọc thêm, ' + r.m + ' phút</small><b>' + esc(r.t) + '</b></span></summary><div>' + r.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '') + (r.s ? '<p class="cap">Nguồn: ' + (r.s[1] ? '<a target="_blank" rel="noopener" href="' + r.s[1] + '">' + esc(r.s[0]) + '</a>' : esc(r.s[0])) + '</p>' : '') + '</div></details>'; }).join(''); }
+  /* bài đọc; có yt thì phần mở ra là một đoạn clip, chỉ tải khi học viên mở */
+  function readsH(l) { return (l || []).map(function (r) { return r.yt ? '<details class="read read--v"><summary><i>' + A.ic('play', 20) + '</i><span><small>Xem thêm, ' + esc(r.m) + '</small><b>' + esc(r.t) + '</b></span></summary><div>' + K.video.clip(r, '', 1) + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '') + '</div></details>' : '<details class="read"><summary><i>' + A.ic('book', 20) + '</i><span><small>Đọc thêm, ' + r.m + ' phút</small><b>' + esc(r.t) + '</b></span></summary><div>' + r.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '') + (r.s ? '<p class="cap">Nguồn: ' + (r.s[1] ? '<a target="_blank" rel="noopener" href="' + r.s[1] + '">' + esc(r.s[0]) + '</a>' : esc(r.s[0])) + '</p>' : '') + '</div></details>'; }).join(''); }
   function extra(s) { var k = K[s.k]; return !k.rev || k.rev(s) ? voiceH(s.voice) + readsH(s.reads) : ''; }
   function speak(t, rt) {
     var sy = W.speechSynthesis; if (!sy || !W.SpeechSynthesisUtterance) { say('Máy này chưa đọc được tiếng Nhật.'); return; }
@@ -287,22 +287,25 @@
     }, ok: function (s) { return S.d[s.key] && (!s.let || (S.d[s.let] || '').trim()); }
   };
 
-  /* clip; có ans thì học viên đoán một số trước, đoán xong clip mới hiện */
+  /* clip; có ans thì học viên đoán một số trước, đoán xong clip mới hiện. by: clip đổi theo nơi làm việc đã chọn ở ga 5 */
   K.video = {
     h: function (s) {
-      var v, df; if (s.ans) {
+      var v, df; if (s.by) { v = s.by[K.day.ver(stepOf(5, 'day'))]; return this.clip(v, head(v)); }
+      if (s.ans) {
         v = S.d[s.key] == null ? 30 : S.d[s.key]; df = Math.abs(v - s.ans);
         if (!flag()) return head(s) + A.game() + '<div class="lvl"><b class="big" id="lt">' + v + ' tuổi</b><input type="range" id="rg" min="' + s.min + '" max="' + s.max + '" value="' + v + '" aria-label="Tuổi bạn đoán"></div>' + btn('go', 'Xem đáp án', 'btn--soft');
         return head({ h: s.h }) + shinSay(s.after + ' ' + (df ? 'Bạn đoán lệch ' + df + ' tuổi.' : 'Bạn đoán đúng!'), 'wow') + '<p class="p">' + tx(s.p2) + '</p>' + this.clip(s, '');
       }
       return this.clip(s, head(s));
     },
-    clip: function (s, hd) {
+    /* flat: clip nằm trong phần xem thêm, ý chính hiện luôn vì học viên đã bấm mở một lần */
+    clip: function (s, hd, flat) {
+      var gl = '<ul class="ls">' + s.gist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
       var src = 'https://www.youtube-nocookie.com/embed/' + s.yt + '?rel=0&playsinline=1&hl=vi' + (s.start ? '&start=' + s.start : '') + (s.end ? '&end=' + s.end : '') + (s.subs ? '&cc_load_policy=1&cc_lang_pref=vi' : '');
-      if (s.ext) return hd + tilesH(s.tiles) + '<a class="vidx" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + s.yt + '&t=' + s.start + 's"><i>' + A.ic('play', 34) + '</i><b>Xem trên YouTube</b><span>' + esc(s.ext) + '</span></a>' + (s.from ? '<p class="cap">' + esc(s.from) + '</p>' : '') + (s.subs ? '<p class="tip">' + esc(W.CDKS_SUBS.vi) + '</p>' : '') + '<p class="lt">Nếu chưa xem được, bạn đọc ý chính ở đây:</p><ul class="ls">' + s.gist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
-      return hd + tilesH(s.tiles) + '<div class="vid"><iframe src="' + src + '" title="' + esc(s.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
+      if (s.ext) return hd + tilesH(s.tiles) + '<a class="vidx" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + s.yt + '&t=' + s.start + 's"><i>' + A.ic('play', 34) + '</i><b>Xem trên YouTube</b><span>' + esc(s.ext) + '</span></a>' + (s.from ? '<p class="cap">' + esc(s.from) + '</p>' : '') + (s.subs ? '<p class="tip">' + esc(W.CDKS_SUBS.vi) + '</p>' : '') + '<p class="lt">Nếu chưa xem được, bạn đọc ý chính ở đây:</p>' + gl;
+      return hd + tilesH(s.tiles) + '<div class="vid"><iframe loading="lazy" src="' + src + '" title="' + esc(s.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
         (s.from ? '<p class="cap">' + esc(s.from) + '</p>' : '') + (s.subs ? '<p class="tip">' + esc(W.CDKS_SUBS.vi) + '</p>' : '') +
-        '<details class="more"><summary>Ý chính của clip</summary><ul class="ls">' + s.gist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' +
+        (flat ? '<p class="lt">Ý chính của clip</p>' + gl : '<details class="more"><summary>Ý chính của clip</summary>' + gl + '</details>') +
         '<p class="cap">Clip không chạy? <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + s.yt + (s.start ? '&t=' + s.start + 's' : '') + '">Mở trên YouTube</a></p>' + shinSay(s.note);
     },
     w: function (s) { if (!s.ans || flag()) return; on(q('#rg'), 'input', function () { S.d[s.key] = +this.value; q('#lt').textContent = this.value + ' tuổi'; save(); }); on(q('#go'), 'click', function () { if (S.d[s.key] == null) S.d[s.key] = 30; flag(1); draw(); }); },

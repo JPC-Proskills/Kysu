@@ -205,18 +205,16 @@ CDKS_ACTS[9] = {
     { k: 'pace', key: 'pace', hrs: { n3: [950, 1700], n2: [1600, 2800] }, h: 'Kỳ thi nào thì bạn kịp?', p: 'Mục tiêu có hạn rồi thì phải đủ giờ. Kéo 3 thanh để xem bạn đến kỳ thi với bao nhiêu giờ học.', need: 'Bạn chọn một mức kịp rồi bấm Chọn mức này nhé.',
       after: 'Bạn mang con số này sang màn sau để viết mục tiêu. Nếu bạn đang học cả ngày ở trường, tính luôn giờ học trên lớp.',
       src: 'Người chưa biết chữ Hán thường học 950–1.700 giờ để đậu N3 và 1.600–2.800 giờ để đậu N2. Đây là số người học tự kể (2010–2015), mỗi người mỗi khác.',
-      reads: [{ t: 'Hai kỹ sư kiểm tra cầu ở Kochi, mỗi tối học 1 đến 3 giờ', m: 2, p: [
-        'Nguyễn Thị Kiều Tiên và Lê Thị Loan Anh học Đại học Xây dựng Miền Tây. Hai bạn học tiếng Nhật 13 tháng, trong đó có 5 tháng phải chờ vì dịch, rồi sang Nhật tháng 12/2020.',
-        'Công ty của hai bạn ở Kochi quản lý cầu và công trình hạ tầng. Khoảng 70% thời gian hai bạn vẽ bản vẽ ở văn phòng, 30% đi hiện trường kiểm tra cầu. Bản vẽ hai bạn làm là phần cần sửa chữa của từng cây cầu.',
-        'Giám đốc công ty nói hai bạn biết CAD từ trước, nên sớm trở thành người làm việc chính.',
-        'Đi làm cả ngày, buổi tối mỗi bạn vẫn học 1 đến 3 giờ. Lúc bài viết đăng, bạn Tiên đang chuẩn bị thi N2 vào tháng 7/2022.'],
-        q: 'Sau một ngày làm việc, bạn học được mấy giờ? Con số đó có khớp với thanh “Mỗi ngày” bạn vừa kéo không?', s: ['KOKORO, 23/6/2022: hai kỹ sư người Việt ở Kochi', 'https://www.kokoro-vj.org/vi/post_18851'] }] },
+      reads: [{ t: 'Chị Huyền Trân: đậu N2, rồi thành nhân viên chính thức', m: '40 giây', yt: 'm_Vu5Z2Gnjg', start: 205, end: 245, title: 'Chị Huyền Trân kể chuyện đậu N2 sau 1 năm ở Nhật', from: 'Chị Nguyễn Thị Huyền Trân, quê Tiền Giang, kỹ sư ở công ty Technohama',
+        gist: ['Năm đầu, chị là nhân viên phái cử (派遣, haken): một công ty tuyển chị, rồi cử chị đến làm ở công ty khác. Chị vừa học việc, vừa học tiếng Nhật.', 'Sau 1 năm ở Nhật, chị đậu N2. Công ty chuyển chị sang nhân viên chính thức.', 'Từ đó chị bắt đầu có thưởng và làm sâu hơn về thiết kế.'],
+        note: 'Mỗi công ty có điều kiện riêng để chuyển sang nhân viên chính thức. Bạn hỏi điều này trước khi ký.',
+        q: 'Muốn đậu N2 sau 1 năm như chị Trân, bạn cần kéo thanh “Mỗi ngày” đến mấy giờ?' }] },
     { k: 'goal', key: 'goal', h: 'Mục tiêu đầu tiên của bạn', p: 'Lấy một mốc gần nhất trong kế hoạch 5 năm. Máy kiểm tra từng phần khi bạn viết.', need: 'Bạn viết đến khi đủ 5 dấu xanh, và ghi tên người kiểm tra giúp nhé.', phg: 'Ví dụ: Đạt từ 95 điểm N3, từng phần từ 19 điểm.', phw: 'Ví dụ: Làm 1 đề thi thử và ôn 40 từ mỗi ngày.',
       how: [{ v: 'giay', t: 'Giấy báo điểm hoặc chứng chỉ' }, { v: 'thu', t: 'Bài thi thử có chấm điểm' }, { v: 'ky', t: 'Giáo viên hoặc cấp trên xác nhận' }, { v: 'thay', t: 'Mình tự thấy đã đạt', no: 1 }],
       word: { ja: '目標', yomi: 'もくひょう', vi: 'mục tiêu', note: 'Tập nói: 7月に N3に 合格します。(Tháng 7 em sẽ đậu N3.)' } }
   ],
   saved: [['pace', 'Kỳ thi và giờ học'], ['goal', 'Mục tiêu đầu tiên']],
-  src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['KOKORO, 23/6/2022: hai kỹ sư người Việt ở Kochi', 'https://www.kokoro-vj.org/vi/post_18851']]
+  src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['Esutech: phỏng vấn kỹ sư ở công ty Technohama', 'https://www.youtube.com/watch?v=m_Vu5Z2Gnjg']]
 };
 
 (function () {

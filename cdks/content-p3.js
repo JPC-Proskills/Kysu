@@ -27,7 +27,7 @@ var CDKS_JARGON = (function () {
     yojo: ['養生', 'ようじょう', 'nghỉ ngơi, dưỡng sức', '作業の 前に、床を 養生して ください。', 'さぎょうの まえに、ゆかを ようじょうして ください。', ['Lau sạch sàn', 'Che phủ sàn để không bị xước, bẩn', 'Kiểm tra sàn có bằng không'], 1, 'Với bê tông, 養生 còn có nghĩa là giữ ẩm cho đến khi bê tông đủ cứng.'],
     utsu: ['打つ', 'うつ', 'đánh, gõ', '明日 コンクリートを 打ちます。', 'あした コンクリートを うちます。', ['Đục bê tông', 'Thử độ cứng của bê tông', 'Đổ bê tông'], 2, 'Nghe nhầm câu này là chuẩn bị sai cả vật liệu lẫn người.'],
     asobi: ['遊び', 'あそび', 'chơi', 'この ハンドルは 遊びが 大きいです。', 'この ハンドルは あそびが おおきいです。', ['Tay quay này nhẹ quá', 'Tay quay này có độ rơ lớn', 'Tay quay này bị kẹt'], 1, 'Độ rơ là phần xoay mà máy chưa chạy theo.'],
-    dan: ['段取り', 'だんどり', 'sắp xếp công việc', '次の 段取りに 30分 かかります。', 'つぎの だんどりに さんじゅっぷん かかります。', ['Họp chuẩn bị mất 30 phút', 'Gia công xong mất 30 phút', 'Thay dao, gá phôi cho mã hàng sau mất 30 phút'], 2, 'Ở xưởng gia công, từ này thường chỉ việc chuẩn bị máy cho mã hàng tiếp theo. Anh Thiệu cũng nhắc từ này trong clip ở ga 5.'],
+    dan: ['段取り', 'だんどり', 'sắp xếp công việc', '次の 段取りに 30分 かかります。', 'つぎの だんどりに さんじゅっぷん かかります。', ['Họp chuẩn bị mất 30 phút', 'Gia công xong mất 30 phút', 'Thay dao, gá phôi cho mã hàng sau mất 30 phút'], 2, 'Ở xưởng gia công, từ này thường chỉ việc chuẩn bị máy cho mã hàng tiếp theo.'],
     otosu: ['落とす', 'おとす', 'làm rơi', '点検の 前に、電源を 落として ください。', 'てんけんの まえに、でんげんを おとして ください。', ['Tắt nguồn', 'Giảm điện áp', 'Tháo bộ nguồn xuống'], 0, 'Ai hiểu là tháo bộ nguồn thì sẽ mở máy lúc còn điện.'],
     tobu: ['飛ぶ', 'とぶ', 'bay', 'ヒューズが 飛びました。', 'ヒューズが とびました。', ['Cầu chì bị lỏng', 'Cầu chì bị đứt', 'Cầu chì bị mất'], 1, 'データが 飛ぶ thì có nghĩa là mất dữ liệu.'],
     uku: ['浮く', 'うく', 'nổi lên', 'この 部品は 足が 浮いて います。', 'この ぶひんは あしが ういて います。', ['Chân linh kiện chưa chạm vào mạch', 'Chân linh kiện quá dài', 'Chân linh kiện bị gãy'], 0, 'Chân bị hở như vậy thì hàn xong mạch vẫn không chạy.'],
@@ -84,7 +84,7 @@ CDKS_ACTS[10] = {
       ],
       q: 'Với bạn, công ty nào khó thuyết phục nhất?', wl: 'Bạn cần chuẩn bị gì để công ty đó tin bạn?', ph: 'Ví dụ: Mang theo ảnh đồ án và một bản vẽ mình tự làm.',
       after: 'Cùng tuyển kỹ sư, mỗi công ty nhìn một chỗ. Trước khi phỏng vấn, bạn tìm hiểu công ty đó đang thiếu gì.' },
-    { k: 'boss3', key: 'boss10', h: 'Bạn là Giám đốc', p: 'Xưởng gia công linh kiện, 40 người. Bạn cần 1 kỹ sư: năm đầu ở xưởng, sau đó sang phòng kỹ thuật, và 5 năm nữa kèm được người mới.', need: 'Bạn hỏi đủ 3 câu, chọn 1 người và viết lý do nhé.', note: 'Ba ứng viên này là giả định.', max: 3,
+    { k: 'boss3', key: 'boss10', h: 'Bạn là Giám đốc', p: 'Xưởng gia công linh kiện, 40 người. Bạn cần 1 kỹ sư: năm đầu ở xưởng, sau đó sang phòng kỹ thuật, và 5 năm nữa kèm được người mới.', need: 'Bạn hỏi đủ 3 câu, chọn 1 người và viết lý do nhé.', note: 'Ba ứng viên này là giả định. Câu hỏi về thời gian ở Nhật và về bộ phận là hai câu công ty Nhật hay hỏi, theo sách của JASSO.', max: 3,
       who: [
         { n: 'Lâm', pic: 'wrench', c: '#2C5BC4', f: ['27 tuổi', 'Cơ khí', 'N4', '3 năm làm QC ở xưởng'] },
         { n: 'Vy', pic: 'cap', c: '#7A55D3', f: ['23 tuổi', 'Cơ khí', 'N4', 'Đồ án: máy đo tự làm'] },
@@ -92,8 +92,8 @@ CDKS_ACTS[10] = {
       ],
       qs: [
         { q: 'Kể một lần em làm sai.', a: ['Em bỏ sót 1 lô lỗi. Em báo ngay và thêm một bước kiểm tra.', 'Máy đo của em lệch 0,2 mm. Em tự tìm 3 tuần mới ra, không hỏi ai.', 'Em dịch nhầm một con số. Từ đó em luôn đọc lại số.'], w: 'Câu này cho biết khi có lỗi, người đó báo sớm hay giấu.' },
-        { q: 'Vì sao em nghỉ công ty trước?', a: ['Ba năm em qua 2 công ty. Em nghỉ vì không được học thêm.', 'Em chưa đi làm, mới thực tập 3 tháng.', 'Em muốn làm kỹ thuật, không muốn chỉ dịch cho người khác.'], w: 'Câu này cho biết người đó cần gì để ở lại lâu.' },
-        { q: 'Năm đầu ở xưởng, em thấy sao?', a: ['Em quen rồi. Khi nào em được sang phòng kỹ thuật ạ?', 'Em chưa đứng máy bao giờ, nên em muốn học.', 'Em làm được, nhưng lâu rồi em không cầm dụng cụ.'], w: 'Câu này cho biết người đó có hiểu việc năm đầu không.' },
+        { q: 'Em định làm ở Nhật bao lâu?', a: ['Em chưa định ngày về. Nơi trước em nghỉ vì không được học thêm.', 'Ít nhất 5 năm. Em muốn tự làm xong một chiếc máy.', 'Em muốn ở lâu dài, nếu được làm kỹ thuật chứ không chỉ dịch.'], w: 'Câu này cho biết người đó cần gì để ở lại lâu.' },
+        { q: 'Nếu chưa được vào phòng kỹ thuật thì em thấy sao?', a: ['Em quen việc ở xưởng rồi. Nhưng em muốn biết khi nào được chuyển.', 'Em chưa đứng máy bao giờ, nên em muốn học ở xưởng trước.', 'Em làm được, nhưng lâu rồi em không cầm dụng cụ.'], w: 'Câu này cho biết người đó có hiểu việc năm đầu không.' },
         { q: 'Không hiểu lời cấp trên thì em làm gì?', a: ['Em hỏi lại ngay, và vẽ ra giấy.', 'Em về tra từ điển, hôm sau mới hỏi.', 'Em nhắc lại bằng câu của em.'], w: 'Ở xưởng, hiểu nhầm một câu có thể hỏng cả lô hàng.' },
         { q: 'Em học tiếng Nhật thế nào?', a: ['Mỗi ngày 1 tiếng, tuần bận thì nghỉ.', 'Mỗi ngày 3 tiếng. Em thi thử N3 được 101 điểm.', 'Em đậu N2 rồi, giờ học từ chuyên ngành.'], w: 'N4 hôm nay của hai người có thể khác nhau nhiều sau 1 năm.' },
         { q: 'Năm năm nữa em muốn làm gì?', a: ['Em muốn làm trưởng nhóm. Em từng kèm 2 người mới.', 'Em muốn tự thiết kế một chiếc máy.', 'Em muốn làm việc giữa công ty Nhật và nhà máy ở Việt Nam.'], w: 'Bạn đang tìm người kèm được người mới sau 5 năm.' }
@@ -135,7 +135,7 @@ CDKS_ACTS[10] = {
       ] }
   ],
   saved: [['pn10', 'Công ty khó thuyết phục nhất'], ['boss10', 'Người bạn chọn khi làm Giám đốc'], ['lt10', 'Hướng đi sau năm 7'], ['ev10', 'Chuyện thật của bạn']],
-  src: [CDKS_SRC.career, CDKS_SRC.stu, CDKS_SRC.jil, CDKS_SRC.toh, CDKS_SRC.kyu, CDKS_SRC.shi1, CDKS_SRC.shi2, CDKS_SRC.shim, CDKS_SRC.gifu, CDKS_SRC.hata, CDKS_SRC.dai]
+  src: [['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], CDKS_SRC.career, CDKS_SRC.stu, CDKS_SRC.jil, CDKS_SRC.toh, CDKS_SRC.kyu, CDKS_SRC.shi1, CDKS_SRC.shi2, CDKS_SRC.shim, CDKS_SRC.gifu, CDKS_SRC.hata, CDKS_SRC.dai]
 };
 
 /* ===================== 11 · Vừa ===================== */
@@ -171,8 +171,10 @@ CDKS_ACTS[11] = {
         { v: 'bao', t: 'Báo cáo, viết email', pic: 'docpen', d: 'Cuối ngày viết 3 câu: hôm nay làm gì, vướng gì, mai làm gì.' },
         { v: 'hop', t: 'Họp, trình bày', pic: 'board', d: 'Mỗi tuần nói 1 phút về một bản vẽ hoặc đồ án, có thu âm.' }
       ], q: 'Bạn tập việc nào trước?', after: 'Không cần giỏi cả năm việc cùng lúc. Người mới đi làm thường cần nghe chỉ việc và hỏi lại trước.',
-      voice: { ja: '設計者がよく会話で使う専門用語が特に伝わらないというのがあります。', vi: 'Khó truyền đạt nhất là những từ chuyên môn mà người thiết kế hay dùng khi nói chuyện.', n: 'Vì vậy câu 「肩当で位置決め」 được đổi thành 「この面に当てて固定する」, nghĩa là áp vào mặt này rồi cố định. Gặp câu khó, bạn cũng có thể nhờ cấp trên nói cách dễ hơn.', who: 'Suzuki Takamasa (鈴木孝政), công ty thiết kế OGN', d: '3/11/2025', u: 'https://www.ogncorp.com/no17/' },
-      reads: [{ t: 'Một kỹ sư góp ý, công ty sửa lại từ trong công ty', m: 2, p: [
+      reads: [{ t: 'Anh Bảo Lâm: việc của mình gần như 100% bằng tiếng Nhật', m: '33 giây', yt: 'HHQaCJMbbCQ', start: 241, end: 274, title: 'Anh Huỳnh Mai Bảo Lâm nói về tiếng Nhật trong công việc', from: 'Anh Huỳnh Mai Bảo Lâm, lớp KS15, kỹ sư ở công trường, sang Nhật năm 2019',
+        gist: ['Trước khi sang Nhật, anh học 1 năm, đến N3. Có áp lực nên anh tiến bộ.', 'Nhờ vậy anh quen với chỗ làm và cuộc sống ở Nhật nhanh hơn.', 'Công việc của anh gần như 100% bằng tiếng Nhật. Anh nói nếu không học trước thì đến giờ vẫn chưa làm được.'],
+        q: 'Trong 5 việc ở trên, việc nào bạn sẽ gặp ngay trong tuần đầu tiên?' },
+        { t: 'Một kỹ sư góp ý, công ty sửa lại từ trong công ty', m: 2, p: [
         'Một nhân viên người Bangladesh ở xưởng Works, Fukuoka, làm quản lý chất lượng. Bạn ấy không biết khi nào thì dùng 一覧表, 台帳 và リスト. Cả ba đều gần với nghĩa “danh sách”.',
         'Bạn ấy hỏi cấp trên và được chỉ. Bạn ấy cũng nói lại rằng cách dùng trong công ty đang lộn xộn, dễ nhầm.',
         'Công ty xem lại, thống nhất các từ đang dùng, và cảm ơn bạn ấy.',
@@ -180,7 +182,7 @@ CDKS_ACTS[11] = {
         q: 'Lần gần nhất bạn hỏi một câu và nhờ đó mọi người cùng hiểu rõ hơn là khi nào?', s: ['Cục Kinh tế Kyushu, 3/2023', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'] }] }
   ],
   saved: [['jg11', 'Từ trong nghề'], ['jp11', 'Việc cần tập trước']],
-  src: [CDKS_SRC.shi1, CDKS_SRC.kyu, ['OGN, 3/11/2025: làm việc với kỹ sư người Việt', 'https://www.ogncorp.com/no17/']]
+  src: [CDKS_SRC.shi1, CDKS_SRC.kyu, ['Esutech: phỏng vấn kỹ sư tại Nhật Bản', 'https://www.youtube.com/watch?v=HHQaCJMbbCQ']]
 };
 
 /* ===================== 12 · Vừa ===================== */
@@ -190,7 +192,7 @@ CDKS_ACTS[12] = {
     { k: 'marks', key: 'mk12', h: 'Ai đậu N3?', p: 'N3 cần tổng từ 95 trên 180 điểm. Còn một điều kiện nữa, bạn tự tìm ra nhé.', need: 'Bạn chấm đủ 4 bạn nhé.', cols: ['Từ vựng, ngữ pháp', 'Đọc', 'Nghe'], min: 19, sum: 95,
       items: [{ n: 'Hải', p: [38, 31, 26] }, { n: 'Thảo', p: [52, 40, 18], w: 'Tổng 110 điểm mà vẫn trượt. Phần nghe chỉ có 18 điểm. Mỗi phần phải từ 19 điểm trở lên.' }, { n: 'Khoa', p: [33, 32, 29], w: 'Phần nào cũng đều, nhưng tổng là 94. Thiếu 1 điểm.' }, { n: 'My', p: [20, 19, 56], w: 'Hai phần chỉ vừa đủ 19 và 20, nhưng tổng đúng 95. Đậu.' }],
       after: 'Bỏ hẳn một phần thì phần khác cao mấy cũng trượt. Bạn dành thêm giờ học cho phần yếu nhất của mình.' },
-    { k: 'video', h: 'Lúc anh Thiệu muốn nghỉ', p: 'Đoạn này hơn 3 phút. Anh vừa đi làm vừa học ở lớp KS3. Khi xem, bạn tìm 3 điều:', tiles: [['wallet', 'Anh thiếu gì?'], ['talk', 'Anh nói với ai?'], ['team', 'Ai giúp anh?']], yt: 'pkCX1Z-8Oxs', start: 126, end: 325, title: 'Anh Hoàng Văn Thiệu kể chuyện học ở lớp KS3', from: 'Anh Hoàng Văn Thiệu, lớp KS3, nay là Phó Giám đốc KATO MP Việt Nam',
+    { k: 'video', h: 'Lúc anh Thiệu muốn nghỉ', p: 'Đoạn này hơn 3 phút. Anh vừa đi làm vừa học ở lớp KS3. Khi xem, bạn tìm 3 điều:', tiles: [['wallet', 'Anh thiếu gì?'], ['talk', 'Anh nói với ai?'], ['team', 'Ai giúp anh?']], yt: 'pkCX1Z-8Oxs', start: 126, end: 325, title: 'Anh Hoàng Văn Thiệu kể chuyện học ở lớp KS3', from: 'Anh Hoàng Văn Thiệu, lớp KS3, sang Nhật năm 2009 bằng visa Kỹ sư, nay là Phó Giám đốc KATO MP Việt Nam',
       gist: ['Anh bỏ tiếng Nhật 1 năm nên vào lớp thì theo không kịp, quên cả bảng chữ cái.', '10 giờ tối anh mới về đến nhà, học đến 2 giờ sáng, 5 giờ lại dậy ôn bài.', 'Học bổng giảm dần từ 2 triệu xuống 500 nghìn. Có hôm anh rút 10 nghìn, mua gói xôi 5 nghìn, để dành 5 nghìn cho hôm sau.', 'Anh thiếu ngủ đến mức không nghe điện thoại. Thầy Bình hỏi, anh nói thật và xin nghỉ. Thầy hỏi lại anh đã cố hết sức chưa.', 'Đúng lúc đó anh được đăng ký phỏng vấn một công ty Nhật. Anh đi với tâm thế thoải mái và đậu.', 'Hết sạch tiền trước ngày bay, bạn bè lớp KS3 mỗi người góp 200–300 nghìn để anh sống tiếp.'],
       note: 'Bạn đừng học theo chuyện thức đến 2 giờ sáng. Điều nên làm theo là nói thật với thầy: vì có người biết, anh mới được giúp.' },
     { k: 'mail', key: 'mail12', h: 'Mở lại lời nhắn ở ga 1', p: 'Bạn đã viết lời nhắn này cho mình lúc nản.', need: 'Bạn mở lời nhắn và viết thêm 1 câu nhé.', l: 'Hôm nay bạn viết thêm 1 câu cho mình', ph: 'Ví dụ: Mình đã đi được 12 ga rồi. Nghỉ một ngày thì được, nghỉ hẳn thì không.' },
@@ -251,8 +253,8 @@ CDKS_ACTS[13] = {
           ['五年後、新しい 人に 教えたいです。', 'ごねんご、あたらしい ひとに おしえたいです。', 'Năm năm nữa, em muốn chỉ việc cho người mới.']] }
       ], warn: 'Chọn câu nào thì phải kể tiếp được chuyện thật. Công ty chắc chắn sẽ hỏi thêm.' },
     { k: 'rec', key: 'rc13', h: 'Thu âm hai lần', p: 'Lần một cứ nói, sai cũng được. Nghe lại, sửa một điểm, rồi thu lần hai.', need: 'Bạn thu 2 lần và tự chấm nhé.', max: 60, priv: 'Bản thu chỉ nằm trên máy bạn. Rời màn này là mất, khóa học không gửi đi đâu.',
-      chk: ['Nói được từ đầu đến cuối', 'Không dừng quá 3 giây', 'Câu cuối vẫn rõ, không nhỏ dần', 'Nhìn chữ dưới một nửa thời gian'],
-      fix: ['Nói chậm lại, nghỉ một nhịp sau mỗi câu', 'Thuộc câu đầu và câu cuối', 'Nói to hơn một chút', 'Bỏ bớt một câu'], after: 'So hai lần, bạn sẽ thấy lần hai khác ngay. Trước phỏng vấn, bạn thu như vậy mỗi ngày một lần.',
+      chk: ['Nói được từ đầu đến cuối', 'Chào tươi, giọng vui ngay câu đầu', 'Câu cuối vẫn rõ, không nhỏ dần', 'Nói bằng lời của mình, không đọc giấy'],
+      fix: ['Nói chậm lại, nghỉ một nhịp sau mỗi câu', 'Thuộc câu đầu và câu cuối', 'Nói to hơn một chút', 'Bỏ bớt một câu'], after: 'Khi tuyển sinh viên mới tốt nghiệp, 62,8% công ty Nhật nhìn vào nét tươi vui, cao nhất trong bảng (Mynavi, tính cho mọi ngành). Trước phỏng vấn, bạn thu như vậy mỗi ngày một lần.',
       sub: { k: 'askend', key: 'aq13', h: 'Công ty hỏi lại bạn', p: 'Cuối buổi phỏng vấn thường có câu này. Bạn chọn 1 câu để hỏi.', need: 'Bạn chọn 1 câu để hỏi công ty nhé.', lead: { ja: '何か 質問は ありますか。', yomi: 'なにか しつもんは ありますか。', vi: 'Bạn có câu hỏi nào không?' },
         /* ba điều chọn ở ga 4, đổi thành câu hỏi tiếng Nhật; hai điều về phí và số điện thoại thì hỏi đơn vị phái cử nên không có ở đây */
         card: { 0: ['勤務地は どこですか。', 'きんむちは どこですか。', 'Em sẽ làm ở đâu ạ?'], 1: ['毎日 どんな 仕事を しますか。', 'まいにち どんな しごとを しますか。', 'Mỗi ngày em sẽ làm việc gì ạ?'], 2: ['現場の 仕事は 何年ぐらいですか。', 'げんばの しごとは なんねんぐらいですか。', 'Em làm ở hiện trường khoảng mấy năm ạ?'], 3: ['基本給は いくらですか。', 'きほんきゅうは いくらですか。', 'Lương cơ bản là bao nhiêu ạ?', 1], 4: ['手取りは いくらですか。', 'てどりは いくらですか。', 'Tiền thật sự nhận về là bao nhiêu ạ?', 1], 6: ['契約に 期間は ありますか。', 'けいやくに きかんは ありますか。', 'Hợp đồng có thời hạn không ạ?'] },
@@ -267,7 +269,7 @@ CDKS_ACTS[13] = {
         q: 'Nếu chỉ được mang theo 1 thứ để cho công ty xem, bạn mang gì?', s: ['Cục Kinh tế Kyushu, 3/2023', 'https://www.kyushu.meti.go.jp/jirei/foreign_talent/20230317_hs_oss_prsnl.pdf'] }] },
   ],
   saved: [['pr13', 'Bài giới thiệu 60 giây'], ['rc13', 'Hai lần thu âm'], ['aq13', 'Câu sẽ hỏi công ty']],
-  src: [CDKS_SRC.fast, CDKS_SRC.kyu, CDKS_SRC.dai]
+  src: [['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], CDKS_SRC.fast, CDKS_SRC.kyu, CDKS_SRC.dai]
 };
 
 (function () {
