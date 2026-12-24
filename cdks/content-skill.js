@@ -1,0 +1,167 @@
+/* =========================================================
+   CDKS · GÓC KỸ NĂNG, THÓI QUEN, MANG LÊN LỚP (content-skill.js) — chữ của ga 1 đến 5, có từ bản 0.17.0.
+   Nạp sau content.js. Tệp này nối thêm màn vào CUỐI danh sách màn của ga, nên số thứ tự các màn cũ không đổi.
+   CDKS_SKILL[ga] = { part: chặng thêm vào CDKS_GA.parts, steps: hai màn thêm vào (góc kỹ năng và thói quen) }.
+   CDKS_CLASS[ga] = trang Mang lên lớp: buổi học nào, mang gì, ở lớp sẽ làm gì. Cách chơi nằm ở kinds-skill.js.
+   Thẻ Shin-routine dùng ở đây: id trong bộ 14 thẻ của Oden Hub (memo, chao, camxuc, som). Ga 1 là thẻ mẫu, không có id.
+   ========================================================= */
+var CDKS_SKILL = {
+  1: {
+    part: ['Vì sao sếp Nhật nghiêm khắc?', 'Đoán rồi nghe chuyện ở Honda, sau đó chọn một thói quen', 4],
+    steps: [
+      { k: 'strict', key: 'sk1', h: 'Vì sao sếp Nhật nghiêm khắc?', need: 'Bạn đoán 2 câu, rồi xem đủ 6 tình huống nhé.',
+        p: 'Đây là chuyện có thật của ông Fukui Takeo. Hồi còn là kỹ sư trẻ ở Honda, ông làm động cơ CVCC, loại động cơ thải ra ít khí độc hơn. Hầu như ngày nào ông Honda Soichiro, người lập ra công ty, cũng xuống tận nơi và giao một bài toán khó.',
+        g: [
+          { q: 'Hôm sau, ông Honda quay lại mà bài toán vẫn chưa giải xong. Bạn đoán ông nói gì?', o: ['“Cứ làm tiếp đi, xong thì báo tôi.”', '“Vẫn còn loay hoay à, đồ ngốc!”', '“Để tôi gọi người khác làm thay.”'], ok: 1,
+            ja: '次の日もやってきて解決できていないと、『まだやっているのか、バカ野郎』と怒鳴られる。', vi: 'Hôm sau ông lại đến, thấy chưa giải quyết được là quát: “Vẫn còn loay hoay à, đồ ngốc!”' },
+          { q: 'Bị quát như vậy, các kỹ sư trẻ làm gì tiếp theo?', o: ['Hỏi ông Honda cách giải', 'Xin chuyển sang nhóm khác', 'Tự lao vào học để tìm cách giải'], ok: 2,
+            ja: '現場で仕事に取り組むと壁にぶつかり、突破しようと貪欲に勉強する。誰も教えてくれない。', vi: 'Làm việc ở hiện trường thì sẽ gặp chỗ bế tắc, và để vượt qua, chúng tôi học ngấu nghiến. Không có ai chỉ cho cả.' }
+        ],
+        end: { cap: 'Nhiều năm sau, ông Fukui kể lại', ja: 'こうした修羅場体験を経て、ひと皮も、ふた皮もむけて力をつける。', vi: 'Trải qua những lúc khốc liệt như vậy, người ta trưởng thành hẳn lên và có được năng lực.', who: 'Ông Fukui Takeo, Chủ tịch Honda từ 2003 đến 2009', d: 'President Online, 13/2/2014', u: 'https://president.jp/articles/-/11863' },
+        why: 'Một con số sai trên bản vẽ có thể thành hàng nghìn sản phẩm lỗi, hoặc thành tai nạn. Vì vậy sếp hay hỏi tới cùng và bắt làm lại. Nhưng đây là chuyện hơn 50 năm trước. Ngày nay, quát “đồ ngốc” ở chỗ làm là không được.',
+        st: 'Nghiêm khắc trong công việc, hay không chấp nhận được?', sp: 'Bạn kéo thẻ sang trái hoặc sang phải, hoặc bấm nút ở dưới.', l: ['Nghiêm khắc', 'Không chấp nhận được'],
+        c: [
+          ['cad', '“Bản vẽ này thiếu dung sai ở 3 chỗ. Em sửa lại, 3 giờ chiều đưa tôi xem.”', 0, 'Sếp nói rõ chỗ sai và giờ xem lại. Lời nói chỉ nhắm vào bản vẽ.'],
+          ['talk', 'Sếp hỏi “Vì sao?” đến lần thứ năm và vẫn chưa cho qua.', 0, 'Đây là cách tìm nguyên nhân rất phổ biến ở nhà máy Nhật. Sếp đang cùng bạn đi tìm nguyên nhân thật.'],
+          ['swap', '“Người như em thì không làm kỹ sư được đâu.”', 1, 'Câu này không nói về việc cần sửa mà hạ thấp con người bạn. Bộ Lao động Nhật xếp vào loại tấn công tinh thần.'],
+          ['stop', 'Bạn đi trễ lần thứ ba dù đã được nhắc hai lần. Sếp gọi vào phòng họp và nhắc khá gay gắt.', 0, 'Hướng dẫn của Bộ Lao động Nhật ghi rõ: người đi trễ nhiều lần, nhắc mãi không sửa, thì nhắc mạnh ở mức vừa phải không phải là quấy rối.'],
+          ['team', 'Tuần nào cũng vậy, sếp quát lớn bạn trước mặt cả tổ.', 1, 'Lỗi có thể là của bạn, nhưng quát lớn trước mặt người khác nhiều lần để gây áp lực thì đã vượt quá mức.'],
+          ['exit', 'Sau lần cãi nhau, sếp không giao việc và cũng không trả lời khi bạn chào. Đã hai tuần rồi.', 1, 'Lờ đi và không giao việc mà không có lý do cũng là một dạng quấy rối, dù không có lời nặng nào.']
+        ],
+        after: 'Khi bị nhắc về công việc, bạn nghe hết, hỏi lại chỗ cần sửa, sửa xong thì báo. Còn nếu bị xúc phạm nhiều lần, bạn ghi lại ngày giờ và lời nói, rồi kể với người phụ trách hoặc quầy tư vấn lao động. Ở đó có hỗ trợ tiếng Việt.',
+        src: ['Bộ Lao động Nhật, hướng dẫn về quấy rối ở chỗ làm', 'https://www.mhlw.go.jp/content/11900000/000605661.pdf'] },
+      { k: 'habit', key: 'hb1', h: 'Chuẩn bị cho ngày mai', ic: 'plan', ga: 1,
+        p: 'Từ ga này, mỗi ga sẽ mời bạn rèn một thói quen nhỏ mà kỹ sư cần đến. Đây là thói quen đầu tiên.',
+        why: ['Ở nhiều công ty Nhật, ngày làm việc bắt đầu bằng cuộc họp ngắn buổi sáng. Leader hay hỏi: “Hôm nay em làm gì?” Ai viết sẵn từ tối hôm trước thì trả lời được ngay.', 'Còn bây giờ, bạn vừa học tiếng Nhật vừa chuẩn bị phỏng vấn, có khi còn đi làm. Biết trước ngày mai cần làm gì thì bạn sẽ đỡ bỏ sót.'],
+        w: ['cắm sạc điện thoại buổi tối', 'ăn tối xong', 'dọn bàn học trước khi đi ngủ'], a: ['viết nhiều nhất 3 việc cho ngày mai', 'viết 1 việc quan trọng nhất của ngày mai', 'chuẩn bị sẵn sách vở và quần áo cho ngày mai'],
+        note: 'Mốc đầu tiên là 21 ngày. Có nghiên cứu cho thấy trung bình phải khoảng 66 ngày thì một việc mới thành nếp, người nhanh thì 18 ngày, người chậm thì hơn 250 ngày. Vì vậy, nếu 21 ngày mà chưa quen, bạn cứ làm tiếp nhé.', nsrc: ['Đại học Surrey', 'https://www.surrey.ac.uk/news/does-it-really-take-66-days-form-habit-we-asked-expert-dr-pippa-lally'] }
+    ]
+  },
+  2: {
+    part: ['Ba việc quan trọng hôm nay', 'Xếp việc buổi sáng ở xưởng, giữa chừng có việc gấp chen vào', 4],
+    steps: [
+      { k: 'plan3', key: 'sk2', h: 'Sáng nay bạn làm việc nào trước?', need: 'Bạn xếp 3 việc, xem kết quả, rồi xử lý việc gấp nhé.',
+        p: 'Bây giờ là 8 giờ sáng. Trên bàn có 8 việc, nhưng trước 11 giờ bạn chỉ kịp làm 3 việc. Bạn bấm chọn theo thứ tự sẽ làm.',
+        /* v: tên, m: số phút, by: hạn (phút tính từ 0 giờ), bt: chữ của hạn, x: việc gì xảy ra nếu không làm kịp */
+        t: [
+          { v: 'mail', pic: 'talk', t: 'Trả lời mail hỏi lịch họp tuần sau', m: 10, bt: 'Trả lời trong ngày' },
+          { v: 'do', pic: 'caliper', t: 'Đo lại 20 chi tiết của lô bị lỗi', m: 90, by: 600, bt: 'Trưởng phòng cần số liệu lúc 10 giờ', x: 'Trưởng phòng vào họp lúc 10 giờ mà chưa có số liệu của lô bị lỗi.' },
+          { v: 'don', pic: 'doc', t: 'Dọn lại thư mục bản vẽ cũ', m: 60, bt: 'Không có hạn' },
+          { v: 'gui', pic: 'plan', t: 'Gửi bản vẽ đã sửa cho xưởng gia công', m: 30, by: 630, bt: 'Bên đó bắt đầu cắt lúc 10 giờ 30', x: 'Lúc 10 giờ 30, xưởng gia công cắt theo bản vẽ cũ. Cả lô phải làm lại.' },
+          { v: 'hop', pic: 'chart', t: 'Làm biểu đồ cho cuộc họp sáng mai', m: 60, bt: 'Cần xong trong chiều nay' },
+          { v: 'hoc', pic: 'magnify', t: 'Nhờ senpai chỉ cách dùng máy đo mới', m: 40, bt: 'Senpai rảnh đến 3 giờ chiều' },
+          { v: 'ga', pic: 'jig', t: 'Kiểm tra đồ gá bị báo lệch từ hôm qua', m: 30, by: 660, bt: 'Máy chạy lại lúc 11 giờ', x: 'Máy chạy lại lúc 11 giờ với đồ gá đang lệch, nên hàng lỗi lại ra tiếp.' },
+          { v: 'bao', pic: 'pen', t: 'Viết báo cáo ngày', m: 20, bt: 'Nộp trước khi về' }
+        ],
+        good: 'Bạn chọn đúng 3 việc mà có người khác đang chờ, và việc nào cũng kịp giờ. Năm việc còn lại vẫn làm được vào buổi chiều.',
+        bad: 'Việc nhanh, việc dễ hay việc mình thích thường được làm trước. Nhưng ở chỗ làm, việc cần làm trước là việc mà nếu trễ thì người khác phải dừng lại. Bạn thử xếp lại nhé.',
+        late: 'Bạn chọn đúng việc, nhưng thứ tự này làm trễ hạn. Bạn thử xem việc nào có hạn sớm nhất và mất bao lâu nhé.',
+        ur: { h: '8 giờ 40, leader gọi', t: 'Máy số 3 dừng rồi. Em ra đo giúp để tìm nguyên nhân nhé, chắc mất khoảng 1 tiếng.', now: 'Lúc này bạn đang đo dở 20 chi tiết, còn 50 phút nữa mới xong. Trưởng phòng cần số liệu lúc 10 giờ. Bạn làm thế nào?',
+          o: [
+            ['Đo nốt cho xong rồi mới ra máy số 3, vì mình đã hứa với Trưởng phòng trước.', 0, 'Giữ lời hứa là tốt. Nhưng máy số 3 sẽ dừng thêm 50 phút, và leader không biết để gọi người khác. Nếu chọn cách này, bạn phải nói với leader ngay.'],
+            ['Ra máy số 3 ngay và nhắn Trưởng phòng: “Số liệu sẽ xong lúc 10 giờ 30 ạ.”', 1, 'Bạn chọn đúng việc gấp hơn, và Trưởng phòng biết trước 80 phút nên còn kịp đổi thứ tự cuộc họp.'],
+            ['Ra máy số 3 ngay. Lúc nộp số liệu trễ thì mình xin lỗi và giải thích.', 0, 'Bạn chọn đúng việc cần làm trước, nhưng Trưởng phòng ngồi trong cuộc họp mới biết là không có số liệu. Báo trước thì chỉ mất một phút.'],
+            ['Nói với leader: “10 giờ em phải nộp số liệu cho Trưởng phòng. Em nên làm việc nào trước ạ?”', 1, 'Người mới vào làm nên hỏi như vậy. Leader biết hết các việc nên sẽ quyết định nhanh hơn, và có thể gọi thêm người.']
+          ] },
+        after: 'Có việc gấp thì đổi thứ tự là chuyện bình thường. Điều cần nhớ là báo cho người đang chờ việc bị lùi lại, và báo trước giờ hẹn.',
+        word: { ja: '段取り八分、仕事二分', yomi: 'だんどり はちぶ、しごと にぶ', vi: 'Chuẩn bị tám phần, làm hai phần', note: 'Câu này người Nhật hay nói ở xưởng và công trường: chuẩn bị và xếp thứ tự tốt thì coi như xong 80% công việc.' } },
+      { k: 'habit', key: 'hb2', h: 'Quan sát, hỏi và ghi lại', ic: 'pen', ga: 2, id: 'memo',
+        why: ['Ở ga này, bạn tìm ra nguyên nhân gây lỗi vì xưởng đã ghi số liệu theo từng ca và từng lô thép. Không ai ghi thì chỉ còn cách đoán.', 'Khi mới vào làm, bạn sẽ được chỉ rất nhiều việc trong một ngày. Ghi lại thì bạn không phải hỏi lại cùng một câu, và người chỉ việc cũng thấy bạn đang nghiêm túc học.'],
+        w: ['thầy cô hoặc senpai hướng dẫn', 'thấy một cách làm hay', 'chưa hiểu một lời dặn'], a: ['ghi lại ít nhất một ý vào sổ tay', 'ghi: việc gì, khi nào, cần lưu ý gì', 'hỏi lại một câu rồi ghi câu trả lời'] }
+    ]
+  },
+  3: {
+    part: ['15 phút trước giờ phỏng vấn', 'Tìm những chỗ chưa ổn trong phòng chờ', 4],
+    steps: [
+      { k: 'room', key: 'sk3', h: 'Trong phòng chờ có 6 chỗ chưa ổn', need: 'Bạn tìm đủ 6 chỗ, rồi xếp lại 4 việc nhé.',
+        p: 'Cuộc phỏng vấn bắt đầu lúc 10 giờ. Người trong hình đang ngồi chờ ở công ty. Bạn bấm vào chỗ nào mà mình thấy cần sửa.',
+        /* [tên, trái %, trên %, rộng %, cao %, 1 = chỗ chưa ổn, lời] */
+        s: [
+          ['clock', 'Đồng hồ', 41, 3, 17, 21, 1, 'Mới 9 giờ 25 mà đã ngồi trong công ty. Đến sớm quá 30 phút thì người phỏng vấn chưa kịp chuẩn bị để đón bạn. Bạn chờ ở gần đó, rồi báo với quầy lễ tân trước giờ hẹn khoảng 5 phút.'],
+          ['coat', 'Áo khoác', 72, 62, 24, 24, 1, 'Áo khoác đang vứt trên ghế bên cạnh. Ở Nhật, bạn cởi áo khoác trước khi bước vào tòa nhà, gấp lại rồi cầm trên tay.'],
+          ['phone', 'Điện thoại', 12.5, 56, 13, 19, 1, 'Điện thoại đang sáng và có chuông. Bạn tắt máy hoặc để im lặng, rồi cất vào túi trước khi vào công ty.'],
+          ['cup', 'Hộp cơm và ly nước', 26, 55, 13.5, 20, 1, 'Ăn uống trong phòng chờ dễ để lại mùi và rác. Bạn ăn xong từ trước, ở ngoài công ty nhé.'],
+          ['cv', 'Hồ sơ', 0, 56, 12.5, 19, 1, 'Hồ sơ bị quăn góc và có vết nước. Bạn để hồ sơ trong bìa cứng, lúc lấy ra sẽ phẳng và sạch.'],
+          ['shoe', 'Giày', 44.5, 82, 18, 17, 1, 'Dây giày bị tuột và giày dính bùn. Người phỏng vấn nhìn thấy đôi giày ngay từ lúc bạn bước vào. Bạn mang theo khăn giấy để lau.'],
+          ['note', 'Cuốn sổ trên tay', 45, 53, 17, 17, 0, 'Chỗ này ổn. Đọc lại 3 câu hỏi công ty trong lúc chờ là cách dùng thời gian rất tốt.'],
+          ['bag', 'Cặp', 31, 78, 13, 19, 0, 'Chỗ này ổn. Cặp dựng đứng dưới sàn, ngay cạnh chân, không chiếm ghế của người khác.'],
+          ['plant', 'Chậu cây', 1, 20, 12, 30, 0, 'Chậu cây này không sao cả.']
+        ],
+        ot: 'Bây giờ bạn xếp lại 15 phút trước giờ phỏng vấn', op: 'Bấm lần lượt từ việc làm trước đến việc làm sau.',
+        o: [['Đến trước tòa nhà, cởi áo khoác', '9:45'], ['Tắt điện thoại, chỉnh lại quần áo và giày', '9:50'], ['Báo với lễ tân: tên mình, hẹn 10 giờ', '9:55'], ['Ngồi chờ, đọc lại 3 câu hỏi', '9:57']],
+        sh: [2, 0, 3, 1],
+        after: '15 phút này để bạn sửa những chỗ nhỏ và bình tĩnh lại, chứ không phải để học thêm. Khi phỏng vấn online cũng vậy: trước giờ hẹn 15 phút, bạn mở máy, thử mic và tắt thông báo.',
+        word: { ja: '10時に面接のお約束をいただいている[Tên]です。', yomi: '10じに めんせつの おやくそくを いただいている [Tên]です。', vi: 'Tôi là [Tên], có hẹn phỏng vấn lúc 10 giờ ạ.', note: 'Đây là câu bạn nói ở quầy lễ tân.' },
+        src: [['Mynavi Agent, giờ đến và quầy lễ tân, 7/10/2026', 'https://mynavi-agent.jp/knowledge/interview/1539.html'], ['Recruit Agent, cách ứng xử khi phỏng vấn, 13/8/2026', 'https://www.r-agent.com/guide/?p=2555']] },
+      { k: 'habit', key: 'hb3', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
+        why: ['Khi đi phỏng vấn, công ty bắt đầu nhìn bạn từ lúc bạn chào ở quầy lễ tân, chứ không đợi đến câu hỏi đầu tiên. Lúc hồi hộp, mình thường chỉ làm được những gì đã quen.', 'Ở nhà máy và công trường Nhật, mỗi sáng mọi người chào nhau “ご安全に” (go-anzen ni), nghĩa là chúc làm việc an toàn. Người mới chưa nói được nhiều tiếng Nhật thì lời chào là cách dễ nhất để mọi người nhớ mình.'],
+        w: ['bước qua cổng trường hoặc cổng công ty', 'vào lớp và gặp thầy cô', 'được ai đó giúp'], a: ['nhìn vào mắt và chào trước bằng tiếng Nhật', 'dừng lại, cúi chào rồi mới đi tiếp', 'cảm ơn và nói rõ vì điều gì'] }
+    ]
+  },
+  4: {
+    part: ['Đổi nỗi lo thành câu hỏi', 'Lật thẻ, chọn câu hỏi và người để hỏi', 4],
+    steps: [
+      { k: 'worry', key: 'sk4', h: 'Bạn đang lo điều gì nhất?', need: 'Bạn đổi 2 nỗi lo thành câu hỏi, rồi chọn một câu mang lên lớp nhé.',
+        p: 'Lo trước khi đi Nhật là chuyện bình thường. Người Nhật mới đi làm cũng lo: hơn một nửa sợ mình làm không được việc. Bạn lật 2 thẻ đúng với mình nhất.',
+        src: ['Công ty Alue, khảo sát 412 nhân viên mới ở Nhật, tháng 4/2025', 'https://webtan.impress.co.jp/n/2025/05/23/49263'],
+        who: { sp: ['Senpai đang ở Nhật', 'team'], gv: ['Thầy cô', 'board'], ct: ['Công ty, lúc phỏng vấn', 'office'], ld: ['Leader ở chỗ làm', 'crane'] },
+        c: [
+          { v: 'nghe', pic: 'jp', t: 'Sợ nghe không hiểu khi được giao việc', o: [['Em nghe chưa tốt thì có sao không ạ?', 0, 'Người ta sẽ trả lời “không sao đâu”, và bạn vẫn chưa biết phải làm gì.'], ['Khi chưa nghe rõ, em nhắc lại điều em hiểu để anh chị kiểm tra được không ạ?', 1, 'Câu này nói rõ bạn sẽ làm gì, và người nghe chỉ cần gật đầu.'], ['Anh chị nói chậm lại được không ạ?', 0, 'Câu này dùng được một lần. Nhưng lần sau bạn vẫn có thể hiểu sai mà không biết.']], w: ['ld', 'sp'] },
+          { v: 'viec', pic: 'cad', t: 'Sợ mình không làm được việc', o: [['Trong 3 tháng đầu, em cần tự làm được những việc gì ạ?', 1, 'Có thời hạn và có việc cụ thể, nên bạn biết cần học gì trước từ bây giờ.'], ['Em chưa có kinh nghiệm, công ty có đào tạo không ạ?', 0, 'Công ty nào cũng sẽ trả lời là có. Bạn cần biết đào tạo cái gì và trong bao lâu.'], ['Việc này có khó không ạ?', 0, 'Khó hay dễ còn tùy từng người, nên câu trả lời không giúp bạn chuẩn bị.']], w: ['ct', 'sp'] },
+          { v: 'nguoi', pic: 'talk', t: 'Sợ không hợp với sếp và đồng nghiệp', o: [['Sếp có dễ tính không ạ?', 0, 'Mỗi người thấy một kiểu, và người trong công ty cũng khó trả lời thật.'], ['Mọi người có thân thiện với người nước ngoài không ạ?', 0, 'Bạn sẽ nhận được câu trả lời chung chung là “rất thân thiện”.'], ['Khi có điều chưa hiểu, em nên hỏi ai và hỏi vào lúc nào thì tiện ạ?', 1, 'Biết hỏi ai và hỏi lúc nào thì bạn có lý do để nói chuyện mỗi ngày, rồi dần dần quen nhau.']], w: ['ct', 'ld'] },
+          { v: 'tien', pic: 'yen', t: 'Sợ không đủ tiền gửi về nhà', o: [['Lương như vậy có đủ sống không ạ?', 0, 'Đủ hay không còn tùy bạn tiêu gì và gửi về bao nhiêu.'], ['Sau khi trừ thuế, bảo hiểm và tiền nhà, người mới vào nhận khoảng bao nhiêu ạ?', 1, 'Bạn hỏi đúng con số mình cần để tính, như đã làm ở chặng 2.'], ['Có nhiều giờ làm thêm không ạ?', 0, 'Bạn cũng cần biết điều này, nhưng số giờ làm thêm thay đổi theo tháng, nên không dựa vào đó để hứa với gia đình được.']], w: ['ct', 'sp'] },
+          { v: 'tieng', pic: 'calendar', t: 'Sợ học tiếng Nhật không kịp', o: [['Muốn đậu N3 trong 12 tháng thì mỗi tuần em cần tự học mấy giờ ạ?', 1, 'Có đích, có thời hạn, nên thầy cô tính giúp bạn được ngay.'], ['Em học chậm, không biết có đậu không ạ?', 0, 'Thầy cô chỉ có thể động viên bạn, vì chưa biết bạn cần giúp chỗ nào.'], ['Có cách nào học nhanh không ạ?', 0, 'Bạn sẽ được chỉ rất nhiều cách, nhưng vẫn chưa biết mình thiếu bao nhiêu giờ học.']], w: ['gv', 'sp'] },
+          { v: 'mot', pic: 'house', t: 'Sợ ở một mình, lúc buồn không có ai', o: [['Anh chị có buồn không ạ?', 0, 'Ai cũng có lúc buồn. Biết vậy thì bạn đỡ tủi, nhưng chưa biết phải làm gì.'], ['Tháng đầu ở Nhật, lúc buồn nhất anh chị đã làm gì và gọi cho ai ạ?', 1, 'Bạn sẽ nghe được một chuyện thật và một cách đã giúp được người khác.'], ['Ở đó có nhiều người Việt không ạ?', 0, 'Có người Việt ở gần thì tốt, nhưng chưa chắc đã giúp được bạn lúc cần.']], w: ['sp'] }
+        ],
+        keep: 'Bạn mang câu nào lên lớp?', kp: 'Bạn chọn một câu, rồi sửa lại theo cách nói của mình nếu muốn.',
+        after: 'Nỗi lo để trong đầu thì cứ lặp đi lặp lại. Viết thành câu hỏi rồi thì bạn biết mình cần hỏi ai, và hỏi xong là có việc để làm.' },
+      { k: 'habit', key: 'hb4', h: 'Nhận biết và điều chỉnh cảm xúc', ic: 'pulse', ga: 4, id: 'camxuc',
+        why: ['Lúc đang lo hoặc đang bực, mình dễ đọc sót một dòng trong hợp đồng, dễ gật đầu khi chưa hiểu, và dễ trả lời tin nhắn quá nhanh.', 'Kỹ sư còn phải quyết định khi có sự cố, lúc ai cũng đang vội. Gọi được tên cảm xúc của mình rồi dừng lại một chút thì đầu óc sẽ rõ hơn.'],
+        w: ['nhận ra mình nghĩ đi nghĩ lại một chuyện', 'sắp trả lời một tin nhắn làm mình bực', 'thấy hồi hộp trước khi nói tiếng Nhật'], a: ['viết điều đang lo và một việc mình có thể làm', 'dừng lại, thở chậm 3 nhịp rồi mới làm tiếp', 'gọi tên cảm xúc: mình đang lo, đang bực hay đang mệt'] }
+    ]
+  },
+  5: {
+    part: ['Chỉ tay, gọi tên', 'Chơi 2 lượt và so số lần bấm nhầm', 4],
+    steps: [
+      { k: 'yoshi', key: 'sk5', h: 'Chỉ tay, gọi tên có giúp bớt nhầm không?', need: 'Bạn chơi đủ 2 lượt nhé.',
+        p: 'Nhân viên tàu điện ở Nhật luôn chỉ tay vào tín hiệu và nói to: “よし!”, nghĩa là “Được rồi!”. Bạn thử làm người vận hành: đọc lệnh trên bảng, rồi bấm đúng nút của van.',
+        r: [['Lượt 1: làm thật nhanh', 'Có 8 lệnh, mỗi lệnh chỉ có 2 giây rưỡi. Bạn thấy lệnh thì bấm ngay.'], ['Lượt 2: chỉ tay, gọi tên', 'Vẫn 8 lệnh như vậy. Lần này, bạn chạm vào bảng lệnh và đọc to lên trước, rồi các nút mới sáng.']],
+        ch: { t: 'Số lần bấm nhầm trong 100 lần', u: 'Thí nghiệm của Viện Nghiên cứu Đường sắt Nhật Bản, năm 1994', r: [['Không làm gì', 2.38], ['Chỉ gọi tên', 1], ['Chỉ dùng tay chỉ', .75], ['Vừa chỉ vừa gọi', .38, 1]], k: 'Vừa chỉ tay vừa gọi tên: số lần nhầm còn khoảng 1/6', n: 'Trò chơi ở trên ngắn nên kết quả của bạn có thể khác.' },
+        src: ['Bộ Lao động Nhật, trang An toàn ở chỗ làm', 'https://anzeninfo.mhlw.go.jp/yougo/yougo72_1.html'],
+        ut: 'Kỹ sư dùng cách này lúc nào?', use: [['plan', 'Trước khi gửi bản vẽ', 'Chỉ vào số bản vẽ và số lần sửa: “Bản B, よし!”'], ['wrench', 'Trước khi bấm nút chạy máy', 'Chỉ vào từng chỗ: “Tay kẹp, よし! Cửa, よし!”'], ['house', 'Trước khi ra khỏi nhà', 'Chỉ vào bếp, cửa sổ, ổ khóa. Người Nhật cũng hay làm vậy.']],
+        after: 'Ở xưởng hay công trường, người mới thấy ngại khi phải nói to một mình. Nhưng ở đó ai cũng làm, kể cả người đã làm 30 năm. Kỷ luật là làm đủ các bước cả khi không có ai nhìn.',
+        word: { ja: '指差呼称', yomi: 'しさ こしょう', vi: 'Chỉ tay, gọi tên', note: 'Nhiều công ty cũng đọc là “ゆびさし こしょう”.' } },
+      { k: 'habit', key: 'hb5', h: 'Đúng giờ, đúng hẹn', ic: 'calendar', ga: 5, id: 'som',
+        why: ['Ở nhà máy, một người đến trễ thì máy sau phải chờ. Ở công trường, xe bê tông đến lúc 8 giờ thì mọi người phải sẵn sàng từ trước 8 giờ.', 'Đúng hẹn không chỉ là đến đúng giờ. Khi biết mình sẽ trễ, bạn báo sớm và nói rõ mấy giờ xong. Người khác nhờ vậy mới tin và giao việc khó hơn cho bạn.'],
+        w: ['có giờ học hoặc giờ hẹn', 'nhận một việc có hạn nộp', 'biết là mình sẽ trễ'], a: ['đến nơi trước 5 phút', 'ghi ngay hạn nộp vào lịch, và đặt nhắc trước một ngày', 'nhắn ngay cho người đang chờ và nói rõ mấy giờ mình tới'] }
+    ]
+  }
+};
+
+/* ---------- Mang lên lớp: mỗi buổi học một trang, lưu được thành ảnh. k = kiểu trang trong kinds-skill.js ---------- */
+var CDKS_CLASS = {
+  1: { k: 'loi', ses: 'Buổi khai giảng', t: 'Lý do và lời hứa của mình', d: 'Hai lý do, lời nhắn đã ký và một câu để kể trước lớp', at: 'Bạn đọc câu này cho nhóm nghe, rồi nghe lý do của các bạn khác.', q: 'Nếu chỉ được nói một câu về lý do đi Nhật, bạn sẽ nói gì?', ph: 'Ví dụ: Tôi muốn 5 năm nữa tự thiết kế được một dây chuyền nhỏ.' },
+  2: { k: 'so3', ses: 'Học phần 1, buổi 1', t: 'Số liệu 3 ngày', d: 'Một vấn đề của bạn và ba con số đã ghi', at: 'Bạn cho nhóm xem số liệu. Cả nhóm cùng hỏi “vì sao” để tìm nguyên nhân.', q: 'Bạn đếm hoặc đo cái gì?', ph: 'Ví dụ: số phút học tiếng Nhật mỗi tối', u: 'Ba con số', q2: 'Nhìn ba con số, bạn thấy điều gì?', ph2: 'Ví dụ: Ngày thứ hai chỉ còn 10 phút, vì tôi về muộn.' },
+  3: { k: 'hoi3', ses: 'Học phần 1, buổi 2', t: 'Ba câu hỏi công ty bằng tiếng Nhật', d: 'Đọc to từng câu, rồi mang lên lớp để tập phỏng vấn', at: 'Hai bạn thay nhau làm người phỏng vấn. Bạn chào, giới thiệu tên, rồi hỏi ba câu này.', q: 'Bạn đọc to từng câu 3 lần. Đọc trôi chảy câu nào thì đánh dấu câu đó.' },
+  4: { k: 'lo1', ses: 'Học phần 1, buổi 3', t: 'Một nỗi lo đã đổi thành câu hỏi', d: 'Câu hỏi của bạn và người bạn sẽ hỏi', at: 'Bạn hỏi câu này với thầy cô hoặc senpai được mời đến, rồi ghi lại câu trả lời.', q: 'Nếu đã hỏi được rồi, bạn ghi câu trả lời ở đây', ph: 'Chưa hỏi thì để trống cũng được nhé.' },
+  5: { k: 'bao', ses: 'Học phần 1, buổi 4', t: 'Báo cáo thói quen', d: 'Một trang để nói trong 1 phút ở cuối Học phần 1', at: 'Mỗi bạn nói 1 phút theo trang này. Nói đúng những gì mình đã làm, kể cả những ngày không làm được.',
+    pick: 'Bạn báo cáo về thói quen nào?', none: 'Bạn chưa chọn thói quen nào để rèn. Bạn mở phần thói quen của một ga, chọn một thói quen, rồi quay lại đây sau vài ngày nhé.',
+    days: 'Trong 21 ngày gần đây, bạn làm được mấy ngày?', dn: 'Bạn mở Shin-routine trên Oden Hub để đếm cho đúng. Chưa rèn đủ 21 ngày thì bạn đếm số ngày đã làm.',
+    ch: 'Bạn thấy có gì thay đổi?', cp: 'Ví dụ: Sáng dậy tôi biết ngay việc đầu tiên cần làm.',
+    hd: 'Những ngày không làm được thì thường là vì sao?',
+    /* [lý do, các cách sửa] */
+    h: [['Mình quên', ['Làm ngay sau một việc ngày nào cũng làm', 'Dán giấy nhắc ở chỗ mình hay nhìn']], ['Mệt hoặc về muộn', ['Hôm nào mệt thì chỉ làm trong 1 phút', 'Chuyển sang buổi sáng hoặc giờ nghỉ trưa']], ['Việc hơi nhiều so với sức mình', ['Bớt lại còn một nửa', 'Tạm dừng một thói quen khác để tập trung']], ['Ngại, sợ người khác để ý', ['Bắt đầu với một người mình thấy dễ nói chuyện', 'Rủ một bạn trong lớp cùng làm']], ['Mình không bỏ ngày nào', ['Giữ như cũ thêm 21 ngày nữa', 'Tăng độ khó lên một chút']]],
+    fx: 'Từ tuần sau, bạn sẽ sửa thế nào?', sp: 'Tập nói 1 phút', sh: 'Bạn đọc theo dàn ý này, rồi thêm lời của mình.' }
+};
+
+(function (W) {
+  'use strict';
+  var n, p, a, z;
+  for (n in CDKS_SKILL) {
+    z = CDKS_SKILL[n]; a = W.CDKS_ACTS[n]; p = W.CDKS_GA.parts[n];
+    p.push([z.part[0], z.part[1], a.steps.length + 1, a.steps.length + z.steps.length, z.part[2], 1]); /* số 1 ở cuối: chặng Góc kỹ năng */
+    a.steps = a.steps.concat(z.steps); a.src = (a.src || []).concat(z.steps.reduce(function (l, s) { var x = s.end ? [[s.end.d, s.end.u]] : []; if (s.src) x = x.concat(typeof s.src[0] === 'string' ? [s.src] : s.src); return l.concat(x, s.nsrc ? [s.nsrc] : []); }, []));
+  }
+  W.CDKS_ACTS[4].saved.push(['sk4', 'Nỗi lo đã đổi thành câu hỏi']);
+  W.CDKS_SKILL = CDKS_SKILL; W.CDKS_CLASS = CDKS_CLASS;
+})(window);
