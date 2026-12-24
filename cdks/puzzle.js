@@ -16,6 +16,7 @@ var CDKS_PUZZLE = function (E) {
   }
   return {
     done: function (n) { return all()[n] === 1; },
+    clear: function (n) { delete all()[n]; },
     h: function (n, pic) {
       var o = all()[n]; if (!o) { o = all()[n] = mix(); E.save(); } sel = null;
       return '<article class="tk pz" id="pz"><div class="pz__h"><small>Trò chơi ghép hình</small><h2>Đây là thành tựu kỹ thuật nào?</h2><p>Bạn ghép đủ 12 mảnh thì tên và câu chuyện sẽ hiện ra. Bấm vào hai mảnh để đổi chỗ cho nhau, hoặc kéo mảnh này sang mảnh kia.</p></div>' +

@@ -116,10 +116,32 @@
       '<path d="M160 91l-3 8h5" stroke="#E0A986" stroke-width="2.400" fill="none" stroke-linecap="round"/></g></svg>';
   };
 
-  /* kế hoạch 5 năm rõ đến mức nào (0–4) */
+  /* kế hoạch 5 năm rõ đến mức nào (0–4): một kỹ sư trẻ và tờ kế hoạch trên bìa kẹp. Mức càng cao thì tờ giấy càng được viết kín. */
   A.years = function (v) {
-    var s = '<path d="M20 84h280" stroke="#D3E0F6" stroke-width="8" stroke-linecap="round"/>', n = [0, 0, 1, 2, 5][v] || 0, i, x;
-    for (i = 0; i < 5; i++) { x = 40 + i * 60; s += i < n ? ln('M' + x + ' 84V34', '#2149A6', 4) + pa('M' + x + ' 32h32l-7 9 7 9h-32z', '#FFC93C') + ci(x, 84, 9, '#2C5BC4') : '<circle cx="' + x + '" cy="84" r="8" fill="#fff" stroke="#A9B8DA" stroke-width="3"' + (v ? '' : ' stroke-dasharray="4 4"') + '/>' + (v && i ? '<text x="' + x + '" y="60" font-size="22" font-weight="700" fill="#A9B8DA" text-anchor="middle">?</text>' : ''); s += '<text x="' + x + '" y="114" font-size="14" font-weight="600" fill="#4A5275" text-anchor="middle">Năm ' + (i + 1) + '</text>'; }
-    return '<svg class="art" viewBox="0 0 330 122" aria-hidden="true">' + s + '</svg>';
+    var on = [0, 0, 0, 2, 5][v] || 0, s, i, y, ic = ['talk', 'gear', 'blueprint', 'team', 'factory'], w = [70, 58, 74, 62, 52];
+    function pic(n, x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + (P[n] || '') + '</g>'; }
+    /* phòng và mặt bàn */
+    s = re(0, 0, 330, 206, 16, '#E8F0FD') + pa('M0 172h330v18q0 16-16 16H16q-16 0-16-16z', '#C99A5B') + pa('M0 172h330v5H0z', '#DDB67C');
+    /* kỹ sư: mũ bảo hộ, áo đồng phục */
+    s += '<g>' + pa('M12 172q2-44 34-48h26q32 4 34 48z', '#2C5BC4') + pa('M47 124l12 14 12-14-4-8H51z', '#fff') + pa('M59 138l-6 34h12z', '#2149A6') + re(78, 146, 18, 13, 2, '#4472D6') + pa('M51 108h16v14q-8 8-16 0z', '#E9B58F') +
+      pa('M36 82h46v16q-3 22-23 22T36 98z', '#F6CDA8') + pa('M34 84q-3 24 1 34 8 2 8-6-4-12-2-26zM84 84q3 24-1 34-8 2-8-6 4-12 2-26z', '#3A2A22') +
+      pa('M32 82q0-28 27-28t27 28z', '#FFC93C') + pa('M54 53h10v29H54z', '#F0B21E') + re(27, 80, 64, 7, 3.5, '#E6A512') +
+      ci(50, 99, 2.8, '#18203F') + ci(68, 99, 2.8, '#18203F') + ln(['M54 110h10', 'M54 110q5 2 10-1', 'M53 109q6 4 12 0', 'M52 108q7 6 14 0', 'M51 107q8 9 16 0'][v] || '', '#B0573F', 2.6) + '</g>';
+    /* điều đang nghĩ trong đầu, chưa viết ra */
+    if (v < 2) s += '<g>' + ci(86, 48, 4, '#fff') + ci(94, 38, 5.500, '#fff') + '<path d="M84 25a13 13 0 0115-13 17 17 0 0131-1 13 13 0 014 25H98a11 11 0 01-14-11z" transform="translate(-6 1)" fill="#fff"/>' + (v ? pic('plane', 84, 11, .33) + pic('gear', 106, 11, .33) : ci(94, 24, 2.6, '#A9B8DA') + ci(104, 24, 2.6, '#A9B8DA') + ci(114, 24, 2.6, '#A9B8DA')) + '</g>';
+    /* bìa kẹp và tờ kế hoạch */
+    s += re(138, 14, 180, 184, 9, '#8A5A2B') + re(145, 24, 166, 168, 4, '#fff') + re(204, 8, 48, 14, 5, '#A9B8DA') + re(214, 4, 28, 9, 4.500, '#7C8AB3');
+    s += v ? '<text x="228" y="44" font-size="14.500" font-weight="700" fill="#1A3A85" text-anchor="middle">Kế hoạch 5 năm</text>' : ln('M182 40h92', '#E3E8F4', 7);
+    if (v === 2) s += re(153, 51, 150, 24, 6, '#FFF1C9') + pic('gear', 157, 52, .34) + '<text x="184" y="68" font-size="13" font-weight="700" fill="#6B4A00">Ngành của mình</text>';
+    for (i = 0; i < 5; i++) {
+      y = v === 2 ? 87 + i * 22.500 : 62 + i * 27;
+      s += '<text x="154" y="' + (y + 9) + '" font-size="12.500" font-weight="700" fill="' + (i < on ? '#1A3A85' : '#6F7BA3') + '">Năm ' + (i + 1) + '</text>';
+      if (i < on) s += pic(ic[i], 198, y - 6, .34) + ln('M226 ' + (y + 1) + 'h' + w[i] * .72, '#2C5BC4', 3) + ln('M226 ' + (y + 8) + 'h' + w[i] * .46, '#A9C0EE', 3) + (v === 4 ? re(286, y - 4, 17, 17, 4, '#1E9E5A') + ln('M290 ' + (y + 5) + 'l3.500 3.500 6-7', '#fff', 2.6) : '<rect x="287" y="' + (y - 3) + '" width="15" height="15" rx="4" fill="#fff" stroke="#A9B8DA" stroke-width="2"/>');
+      else s += v > 1 ? '<text x="248" y="' + (y + 10) + '" font-size="15" font-weight="700" fill="#D99A0B" text-anchor="middle">?</text>' : ln('M200 ' + (y + 5) + 'h100', '#E3E8F4', 2.4);
+      if (i < 4) s += '<path d="M152 ' + (y + (v === 2 ? 15.500 : 19)) + 'h152" stroke="#EDF1FA" stroke-width="1.500"/>';
+    }
+    /* bút: đang viết dở (mức 3, 4) thì nằm trên tờ giấy, còn lại thì nằm trên bàn */
+    s += '<g transform="' + (v < 2 || v > 3 ? 'translate(60 190) rotate(4)' : 'translate(' + (v === 2 ? '262 88' : '264 118') + ') rotate(38)') + '">' + pa('M0 0l9-4.500v9z', '#F1D2A4') + pa('M0 0l3.500-1.700v3.400z', '#18203F') + re(9, -4.500, 40, 9, 1, '#C2402C') + re(43, -4.500, 7, 9, 2, '#8F1B14') + '</g>';
+    return '<svg class="art yrs" viewBox="0 0 330 206" role="img" aria-label="' + ['Tờ kế hoạch còn trống', 'Bạn đã nghĩ trong đầu nhưng tờ kế hoạch còn trống', 'Tờ kế hoạch mới ghi tên ngành', 'Tờ kế hoạch đã ghi năm 1 và năm 2', 'Tờ kế hoạch đã ghi đủ 5 năm và có dấu kiểm tra'][v] + '">' + s + '</svg>';
   };
 })(window);
