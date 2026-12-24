@@ -398,11 +398,24 @@
   function ready1(o, t) { RDY = [o, t]; paint(); }
   /* còn trang sau thì nút là Tiếp, hết trang mới là nút đi tiếp của màn */
   function paint() {
-    var b = q('#nxt'), m = PG.more(), o = m || RDY[0], c = q('.nv__pg .cu'), h, x; if (!b) return;
+    var b = q('#nxt'), m = PG.more(), o = m || RDY[0], h, x; if (!b) return;
     b.textContent = m ? 'Tiếp' : b.getAttribute('data-l'); b.classList.toggle('wait', !o); q('#sst').classList.toggle('miss', !o); q('#sst').textContent = o ? '' : RDY[1];
-    if (c) { c.style.setProperty('--p', Math.round(PG.part() * 100) + '%'); c.parentNode.classList.toggle('one', c.parentNode.children.length === 1 && !PG.many()); }
+    stp();
     x = q('#pgx', APP); if (cur.v === 'act' && PG.intro()) { if (!x) { x = D.createElement('div'); x.id = 'pgx'; x.innerHTML = A.shin('hi'); q('.scr', APP).appendChild(x); } } else if (x) x.parentNode.removeChild(x);
     if (cur.v === 'act' && (h = q('.ah b', APP))) h.textContent = PG.first() ? partsOf(cur.a)[partAt(cur.a, cur.s)][0] : tx(step().h).replace(/<[^>]+>/g, ''); /* trang sau vẫn thấy tên màn */
+  }
+  /* thanh bước ở đầu màn, như Career Design 01: mỗi đoạn là một lần bấm Tiếp, đoạn đã qua màu chính, đoạn đang xem màu vàng.
+     Chặng có nhiều hoạt động thì giữa hai hoạt động có khoảng cách rộng hơn. PN = số bước đã biết của từng màn trong lần học này. */
+  var PN = {};
+  function stp() {
+    var e = q('#stp', APP), v = cur.v, k, i, j, c, p, x, h = '', no = 0, tot = 0, ok = RDY[0] && !PG.more(), tb = (GA.pg || {})[cur.a] || []; if (!e || !PGD) return;
+    k = PG.at(); x = k + PG.left(); U.T = Math.max(U.T || (v === 'act' && !okNow() ? tb[cur.s - 1] : 0) || 0, x); if (ok) k = U.T - 1;
+    p = v === 'act' ? partsOf(cur.a)[partAt(cur.a, cur.s)] : [0, 0, 1, 1]; if (v === 'act') PN[cur.a + '/' + cur.s] = U.T;
+    for (j = p[2]; j <= p[3]; j++) {
+      x = v !== 'act' || j === cur.s; c = x ? U.T : PN[cur.a + '/' + j] || tb[j - 1] || 1; if (x) no = tot + k + 1; tot += c;
+      h += '<span style="flex:' + c + '">'; for (i = 0; i < c; i++) h += '<i class="' + (x ? (i < k ? 'on' : i === k ? 'cur' : '') : j < cur.s ? 'on' : '') + '"></i>'; h += '</span>';
+    }
+    if (e._h !== h) { e.innerHTML = e._h = h; e.setAttribute('aria-label', 'Bước ' + no + '/' + tot); }
   }
   function no2(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -457,14 +470,14 @@
   var T0 = 0;
   function snd(k) { if (S.d.snd !== 0) AP.sound(k); }
 
-  /* thanh đáy trong lúc học: nút lùi một bước (#prv), Sổ tay, tiến độ, nút đi tiếp. Trả về nút ra ngoài, đặt ở góc trên. */
+  /* thanh đáy trong lúc học: nút lùi một bước (#prv), Sổ tay, nút đi tiếp. Trả về nút ra ngoài, đặt ở góc trên. */
   function sbar(b) {
-    var v = cur.v, h = '', i, p, a, n; if (v === 'act') { p = partsOf(cur.a)[partAt(cur.a, cur.s)]; a = cur.s - p[2] + 1; n = p[3] - p[2] + 1; for (i = 1; i <= n; i++) h += '<em class="' + (i < a ? 'dn' : i === a ? 'cu' : '') + '"></em>'; if (n > 1) h += '<small>' + a + '/' + n + '</small>'; } else h = '<em class="cu"></em>';
-    BAR.innerHTML = '<nav class="nv nv--act" aria-label="Điều hướng"><p class="nv__st" id="sst" role="status"></p><div class="nv__in"><button type="button" class="nv__bk" id="prv" aria-label="Quay lại bước trước">' + A.ic('back', 22) + '</button><a class="nv__ic" href="#/so" aria-label="Sổ tay">' + me() + '</a><div class="nv__pg"' + (a ? ' aria-label="Màn ' + a + '/' + n + '"' : '') + '>' + h + '</div><button type="button" class="btn" id="nxt" data-l="' + esc(b) + '">' + esc(b) + '</button></div></nav>';
+    var v = cur.v;
+    BAR.innerHTML = '<nav class="nv nv--act" aria-label="Điều hướng"><p class="nv__st" id="sst" role="status"></p><div class="nv__in"><button type="button" class="nv__bk" id="prv" aria-label="Quay lại bước trước">' + A.ic('back', 22) + '</button><a class="nv__ic" href="#/so" aria-label="Sổ tay">' + me() + '</a><button type="button" class="btn" id="nxt" data-l="' + esc(b) + '">' + esc(b) + '</button></div></nav>';
     on(D.getElementById('prv'), 'click', stepBack);
     return '<a id="out" href="' + (v === 've' ? '#/' : '#/ga/' + cur.a) + '">' + A.ic(v === 've' ? 'map' : 'train', 16) + (v === 've' ? 'Bản đồ' : 'Trang ga') + '</a>';
   }
-  function ah(l, t) { return '<header class="ah"><small>' + esc(l) + '</small><b>' + esc(t) + '</b></header>'; }
+  function ah(l, t) { return '<header class="ah"><small>' + esc(l) + '</small><b>' + esc(t) + '</b><div class="sgb" id="stp" role="img"></div></header>'; }
   function drawAct() {
     var n = cur.a, s = step(), i = partAt(n, cur.s), p = partsOf(n)[i], last = cur.s === p[3];
     D.title = p[0] + ' · Career Design cho Kỹ sư';
@@ -555,7 +568,7 @@
     D.title = 'Ga ' + s.ga + ' · Career Design cho Kỹ sư';
     function row(h, cl, ic, t, d, m) { return (h ? '<a href="' + h + '"' : '<div') + ' class="ach' + cl + '"><span class="ach__n">' + ic + '</span><span class="ach__m"><b>' + esc(t) + '</b>' + (d ? '<small>' + esc(d) + '</small>' : '') + (m ? '<span class="ach__x">' + m + '</span>' : '') + '</span></' + (h ? 'a>' : 'div>'); }
     APP.innerHTML = '<section class="scr gp1"><section class="banner"><div class="banner__v">' + TR.wide(n) + '</div><button type="button" class="banner__r" id="rpl" aria-label="Xem lại tàu vào ga">' + A.ic('train', 20) + '</button><div class="banner__top"><div class="kanji k' + Math.min(4, s.jp.length) + '" lang="ja">' + s.jp + '</div><div><div class="banner__lab">GA ' + no2(n) + '</div><h1>' + esc(s.ga) + '</h1><div class="banner__ro"><span lang="ja">' + s.kana + '</span><button type="button" class="say-btn" data-say="' + s.kana + '" aria-label="Nghe tên ga">' + A.ic('sound', 16) + '</button></div></div>' + (dn ? '<span class="banner__s">' + stampH(n) + '</span>' : '') + '</div>' +
-      (r ? '<div class="banner__bar"><i style="width:' + Math.round(c / tot * 100) + '%"></i></div><div class="banner__meta"><span>' + c + '/' + tot + ' chặng xong</span><span>' + (mn + 2) + ' phút</span></div>' : '') + '</section>' +
+      (r ? '<div class="banner__bar" role="img" aria-label="' + c + '/' + tot + ' chặng xong">' + l.map(function (x, i) { return '<i class="' + (ptDone(n, i) ? 'on' : i === nxt ? 'cur' : '') + '"></i>'; }).join('') + '<i class="' + (dn ? 'on' : nxt < 0 ? 'cur' : '') + '"></i></div><div class="banner__meta"><span>' + c + '/' + tot + ' chặng xong</span><span>' + (mn + 2) + ' phút</span></div>' : '') + '</section>' +
       (c ? '<h2 class="gp1__t">' + esc(a.t) + '</h2>' : '<div class="shin">' + A.shin('hi') + '<p><b>' + esc(a.t) + '</b><br>' + esc(a.sub) + (/[?!.]$/.test(a.sub) ? '' : '.') + '</p></div>') +
       '<a class="warm' + (ex ? ' warm--done' : '') + '" href="#/ga/' + n + '/tham"><i>' + (pz ? A.pic('jig', 40) : TR.tart(s.tech[0].v)) + '</i><span><b>Khởi động · Thăm ga</b><small>' + (pz ? 'Ghép 12 mảnh hình để biết một thành tựu kỹ thuật Nhật Bản' : s.tech.map(function (x) { return esc(x.t); }).join('; ')) + '</small></span>' + (ex ? A.ic('check', 20) : A.ic('next', 20)) + '</a>' +
       '<div class="achs">' + (r ? l.map(function (p, i) { var o = ptDone(n, i), x = i === nxt; return row(ptHref(n, i), (o ? ' ach--done' : '') + (x ? ' ach--next' : ' ach--s') + (p[5] ? ' ach--gk' : ''), o ? A.ic('check', 20) : p[5] ? A.ic('gear', 22) : i + 1, (p[5] === 2 ? 'Thói quen' : p[5] ? 'Góc kỹ năng' : 'Chặng ' + (i + 1)) + ' · ' + p[0], x ? p[1] : '', A.ic('clock', 13) + p[4] + ' phút' + (x ? '<i class="chip-go">Tiếp theo</i>' : o ? '<i class="chip-ok">Xong</i>' : '')); }).join('') : row('', ' ach--lock', A.ic('lock', 18), 'Các chặng của ga này', 'Phần này đang làm. Bạn vẫn vào thăm ga được nhé.')) +
@@ -662,7 +675,7 @@
       APP.innerHTML = '<section class="hero hero--n"><div class="hero__s">' + A.shin('welcome') + '</div><h1>' + esc(H.title) + '</h1><form id="nf"><label for="nm">' + esc(H.askName) + '</label><input id="nm" maxlength="24" autocomplete="given-name" placeholder="Tên của bạn"><button class="btn btn--go">Bắt đầu</button></form></section>';
       on(q('#nf'), 'submit', function (e) { e.preventDefault(); var v = q('#nm').value.trim(); if (!v) { say('Bạn gõ tên của mình để Shin biết cách gọi nhé.'); return; } S.name = v; save(); draw(); }); return;
     }
-    APP.innerHTML = '<div class="home"><p class="hero__t">Proskills · Học phần 1, 2, 3</p><div class="tkf" id="tkf0"><div class="tkf__i"><section class="hero vtk"><div class="hero__b">' + TR.ticket + '<div class="vtk__h"><p><b lang="ja">乗車券</b><small>Vé hành trình</small></p><i lang="ja" aria-hidden="true">匠</i></div><p class="hero__l">' + esc(H.lab) + '</p><div class="hero__g"><div><h1>' + esc(H.title) + '</h1>' + (n ? '' : '<p>' + tx(H.hi) + '</p>') + '</div><div class="hero__s">' + A.shin(n ? 'cheer' : 'hi') + '</div></div>' + (n ? '' : '<ol>' + H.qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>') + '<div class="vtk__w"><p><b lang="ja">' + TR.stops[1].jp + '</b><small>' + esc(TR.stops[1].ga) + '</small></p><div class="vtk__l"><u style="width:' + n / TOTAL * 100 + '%"></u><i style="left:' + n / TOTAL * 100 + '%">' + TR.train + '</i></div><p><b lang="ja">' + TR.stops[TOTAL].jp + '</b><small>' + esc(TR.stops[TOTAL].ga) + '</small></p></div><p class="hero__p">Bạn đã qua ' + n + '/' + TOTAL + ' ga<small>Bấm vào vé để xem mặt sau</small></p></div><div class="hero__f">' +
+    APP.innerHTML = '<div class="home"><p class="hero__t">Proskills · Học phần 1, 2, 3</p><div class="tkf" id="tkf0"><div class="tkf__i"><section class="hero vtk"><div class="hero__b">' + TR.ticket + '<div class="vtk__h"><p><b lang="ja">乗車券</b><small>Vé hành trình</small></p><i lang="ja" aria-hidden="true">匠</i></div><p class="hero__l">' + esc(H.lab) + '</p><div class="hero__g"><div><h1>' + esc(H.title) + '</h1>' + (n ? '' : '<p>' + tx(H.hi) + '</p>') + '</div><div class="hero__s">' + A.shin(n ? 'cheer' : 'hi') + '</div></div>' + (n ? '' : '<ol>' + H.qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>') + '<div class="vtk__w"><p><b lang="ja">' + TR.stops[1].jp + '</b><small>' + esc(TR.stops[1].ga) + '</small></p><div class="vtk__l"><s></s><u style="clip-path:inset(0 ' + (100 - n / TOTAL * 100) + '% 0 0)"></u><i style="left:' + n / TOTAL * 100 + '%">' + TR.train + '</i></div><p><b lang="ja">' + TR.stops[TOTAL].jp + '</b><small>' + esc(TR.stops[TOTAL].ga) + '</small></p></div><p class="hero__p">Bạn đã qua ' + n + '/' + TOTAL + ' ga<small>Bấm vào vé để xem mặt sau</small></p></div><div class="hero__f">' +
       '<a class="btn btn--go" href="' + (n === TOTAL ? '#/ve' : '#/ga/' + c) + '">' + (n === TOTAL ? 'Xem vé hoàn thành' : ptCount(c) ? 'Học tiếp ở ga ' + esc(s.ga) : n ? 'Lên tàu đến ga ' + esc(s.ga) : 'Bắt đầu ở ga ' + esc(s.ga)) + '</a></div></section>' + FN.back(n, TOTAL) + '</div></div>' + (tkOpen().length ? '<a class="tkh" href="#/so">' + A.ic('check', 20) + '<span><b>Việc đang làm: ' + tkOpen().length + '</b><small>' + esc(tkOpen()[0].t) + '</small></span>' + A.ic('next', 18) + '</a>' : '') + insH() + '</div>' +
       '<section class="trip"><h2>' + esc(X.title) + '</h2><div class="rgs" role="group" aria-label="Chọn vùng">' + [X.all].concat(TR.parts).map(function (t, i) { return '<button type="button" data-r="' + (i - 1) + '" aria-pressed="false">' + esc(t) + '</button>'; }).join('') + '</div>' + mapH(c) + '<div class="pks" role="group" aria-label="Hình trên bản đồ">' + ['k', 'p'].map(function (k) { return '<button type="button" data-p="' + k + '" aria-pressed="' + (PK === k) + '">' + esc(k === 'k' ? X.pinK : X.pinP) + '</button>'; }).join('') + '</div><p class="nb__h" id="nbh"></p></section><div class="map" id="lst"></div><p class="foot">Bản chạy thử ' + W.CDKS_VER + '. Bài làm của bạn chỉ được lưu trên máy này.</p>';
     FN.flipW(); MV = null; q('.nb__m').innerHTML = TR.svg(TR.view(null, ratio()), c);

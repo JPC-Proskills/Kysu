@@ -1,12 +1,12 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.20.1.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.20.2.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
 ## Đã có gì
 
-- Chạy như ứng dụng trên điện thoại: thanh điều hướng ở đáy gộp với tiến độ bài, không phóng to, không kéo xuống để tải lại, cài được lên màn hình chính, mở được khi mất mạng (clip và âm đọc thì cần mạng hoặc giọng đọc của máy).
+- Chạy như ứng dụng trên điện thoại: thanh điều hướng ở đáy, thanh bước chia đoạn ở đầu mỗi màn như Career Design 01, không phóng to, không kéo xuống để tải lại, cài được lên màn hình chính, mở được khi mất mạng (clip và âm đọc thì cần mạng hoặc giọng đọc của máy).
 - Trang chính là bản đồ Nhật Bản có 19 ga, từ Okinawa đến Sapporo. Vào ga mới có cảnh tàu vào ga, rồi trang ga: banner, khởi động, các chặng, đúc kết.
 - Khởi động (thăm ga) có ở cả 19 ga: địa điểm, văn hóa, chuyện kỹ thuật Nhật Bản, 1 câu đoán.
 - Ga 1 đến 19 có đủ các chặng và đúc kết. Clip xem ngay trong bài, riêng clip NHK mở trên YouTube vì NHK không cho nhúng.
