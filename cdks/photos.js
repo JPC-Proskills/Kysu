@@ -2,7 +2,9 @@
    Ảnh lấy từ Wikimedia Commons, giấy phép cho dùng lại nếu ghi tên người chụp. Ảnh đã được cắt và thu nhỏ, để trong cdks/img.
    t: theo hình công nghệ (trường v của trip.js), p: địa điểm theo số ga.
    f tệp, by người chụp, lic giấy phép, u trang gốc của ảnh, c chú thích, alt mô tả hình.
-   Thay ảnh: để tệp mới tên khác vào cdks/img rồi sửa dòng tương ứng, vì máy học viên giữ ảnh cũ theo tên tệp. */
+   Thay ảnh: để tệp mới tên khác vào cdks/img rồi sửa dòng tương ứng, vì máy học viên giữ ảnh cũ theo tên tệp.
+   Cách tải (từ bản 0.20.5): pre(n) tải trước ảnh của ga n khi học viên mở trang ga. Trong lúc chờ, khung ảnh hiện bản mờ rất nhỏ (Q).
+   Lỗi hoặc chờ quá lâu thì tự tải lại tối đa 3 lần, vẫn chưa được thì hiện nút Tải lại ảnh. */
 (function (W) {
   'use strict';
   W.CDKS_PHOTO = {
@@ -89,4 +91,81 @@
         c: 'Một tòa thành đắp bằng tuyết ở lễ hội.', alt: 'Mô hình tòa thành lớn làm bằng tuyết trắng' }
     }
   };
+
+  /* bản mờ rộng 20 px của từng ảnh, tệp mới chưa có ở đây thì khung chỉ hiện màu nền */
+  var Q = {
+    '01-be-ca.webp': 'UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUAA0APwFqrE8rJiQiMAgBYCAJbACdMoRwIr/fM+f/AeON+sCJ6Gq1+iAA/VNq+ApV40JEeZlslRxvjpu7lSNo/zFqzNjouU7flDFloDYz0uIJmtkHN6LlkQv3FunWqdQsI8TfxReCvgUcAAA=',
+    '01-thanh-shuri.webp': 'UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoUAA0APwForE6rJaQiMAgBYCAJbACdMoR4GCWWbnGymumCT45AAPGZA1WzRZYaOjhFTSScL8KhNmrXqBNj/iLE3+AtGZcKHbWDK46fE6vTl5OzKlBv/gvP9oTaL3HIuJTF35900gAplEqnxAdJngKIAAA=',
+    '02-sakurajima.webp': 'UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoUAA0APwForE6rJiQiMAgBYCAJbACdMoRwIr/S/4EBRMbp+bDdcAD+xRSFuDUtpv1qArf2yTCioMwAnjoyjoc7wFyXgvAMUtwdGoqSezaRhNKSGNqRyFdHjT5wpxmshkfIlKo1FO7sm5Y3igAAAA==',
+    '02-ten-lua.webp': 'UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoUAA0APwForE6rJaQiMAgBYCAJZQC06BcQQkMPhH4AANY+93kbXQjKFahNU9uRobjerd5WP7li9n+RENZ9XGmA6DoAAA==',
+    '03-cam-bien.webp': 'UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoUAAwAPwForE6rJaQiMAgBYCAJaQAAYfrOdznOKN+RsfAA/uGGJO+EW8q0kx0/RNAPL5pcBcqy/zcVzltyy1jqQzn1WrPnyKK6iEvRTVrnUSzBpNGSeGHg3Lj5VsbHnSOhIw9zLwAAAA==',
+    '03-thanh-kumamoto.webp': 'UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJZQC2yBxv2U44m45bpPlgAP5M3oY0AT+uXRsY8UjR5HlP2F2LTvr2ikGmjXAb8co1/VLbZhOdiq3gS+k/KzQ/RF34EigAAAA=',
+    '04-can-truc.webp': 'UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoUAA0APwForE6rJaQiMAgBYCAJQBdiP/wHbrDro48lSp2enOAA+//XKr22k/1PxHQ8ta+5u8qkqUBetxc04YRZaijbCZ9mbhxc97kC5qyJuw5/w4JtDk/+D+voqj8trejlk8Jyv+aMB31vzjFyS15w5wAAAA==',
+    '04-cau-megane.webp': 'UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJYwAAUzgeziIjK+rGgAD8snoeSg4e1wYUDInoI1arZC7o/K5UBS3B9XKzNzxt30tFawmVXJu9XHeWGpWzlVAuz2xCVXeGvHni//HjDkH9ZM+Nxpn4a2ICAAA=',
+    '05-robot.webp': 'UklGRogAAABXRUJQVlA4IHwAAABwBACdASoUAA0APwFqrE8rJaQiMAgBYCAJQBOmUABqVLe5Xw2EAg8jBu/23ADyXxctcCrl29TVVltuMv27KItBx0XCxw1xdaNFkJYHHHxgbWWUBVRuCZu4qPvpZzyAI/14dRaBEmZO2V/c4IplO4TwTbDd3TiOrSscQAAA',
+    '05-yatai.webp': 'UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoUAA0APwFqrU8rJiQiMAgBYCAJQBOmUGdACCUhUKBsEF85tgAA/uzRuSYK4QV65GQO9mS0hKLMxO7hStaNzIy6oN9VcwKwhxAH235Nb40zT2MEFOwF832AXmnTu6wsyHfvk34qjgAAAA==',
+    '06-cosmo.webp': 'UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZQAAXGlrcYWyEH6k9egA/j/hu1uWDSg19+DvH/pLHMx3XOr41WO3gG1K9wecTRiPdFT1qP57ykkITaK8xU+zGgTzXF1hw5X/H25OFB8Z+JD4JodIof2PrwgAFgFwAAA=',
+    '06-torii.webp': 'UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoUAA0APwFqrE8rJiQiMAgBYCAJbACdMoRwN6SAVdsi02Dsv7sQAP37Ow+G5J4gdyrBzKwHXSI98lTtVUE9MgXpuxXS8OIzn9vMNhX8IclVukOW2EGfW08XbWCUJO6Z800BIzfjqB9DHN3hs09XS6cxAAA=',
+    '07-dogo.webp': 'UklGRowAAABXRUJQVlA4IIAAAADQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZQCw7CIEabbI1wdPPnAA/uF6maVHj9pMxl5ib72k6SnWuEM4jY/8HKra12pWcInbxFldwPQzRLvW6i806toKk4Jk/swpgjd4hhums1kmjuaFp772WME0E+sjphlRGgUi1wC8I/AAAA==',
+    '07-kurutoga.webp': 'UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAcAPwFssE+rJiSiMAgBYCAJQBdiP/wHkBJjOw6gCIAA/tzhtFe2XZjoWTwhtBj4pjMDM7/SMLJzXWwCgQGN1QwFKwAA',
+    '07-led.webp': 'UklGRoQAAABXRUJQVlA4IHgAAADQBACdASoUAA0APwForE6rJiQiMAgBYCAJbACdMoLUD//vowDjd0CwN9JFS5rQgAD+7OEnBF/9IuOvNhwvsE3EpyAxQEZmgjb9OnOWrwjS6Y6m2R1s/kV3tA6Rq9OVGJuQa3xzxyCJT1gqw1JBWi4I2xLUAU1AAAA=',
+    '07-olfa.webp': 'UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoUAAkAPwFqrU8rJaQiMAgBYCAJaACdACPPcK4wMg+54F+YAN4uGhP1FP0BVJkT4jozmMJD7Zg1hrPlcQl52kXwOmAvB5IjhXvQgDot8uQacd7NYbfsNKU4VrjmerxMpJaJ69K0sVHHHIJlNXaLSujUAAA=',
+    '08-cau-akashi.webp': 'UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAA0APwForE6rJaQiMAgBYCAJYwCdABuUqJZHBd/fpgAA+MeQu1yvbrt185EJRSSDu9pyD3gSxUOuXvT+NDgCu/Pi8AAA',
+    '08-thanh-himeji.webp': 'UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoUAA0APwFqrU8rJaQiMAgBYCAJagCdABsXATRtRgIAAP6NIYkhImSrilPyA0RYRQM4YgDFnbK5HUndJzg386TmjlkNABF127pWWR4xo79fm7mWuioAAA==',
+    '09-dotonbori.webp': 'UklGRoQAAABXRUJQVlA4IHgAAABQAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJQAAEMl4E+8LQhgD+wmYoTwEjrzHEYlBAODPc+259Y5H2dPan1kGKi8A7JVOENJkt5e/03OBOVWqRbEQgAvKBrGtq5LE3Z4wUxwrtpMlUfxxgZi6BCyICACEwngaPwAA=',
+    '09-shitennoji.webp': 'UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoUAA0APwFqrE8rJiQiMAgBYCAJbACdLwABZra8RjE8tuyyAAD2lu2vFkJFUhgtG94UCRfd0Ii+Zf44u//pLhUi9HYDqWRpqx24qxvF2h32j4vcJYg6Z+P0ztXlh/GX/PmFId/DrGXoJfpYxmh5qTPi/kAAAA==',
+    '10-dai-phat.webp': 'UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJagCdMoCiAAgz3dQ/NIHgAPjyvYLyrF9WZezFsznaSaczsX+GeWcUtkxloIu61aNyji4a3oD2S/8wIWbDe0vEnXWmBzBsLygkw2bHEo+Ojmiydbgx5xNH1ANAiPAl1i6UChrEbLZAAA==',
+    '10-horyuji.webp': 'UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoUAA0APwForE6rJaQiMAgBYCAJYgCdIDZC+VM0zVlXOpPAAP5bYcTxdfel2e0w18Jy2mPfd0m83dMgLRNwcJi5m8WLWAQO/zMDY27X9ptbDTXUlnP0q3nySGpwfl9nIYZfGVj0RB1d4K0CzI1FoAAA',
+    '11-fushimi.webp': 'UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJbACdAB59J8/Uz7leaAAA/tySROXcUu2bvT1cnVkg/MlE+0TNz4wP0o1JYKfNvIsNZ9qflYPj7TLEDfkTVlaN/UYAPByQVgAAAA==',
+    '11-shimadzu.webp': 'UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJQBdgBCvz64845TiFIAD9uzuvNR2zOpFmdyuIBhelSfB8+LLqZSgfkiS+9ReA7HyPVs3yZqE3YtxSH/E3eBVuchoJaFFpc01GfXvtviVI0aSVreOo+baWzw0vWnwA',
+    '12-den-ise.webp': 'UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJYgAAPIwhlic54qCTAAD+pdjg/CtfEa53OJftM3I5HJPnZx4zpUdSWxwicJS8WWQ5mtqL+hkr6LZbXoFuHoPovwVe/9syJqSQoCHgAAA=',
+    '12-flash.webp': 'UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoUAA0APwForE6rJaQiMAgBYCAJYgC/OB5vBt4kYqslgAD9cAcaTyUXwYqyXBKptliI0+mvbZhnYQhieBiNkLm1sf/boLMoA3X3GW9xn+bPEN5P8eFKio2ssVMh2/ZSej9Max2HIDjqty/oLSXIKLgA',
+    '13-may-det.webp': 'UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoUAA0APwFqrE8rJiQiMAgBYCAJZQCdAYua37Mhb7ORVJAVOHUtAAD+JgQJmxA1gDY+q6TUZsryd3HEcbLN9OcQd/ZZb0AaTWmX9G8NoWCXCpwCQzAkgB3g5gRu85cRbCJNgGBSznu+QcljGNXyip9upUUpOPteOiqbB+gR4fVBzAAA',
+    '13-thanh-nagoya.webp': 'UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZgCdABQmt5jGYmT2BzzAAPZsQ5XA6wYuk5XJdm5ZLVyeSB4V53aZfvVlSNERoEUs+J7exh+ZwzakMWtdol6ennGoXV3ddLudlPeyQDgnqYfpU6ofxDbbGEOsrJypI8dAAA==',
+    '14-cam-bien.webp': 'UklGRnIAAABXRUJQVlA4IGYAAABQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZQAAKGcHUmsgAADIYFY1ILVdu8JNEu/4usJdx3016u/6iI8aljCzEzJMDyKuUAL6qQFzG/M3BKglLHSGpHufzjvWudWr5PCREny8AAA=',
+    '14-shirakawa.webp': 'UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoUAA0APwFqrE8rJiQiMAgBYCAJQBWGUBRAJWYWEYeGgUvAZw6AAP7tTFyc69pulMWlXprFjenSlrYwMG8LaMN2PyKtNBKqUWos62UDeOrnBxjPHsJb7/jrRMBf4L8vD2lF/ClmsLctZIQTMeKBkNNAOhdOLIEb1ggCyAAA',
+    '15-phu-si.webp': 'UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJbACdACGuY+vX8Q++gMAA/iKTTZCwm3dpF9AQ2qID9JF5zufImw/HIWcD3G7JefZOpfNwE2bR7EQvc7qZR2kEzk0JrZVyRmudb7GLw+AAAA==',
+    '15-super-cub.webp': 'UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoUAA0APwForE6rJiQiMAgBYCAJQBgbhCukS9uOKDOXPwAA/u1ZfRapmCkoCNCdel9K/azpmY1XXCXLyCEYI1lOAX8+ikLDaLQUgr4atWhzZdhKIWLK7H1fubJ4OQchDfR4S/mWiWlcNRoBPIm3UKQoZb2nBVgA',
+    '16-kaminarimon.webp': 'UklGRowAAABXRUJQVlA4IIAAAACwAwCdASoUAA0APwForE6rJaQiMAgBYCAJQBOgBDntUbPxP8HqgAD4YvNrYlw9mP9L4xASJvZuEC5xxwgHLc0VqNe/x2ynvaRjJz8+bgyo9mV1/ZcWrBG0QxlSNFPpG3OhNBFkPM2d0UWWCKMJaGWPiuP/8LDFMMZyPuELfz8QAA==',
+    '16-shinkansen.webp': 'UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoUAA0APwFqrU8rJaQiMAgBYCAJYwDE2CHu5rNSPbunxZwAAP7VB28L9LRUh9+i/mBLGdvJzF7ZT5FXjt7AHXx41VX3Pbd7cW//JRJ5zFtFDYrdwUjndQew6r+ey+nA9TMDMobKZvPgAA==',
+    '16-walkman.webp': 'UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoUAA0APwFqrU6rJiQiMAgBYCAJYwAAQyDvM1k0MrBAAP7ytDG/hTDT15LOSXHmTCmxwPmmCsPk5vrldFEr5f9dMDJK/Z5tQjEAAA==',
+    '17-dong-co.webp': 'UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJQBOgA6STywlZiLCvYcAA/jx+THDlpIiyy/5WIHIutadnZFb7AjWsgevLyIhdoCZ/XFqBvmB9cqHU3D8BkRcbf+lqa7XY/KbYhYExvoAAAA==',
+    '17-yomeimon.webp': 'UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJQBOmXnX/wGGnVhM+VgAA/XY5uVWvclyTsib3tiwt+ev9PjYLHRFv9HwDPXvw8wEkj/X9G2Zh+Vrt29+lbXHqrOhiJpeBPACqURpPcBt0w5iRJmBYOx/aztvsj70gAAA=',
+    '18-ham-seikan.webp': 'UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZQDE2CHYPGchyZuyBbQAAP4/3fdnY1ZrMGqyEkq0HDr6oT8El+KkFEg7+FUT9HrMhkiaoc/6QXEKkt/2iiB02zLdv0lAAAA=',
+    '18-nebuta.webp': 'UklGRpIAAABXRUJQVlA4IIYAAABwBACdASoUAA0APwForE6rJaQiMAgBYCAJZACdMoGv/gQF+4ehKGQz/SIpQAD+6hgP+PV+hsMox3cSUhGknYVcXhTBt/en24taNNtiGqa9znH2wJofBkBIuCv2KUCVnZF9yxwlNnah3srHtRrFRW74VQUxi8C/PwrmGMwJNJnhYPnFBmIgAA==',
+    '19-le-hoi-tuyet.webp': 'UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoUAA0APwFqrU8rJiQiMAgBYCAJYwCo9BK3hBrXdlUCwAD26XNoh4IktWlzGttRLSa39dmlKGVmKGsWl6+K6Jobd+rRtcVMUDWAaQpakzqq5B0PO/bW54uVCQAAAA==',
+    '19-rapidus.webp': 'UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoUAA0APwFsrU8rJiQiMAgBYCAJZQCdACHESbiHTfu9mAD+UNM1H0h3a2kDnsZT+miY/jA3ryoXGpf2xTFIAA==',
+    '45-chi-tay.webp': 'UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoUABAAPwFqrE8rJiQiMAgBYCAJZQAAWW9MeMxoWgofAAD32vQcQ+ntD6+Pn3Sug94xgL5gC31PrpiugF0a/IjHjVcseEz0+6hQyCV55q0VX7ghUEXfTDeXaxF4vzShgurPrNyPgMwhPNSwdbE+/8GWp4KcAAAA'
+  };
+  var P = W.CDKS_PHOTO, D = W.document, IM = {}, WAIT = [1500, 4000, 9000];
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  /* IM[tệp]: ok = địa chỉ đã tải xong, on = đang tải, bad = đã thử hết lượt */
+  function each(f, fn) { [].forEach.call(D.querySelectorAll('.pht[data-f="' + f + '"]'), fn); }
+  function put(f) { var o = IM[f]; each(f, function (e) { var m = e.querySelector('img'); if (o.ok && m.getAttribute('src') !== o.ok) m.src = o.ok; e.classList.toggle('pht--ok', !!o.ok); e.classList.toggle('pht--bad', !!o.bad && !o.ok); }); }
+  function load(f, done) {
+    var o = IM[f] || (IM[f] = { cb: [] }); if (o.ok) { if (done) done(); return; } if (done) o.cb.push(done); if (o.on) return; o.on = 1; o.bad = 0; o.k = 0; put(f);
+    function end() { var l = o.cb; o.cb = []; o.on = 0; put(f); l.forEach(function (x) { x(); }); }
+    (function go() {
+      var im = new Image(), k = o.k, late, over = 0;
+      function fail() { if (over || o.ok) return; over = 1; W.clearTimeout(late); if (k < WAIT.length) W.setTimeout(function () { if (!o.ok) { o.k = k + 1; go(); } }, WAIT[k]); else { o.bad = 1; end(); } }
+      im.onload = function () { W.clearTimeout(late); if (o.ok) return; o.ok = im.src; o.im = im; o.bad = 0; end(); };
+      im.onerror = fail; late = W.setTimeout(fail, 15000); im.src = 'img/' + f + (k ? '?r=' + k : '');
+    })();
+  }
+  P.fig = function (x) {
+    if (!x) return ''; var o; load(x.f); o = IM[x.f];
+    return '<figure class="pht' + (o.ok ? ' pht--ok' : o.bad ? ' pht--bad' : '') + '" data-f="' + x.f + '"><span class="pht__i" style="aspect-ratio:' + x.w + '/' + x.h + (Q[x.f] ? ';background-image:url(data:image/webp;base64,' + Q[x.f] + ')' : '') + '"><img' + (o.ok ? ' src="' + o.ok + '"' : '') + ' width="' + x.w + '" height="' + x.h + '" alt="' + esc(x.alt) + '"><button type="button" class="pht__r">Tải lại ảnh</button></span><figcaption>' + esc(x.c) + ' <a target="_blank" rel="noopener" href="' + x.u + '">Ảnh: ' + esc(x.by) + ', ' + esc(x.lic) + '</a></figcaption></figure>';
+  };
+  /* ảnh của ga n: địa điểm, công nghệ, rồi ảnh trong các chặng */
+  P.of = function (n) {
+    var s = W.CDKS_TRIP.stops[n], a = (W.CDKS_ACTS || {})[n], l = []; function add(x) { if (x && x.f && l.indexOf(x.f) < 0) l.push(x.f); }
+    if (!s) return l; add(P.p[n]); (s.tech || []).forEach(function (t) { add(P.t[t.v]); }); ((a && a.steps) || []).forEach(function (t) { add(t.ph); if (t.q3) add(t.q3.ph); }); return l;
+  };
+  /* tải trước ga n, xong mới đến ga sau; máy bật chế độ tiết kiệm dữ liệu thì chỉ tải ga n */
+  P.pre = function (n) {
+    var l = P.of(n), k = l.length, c = W.navigator.connection; function next() { if (--k > 0 || (c && c.saveData)) return; P.of(n + 1).forEach(function (f) { load(f); }); }
+    l.forEach(function (f) { load(f, next); });
+  };
+  D.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.pht__r'); if (b) { e.preventDefault(); load(b.closest('.pht').getAttribute('data-f')); } });
+  W.addEventListener('online', function () { Object.keys(IM).forEach(function (f) { if (IM[f].bad) load(f); }); });
 })(window);

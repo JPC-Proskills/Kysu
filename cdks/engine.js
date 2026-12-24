@@ -577,8 +577,8 @@
     on(q('#rpl'), 'click', function () { U.arr = 1; draw(); });
   }
   /* khởi động: địa điểm, văn hóa, chuyện kỹ thuật, câu đoán */
-  /* ảnh thật trong phần dẫn giải: chỉ tải khi mở ga, không tải được thì ẩn đi (photos.js) */
-  function photo(x) { return x ? '<figure class="pht"><img src="img/' + x.f + '" width="' + x.w + '" height="' + x.h + '" loading="lazy" decoding="async" alt="' + esc(x.alt) + '"><figcaption>' + esc(x.c) + ' <a target="_blank" rel="noopener" href="' + x.u + '">Ảnh: ' + esc(x.by) + ', ' + esc(x.lic) + '</a></figcaption></figure>' : ''; }
+  /* ảnh thật trong phần dẫn giải: cách tải nằm ở photos.js */
+  function photo(x) { return PH.fig(x); }
   function drawTham() {
     var n = cur.a, s = TR.stops[n], sn = (S.d.gs = S.d.gs || {})[n] || {}, g = (S.d.gq = S.d.gq || {})[n], h = U.h == null || s.hot[U.h][0] === 'T' ? null : s.hot[U.h], k = s.ask, c = Object.keys(sn).length, hid = GA.puz.indexOf(n) >= 0 && !PZ.done(n); /* hid = còn trò ghép hình, chưa cho thấy tên và câu đoán */
     D.title = 'Thăm ga ' + s.ga + ' · Career Design cho Kỹ sư';
@@ -592,7 +592,6 @@
     on(q('#nxt'), 'click', function () { (S.d.ex = S.d.ex || {})[n] = Date.now(); save(); go('#/ga/' + n); });
     each('.gp', 'click', function (e) { U.h = +e.getAttribute('data-h'); sn[U.h] = 1; S.d.gs[n] = sn; save(); draw(1); var x = s.hot[U.h]; if (x[0] === 'T') PG.open(hid ? '#pz' : '#tk' + x[3]); else show('.gc'); });
     each('.tk__s button', 'click', function (e) { var i = +e.getAttribute('data-t'), j = +e.getAttribute('data-j'), c = q('#tk' + i); (U.tk = U.tk || {})[i] = j; qa('.tk__s button', c).forEach(function (b, k) { b.setAttribute('aria-pressed', k === j); }); q('.tk__t', c).textContent = s.tech[i].st[j][1]; });
-    qa('.pht img', APP).forEach(function (m) { on(m, 'error', function () { m.parentNode.hidden = true; }); });
     if (hid) PZ.w(n, TR.tart(s.tech[0].v), snd, function (won) { U.won = won; draw(1); PG.into(q('#tk0'), { block: 'start', behavior: RM ? 'auto' : 'smooth' }); });
     each('.gqo', 'click', function (e) { S.d.gq[n] = +e.getAttribute('data-g'); save(); draw(1); show('.gq__w'); });
   }
@@ -758,6 +757,8 @@
   }
   function draw(keep) {
     APP.className = (cur.v === 'act' && step().wide ? 'wide' : '') + (/^(act|tham|dk|ve)$/.test(cur.v) ? ' pgd' : '') + (keep ? '' : ' in-' + (dir || 'fwd')); dir = ''; if (!keep) { T0 = Date.now(); U.full = 0; } PGD = 0; tone();
+    /* tải trước ảnh của ga này, để lật tới là có ngay */
+    if (!keep && S.name) { if (cur.a) PH.pre(cur.a); else W.setTimeout(function () { PH.pre(stopNow()); }, 800); }
     A.grow = [SH.stage(doneN()), S.done[1] ? 0 : ptCount(1)]; if (!keep && RO) RO.disconnect();
     var y = W.pageYOffset, o = keep && lastShin(), t = o ? o.textContent : '', n, od = keep ? qa('details[open] > summary', APP).map(function (x) { return x.textContent; }) : []; hush();
     cur.v === 'act' ? drawAct() : cur.v === 'tham' ? drawTham() : cur.v === 'dk' ? drawKeep() : cur.v === 'ga' ? drawGa() : cur.v === 'tg' ? drawLine() : cur.v === 'so' ? drawBook() : cur.v === 've' ? drawVe() : drawHome(); if (!U.full) bar(); if (od.length) qa('details > summary', APP).forEach(function (x) { if (od.indexOf(x.textContent) >= 0) x.parentNode.open = true; }); PGD = 1; PG.layout(keep ? 'draw' : 'new'); if (RP) { if (!keep) PG.restore(RP); RP = null; } if (U.op) { PG.open(U.op); U.op = 0; } W.scrollTo(0, keep ? y : 0); if (!keep && RV[cur.v]) reveal(RV[cur.v][0], RV[cur.v][1]);
