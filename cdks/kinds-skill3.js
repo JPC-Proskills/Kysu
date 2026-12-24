@@ -126,7 +126,7 @@
       one: function (s, k) { return s.s.filter(function (z) { return z.k === k; })[0]; },
       hrs: function (t) { return Math.round(((+t.a || 0) - (+t.b || 0)) * 365 / 60); },
       sav: function (s, t) { if (t.a == null || t.b == null) return esc(s.sv0); return +t.b >= +t.a ? esc(s.svn) : esc(s.sv).replace('{h}', '<b>' + this.hrs(t) + '</b>'); },
-      rg: function (s, t, k) { var i = k === 'a' ? 0 : 1; return '<label class="kzr"><span>' + esc(s.mn[i]) + '</span><b id="kn' + k + '">' + (t[k] == null ? '…' : t[k]) + '</b><small>' + esc(s.mn[2]) + '</small><input type="range" min="0" max="30" value="' + (t[k] == null ? 10 : t[k]) + '" data-r="' + k + '" aria-label="' + esc(s.mn[i] + ', ' + s.mn[2]) + '"></label>'; },
+      rg: function (s, t, k) { var i = k === 'a' ? 0 : 1; return '<div class="kzr"><span>' + esc(s.mn[i]) + '</span>' + E.pmH(k, t[k] == null ? '…' : t[k], s.mn[i] + ', ' + s.mn[2]) + '<small>' + esc(s.mn[2]) + '</small></div>'; },
       h: function (s) {
         var x = get(s), f = x.s || {}, u = E.U(), n = Object.keys(f).length, z = u.z && this.one(s, u.z), t = x.t || (x.t = {}), h;
         h = E.top(s) + '<section class="pgb" id="kz1"><p class="lt">' + esc(s.tp) + '</p>' + this.pic(s, f) + '<div class="kzt" id="kzt" role="status">' + (z ? '<b>' + esc(z.n) + '</b>' + esc(z.d) : '<b>Đã tìm ' + n + '/5</b>') + '</div></section>';
@@ -146,7 +146,7 @@
         each('[data-sg]', 'click', function (b) { t.v = b.getAttribute('data-sg'); q('[data-t=v]').value = t.v; E.save(); fin(); });
         function fin() { E.nav(); if (me.full(t) !== !!q('#kze')) W.setTimeout(function () { if (q('#kz3')) redo(); }, 0); } /* đợi ô đang gõ rời ra rồi mới vẽ lại */
         each('[data-t]', 'input', function (b) { t[b.getAttribute('data-t')] = b.value; E.save(); E.nav(); }); each('[data-t]', 'change', fin);
-        each('[data-r]', 'input', function (b) { var k = b.getAttribute('data-r'); t[k] = +b.value; q('#kn' + k).textContent = b.value; q('#kzs').innerHTML = me.sav(s, t); E.save(); E.nav(); }); each('[data-r]', 'change', function (b) { t[b.getAttribute('data-r')] = +b.value; fin(); });
+        E.pmW(function (k, by) { t[k] = Math.max(0, Math.min(60, (+t[k] || 0) + by)); q('[data-pv=' + k + ']').textContent = t[k]; q('#kzs').innerHTML = me.sav(s, t); E.save(); E.nav(); }, fin);
       },
       ok: function (s) { var x = get(s); return Object.keys(x.s || {}).length >= 4 && x.p != null && this.full(x.t || {}); },
       val: function (s, x) { var t = x.t || {}; return this.full(t) ? t.v.trim() + '\nĐề xuất: ' + t.w.trim() + '\nTừ ' + t.a + ' phút còn ' + t.b + ' phút mỗi ngày, mỗi năm bớt khoảng ' + this.hrs(t) + ' giờ' : ''; }

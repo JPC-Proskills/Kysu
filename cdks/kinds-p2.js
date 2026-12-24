@@ -63,10 +63,11 @@
       val: function (s, t) { return t.o ? t.o.map(function (v, i) { return (i + 1) + '. ' + V(v).t; }).join('\n') + '\nĐã bỏ: ' + V(t.cut).t + (t.w ? '. Vì: ' + t.w : '') : ''; }
     };
 
-    /* mỗi điều đáng giá bao nhiêu: kéo đến mức bạn bắt đầu đồng ý đổi */
+    /* mỗi điều đáng giá bao nhiêu: bấm cộng đến mức bạn bắt đầu đồng ý đổi */
     K.price = {
       mx: 11,
       lab: function (v, n) { return n >= this.mx ? 'Có bù bao nhiêu mình cũng không bỏ' : v === 'tien' ? 'Nếu được bớt ' + n + ' giờ làm mỗi tuần thì mình đồng ý bỏ' : 'Nếu được thêm ' + n + ' man mỗi tháng thì mình đồng ý bỏ'; },
+      sh: function (v, n) { return n == null ? '…' : n >= this.mx ? 'Trên 10' : n + (v === 'tien' ? ' giờ' : ' man'); },
       pile: function (n, v) { var h = '', i; for (i = 0; i < Math.min(n, 10); i++) h += '<ellipse cx="' + (24 + (i % 5) * 32) + '" cy="' + (i < 5 ? 44 : 32) + '" rx="14" ry="6" fill="' + (v === 'tien' ? '#BFD1F7" stroke="#2C5BC4' : '#FFC93C" stroke="#D99A0B') + '" stroke-width="2"/>'; return '<svg viewBox="0 0 176 56" aria-hidden="true">' + (n >= this.mx ? '<rect x="4" y="8" width="168" height="42" rx="10" fill="#E3F5EA" stroke="#1E9E5A" stroke-width="2"/><path d="M76 29l8 8 16-17" fill="none" stroke="#1E9E5A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' : h) + '</svg>'; },
       say: function (o, x) {
         var a = this, i, j, lo = o.filter(function (v) { return x[v] <= 3; })[0];
@@ -78,13 +79,14 @@
       h: function (s) {
         var o = top3(), x = d()[s.key], me = this, all, r; if (!o.length) return head(s) + shinSay('Bạn chọn 3 điều ở màn trước, rồi quay lại đây nhé.');
         if (!x) x = d()[s.key] = {}; all = o.every(function (v) { return x[v] != null; }); r = all && this.say(o, x);
-        return head(s) + o.map(function (v, i) { return '<div class="prc" data-v="' + v + '"><div class="prc__h">' + A.pic(V(v).pic, 44) + '<p><small>Bỏ ' + esc(V(v).t) + '</small><b>' + esc(V(v).loss) + '</b></p></div><div class="prc__p">' + me.pile(x[v] || 0, v) + '</div><input type="range" min="1" max="' + me.mx + '" step="1" value="' + (x[v] || 1) + '" aria-label="Mức bù cho ' + esc(V(v).t) + '"><p class="prc__l' + (x[v] == null ? ' off' : '') + '">' + (x[v] == null ? 'Bạn kéo đến mức mà mình bắt đầu đồng ý' : me.lab(v, x[v])) + '</p></div>'; }).join('') +
+        return head(s) + o.map(function (v, i) { return '<div class="prc" data-v="' + v + '"><div class="prc__h">' + A.pic(V(v).pic, 44) + '<p><small>Bỏ ' + esc(V(v).t) + '</small><b>' + esc(V(v).loss) + '</b></p></div><div class="prc__p">' + me.pile(x[v] || 0, v) + '</div>' + E.pmH(v, me.sh(v, x[v]), 'Mức bù cho ' + V(v).t) + '<p class="prc__l' + (x[v] == null ? ' off' : '') + '">' + (x[v] == null ? 'Bạn bấm dấu cộng đến mức mà mình bắt đầu đồng ý' : me.lab(v, x[v])) + '</p><button type="button" class="prc__n" data-no="' + v + '" aria-pressed="' + (x[v] >= me.mx) + '">Bao nhiêu mình cũng không bỏ</button></div>'; }).join('') +
           '<div id="pr">' + (r ? shinSay(r.t, r.sw ? 'curious' : 'proud') + (r.sw ? btn('sw', 'Xếp lại theo mức bù này', 'btn--soft') : '') : '') + '</div>';
       },
       w: function (s) {
         var x = d()[s.key], me = this, o = top3();
-        each('.prc input', 'input', function (b) { var p = b.parentNode, v = p.getAttribute('data-v'); x[v] = +b.value; q('.prc__p', p).innerHTML = me.pile(x[v], v); var l = q('.prc__l', p); l.textContent = me.lab(v, x[v]); l.classList.remove('off'); E.save(); E.nav(); });
-        each('.prc input', 'change', function () { if (o.every(function (v) { return x[v] != null; })) E.draw(1); });
+        function set(v, n) { var p = q('.prc[data-v="' + v + '"]'), l = q('.prc__l', p); x[v] = Math.max(1, Math.min(me.mx, n)); q('.prc__p', p).innerHTML = me.pile(x[v], v); q('[data-pv]', p).textContent = me.sh(v, x[v]); l.textContent = me.lab(v, x[v]); l.classList.remove('off'); q('.prc__n', p).setAttribute('aria-pressed', x[v] >= me.mx); E.save(); E.nav(); }
+        function end() { if (o.every(function (v) { return x[v] != null; })) E.draw(1); }
+        E.pmW(function (v, by) { set(v, (x[v] || 0) + by); }, end); each('[data-no]', 'click', function (b) { set(b.getAttribute('data-no'), me.mx); end(); });
         on(q('#sw'), 'click', function () { d().top.o = o.slice().sort(function (a, b) { return x[b] - x[a]; }); redo(); });
       },
       ok: function (s) { var x = d()[s.key] || {}, o = top3(); return o.length && o.every(function (v) { return x[v] != null; }); },

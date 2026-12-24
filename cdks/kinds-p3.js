@@ -18,25 +18,28 @@
     function src(k) { var x = SRC[k]; return '<a class="srcl" target="_blank" rel="noopener" href="' + x[1] + '">' + esc(x[0]) + '</a>'; }
     function spk(t, l) { return '<button type="button" class="spk" data-say="' + esc(t) + '" aria-label="' + esc(l || 'Nghe câu này') + '">' + A.ic('sound') + '</button>'; }
     function has(t) { return !!(t || '').trim(); }
+    function low(t) { return /^Tiếng Nhật/.test(t) ? 'tiếng Nhật' : t.charAt(0).toLowerCase() + t.slice(1); }
 
     /* ================= ga 10 ================= */
-    /* đoán 5 con số rồi so với khảo sát */
+    /* đoán thứ tự 5 điều rồi so với khảo sát. s.items xếp theo thứ tự thật, s.ord = thứ tự hiện lên màn. Lưu x.l = các điều theo thứ tự học viên đã bấm, x.o = 1 khi đã xem kết quả */
     K.guess5 = {
       h: function (s) {
-        var x = get(s), g = x.g || (x.g = {}), o = x.o, far;
-        if (o) far = s.items.slice().sort(function (a, b) { return Math.abs(g[b[0]] - b[2]) - Math.abs(g[a[0]] - a[2]); })[0];
-        return head(s) + '<div class="g5' + (o ? ' g5--o' : '') + '">' + s.items.map(function (z) {
-          var v = g[z[0]]; return '<div class="g5__r">' + A.pic(z[0], 36) + '<div><p><b>' + esc(z[1]) + '</b><small lang="ja">' + esc(z[3]) + '</small><i data-l="' + z[0] + '">' + (v == null ? 'chưa đoán' : v + '%') + '</i></p>' +
-            (o ? '<div class="g5__b" role="img" aria-label="Bạn đoán ' + v + '%, thực tế ' + pc(z[2]) + '"><u style="width:' + z[2] / s.max * 100 + '%"></u><em style="left:' + Math.min(v, s.max) / s.max * 100 + '%"></em></div><strong>' + pc(z[2]) + '</strong>' : '<input type="range" min="0" max="' + s.max + '" step="1" value="' + (v == null ? 0 : v) + '" data-k="' + z[0] + '" aria-label="' + esc(z[1]) + '">') + '</div></div>';
-        }).join('') + '</div>' + (o ? '<p class="cap g5__k"><u></u> Công ty trả lời <em></em> Bạn đoán</p>' + shinSay('Bạn đoán lệch nhiều nhất ở câu ' + far[1] + ': bạn đoán ' + g[far[0]] + '%, thực tế là ' + pc(far[2]) + '. ' + s.after, 'wow') + '<div class="qbox" id="g5c"><small>' + esc(s.cmp.t) + '</small><p>' + esc(s.cmp.p) + '</p></div><p class="cap">' + esc(s.src) + '</p>' + btn('re', 'Đoán lại', 'btn--link') : btn('go', 'Xem kết quả', 'btn--soft'));
+        var x = get(s), l = x.l || (x.l = []), o, far, hit;
+        if (x.o && l.length < s.items.length) x.o = 0; /* bài lưu của bản cũ (đoán bằng thanh trượt) thì xếp lại */
+        o = x.o; function off(z) { return Math.abs(l.indexOf(z[0]) - s.items.indexOf(z)); }
+        if (o) { far = s.items.slice().sort(function (a, b) { return off(b) - off(a); })[0]; hit = s.items.filter(function (z) { return !off(z); }).length; }
+        return head(o ? { h: s.h } : s) + (o ? '<div class="g5 g5--o">' + s.items.map(function (z, i) {
+          var k = l.indexOf(z[0]) + 1; return '<div class="g5__r">' + A.pic(z[0], 36) + '<div><p><b>' + (i + 1) + '. ' + esc(z[1]) + '</b><small lang="ja">' + esc(z[3]) + '</small><i class="' + (k === i + 1 ? 'y' : '') + '">' + (k === i + 1 ? 'Bạn xếp đúng' : 'Bạn xếp thứ ' + k) + '</i></p><div class="g5__b" role="img" aria-label="' + pc(z[2]) + ' công ty chọn"><u style="width:' + z[2] / s.max * 100 + '%"></u></div><strong>' + pc(z[2]) + '</strong></div></div>';
+        }).join('') + '</div>' + shinSay((off(far) ? 'Bạn xếp đúng chỗ ' + hit + '/' + s.items.length + ' điều. Lệch nhiều nhất là ' + low(far[1]) + ': bạn xếp thứ ' + (l.indexOf(far[0]) + 1) + ', thực tế đứng thứ ' + (s.items.indexOf(far) + 1) + '. ' : 'Bạn xếp đúng cả ' + s.items.length + ' điều! ') + s.after, 'wow') + '<div class="qbox" id="g5c"><small>' + esc(s.cmp.t) + '</small><p>' + esc(s.cmp.p) + '</p></div><p class="cap">' + esc(s.src) + '</p>' + btn('re', 'Xếp lại', 'btn--link') :
+          '<div class="g5p">' + s.ord.map(function (i) { var z = s.items[i], k = l.indexOf(z[0]) + 1; return '<button type="button" data-k="' + z[0] + '" aria-pressed="' + (k > 0) + '"><i>' + (k || '') + '</i>' + A.pic(z[0], 36) + '<span><b>' + esc(z[1]) + '</b><small lang="ja">' + esc(z[3]) + '</small></span></button>'; }).join('') + '</div>' + btn('go', 'Xem kết quả', 'btn--soft'));
       },
       w: function (s) {
-        var x = get(s), g = x.g;
-        each('[data-k]', 'input', function (b) { var k = at(b, 'data-k'); g[k] = +b.value; q('[data-l="' + k + '"]').textContent = b.value + '%'; E.save(); });
-        on(q('#go'), 'click', function () { if (s.items.some(function (z) { return g[z[0]] == null; })) { E.say(s.need); return; } x.o = 1; redo(); });
-        on(q('#re'), 'click', function () { x.o = 0; x.g = {}; redo(); });
+        var x = get(s);
+        each('.g5p button', 'click', function (b) { var k = at(b, 'data-k'), i = x.l.indexOf(k); if (i >= 0) x.l.splice(i, 1); else x.l.push(k); redo(); });
+        on(q('#go'), 'click', function () { if (x.l.length < s.items.length) { E.say(s.need); return; } x.o = 1; E.save(); E.draw(); });
+        on(q('#re'), 'click', function () { x.o = 0; x.l = []; E.save(); E.draw(); });
       },
-      ok: function (s) { return !!get(s).o; }
+      ok: function (s) { var x = get(s); return !!x.o && (x.l || []).length === s.items.length; }
     };
 
     /* đọc ít nhất s.min công ty: đọc lời, chọn điều họ nhìn vào trước */
@@ -90,7 +93,7 @@
         var x = get(s), r = x.r || (x.r = {}), n = 0; while (n < s.st.length && r[n] != null) n++;
         return head(s) + '<ol class="ltr">' + s.st.map(function (z, i) {
           var o = r[i], b = ''; if (i > n) return '<li class="off"><i></i><b>' + esc(z.y) + '</b></li>';
-          if (z.k === 'num') b = o == null ? '<div class="ltr__g"><b id="ln">' + z.b + '%</b><input type="range" min="' + z.b + '" max="100" value="' + z.b + '" id="lr" aria-label="Bạn đoán bao nhiêu phần trăm">' + btn('lg', 'Chốt con số này', 'btn--soft') + '</div>' : '<div class="ltr__n"><span><em>Lúc tuyển</em><u style="width:' + z.b + '%"></u><b>' + z.b + '%</b></span><span><em>Sau khi vào làm</em><u class="hi" style="width:' + z.a + '%"></u><b>' + pc(z.a) + '</b></span><span><em>Bạn đoán</em><u class="me" style="width:' + o + '%"></u><b>' + o + '%</b></span></div>';
+          if (z.k === 'num') b = o == null ? '<div class="pn4 pn4--3" role="group" aria-label="Bạn đoán bao nhiêu phần trăm">' + z.n.map(function (v) { return '<button type="button" data-g="' + v + '">' + v + '%</button>'; }).join('') + '</div>' : '<div class="ltr__n"><span><em>Lúc tuyển</em><u style="width:' + z.b + '%"></u><b>' + z.b + '%</b></span><span><em>Sau khi vào làm</em><u class="hi" style="width:' + z.a + '%"></u><b>' + pc(z.a) + '</b></span><span><em>Bạn đoán</em><u class="me" style="width:' + o + '%"></u><b>' + o + '%</b></span></div>';
           else b = '<div class="ltr__o">' + z.o.map(function (y, k) { return '<button type="button" data-n="' + i + '" data-o="' + k + '" aria-pressed="' + (o === k) + '"' + (o != null && z.k !== 'dir' ? ' disabled' : '') + ' class="' + (o == null || z.k === 'dir' ? '' : k === z.a ? 'yes' : o === k ? 'non' : '') + '">' + (y[2] ? A.pic(y[2], 34) : '') + '<b>' + esc(y[0]) + '</b>' + (o != null && y[1] ? '<span><u style="width:' + y[1] + '%"></u></span><small>' + pc(y[1]) + ' công ty</small>' : '') + '</button>'; }).join('') + '</div>';
           return '<li class="' + (o == null ? 'cur' : 'dn') + '"><i>' + (o == null ? '' : A.ic('check', 16)) + '</i><b>' + esc(z.y) + '</b><h2>' + esc(z.t) + '</h2><p>' + esc(z.q) + '</p>' + b + (o == null ? '' : '<p class="ltr__w">' + esc(z.w) + '</p>' + src(z.s) + '<div class="ltr__p"><b>' + esc(z.p[0]) + '</b><p>' + esc(z.p[1]) + '</p>' + src(z.p[2]) + '</div>') + '</li>';
         }).join('') + '</ol>' + (n >= s.st.length ? shinSay(s.after, 'proud') : '');
@@ -98,8 +101,7 @@
       w: function (s) {
         var x = get(s), n = 0; while (n < s.st.length && x.r[n] != null) n++;
         function go(i, v) { x.r[i] = v; redo(); E.show('.dn .ltr__p'); }
-        on(q('#lr'), 'input', function () { q('#ln').textContent = this.value + '%'; E.U().m = 1; });
-        on(q('#lg'), 'click', function () { if (!E.U().m) { E.say('Bạn kéo thanh để đoán trước nhé.'); return; } go(n, +q('#lr').value); });
+        each('[data-g]', 'click', function (b) { go(n, +at(b, 'data-g')); });
         each('[data-o]', 'click', function (b) { go(+at(b, 'data-n'), +at(b, 'data-o')); });
       },
       ok: function (s) { var r = get(s).r || {}; return s.st.every(function (z, i) { return r[i] != null; }); },

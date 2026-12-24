@@ -43,14 +43,13 @@
         return head(s) + s.items.map(function (z, i) {
           var v = r[i], a = me.a(z); if (i > n) return '';
           return '<section class="gnm" id="gn' + i + '"><header>' + A.pic(z.pic, 42) + '<b>' + esc(z.t) + '</b></header><p>' + esc(z.q.replace('{ng}', fld() === 'xd' ? 'xây dựng' : 'sản xuất')) + '</p>' +
-            (v == null ? '<strong id="gv">? ' + z.u + '</strong><input type="range" id="gr" min="0" max="' + z.max + '" step="' + (z.st || 1) + '" value="0" aria-label="' + esc(z.t) + '">' + btn('gg', 'Chốt', 'btn--soft') :
+            (v == null ? '<div class="pn4 pn4--3" role="group" aria-label="' + esc(z.t) + '">' + z.o.map(function (g) { return '<button type="button" data-g="' + g + '">' + g + ' ' + z.u + '</button>'; }).join('') + '</div>' :
               '<div class="gnm__b"><span>Bạn đoán</span><i><u class="me" style="width:' + v / z.max * 100 + '%"></u></i><b>' + v + '</b><span>Thực tế</span><i><u style="width:' + a / z.max * 100 + '%"></u></i><b>' + num(a) + '</b></div><p class="gnm__w">' + esc(z.w) + '</p>' + src(z.s)) + '</section>';
         }).join('') + (n >= s.items.length ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) {
-        var x = get(s), n = 0, u = E.U(); while (n < s.items.length && x.r[n] != null) n++;
-        on(q('#gr'), 'input', function () { q('#gv').textContent = this.value + ' ' + s.items[n].u; u.m = 1; });
-        on(q('#gg'), 'click', function () { if (!u.m) { E.say('Bạn kéo thanh để đoán trước nhé.'); return; } x.r[n] = +q('#gr').value; u.m = 0; redo(); E.into(q('#gn' + n), { block: 'start', behavior: 'smooth' }); });
+        var x = get(s), n = 0; while (n < s.items.length && x.r[n] != null) n++;
+        each('[data-g]', 'click', function (b) { x.r[n] = +at(b, 'data-g'); redo(); E.into(q('#gn' + n), { block: 'start', behavior: 'smooth' }); });
       },
       ok: function (s) { var r = get(s).r || {}; return s.items.every(function (z, i) { return r[i] != null; }); }
     };

@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.6';
+var CDKS_VER = '0.20.7';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -161,7 +161,7 @@ var CDKS_ACTS = {
           ['plane', 'Bay sang Nhật', 'Ngày đầu tiên đi làm. Kế hoạch 5 năm của bạn bắt đầu từ đây.', 'Đến ga 5, bạn sẽ được thử một ngày đi làm ở Nhật.']
         ],
         ask: 'Bạn thấy bước nào sẽ khó nhất với mình?', cap: 'Số tháng ở trên là thời gian đào tạo theo Tikme. Thời gian chờ phỏng vấn và chờ visa thì mỗi người mỗi khác, bạn hỏi thêm thầy cô nhé.', tik: ['Chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su', 'Nói kỹ hơn về chương trình và thời gian đào tạo.'] },
-      { k: 'level', key: 'clear0', art: 'years', h: 'Bạn đã có kế hoạch 5 năm chưa?', p: 'Bạn kéo đến mức đúng nhất với mình lúc này. Đến cuối khóa, mình sẽ hỏi lại câu này một lần nữa.', need: 'Bạn chọn một mức nhé.',
+      { k: 'level', key: 'clear0', art: 'years', h: 'Bạn đã có kế hoạch 5 năm chưa?', p: 'Bạn bấm vào mức đúng nhất với mình lúc này. Đến cuối khóa, mình sẽ hỏi lại câu này một lần nữa.', need: 'Bạn chọn một mức nhé.',
         lv: ['Chưa nghĩ đến bao giờ', 'Có nghĩ rồi nhưng chưa viết ra', 'Biết sẽ làm ngành gì, nhưng chưa biết cụ thể là việc gì', 'Đã có mục tiêu cho 1 đến 2 năm đầu', 'Đã có mục tiêu cho cả 5 năm và biết cách tự kiểm tra'],
         rep: ['Không sao cả. Phần 1 sẽ cho bạn thông tin cần biết, sang Phần 2 bạn sẽ viết ra kế hoạch của mình.', 'Khi viết ra, bạn sẽ thấy ngay mình còn thiếu chỗ nào. Đến ga 8 bạn sẽ viết nhé.', 'Đến ga 5, bạn sẽ được xem từng năm kỹ sư ngành mình làm những việc gì.', 'Bạn đã đi trước nhiều người rồi. Hãy dùng khóa này để kiểm tra xem các mục tiêu đó có hợp lý không.', 'Tốt quá. Trong Phần 1, bạn thử tìm xem có thông tin nào khiến kế hoạch của mình phải thay đổi không nhé.'] },
       { k: 'sign', key: 'sign', h: 'Viết cho chính mình lúc nản', p: 'Nếu có lúc bạn muốn bỏ cuộc, bạn cần nhớ lại điều gì? Bạn viết 1 đến 3 câu rồi ký tên. Đến ga 12, bạn sẽ đọc lại lời nhắn này.', need: 'Bạn viết lời nhắn và ký tên nhé.',
@@ -182,7 +182,7 @@ var CDKS_ACTS = {
   2: {
     t: 'Kỹ sư giải quyết vấn đề thế nào?', sub: 'Đọc số liệu, tìm nguyên nhân, rồi báo cáo bằng một tin nhắn', min: 9, lv: 'Vừa',
     steps: [
-      { k: 'video', key: 'age', h: 'Đoán xem người làm ra trò chơi này bao nhiêu tuổi?', p: 'Trước khi làm trò chơi này, người đó chưa từng học lập trình.', need: 'Bạn đoán một số tuổi rồi bấm Xem đáp án nhé.', min: 10, max: 100, ans: 81, after: 'Đáp án: 81 tuổi. Đó là cô Masako Wakamiya, người Nhật.', p2: 'Clip dài khoảng 3 phút. Trong lúc xem, bạn thử tìm câu trả lời cho 3 câu hỏi này:', tiles: [['magnify', 'Vấn đề ở đây là gì?'], ['team', 'Ai đang gặp vấn đề đó?'], ['bulb', 'Để giải quyết, cô còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
+      { k: 'video', key: 'age', h: 'Đoán xem người làm ra trò chơi này bao nhiêu tuổi?', p: 'Trước khi làm trò chơi này, người đó chưa từng học lập trình.', need: 'Bạn chọn một số tuổi nhé.', o: [19, 34, 56, 81], ans: 81, after: 'Đáp án: 81 tuổi. Đó là cô Masako Wakamiya, người Nhật.', p2: 'Clip dài khoảng 3 phút. Trong lúc xem, bạn thử tìm câu trả lời cho 3 câu hỏi này:', tiles: [['magnify', 'Vấn đề ở đây là gì?'], ['team', 'Ai đang gặp vấn đề đó?'], ['bulb', 'Để giải quyết, cô còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
         gist: ['Vấn đề: có rất ít trò chơi trên điện thoại phù hợp với người lớn tuổi.', 'Người gặp vấn đề: chính cô và những người bạn cùng tuổi.', 'Còn thiếu: cô chưa biết lập trình, nên cô mua sách về tự học và hỏi thầy qua mạng.'] },
       { k: 'lab', key: 'q21', h: 'Hàng lỗi tăng lên. Tại ca đêm hay tại thép?', p: 'Leader nói: “Ca đêm làm ẩu.” Bạn hãy tự kiểm tra xem có đúng không. Bấm vào cửa sổ để đổi ca, bấm vào cuộn thép để đổi lô.', need: 'Bạn xem số liệu rồi chọn 1 kết luận nhé.', views: 4,
         data: { dA: [2000, 24], dB: [800, 28], nA: [500, 6], nB: [1500, 53] },
@@ -377,7 +377,7 @@ var CDKS_ACTS = {
           'Anh nhận ra mọi người trong bộ phận ít nói chuyện với nhau, nên đề xuất công ty tổ chức hoạt động chung để mọi người gần gũi hơn. Công ty đã làm theo đề xuất này.',
           'Công ty cho biết, người được chọn làm trưởng dự án phải có kiến thức về thiết bị và có kinh nghiệm, còn là người nước nào thì không quan trọng.'],
           q: 'Trong 5 năm đó, bạn nghĩ giai đoạn nào quan trọng nhất? Để làm được như anh Hòa, bạn cần có thêm những gì?', s: ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'] }] },
-      { k: 'field', key: 'field', tik: ['Visa Kỹ sư', 'https://tikme.com/visa/ky-su', 'Có công việc từng năm của mỗi ngành.'], h: 'Trong 6 năm đầu, kỹ sư ngành bạn làm những việc gì?', p: 'Bạn chọn ngành, rồi kéo thanh để xem từng năm.', need: 'Bạn chọn ngành và kéo thanh đến năm 6 nhé.', src: 'Theo Tikme. Mức lương là con số ước tính, 1 man là 10.000 yên.', la: '20–25 man/tháng', lb: '4,3–5,3 triệu yên/năm' },
+      { k: 'field', key: 'field', tik: ['Visa Kỹ sư', 'https://tikme.com/visa/ky-su', 'Có công việc từng năm của mỗi ngành.'], h: 'Trong 6 năm đầu, kỹ sư ngành bạn làm những việc gì?', p: 'Bạn chọn ngành, rồi bấm vào từng năm để xem.', need: 'Bạn chọn ngành và xem đến năm 6 nhé.', src: 'Theo Tikme. Mức lương là con số ước tính, 1 man là 10.000 yên.', la: '20–25 man/tháng', lb: '4,3–5,3 triệu yên/năm' },
       { k: 'two', key: 'feel', h: 'Qua ga này, bạn hiểu thêm điều gì?', p: 'Khi lên lớp, thầy cô sẽ hỏi thêm bạn về 2 câu này.', need: 'Bạn điền cả hai ô nhé.',
         f: [{ k: 'like', pic: 'heart', l: 'Phần việc mà mình thấy hợp với mình', ph: 'Ví dụ: tìm nguyên nhân gây lỗi bằng số liệu' }, { k: 'worry', pic: 'pulse', l: 'Điều mình lo nhất là gì, vì sao lo?', ph: 'Ví dụ: mình sợ không theo kịp cuộc họp sáng, vì mình nghe còn yếu' }] }
     ],

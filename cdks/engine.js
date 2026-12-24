@@ -251,12 +251,25 @@
     }, ok: function () { return flag(); }
   };
 
+  /* nút cộng, trừ thay cho thanh trượt. k = tên giá trị. Bấm thì đổi 1, giữ thì đổi liên tục.
+     pmW(step, end): step(k, ±1, nút) đổi giá trị ngay trên màn; end() chạy khi học viên nhả tay */
+  function pmH(k, t, l) { return '<div class="pm" role="group" aria-label="' + esc(l) + '"><button type="button" data-pm="' + k + '" data-by="-1" aria-label="Bớt">−</button><b data-pv="' + k + '" aria-live="polite">' + esc(t) + '</b><button type="button" data-pm="' + k + '" data-by="1" aria-label="Thêm">+</button></div>'; }
+  function pmW(step, end) {
+    qa('[data-pm]', APP).forEach(function (b) {
+      var t = 0, held = 0, k = b.getAttribute('data-pm'), by = +b.getAttribute('data-by');
+      function stop() { clearTimeout(t); t = 0; }
+      on(b, 'pointerdown', function () { stop(); held = 0; t = W.setTimeout(function run() { if (!D.contains(b)) return; held = 1; step(k, by, b); t = W.setTimeout(run, 90); }, 420); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) { on(b, e, function () { stop(); if (held && e !== 'pointerup') { held = 0; end(k); } }); });
+      on(b, 'contextmenu', function (e) { e.preventDefault(); });
+      on(b, 'click', function () { stop(); if (held) held = 0; else step(k, by, b); end(k); });
+    });
+  }
   K.field = {
-    h: function (s) { var v = S.d[s.key], f = find(W.CDKS_FIELDS, v), y = U.y || (flag() ? 6 : 1); return head(s) + fields(v) + (f ? '<div class="yr" id="yr"><div class="yr__h">' + A.pic(f.pic, 64) + '<b id="yn">Năm ' + y + '</b></div><input type="range" id="rg" min="1" max="6" value="' + y + '" aria-label="Năm làm việc"><div class="yr__x"><span>Năm 1</span><span>Năm 6</span></div><p id="yt"></p><p id="ym"></p></div>' : '') + '<p class="cap">' + esc(s.src) + '</p>'; },
+    h: function (s) { var v = S.d[s.key], f = find(W.CDKS_FIELDS, v), y = U.y || (flag() ? 6 : 1); return head(s) + fields(v) + (f ? '<div class="yr" id="yr"><div class="yr__h">' + A.pic(f.pic, 64) + '<b id="yn">Năm ' + y + '</b></div><div class="yr__r" role="group" aria-label="Năm làm việc">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<button type="button" data-y="' + i + '" aria-pressed="' + (i === y) + '" aria-label="Năm ' + i + '">' + i + '</button>'; }).join('') + '</div><p id="yt"></p><p id="ym"></p></div>' : '') + '<p class="cap">' + esc(s.src) + '</p>'; },
     w: function (s) {
       var f = find(W.CDKS_FIELDS, S.d[s.key]); each('.fld', 'click', function (b) { S.d[s.key] = b.getAttribute('data-f'); U.y = 1; flag(0); draw(1); show('#yr'); });
-      function sh() { var y = +q('#rg').value, b = y > 3; U.y = y; q('#yn').textContent = 'Năm ' + y; q('#yt').textContent = b ? f.b : f.a; q('#ym').textContent = 'Lương khoảng ' + (b ? (f.lb || s.lb) : (f.la || s.la) + (y > 1 ? ' lúc mới vào làm' : '')); if (y === 6 && !flag()) flag(1); nav(); }
-      if (f) { on(q('#rg'), 'input', sh); sh(); }
+      function sh(y) { var b = y > 3; U.y = y; qa('[data-y]', APP).forEach(function (e) { var i = +e.getAttribute('data-y'); e.setAttribute('aria-pressed', i === y); e.classList.toggle('in', i < y); }); q('#yn').textContent = 'Năm ' + y; q('#yt').textContent = b ? f.b : f.a; q('#ym').textContent = 'Lương khoảng ' + (b ? (f.lb || s.lb) : (f.la || s.la) + (y > 1 ? ' lúc mới vào làm' : '')); if (y === 6 && !flag()) flag(1); nav(); }
+      if (f) { each('[data-y]', 'click', function (e) { sh(+e.getAttribute('data-y')); }); sh(U.y || (flag() ? 6 : 1)); }
     }, ok: function (s) { return S.d[s.key] && flag(); }
   };
 
@@ -274,9 +287,9 @@
   };
 
   K.level = {
-    h: function (s) { var v = S.d[s.key]; return head(s) + '<div class="lvl">' + (s.art ? '<div id="la">' + A[s.art](v || 0) + '</div>' : '') + '<b id="lt">' + (v == null ? 'Bạn chưa chọn' : esc(s.lv[v])) + '</b><input type="range" id="rg" min="0" max="4" step="1" value="' + (v == null ? 0 : v) + '" aria-label="' + esc(s.h) + '"><div class="lvl__x">' + s.lv.map(function (t, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (v === i) + '" aria-label="' + esc(t) + '">' + (i + 1) + '</button>'; }).join('') + '</div></div><div id="rep">' + (v == null ? '' : shinSay(s.rep[v])) + '</div>'; },
-    w: function (s) { function set(v) { S.d[s.key] = v; save(); q('#lt').textContent = s.lv[v]; if (s.art) q('#la').innerHTML = A[s.art](v); q('#rg').value = v; q('#rep').innerHTML = shinSay(s.rep[v]); qa('.lvl__x button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === v); }); nav(); }
-      on(q('#rg'), 'input', function () { set(+this.value); }); each('.lvl__x button', 'click', function (b) { set(+b.getAttribute('data-i')); }); },
+    h: function (s) { var v = S.d[s.key]; return head(s) + '<div class="lvl">' + (s.art ? '<div id="la">' + A[s.art](v || 0) + '</div>' : '') + '<b id="lt">' + (v == null ? 'Bạn chưa chọn' : esc(s.lv[v])) + '</b><div class="lvl__x">' + s.lv.map(function (t, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (v === i) + '" aria-label="' + esc(t) + '">' + (i + 1) + '</button>'; }).join('') + '</div><div class="lvl__e"><span>Chưa có</span><span>Đã rõ</span></div></div><div id="rep">' + (v == null ? '' : shinSay(s.rep[v])) + '</div>'; },
+    w: function (s) { function set(v) { S.d[s.key] = v; save(); q('#lt').textContent = s.lv[v]; if (s.art) q('#la').innerHTML = A[s.art](v); q('#rep').innerHTML = shinSay(s.rep[v]); qa('.lvl__x button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === v); }); nav(); }
+      each('.lvl__x button', 'click', function (b) { set(+b.getAttribute('data-i')); }); },
     ok: function (s) { return S.d[s.key] != null; }
   };
 
@@ -301,8 +314,8 @@
     h: function (s) {
       var v, df; if (s.by) { v = s.by[K.day.ver(stepOf(5, 'day'))]; return this.clip(v, head(v)); }
       if (s.ans) {
-        v = S.d[s.key] == null ? 30 : S.d[s.key]; df = Math.abs(v - s.ans);
-        if (!flag()) return head(s) + A.game() + '<div class="lvl"><b class="big" id="lt">' + v + ' tuổi</b><input type="range" id="rg" min="' + s.min + '" max="' + s.max + '" value="' + v + '" aria-label="Tuổi bạn đoán"></div>' + btn('go', 'Xem đáp án', 'btn--soft');
+        v = S.d[s.key]; df = Math.abs(v - s.ans);
+        if (!flag()) return head(s) + A.game() + '<div class="pn4 pgt" role="group" aria-label="Tuổi bạn đoán">' + s.o.map(function (n) { return '<button type="button" data-n="' + n + '">' + n + ' tuổi</button>'; }).join('') + '</div>';
         return head({ h: s.h }) + shinSay(s.after + ' ' + (df ? 'Bạn đoán lệch ' + df + ' tuổi.' : 'Bạn đoán đúng rồi!'), 'wow') + '<p class="p">' + tx(s.p2) + '</p>' + this.clip(s, '');
       }
       return this.clip(s, head(s));
@@ -317,7 +330,7 @@
         (flat ? '<p class="lt">Ý chính của clip</p>' + gl : '<details class="more"><summary>Ý chính của clip</summary>' + gl + '</details>') +
         '<p class="cap">Clip không chạy? Bạn <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + s.yt + (s.start ? '&t=' + s.start + 's' : '') + '">mở trên YouTube</a> nhé.</p>' + shinSay(s.note);
     },
-    w: function (s) { if (!s.ans || flag()) return; on(q('#rg'), 'input', function () { S.d[s.key] = +this.value; q('#lt').textContent = this.value + ' tuổi'; save(); }); on(q('#go'), 'click', function () { if (S.d[s.key] == null) S.d[s.key] = 30; flag(1); draw(); }); },
+    w: function (s) { if (!s.ans || flag()) return; each('.pn4 button', 'click', function (b) { S.d[s.key] = +b.getAttribute('data-n'); flag(1); draw(); }); },
     ok: function (s) { return !s.ans || flag(); }
   };
 
@@ -380,7 +393,7 @@
   };
 
   /* kiểu màn của các phần sau nằm ở tệp riêng, dùng chung hàm của bộ máy */
-  var EH = { speak: speak, voice: function () { return !!(W.speechSynthesis && W.SpeechSynthesisUtterance); }, A: A, S: function () { return S; }, U: function () { return U; }, RM: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), esc: esc, q: function (s, r) { return q(s, r || APP); }, qa: function (s, r) { return qa(s, r || APP); }, on: on, each: each, find: find, head: head, top: topH, btn: btn, shinSay: shinSay, jpH: jpH, save: save, draw: function (k) { draw(k); }, nav: function () { nav(); }, show: show, into: function (x, o) { PG.into(x, o); }, open: function (x) { PG.open(x); }, photo: photo, say: say, drag: drag, inside: inside, stepOf: stepOf, voiceH: voiceH, opts: optsH, optsW: optsW, tkBtn: tkBtn, tkW: tkW, word: word, chart: chartH, val: function (a, k) { return val(a, k); }, snd: function (k) { snd(k); }, K: K };
+  var EH = { speak: speak, pmH: pmH, pmW: pmW, voice: function () { return !!(W.speechSynthesis && W.SpeechSynthesisUtterance); }, A: A, S: function () { return S; }, U: function () { return U; }, RM: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), esc: esc, q: function (s, r) { return q(s, r || APP); }, qa: function (s, r) { return qa(s, r || APP); }, on: on, each: each, find: find, head: head, top: topH, btn: btn, shinSay: shinSay, jpH: jpH, save: save, draw: function (k) { draw(k); }, nav: function () { nav(); }, show: show, into: function (x, o) { PG.into(x, o); }, open: function (x) { PG.open(x); }, photo: photo, say: say, drag: drag, inside: inside, stepOf: stepOf, voiceH: voiceH, opts: optsH, optsW: optsW, tkBtn: tkBtn, tkW: tkW, word: word, chart: chartH, val: function (a, k) { return val(a, k); }, snd: function (k) { snd(k); }, K: K };
   [W.CDKS_MORE1, W.CDKS_MORE, W.CDKS_MORE3, W.CDKS_MORE4, W.CDKS_MORE5, W.CDKS_MORE6, W.CDKS_MORE7, W.CDKS_MORE8].forEach(function (F) { var m = F && F(EH), k; for (k in m) K[k] = m[k]; });
   var LT = W.CDKS_LETTER(EH), PZ = W.CDKS_PUZZLE(EH), SH = W.CDKS_SHIN, PH = W.CDKS_PHOTO, LP = W.CDKS_LOP(EH), FN;
   EH.TOTAL = TOTAL; EH.parts = partsOf; EH.lopCard = LP.card; EH.lopN = function () { var i, a = 0, b = 0; for (i = 1; i <= TOTAL; i++) if (LP.has(i)) { b++; if (LP.ok(i)) a++; } return [a, b]; }; FN = W.CDKS_FINISH(EH);

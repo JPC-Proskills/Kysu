@@ -98,7 +98,7 @@ CDKS_ACTS[6] = {
         'Sau đó, bạn ấy chuyển sang một công ty lớn trong ngành bán dẫn, đúng ngành mà mình từng đi thực tập. Nhưng bạn ấy phải học việc lại từ đầu và phải xa bạn bè. Nhà máy lại nằm ở vùng quê, đi đâu cũng phải lái xe.',
         'Bạn ấy được làm đúng ngành mình muốn, nhưng mất đi những điều đã quen. Điều đáng học là lúc quyết định đổi việc, bạn ấy biết rõ mình sẽ được gì và mất gì.'],
         q: 'Nếu là bạn, bạn có đổi việc không? Trong 3 điều quan trọng nhất của bạn, điều nào khiến bạn quyết định như vậy?', s: ['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/'] }] },
-    { k: 'price', key: 'price', h: 'Trả thêm bao nhiêu thì bạn đồng ý bỏ?', p: 'Có một công ty đề nghị trả lương cao hơn, nhưng bạn sẽ mất điều này. Bạn kéo đến mức lương mà mình bắt đầu thấy đồng ý được.', need: 'Bạn kéo cả 3 thanh nhé.' },
+    { k: 'price', key: 'price', h: 'Trả thêm bao nhiêu thì bạn đồng ý bỏ?', p: 'Có một công ty đề nghị trả lương cao hơn, nhưng bạn sẽ mất điều này. Bạn bấm dấu cộng đến mức mà mình bắt đầu thấy đồng ý được, giữ nút thì số tăng nhanh hơn.', need: 'Bạn chọn mức cho cả 3 điều nhé.' },
     { k: 'sign3', key: 'sign6', h: 'Làm sao biết công ty có điều này?', p: 'Cả ba thông tin đều có ích. Bạn chọn thông tin đáng tin nhất nhé.', need: 'Bạn trả lời cho cả 3 điều nhé.', after: 'Ba câu hỏi tiếng Nhật này đã được lưu vào Sổ tay. Bạn sẽ dùng khi tập phỏng vấn ở ga 13.',
       word: { ja: '優先順位', yomi: 'ゆうせんじゅんい', vi: 'thứ tự ưu tiên', note: 'Ở công ty, cấp trên hay hỏi: 優先順位は何ですか。(Em định làm việc nào trước?)' } }
   ],

@@ -241,9 +241,9 @@
       form: function (c, x) {
         var l = this.hb(), z, i, dots = '', y = E.find(c.h.map(function (o) { return { v: o[0], o: o[1] }; }), x.y); if (!l.length) return '<p class="tip">' + esc(c.none) + '</p>' + miss('Mở thói quen “Chuẩn bị cho ngày mai”', '#/1/8');
         if (!this.one(x)) x.h = l.length === 1 ? l[0].k : null; z = this.one(x);
-        for (i = 1; i <= 21; i++) dots += '<i class="' + (x.n >= i ? 'on' : '') + '"></i>';
+        for (i = 1; i <= 21; i++) dots += '<button type="button" data-dd="' + i + '" class="' + (x.n >= i ? 'on' : '') + '" aria-label="' + i + ' ngày">' + i + '</button>';
         return '<p class="lt">' + esc(c.pick) + '</p><div class="opts opts--1">' + l.map(function (o) { return '<button type="button" class="opt opt--i" data-s="h" data-v="' + o.k + '" aria-pressed="' + (x.h === o.k) + '">' + A.pic(o.s.ic, 38) + '<span>' + esc(o.s.h) + '<small>' + esc(E.K.habit.say(o.v)) + '</small></span></button>'; }).join('') + '</div>' +
-          (z ? '<p class="lt">' + esc(c.days) + '</p><div class="dy"><b id="dyn">' + (x.n == null ? 'Bạn kéo thanh ở dưới' : x.n + '/21 ngày') + '</b><div class="dy__d" id="dyd" aria-hidden="true">' + dots + '</div><input type="range" min="0" max="21" value="' + (x.n || 0) + '" id="dyr" aria-label="Số ngày làm được"></div><p class="cap">' + esc(c.dn) + '</p>' + ta('c', c.ch, x.c, c.cp) +
+          (z ? '<p class="lt">' + esc(c.days) + '</p><div class="dy"><b id="dyn">' + (x.n == null ? 'Bạn bấm vào số ngày' : x.n + '/21 ngày') + '</b><div class="dy__d" id="dyd" role="group" aria-label="Số ngày làm được">' + dots + '</div><button type="button" class="dy__0" data-dd="0" aria-pressed="' + (x.n === 0) + '">Mình chưa làm được ngày nào</button></div><p class="cap">' + esc(c.dn) + '</p>' + ta('c', c.ch, x.c, c.cp) +
             '<p class="lt">' + esc(c.hd) + '</p><div class="hbc">' + c.h.map(function (o) { return '<button type="button" class="cp" data-s="y" data-v="' + esc(o[0]) + '" aria-pressed="' + (x.y === o[0]) + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>' +
             (y ? '<p class="lt">' + esc(c.fx) + '</p><div class="opts opts--1" id="fx">' + y.o.map(function (t) { return '<button type="button" class="opt" data-s="f" data-v="' + esc(t) + '" aria-pressed="' + (x.f === t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') : '');
       },
@@ -312,7 +312,7 @@
         each('[data-f]', 'input', function (b) { x[b.getAttribute('data-f')] = b.value; up(); });
         each('[data-c]', 'change', function (b) { x[b.getAttribute('data-c')] = +b.checked; up(); });
         each('[data-s]', 'click', function (b) { var k = b.getAttribute('data-s'); if (k === 'y' && x.y !== b.getAttribute('data-v')) x.f = null; x[k] = b.getAttribute('data-v'); E.save(); E.draw(1); if (k === 'y') E.show('#fx'); });
-        on(q('#dyr'), 'input', function () { x.n = +this.value; q('#dyn').textContent = x.n + '/21 ngày'; qa('#dyd i').forEach(function (e, i) { e.classList.toggle('on', i < x.n); }); up(); });
+        each('[data-dd]', 'click', function (b) { x.n = +b.getAttribute('data-dd'); q('#dyn').textContent = x.n + '/21 ngày'; qa('#dyd button').forEach(function (e, i) { e.classList.toggle('on', i < x.n); }); q('.dy__0').setAttribute('aria-pressed', x.n === 0); up(); });
         if (l.w) l.w(x, function () { E.save(); E.draw(1); });
         shot(); tm();
       }
