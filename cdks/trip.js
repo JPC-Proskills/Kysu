@@ -99,7 +99,7 @@
   T.txt = {
     title: 'Hành trình Nhật Bản', all: 'Cả nước', hint: 'Bạn bấm vào một vùng để phóng to', zoom: 'Bạn bấm vào một ga để ghé thăm',
     tap: 'Bạn bấm vào 3 chỗ đang sáng trong hình', tk: 'Kỹ thuật Nhật Bản', mine: 'Đúng ngành của bạn', line: 'Kỹ thuật Nhật Bản qua 1.400 năm', lineP: 'Bấm vào một dòng để ghé thăm ga đó.', pinK: 'Kỹ thuật', pinP: 'Địa điểm', ask: 'Bạn đoán thử', soon: 'Hoạt động ở ga này còn đang làm. Trong lúc chờ, bạn vẫn xem được địa điểm.', stamp: 'Đóng dấu ga', done: 'Con dấu này đã được lưu vào Sổ của bạn.', skip: 'Bấm để bỏ qua', from: 'Tàu đang đi từ', ship: 'Tàu thủy đang đi từ', to: 'đến',
-    stamps: 'Con dấu của các ga đã qua', note: 'Bản đồ này được vẽ giản lược. Các ga là để bạn làm quen với nước Nhật, chứ không phải là nơi bạn sẽ làm việc.'
+    stamps: 'Con dấu của các ga đã qua'
   };
   T.rg = [[131.2, 26.6], [134.6, 30.2], [131.9, 37.3], [138.4, 32.4], [142.3, 34.5], [136.9, 41.7]];
   T.stops = {

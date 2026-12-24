@@ -257,6 +257,7 @@
     };
 
     if (W.CDKS_LOP2) W.CDKS_LOP2(E, L, { ta: ta, has: has, miss: miss });
+    if (W.CDKS_LOP3) W.CDKS_LOP3(E, L, { ta: ta, has: has, miss: miss });
 
     /* ---------- vẽ ảnh: chạy hai lượt, lượt đầu đo chiều cao, lượt sau vẽ thật ---------- */
     function wrap(g, t, x, y, w, lh) { var l = ''; String(t).split('\n').forEach(function (p) { (/[぀-ヿ一-龯]/.test(p) ? p.split('') : p.split(/ +/).map(function (k) { return k + ' '; })).forEach(function (k) { if (g.measureText(l + k).width > w && l) { g.fillText(l.trim(), x, y); y += lh; l = ''; } l += k; }); g.fillText(l.trim(), x, y); y += lh; l = ''; }); return y; }
@@ -292,8 +293,10 @@
       function go() { if (!s) { out(); return; } m = new Image(); m.onload = out; m.onerror = function () { m = null; out(); }; m.src = s.img; }
       if (D.fonts && D.fonts.load) Promise.all(['400', '500', '600', '700', '800'].map(function (w) { return D.fonts.load(w + ' 30px "Be Vietnam Pro"', 'Aạđ').catch(function () {}); }).concat(['500', '700'].map(function (w) { return D.fonts.load(w + ' 30px "Noto Sans JP"', 'はジ' + JSON.stringify(bl.map(function (b) { return b.jl || ''; }))).catch(function () {}); }))).then(function () { pics(go); }); else pics(go);
     }
+    function page0(c, bl, cb) { function go() { cb(page(c, 0, bl)); } if (D.fonts && D.fonts.load) Promise.all(['500', '600', '700', '800'].map(function (w) { return D.fonts.load(w + ' 30px "Be Vietnam Pro"', 'Aạđ').catch(function () {}); })).then(go); else go(); }
     var TI = 0;
     return {
+      card: function (c, bl, cb) { page0(c, bl, cb); }, /* vẽ một trang báo cáo cùng kiểu */
       has: function (n) { return !!C[n]; }, ok: function (n) { var x = (d().lop || {})[n]; return !!C[n] && L[C[n].k].ok(x || {}); },
       need: function (n) { return L[C[n].k].need || 'Bạn điền xong phần còn trống nhé.'; },
       h: function (n) {

@@ -110,7 +110,7 @@
     K.level2 = {
       h: function (s) {
         var o = E.stepOf(1, 'clear0'), a = d().clear0, v = d()[s.key], n = v == null || a == null ? 0 : v - a;
-        return head(s) + '<div class="lvl"><div>' + A.years(v || 0) + '</div><b>' + (v == null ? 'Bạn chưa chọn' : esc(o.lv[v])) + '</b><div class="lvl__x lv2">' + o.lv.map(function (t, i) { return '<button type="button" data-i="' + i + '" class="' + (a === i ? 'was' : '') + '" aria-pressed="' + (v === i) + '" aria-label="' + esc(t) + (a === i ? ', mức mà bạn đã chọn ở ga 1' : '') + '">' + (i + 1) + '</button>'; }).join('') + '</div>' + (a == null ? '' : '<p class="cap">Vòng màu vàng là mức mà bạn đã chọn ở ga 1: ' + esc(low(o.lv[a])) + '.</p>') + '</div>' + (v == null ? '' : a == null ? shinSay('Kế hoạch của bạn đang được lưu trong Sổ.') : shinSay(n > 0 ? s.up.replace('{n}', n) : n ? s.dn : s.eq, n > 0 ? 'proud' : 'hi'));
+        return head(s) + '<div class="lvl"><div>' + A.years(v || 0) + '</div><b>' + (v == null ? 'Bạn chưa chọn' : esc(o.lv[v])) + '</b><div class="lvl__x lv2">' + o.lv.map(function (t, i) { return '<button type="button" data-i="' + i + '" class="' + (a === i ? 'was' : '') + '" aria-pressed="' + (v === i) + '" aria-label="' + esc(t) + (a === i ? ', mức mà bạn đã chọn ở ga 1' : '') + '">' + (i + 1) + '</button>'; }).join('') + '</div>' + (a == null ? '' : '<p class="cap">Vòng màu vàng là mức mà bạn đã chọn ở ga 1: ' + esc(low(o.lv[a])) + '.</p>') + '</div>' + (v == null ? '' : a == null ? shinSay('Kế hoạch của bạn đang được lưu trong Sổ tay.') : shinSay(n > 0 ? s.up.replace('{n}', n) : n ? s.dn : s.eq, n > 0 ? 'proud' : 'hi'));
       },
       w: function (s) { each('.lvl__x button', 'click', function (b) { d()[s.key] = +at(b, 'data-i'); redo(); E.show('.shin'); }); },
       ok: function (s) { return d()[s.key] != null; },
@@ -184,6 +184,8 @@
       return c.toDataURL('image/png');
     }
     K.page = {
+      /* những điều chính trên trang kế hoạch, dùng ở vé hoàn thành và báo cáo (finish.js) */
+      sum: function () { var x = page(), p = hasPlan() ? fin().p : {}; return { dir: dir(pdir()).t, why: (x.why || '').trim(), now: (x.now || '').trim(), help: (x.help || '').trim(), ms: x.m.filter(function (k) { return p[k] != null; }).sort(function (a, b) { return p[a] - p[b]; }).map(function (k) { return YR[p[k]] + ': ' + PL.stone(k).t; }) }; },
       h: function (s) {
         var x = page(), p = hasPlan() ? fin().p : {}, j = s.ja[pdir()], ks = Object.keys(p).sort(function (a, b) { return p[a] - p[b]; });
         if (!hasPlan()) return noPlan(s);

@@ -160,7 +160,7 @@
   /* hỏi thăm thói quen ở những ga không có thói quen mới. x = gợi ý thêm cho riêng một ga */
   W.CDKS_HCHK = {
     h: 'Thói quen của bạn đến đâu rồi?',
-    o: [['Mình vẫn làm đều', 'Tốt lắm. Khi nào thấy dễ quá, bạn tăng độ khó lên một chút, hoặc rèn thêm một thói quen nữa nhé.'], ['Có ngày mình quên', 'Quên một ngày thì không sao, miễn là đừng quên hai ngày liền. Tối nay bạn làm bản ngắn nhất, chỉ một phút thôi cũng được.'], ['Mình đang dừng', 'Có thể việc này hơi nhiều, hoặc chưa gắn đúng lúc. Bạn mở lại thói quen trong Sổ, chọn một lúc khác trong ngày rồi bắt đầu lại nhé.']],
+    o: [['Mình vẫn làm đều', 'Tốt lắm. Khi nào thấy dễ quá, bạn tăng độ khó lên một chút, hoặc rèn thêm một thói quen nữa nhé.'], ['Có ngày mình quên', 'Quên một ngày thì không sao, miễn là đừng quên hai ngày liền. Tối nay bạn làm bản ngắn nhất, chỉ một phút thôi cũng được.'], ['Mình đang dừng', 'Có thể việc này hơi nhiều, hoặc chưa gắn đúng lúc. Bạn mở lại thói quen trong Sổ tay, chọn một lúc khác trong ngày rồi bắt đầu lại nhé.']],
     x: { 12: 'Nếu bạn hay thấy thiếu giờ học, trong Shin-routine có thẻ “Tận dụng 05 phút”: có 5 phút trống thì ôn một nhóm chữ. Thẻ này bạn thấy cần thì hãy thêm.' }
   };
   W.CDKS_ADDSK(SK, CL);
