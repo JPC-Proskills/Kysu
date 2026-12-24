@@ -25,7 +25,7 @@
     K.tries = {
       h: function (s) {
         var x = get(s), r = x.r || (x.r = {}), n = 0; while (n < s.st.length && r[n] != null) n++;
-        return head(s) + '<ol class="ltr">' + s.st.map(function (z, i) {
+        return head(s) + '<ol class="ltr pgs">' + s.st.map(function (z, i) {
           var o = r[i]; if (i > n) return '<li class="off"><i></i><b>' + esc(z.y) + '</b></li>';
           return '<li class="' + (o == null ? 'cur' : 'dn') + '"><i>' + (o == null ? '' : A.ic('check', 16)) + '</i><b>' + esc(z.y) + '<em class="rsl ' + (z.ok ? 'y' : 'n') + '">' + (z.ok ? 'Đậu' : 'Trượt') + '</em></b><p>' + esc(z.p) + '</p><p class="lt">' + esc(z.q) + '</p><div class="tch">' + z.o.map(function (t, k) { return '<button type="button" data-i="' + i + '" data-k="' + k + '" aria-pressed="' + (o === k) + '"' + (o == null ? '' : ' disabled') + ' class="' + (o == null ? '' : k === z.a ? 'yes' : o === k ? 'non' : '') + '">' + esc(t) + '</button>'; }).join('') + '</div>' + (o == null ? '' : '<p class="ltr__w">' + esc(z.w) + '</p>') + '</li>';
         }).join('') + '</ol>' + (n >= s.st.length ? shinSay(s.after, 'proud') + src(s.s) : '');

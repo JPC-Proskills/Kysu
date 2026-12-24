@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.20.7.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.20.8.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -43,9 +43,9 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/engine.js` | Bộ máy: các kiểu màn, chuyển màn, trang chính, Sổ tay |
 | `cdks/shin.js` | Gà Shin, nét vẽ từ Career Design 01. Lớn dần theo số ga: trứng, gà con (1 ga), gà lớn (7 ga), đại bàng (14 ga); đổi mốc ở `at` |
 | `cdks/letter.js` | Ga 1: cảnh gấp thư, cất vào phong thư, đóng dấu sáp |
-| `cdks/pager.js` | Chia một màn dài thành các phần vừa màn hình điện thoại. Hai khối phải nằm cùng nhau thì thêm vào `KEEP`, muốn sang phần mới thì đặt lớp `pgb` |
+| `cdks/pager.js` | Chia một màn dài thành các phần vừa màn hình điện thoại. Hai khối phải nằm cùng nhau thì thêm vào `KEEP`, muốn sang phần mới thì đặt lớp `pgb`, muốn đi liền khối trước thì đặt `pgj`. Chỗ ngắt được chọn ở hàm `split` |
 | `cdks/puzzle.js` | Trò ghép 12 mảnh hình ở Khởi động. Ga nào có thì thêm số ga vào `CDKS_GA.puz` (content.js), đang thử ở ga 1 |
-| `cdks/photos.js`, `cdks/img/` | 42 ảnh thật (39 ảnh ở Khởi động, 3 ảnh ở Góc kỹ năng của ga 5 và ga 7), kèm tên người chụp, giấy phép và trang gốc (Wikimedia Commons). Ảnh đã cắt và thu nhỏ, cả bộ khoảng 1,5 MB, mở ga nào thì tải trước ảnh của ga đó và ga kế tiếp; lỗi mạng thì tự tải lại; ảnh nằm ở kho riêng trên máy nên ra bản mới không phải tải lại |
+| `cdks/photos.js`, `cdks/img/` | 46 ảnh thật (43 ảnh ở Khởi động, 3 ảnh ở Góc kỹ năng của ga 5 và ga 7), kèm tên người chụp, giấy phép và trang gốc (Wikimedia Commons). Ảnh đã cắt và thu nhỏ, cả bộ khoảng 1,5 MB, mở ga nào thì tải trước ảnh của ga đó và ga kế tiếp; lỗi mạng thì tự tải lại; ảnh nằm ở kho riêng trên máy nên ra bản mới không phải tải lại |
 | `cdks/art.js` | Hình vẽ SVG: biểu tượng, đồng hồ, phong bì |
 | `cdks/pics.js` | Bộ hình nghề, giấy tờ, xưởng, cảnh, Giám đốc. Thêm hình mới ở đây |
 | `cdks/stories.js` | 18 hình cho các bài Đọc thêm. Bài đọc gọi hình bằng `i`, lời mô tả ở `ia` |

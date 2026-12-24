@@ -1,6 +1,6 @@
 /* CDKS · ảnh thật trong phần dẫn giải ở Khởi động (engine.js, hàm photo).
    Ảnh lấy từ Wikimedia Commons, giấy phép cho dùng lại nếu ghi tên người chụp. Ảnh đã được cắt và thu nhỏ, để trong cdks/img.
-   t: theo hình công nghệ (trường v của trip.js), p: địa điểm theo số ga.
+   t: theo hình công nghệ (trường v của trip.js), p: địa điểm theo số ga, q: câu đoán theo số ga.
    f tệp, by người chụp, lic giấy phép, u trang gốc của ảnh, c chú thích, alt mô tả hình.
    Thay ảnh: để tệp mới tên khác vào cdks/img rồi sửa dòng tương ứng, vì máy học viên giữ ảnh cũ theo tên tệp.
    Cách tải (từ bản 0.20.5): pre(n) tải trước ảnh của ga n khi học viên mở trang ga. Trong lúc chờ, khung ảnh hiện bản mờ rất nhỏ (Q).
@@ -89,11 +89,26 @@
         c: 'Một kiệu đèn ở lễ hội Nebuta năm 2025.', alt: 'Kiệu đèn nhiều màu sáng rực trong đêm' },
       19: { f: '19-le-hoi-tuyet.webp', w: 640, h: 427, by: 'Cesar I. Martins', lic: 'CC BY 2.0', u: 'https://commons.wikimedia.org/wiki/File:Castelo_do_Snow_Festival_(6814399646).jpg',
         c: 'Một tòa thành đắp bằng tuyết ở lễ hội.', alt: 'Mô hình tòa thành lớn làm bằng tuyết trắng' }
+    },
+    /* ảnh của câu đoán hỏi chuyện khác trong vùng (trip.js, ask.v = 'x'), theo số ga */
+    q: {
+      5: { f: '05-vinh-dokai.webp', w: 640, h: 427, by: 'そらみみ', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Dokai_Bay_and_Tobata,_Kitakyushu.jpg',
+        c: 'Vịnh Dokai ở Kitakyushu, năm 2016.', alt: 'Mặt nước vịnh Dokai, phía xa là thành phố' },
+      9: { f: '09-dieu-hoa.webp', w: 640, h: 427, by: 'GT1976', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:2017-09-19_(494)_Daikin_air_conditioners_at_Bahnhof_Traisen,_Austria.jpg',
+        c: 'Cục nóng điều hòa Daikin ở một nhà ga tại Áo.', alt: 'Bốn cục nóng điều hòa gắn trên tường ngoài trời' },
+      13: { f: '13-ma-qr.webp', w: 640, h: 427, by: 'Κωνσταντίνος13', lic: 'CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Qr_code_scan.JPG',
+        c: 'Quét mã QR bằng điện thoại, năm 2013.', alt: 'Điện thoại đang quét một mã QR' },
+      16: { f: '16-skytree.webp', w: 640, h: 427, by: 'David Kernan', lic: 'CC BY 4.0', u: 'https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_at_Dusk,_Asakusa.jpg',
+        c: 'Tháp Skytree nhìn từ xa lúc hoàng hôn.', alt: 'Tháp Skytree nổi bật trên các tòa nhà lúc hoàng hôn' }
     }
   };
 
   /* bản mờ rộng 20 px của từng ảnh, tệp mới chưa có ở đây thì khung chỉ hiện màu nền */
   var Q = {
+    '05-vinh-dokai.webp': 'UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoUAA0APzmOvlOvKqcisAgB4CcJQBOmUABqQn19IoTSNBVOAAD+rvmfW/cpo3RLdcWAUGC25EjIhnruZCGWWpvnB4ttM1uTIuK1kNDyTgA=',
+    '09-dieu-hoa.webp': 'UklGRlQAAABXRUJQVlA4IEgAAAAQAwCdASoUAA0APzmGuVOvKSWisAgB4CcJZwAACCO9twAA/j/4IfC2fI7HShbLxwbkpwb8FPCjplkNrng0rr7dwIsk+2rIAAA=',
+    '13-ma-qr.webp': 'UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAA0APzmEuVOvKKWisAgB4CcJZgCdMoAB5SylKpo0yYAA/nDbmZ1W1TcASC3Y2LPKk+pmFmVou2L//+lg3LjANNK6IhYyuDES+rVZt6gAAA==',
+    '16-skytree.webp': 'UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAA0APzmGulOvKSWisAgB4CcJQBOgBDsv37bOy0vj+AD6WM1CaQeMTCXt8n6itqU83DGI/Qt4AumvcoJe6iwNpSRhEHDKYuW46qO8YAA=',
     '01-be-ca.webp': 'UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUAA0APwFqrE8rJiQiMAgBYCAJbACdMoRwIr/fM+f/AeON+sCJ6Gq1+iAA/VNq+ApV40JEeZlslRxvjpu7lSNo/zFqzNjouU7flDFloDYz0uIJmtkHN6LlkQv3FunWqdQsI8TfxReCvgUcAAA=',
     '01-thanh-shuri.webp': 'UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoUAA0APwForE6rJaQiMAgBYCAJbACdMoR4GCWWbnGymumCT45AAPGZA1WzRZYaOjhFTSScL8KhNmrXqBNj/iLE3+AtGZcKHbWDK46fE6vTl5OzKlBv/gvP9oTaL3HIuJTF35900gAplEqnxAdJngKIAAA=',
     '02-sakurajima.webp': 'UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoUAA0APwForE6rJiQiMAgBYCAJbACdMoRwIr/S/4EBRMbp+bDdcAD+xRSFuDUtpv1qArf2yTCioMwAnjoyjoc7wFyXgvAMUtwdGoqSezaRhNKSGNqRyFdHjT5wpxmshkfIlKo1FO7sm5Y3igAAAA==',
@@ -159,7 +174,7 @@
   /* ảnh của ga n: địa điểm, công nghệ, rồi ảnh trong các chặng */
   P.of = function (n) {
     var s = W.CDKS_TRIP.stops[n], a = (W.CDKS_ACTS || {})[n], l = []; function add(x) { if (x && x.f && l.indexOf(x.f) < 0) l.push(x.f); }
-    if (!s) return l; add(P.p[n]); (s.tech || []).forEach(function (t) { add(P.t[t.v]); }); ((a && a.steps) || []).forEach(function (t) { add(t.ph); if (t.q3) add(t.q3.ph); }); return l;
+    if (!s) return l; add(P.p[n]); add((P.q || {})[n]); (s.tech || []).forEach(function (t) { add(P.t[t.v]); }); ((a && a.steps) || []).forEach(function (t) { add(t.ph); if (t.q3) add(t.q3.ph); }); return l;
   };
   /* tải trước ga n, xong mới đến ga sau; máy bật chế độ tiết kiệm dữ liệu thì chỉ tải ga n */
   P.pre = function (n) {

@@ -91,7 +91,7 @@
     K.later = {
       h: function (s) {
         var x = get(s), r = x.r || (x.r = {}), n = 0; while (n < s.st.length && r[n] != null) n++;
-        return head(s) + '<ol class="ltr">' + s.st.map(function (z, i) {
+        return head(s) + '<ol class="ltr pgs">' + s.st.map(function (z, i) {
           var o = r[i], b = ''; if (i > n) return '<li class="off"><i></i><b>' + esc(z.y) + '</b></li>';
           if (z.k === 'num') b = o == null ? '<div class="pn4 pn4--3" role="group" aria-label="Bạn đoán bao nhiêu phần trăm">' + z.n.map(function (v) { return '<button type="button" data-g="' + v + '">' + v + '%</button>'; }).join('') + '</div>' : '<div class="ltr__n"><span><em>Lúc tuyển</em><u style="width:' + z.b + '%"></u><b>' + z.b + '%</b></span><span><em>Sau khi vào làm</em><u class="hi" style="width:' + z.a + '%"></u><b>' + pc(z.a) + '</b></span><span><em>Bạn đoán</em><u class="me" style="width:' + o + '%"></u><b>' + o + '%</b></span></div>';
           else b = '<div class="ltr__o">' + z.o.map(function (y, k) { return '<button type="button" data-n="' + i + '" data-o="' + k + '" aria-pressed="' + (o === k) + '"' + (o != null && z.k !== 'dir' ? ' disabled' : '') + ' class="' + (o == null || z.k === 'dir' ? '' : k === z.a ? 'yes' : o === k ? 'non' : '') + '">' + (y[2] ? A.pic(y[2], 34) : '') + '<b>' + esc(y[0]) + '</b>' + (o != null && y[1] ? '<span><u style="width:' + y[1] + '%"></u></span><small>' + pc(y[1]) + ' công ty</small>' : '') + '</button>'; }).join('') + '</div>';
