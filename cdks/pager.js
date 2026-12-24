@@ -9,12 +9,12 @@
   'use strict';
   /* những cặp phải nằm cùng một trang: chỗ kéo, bấm và chỗ xem kết quả */
   var KEEP = '.cap:not(.ctl+.cap):not(.wk+.cap),.pgt,.lab+.lt,.seg2+.ntw,.ntw+.ctl,.seg2+.pcb,.pcb+.ctl,#sb+.ctl,.wkp+.wk,.abt+.abp,#s9+.s9l,#s9p,.cvw+.cvt,.cvt+.cvb,.b3+.b3n,.b3n+.b3q,.rdr+.rdl,.g5+.btn,.yb+#cm,.plc+.btn';
-  W.CDKS_PAGER = function (o) { /* o = { app, bar, on(): màn này có chia trang không, paint(): vẽ lại nút và tiến độ, rm } */
+  W.CDKS_PAGER = function (o) { /* o = { app, bar, on(): màn này có chia trang không, paint(): vẽ lại nút và tiến độ, turned(phần): vừa sang phần sau, rm } */
     var B = [], a = 0, end = 0, hist = [], sg = [], pa = -1, big = 0, vw = W.innerWidth;
     function m(e, s) { try { return e.matches(s); } catch (x) { return false; } }
     function list() {
       var s = o.app.querySelector('.scr'), l = []; if (!s) return l;
-      (function add(p) { [].forEach.call(p.children, function (e) { if (m(e, '.ah,#prv,.ov,#pgx')) return; if (m(e, '.sub,.pgs')) add(e); else l.push(e); }); })(s); return l;
+      (function add(p) { [].forEach.call(p.children, function (e) { if (m(e, '.ah,#out,.ov,#pgx')) return; if (m(e, '.sub,.pgs')) add(e); else l.push(e); }); })(s); return l;
     }
     function sig(e) { return e.tagName + '.' + (e.getAttribute('class') || '').split(' ')[0] + '#' + e.id; }
     function height(e) { var r = e.getBoundingClientRect().height, c; if (!r) return 0; c = W.getComputedStyle(e); return (e.offsetHeight || r) + Math.max(parseFloat(c.marginTop) || 0, parseFloat(c.marginBottom) || 0); }
@@ -41,7 +41,7 @@
       [].forEach.call(o.app.querySelectorAll('.sub,.pgs'), function (e) { if (![].some.call(e.children, function (c) { return !c.classList.contains('pgh'); })) e.classList.add('pgh'); });
       o.paint();
     }
-    function turn(to, back) { var s; if (!back) hist.push(a); a = to; layout('turn'); W.scrollTo(0, 0); s = o.app.querySelector('.scr'); if (s && !o.rm) { s.classList.remove('pgin', 'pgin--b'); void s.offsetWidth; s.classList.add(back ? 'pgin--b' : 'pgin'); } }
+    function turn(to, back) { var s; if (!back) hist.push(a); a = to; layout('turn'); if (!back && o.turned) o.turned({ h: hist.slice(), a: a }); W.scrollTo(0, 0); s = o.app.querySelector('.scr'); if (s && !o.rm) { s.classList.remove('pgin', 'pgin--b'); void s.offsetWidth; s.classList.add(back ? 'pgin--b' : 'pgin'); } }
     function at(e) { for (var i = 0; i < B.length; i++) if (B[i].contains(e)) return i; return -1; }
     function more() { return o.on() && end < B.length && B.slice(end).some(function (e) { return e.childNodes.length && !e.hidden; }); }
     /* cho thấy một phần tử; nếu nó ở trang khác thì mở trang đó hoặc nhắc bấm Tiếp */
@@ -52,12 +52,15 @@
     }
     D.addEventListener('click', function (e) { big = !!(e.target.closest && e.target.closest('.btn,.dots button')); }, true);
     o.bar.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#nxt') && more()) { e.stopPropagation(); e.preventDefault(); turn(end); } }, true);
-    o.app.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#prv') && a > 0) { e.stopPropagation(); e.preventDefault(); turn(hist.length ? hist.pop() : 0, 1); } }, true);
     W.addEventListener('resize', function () { var f = D.activeElement; if (W.innerWidth === vw && f && /INPUT|TEXTAREA/.test(f.tagName) && f.type !== 'range') return; vw = W.innerWidth; if (o.on() && B.length) { pa = -1; layout('size'); } });
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (o.on() && B.length && a === 0) layout('size'); });
     return {
       /* trang đang xem chỉ có lời dẫn, phần làm bài nằm ở trang sau */
       intro: function () { return a === 0 && more() && B.slice(0, end).every(function (e) { return m(e, 'h1,p,.gkb') || !e.offsetHeight; }); },
+      /* mở lại đúng phần đã ghi trong lịch sử của máy; st = { h: các phần đã qua, a: khối đầu của phần này } */
+      restore: function (st, anim) { var b = st.a < a; hist = st.h.slice(); if (anim && st.a !== a) { if (b) turn(st.a, 1); else { a = st.a; layout('turn'); W.scrollTo(0, 0); } } else { a = st.a; layout('turn'); } },
+      prev: function () { if (a <= 0) return false; turn(hist.length ? hist.pop() : 0, 1); return true; },
+      last: function () { for (var k = 0; k < 30 && more(); k++) { hist.push(a); a = end; layout('turn'); } },
       layout: layout, more: more, into: into, first: function () { return a === 0; },
       part: function () { return B.length ? end / B.length : 1; }, many: function () { return a > 0 || more(); },
       open: function (s) { var e = o.app.querySelector(s), i = e ? at(e) : -1; if (i > 0) turn(groupStart(i)); }

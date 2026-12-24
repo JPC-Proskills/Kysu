@@ -392,17 +392,16 @@
   function okNow() { var s = step(); return okS(s) && (!s.sub || okS(s.sub)); }
   function needNow() { var s = step(), t = s.sub && okS(s) ? s.sub : s; return t.need || 'Bạn làm xong màn này nhé.'; }
   function subH(s) { return s.sub && okS(s) ? '<section class="sub" id="sub">' + K[s.sub.k].h(s.sub).replace(/<(\/?)h1>/g, '<$1h2>') + '</section>' : ''; }
-  var RDY = [1, ''], PGD = 0, PG = W.CDKS_PAGER({ app: APP, bar: BAR, on: function () { return cur.v === 'act' || cur.v === 'tham' || cur.v === 'dk' || cur.v === 've'; }, paint: function () { paint(); }, rm: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) }); /* PGD = màn đang hiện đã chia trang xong */
+  var RDY = [1, ''], PGD = 0, PG = W.CDKS_PAGER({ app: APP, bar: BAR, on: function () { return cur.v === 'act' || cur.v === 'tham' || cur.v === 'dk' || cur.v === 've'; }, paint: function () { paint(); }, turned: function (p) { stk = stk.concat(hs() + '|' + p.h.length); keepAt(hs(), 1, p); }, rm: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) }); /* PGD = màn đang hiện đã chia trang xong */
   function nav() { if (!q('#nxt') || cur.v !== 'act') return; ready1(okNow(), needNow()); if (PG && PGD) PG.layout('sync'); }
   /* o = làm xong chưa; chưa xong thì nút mờ, bấm vào nút thì hiện lời nhắc */
   function ready1(o, t) { RDY = [o, t]; paint(); }
   /* còn trang sau thì nút là Tiếp, hết trang mới là nút đi tiếp của màn */
   function paint() {
-    var b = q('#nxt'), m = PG.more(), o = m || RDY[0], c = q('.nv__pg .cu'), p = q('#prv', APP), h, x; if (!b) return;
+    var b = q('#nxt'), m = PG.more(), o = m || RDY[0], c = q('.nv__pg .cu'), h, x; if (!b) return;
     b.textContent = m ? 'Tiếp' : b.getAttribute('data-l'); b.classList.toggle('wait', !o); q('#sst').classList.toggle('miss', !o); q('#sst').textContent = o ? '' : RDY[1];
     if (c) { c.style.setProperty('--p', Math.round(PG.part() * 100) + '%'); c.parentNode.classList.toggle('one', c.parentNode.children.length === 1 && !PG.many()); }
     x = q('#pgx', APP); if (cur.v === 'act' && PG.intro()) { if (!x) { x = D.createElement('div'); x.id = 'pgx'; x.innerHTML = A.shin('hi'); q('.scr', APP).appendChild(x); } } else if (x) x.parentNode.removeChild(x);
-    if (p) p.hidden = PG.first() && !p.getAttribute('data-s');
     if (cur.v === 'act' && (h = q('.ah b', APP))) h.textContent = PG.first() ? partsOf(cur.a)[partAt(cur.a, cur.s)][0] : tx(step().h).replace(/<[^>]+>/g, ''); /* trang sau vẫn thấy tên màn */
   }
   function no2(n) { return (n < 10 ? '0' : '') + n; }
@@ -418,16 +417,25 @@
   /* bài từ bản trước chưa có chặng: chặng nào đã đi qua thì tính là xong */
   if (!S.d.pt) { S.d.pt = {}; Object.keys(S.pos).forEach(function (n) { S.d.pt[n] = {}; partsOf(n).forEach(function (p, i) { if (S.pos[n] > p[3]) S.d.pt[n][i] = 1; }); }); }
 
-  /* ---------- đi giữa các màn: mỗi mục lịch sử giữ đường đi (s), nên Back của máy luôn về đúng cấp ---------- */
-  var stk = [], pend = null, dir = '';
+  /* ---------- đi giữa các màn: mỗi mục lịch sử giữ đường đi (s) và phần đang xem (p). Trong bài, mỗi lần bấm Tiếp là một mục,
+     nên Back của máy và nút lùi ở thanh đáy đều về đúng bước ngay trước đó. Phần thứ k của một màn ghi trong stk là '#/14/5|k' ---------- */
+  var stk = [], pend = null, dir = '', RP = null; /* RP = phần cần mở lại sau khi vẽ màn */
   function hs() { return W.location.hash || '#/'; }
   function dep(h) { return h === '#/' ? 0 : h === '#/tg' ? 10 : h === '#/so' ? 9 : /^#\/ga\/\d+$/.test(h) ? 2 : 3; }
-  function keepAt(h, push) { try { W.history[push ? 'pushState' : 'replaceState']({ s: stk }, '', h); } catch (e) {} }
+  function keepAt(h, push, p) { try { W.history[push ? 'pushState' : 'replaceState']({ s: stk, p: p }, '', h); } catch (e) {} }
+  function base(h) { return String(h || '').split('|')[0]; }
+  function stepBack() {
+    var n = stk.length; if (n > 1 && dep(stk[n - 2]) === 3) { dir = 'back'; W.history.back(); return; }
+    if (PG.prev()) return; /* phần trước không có trong lịch sử, ví dụ mở thẳng một địa chỉ */
+    if (cur.v === 'act' && cur.s > partsOf(cur.a)[partAt(cur.a, cur.s)][2]) { var h = '#/' + cur.a + '/' + (cur.s - 1); dir = 'back'; stk = stk.slice(0, -1).concat(h); keepAt(h); route(); PG.last(); return; }
+    go(cur.v === 've' ? '#/' : '#/ga/' + cur.a);
+  }
   function go(h) {
     var i = stk.lastIndexOf(h), n = stk.length, j = 0;
     if (i === n - 1) { W.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     dir = i >= 0 || (dep(h) < dep(stk[n - 1]) && stk[n - 1] !== '#/tg') ? 'back' : 'fwd';
     if (i >= 0) { W.history.go(i - n + 1); return; }
+    if (dep(stk[n - 1]) === 3 && dep(h) === 3) { stk = stk.concat(h); keepAt(h, 1); route(); return; } /* bước này sang bước khác: giữ lại bước cũ để lùi về */
     j = stk.lastIndexOf('#/tg') + 1; /* từ trang kỹ thuật vào ga thì nút lùi trở lại trang kỹ thuật */
     while (j < n && dep(stk[j]) < dep(h)) j++;
     if (j === n) { stk = stk.concat(h); keepAt(h, 1); route(); return; }
@@ -449,18 +457,18 @@
   var T0 = 0;
   function snd(k) { if (S.d.snd !== 0) AP.sound(k); }
 
-  /* thanh đáy trong lúc học: về ga, tiến độ, Sổ, nút đi tiếp. Trả về nút xem lại để đặt cuối màn. */
-  function sbar(b, prev) {
+  /* thanh đáy trong lúc học: nút lùi một bước (#prv), Sổ tay, tiến độ, nút đi tiếp. Trả về nút ra ngoài, đặt ở góc trên. */
+  function sbar(b) {
     var v = cur.v, h = '', i, p, a, n; if (v === 'act') { p = partsOf(cur.a)[partAt(cur.a, cur.s)]; a = cur.s - p[2] + 1; n = p[3] - p[2] + 1; for (i = 1; i <= n; i++) h += '<em class="' + (i < a ? 'dn' : i === a ? 'cu' : '') + '"></em>'; if (n > 1) h += '<small>' + a + '/' + n + '</small>'; } else h = '<em class="cu"></em>';
-    BAR.innerHTML = '<nav class="nv nv--act" aria-label="Điều hướng"><p class="nv__st" id="sst" role="status"></p><div class="nv__in"><a class="nv__bk" href="#/ga/' + cur.a + '" aria-label="Về ga ' + esc(TR.stops[cur.a].ga) + '">' + A.ic('back', 22) + '</a><a class="nv__ic" href="#/so" aria-label="Sổ tay">' + me() + '</a><div class="nv__pg"' + (a ? ' aria-label="Màn ' + a + '/' + n + '"' : '') + '>' + h + '</div><button type="button" class="btn" id="nxt" data-l="' + esc(b) + '">' + esc(b) + '</button></div></nav>';
-    return '<button type="button" id="prv"' + (prev ? ' data-s="1"' : ' hidden') + ' aria-label="Xem lại phần trước">' + A.ic('back', 16) + 'Phần trước</button>';
+    BAR.innerHTML = '<nav class="nv nv--act" aria-label="Điều hướng"><p class="nv__st" id="sst" role="status"></p><div class="nv__in"><button type="button" class="nv__bk" id="prv" aria-label="Quay lại bước trước">' + A.ic('back', 22) + '</button><a class="nv__ic" href="#/so" aria-label="Sổ tay">' + me() + '</a><div class="nv__pg"' + (a ? ' aria-label="Màn ' + a + '/' + n + '"' : '') + '>' + h + '</div><button type="button" class="btn" id="nxt" data-l="' + esc(b) + '">' + esc(b) + '</button></div></nav>';
+    on(D.getElementById('prv'), 'click', stepBack);
+    return '<a id="out" href="' + (v === 've' ? '#/' : '#/ga/' + cur.a) + '">' + A.ic(v === 've' ? 'map' : 'train', 16) + (v === 've' ? 'Bản đồ' : 'Trang ga') + '</a>';
   }
   function ah(l, t) { return '<header class="ah"><small>' + esc(l) + '</small><b>' + esc(t) + '</b></header>'; }
   function drawAct() {
     var n = cur.a, s = step(), i = partAt(n, cur.s), p = partsOf(n)[i], last = cur.s === p[3];
     D.title = p[0] + ' · Career Design cho Kỹ sư';
-    APP.innerHTML = '<section class="scr k-' + s.k + '">' + ah('Ga ' + no2(n) + ' · ' + (s.k === 'habit' ? 'Thói quen' : p[5] ? 'Góc kỹ năng' : 'Chặng ' + (i + 1)), p[0]) + K[s.k].h(s) + subH(s) + extra(s) + sbar(s.nx && !S.d.sealed && !S.done[n] ? s.nx : last ? (p[5] === 2 ? 'Xong phần này' : p[5] ? 'Xong góc này' : 'Xong chặng ' + (i + 1)) : 'Tiếp tục', cur.s > p[2]) + '</section>';
-    on(q('#prv'), 'click', function () { dir = 'back'; go('#/' + n + '/' + (cur.s - 1)); });
+    APP.innerHTML = '<section class="scr k-' + s.k + '">' + ah('Ga ' + no2(n) + ' · ' + (s.k === 'habit' ? 'Thói quen' : p[5] ? 'Góc kỹ năng' : 'Chặng ' + (i + 1)), p[0]) + K[s.k].h(s) + subH(s) + extra(s) + sbar(s.nx && !S.d.sealed && !S.done[n] ? s.nx : last ? (p[5] === 2 ? 'Xong phần này' : p[5] ? 'Xong góc này' : 'Xong chặng ' + (i + 1)) : 'Tiếp tục') + '</section>';
     function next() {
       if (!last) { go('#/' + n + '/' + (cur.s + 1)); return; }
       var was = ptDone(n, i); (S.d.pt[n] = S.d.pt[n] || {})[i] = Date.now(); save();
@@ -739,7 +747,7 @@
     APP.className = (cur.v === 'act' && step().wide ? 'wide' : '') + (/^(act|tham|dk|ve)$/.test(cur.v) ? ' pgd' : '') + (keep ? '' : ' in-' + (dir || 'fwd')); dir = ''; if (!keep) { T0 = Date.now(); U.full = 0; } PGD = 0; tone();
     A.grow = [SH.stage(doneN()), S.done[1] ? 0 : ptCount(1)]; if (!keep && RO) RO.disconnect();
     var y = W.pageYOffset, o = keep && lastShin(), t = o ? o.textContent : '', n, od = keep ? qa('details[open] > summary', APP).map(function (x) { return x.textContent; }) : []; hush();
-    cur.v === 'act' ? drawAct() : cur.v === 'tham' ? drawTham() : cur.v === 'dk' ? drawKeep() : cur.v === 'ga' ? drawGa() : cur.v === 'tg' ? drawLine() : cur.v === 'so' ? drawBook() : cur.v === 've' ? drawVe() : drawHome(); if (!U.full) bar(); if (od.length) qa('details > summary', APP).forEach(function (x) { if (od.indexOf(x.textContent) >= 0) x.parentNode.open = true; }); PGD = 1; PG.layout(keep ? 'draw' : 'new'); if (U.op) { PG.open(U.op); U.op = 0; } W.scrollTo(0, keep ? y : 0); if (!keep && RV[cur.v]) reveal(RV[cur.v][0], RV[cur.v][1]);
+    cur.v === 'act' ? drawAct() : cur.v === 'tham' ? drawTham() : cur.v === 'dk' ? drawKeep() : cur.v === 'ga' ? drawGa() : cur.v === 'tg' ? drawLine() : cur.v === 'so' ? drawBook() : cur.v === 've' ? drawVe() : drawHome(); if (!U.full) bar(); if (od.length) qa('details > summary', APP).forEach(function (x) { if (od.indexOf(x.textContent) >= 0) x.parentNode.open = true; }); PGD = 1; PG.layout(keep ? 'draw' : 'new'); if (RP) { if (!keep) PG.restore(RP); RP = null; } if (U.op) { PG.open(U.op); U.op = 0; } W.scrollTo(0, keep ? y : 0); if (!keep && RV[cur.v]) reveal(RV[cur.v][0], RV[cur.v][1]);
     /* câu trả lời mới của Shin nằm dưới thanh nút thì cuộn cho thấy */
     n = keep && lastShin(); if (n && n.textContent !== t && (!n.offsetParent || n.getBoundingClientRect().bottom > W.innerHeight - 96)) PG.into(n, { block: 'end', behavior: 'smooth' });
   }
@@ -755,11 +763,11 @@
   }
   on(D, 'click', function (e) { var b = e.target.closest && e.target.closest('a[href^="#/"]'); if (b && !e.defaultPrevented && !e.ctrlKey && !e.metaKey) { e.preventDefault(); go(b.getAttribute('href')); return; } b = e.target.closest && e.target.closest('[data-say]'); if (b) speak(b.getAttribute('data-say')); b = e.target.closest && e.target.closest('.mean'); if (b) { var m = D.createElement('em'); m.textContent = b.getAttribute('data-m'); b.parentNode.replaceChild(m, b); } });
   on(W, 'popstate', function (e) {
-    var h = hs(); if (pend) { stk = (e.state && e.state.s || stk).slice(0, -1).concat(pend); h = pend; pend = null; keepAt(h); route(); return; }
-    if (e.state && e.state.s) { if (!dir) dir = e.state.s.length < stk.length ? 'back' : 'fwd'; stk = e.state.s; } else { stk = stk.concat(h); keepAt(h); } /* địa chỉ gõ tay */
+    var h = hs(), x; if (pend) { stk = (e.state && e.state.s || stk).slice(0, -1).concat(pend); h = pend; pend = null; keepAt(h); route(); return; }
+    if (e.state && e.state.s) { if (!dir) dir = e.state.s.length < stk.length ? 'back' : 'fwd'; x = stk[stk.length - 1]; stk = e.state.s; if (base(x) === base(stk[stk.length - 1]) && dep(x) === 3 && !q('.ov')) { dir = ''; PG.restore(e.state.p || { h: [], a: 0 }, 1); return; } RP = e.state.p; } else { stk = stk.concat(h); keepAt(h); } /* địa chỉ gõ tay */
     route();
   });
   /* mở thẳng một màn sâu thì dựng sẵn các cấp phía trên cho nút quay lại */
-  (function () { var o = W.history.state, h = hs(), m = /^#\/(?:ga\/)?(\d+)/.exec(h), l; if (o && o.s) { stk = o.s; return; } l = ['#/']; if (m && dep(h) === 3) l.push('#/ga/' + m[1]); if (h !== '#/') l.push(h); l.forEach(function (x, i) { stk = l.slice(0, i + 1); keepAt(x, i); }); })();
+  (function () { var o = W.history.state, h = hs(), m = /^#\/(?:ga\/)?(\d+)/.exec(h), l; if (o && o.s) { stk = o.s; RP = o.p; return; } l = ['#/']; if (m && dep(h) === 3) l.push('#/ga/' + m[1]); if (h !== '#/') l.push(h); l.forEach(function (x, i) { stk = l.slice(0, i + 1); keepAt(x, i); }); })();
   route();
 })(window, document);
