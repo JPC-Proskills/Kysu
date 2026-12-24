@@ -733,3 +733,11 @@ button.ach{width:100%;font:inherit;text-align:left;cursor:pointer}button.ach:act
 .gqs>.p{margin:4px 0 12px}.gqs .pht{margin:0 0 12px}.gqs .pht__i{aspect-ratio:5/2!important}.gqs .pht__i img{object-fit:cover;height:100%}.gqs .gq{margin-top:0}
 .hbs.off{display:none}
 .scr:has(.try .sel)>.p,.scr:has(.try .sel)>.tdo{display:none}
+
+/* 0.20.9 · ảnh thật trong các chặng */
+.pht2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.pht2 .pht{margin:0}.pht__n{display:block;padding:4px 0;font-size:14px}
+.pht--t{display:block;width:100%;margin:0}.pht--t .pht__i{border-radius:9px}.pht--t img{position:absolute;inset:0}
+.plc--p{grid-template-columns:1fr;gap:10px}.plc--p .cp{grid-template-columns:124px 1fr;align-items:center;justify-items:start;gap:14px;padding:6px;text-align:left;font-size:17px}
+.k-strict .pht__i{max-height:188px}.k-habit .pht__i{max-height:146px}.k-habit .pht img{object-position:50% 68%}.k-habit .pht figcaption{font-size:14px}.pht__l{margin:-4px 0 12px;font-size:14px;line-height:1.5;color:var(--ink2)}.pht__l a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.lab__h{margin:8px 12px 0;font-size:14px;line-height:1.4;color:var(--ink2)}
+@media(max-height:700px){.k-strict .pht__i{max-height:128px}.k-habit .pht__i{max-height:112px}.plc--p{gap:8px}.plc--p .cp{grid-template-columns:100px 1fr}}

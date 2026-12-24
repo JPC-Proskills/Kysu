@@ -141,7 +141,7 @@ CDKS_ACTS[10] = {
 CDKS_ACTS[11] = {
   t: 'Kỹ sư dùng tiếng Nhật vào việc gì?', sub: 'Nghe rồi làm theo, đoán từ chuyên môn, tập nhắc lại', min: 9, lv: 'Vừa',
   steps: [
-    { k: 'ear', key: 'ear11', h: 'Nghe rồi làm theo', p: 'Có bốn tình huống trong ngành của bạn. Lần đầu bạn chỉ nghe thôi, chưa xem chữ nhé.', need: 'Bạn làm đủ cả 4 tình huống nhé.',
+    { k: 'ear', key: 'ear11', ph: 'robot', h: 'Nghe rồi làm theo', p: 'Có bốn tình huống trong ngành của bạn. Lần đầu bạn chỉ nghe thôi, chưa xem chữ nhé.', need: 'Bạn làm đủ cả 4 tình huống nhé.',
       items: [
         { t: 'Cấp trên giao thêm việc', ja: 'この 図面、今日中に お願い できますか。', yomi: 'この ずめん、きょうじゅうに おねがい できますか。', vi: 'Bản vẽ này, em làm xong giúp tôi trong hôm nay được không?', k: 'rep', q: 'Bạn đang làm dở một bản vẽ khác, đến tối mới xong. Bạn sẽ trả lời thế nào?', a: 2,
           o: [['はい、がんばります。', 'Dạ vâng, em sẽ cố gắng.', 'Nghe vậy, cấp trên sẽ hiểu là hôm nay bạn làm xong. Đến tối mà vẫn chưa xong thì đã muộn để nhờ người khác.'], ['すみません、今日は できません。', 'Em xin lỗi, hôm nay em không làm được ạ.', 'Câu này đúng và lịch sự. Nhưng cấp trên vẫn chưa biết vì sao bạn không làm được, và khi nào thì có bản vẽ.'], ['今 別の 図面を して います。明日の 朝でも いいですか。', 'Em đang làm bản vẽ khác. Sáng mai em làm có được không ạ?', 'Câu này có lý do và có thời gian cụ thể, nên cấp trên quyết định được ngay.']] }

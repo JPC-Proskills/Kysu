@@ -1,6 +1,7 @@
 /* CDKS · ảnh thật trong phần dẫn giải ở Khởi động (engine.js, hàm photo).
    Ảnh lấy từ Wikimedia Commons, giấy phép cho dùng lại nếu ghi tên người chụp. Ảnh đã được cắt và thu nhỏ, để trong cdks/img.
-   t: theo hình công nghệ (trường v của trip.js), p: địa điểm theo số ga, q: câu đoán theo số ga.
+   t: theo hình công nghệ (trường v của trip.js), p: địa điểm theo số ga, q: câu đoán theo số ga,
+   k: ảnh trong các chặng (bước ghi tên khóa ở trường ph), r: ảnh người thật trong bài Đọc thêm.
    f tệp, by người chụp, lic giấy phép, u trang gốc của ảnh, c chú thích, alt mô tả hình.
    Thay ảnh: để tệp mới tên khác vào cdks/img rồi sửa dòng tương ứng, vì máy học viên giữ ảnh cũ theo tên tệp.
    Cách tải (từ bản 0.20.5): pre(n) tải trước ảnh của ga n khi học viên mở trang ga. Trong lúc chờ, khung ảnh hiện bản mờ rất nhỏ (Q).
@@ -50,6 +51,29 @@
       fab: { f: '19-rapidus.webp', w: 640, h: 427, by: 'どういたしまして', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Rapidus_factory_under_construction.jpg',
         c: 'Nhà máy Rapidus ở Chitose khi đang xây, tháng 3/2024.', alt: 'Nhiều cần cẩu trên công trường nhà máy Rapidus' }
     },
+    k: {
+      cvcc: { f: 'k1-cvcc.webp', w: 640, h: 427, by: '韋駄天狗', lic: 'CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:CVCC.JPG',
+        c: 'Động cơ CVCC ở nhà trưng bày của Honda. Người ta cắt một phần vỏ để mọi người xem được bên trong.', alt: 'Động cơ CVCC màu bạc, phần vỏ bị cắt để lộ chi tiết màu vàng bên trong' },
+      thep: { f: 'k2-cuon-thep.webp', w: 480, h: 360, by: 'Stahl-Zentrum, ThyssenKrupp Steel Europe', lic: 'CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Kaltbandcoils.jpg',
+        c: 'Cuộn thép trong kho.', alt: 'Nhiều cuộn thép tấm xếp cạnh nhau trong kho' },
+      dap: { f: 'k2-day-dap.webp', w: 480, h: 360, by: 'Arfurjohnthomas', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Coventry_Press_Line_for_HFQ.jpg',
+        c: 'Máy dập thép tấm.', alt: 'Máy dập lớn màu xanh và trắng trong nhà xưởng, sàn có vạch vàng đen' },
+      hop: { f: 'k3-hop-sang.webp', w: 640, h: 391, by: 'Nesnad', lic: 'CC BY 3.0', u: 'https://commons.wikimedia.org/wiki/File:Constructionworkergroup-Tokyo-area-feb2-2013.jpg',
+        c: 'Mọi người tập trung ở một công trường tại vùng Tokyo, năm 2013.', alt: 'Một nhóm người đội mũ bảo hộ đứng thành vòng ở công trường' },
+      ct: { f: 'k5-cong-truong.webp', w: 360, h: 270, by: 'Nesnad', lic: 'CC BY 3.0', u: 'https://commons.wikimedia.org/wiki/File:Constructionworkinjapan-sep29-2010.jpg',
+        c: 'Công trường ở Nhật.', alt: 'Công trường ở Nhật có máy xúc nhỏ và người đội mũ bảo hộ' },
+      xg: { f: 'k5-xuong.webp', w: 360, h: 270, by: 'Rob NREC', lic: 'CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:NREC_Machine_Shop_Workstation.jpg',
+        c: 'Kỹ thuật viên bên máy gia công.', alt: 'Một kỹ thuật viên đứng bên máy gia công trong xưởng' },
+      vp: { f: 'k5-van-phong.webp', w: 360, h: 270, by: 'Digitalboyare', lic: 'CC BY 4.0', u: 'https://commons.wikimedia.org/wiki/File:Engineer_working_on_a_3d-model.jpg',
+        c: 'Kỹ sư dựng mô hình 3D.', alt: 'Một kỹ sư dựng mô hình 3D trên máy tính xách tay' },
+      robot: { f: 'k11-robot.webp', w: 560, h: 374, by: 'KUKA Roboter GmbH, Bachmann', lic: 'Public domain', u: 'https://commons.wikimedia.org/wiki/File:Factory_Automation_Robotics_Palettizing_Bread.jpg',
+        c: 'Khu robot xếp thùng ở một nhà máy bánh mì. Quanh robot có hàng rào lưới, mọi người chỉ đứng ở bên ngoài.', alt: 'Hai cánh tay robot màu cam xếp thùng, xung quanh là hàng rào lưới' },
+      s5: { f: 'k19-5s.webp', w: 640, h: 480, by: 'Tasma3197', lic: 'CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:5S_Tools_drawer.jpg',
+        c: 'Ngăn dụng cụ ở một xưởng làm theo 5S. Mỗi món có một ô riêng, thiếu món nào là thấy ngay.', alt: 'Ngăn kéo có cờ lê, tua vít, kìm nằm gọn trong từng ô riêng' }
+    },
+    /* ảnh người thật trong bài Đọc thêm, theo khóa hình (trường i của bài). Có ảnh thì thay hình vẽ ở đầu bài, chưa có thì giữ hình vẽ.
+       Chỉ thêm khi người trong ảnh đã đồng ý. Mẫu: doi: { f: 'r-doi.webp', w: 640, h: 427, by: 'nhân vật cung cấp', c: 'Anh Dũng ở nơi làm việc.', alt: '…' } */
+    r: {},
     p: {
       1: { f: '01-thanh-shuri.webp', w: 640, h: 427, by: '663highland', lic: 'CC BY 2.5', u: 'https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle51s3s4200.jpg',
         c: 'Chính điện thành Shuri trước khi bị cháy.', alt: 'Tòa chính điện màu đỏ của thành Shuri' },
@@ -109,6 +133,15 @@
     '09-dieu-hoa.webp': 'UklGRlQAAABXRUJQVlA4IEgAAAAQAwCdASoUAA0APzmGuVOvKSWisAgB4CcJZwAACCO9twAA/j/4IfC2fI7HShbLxwbkpwb8FPCjplkNrng0rr7dwIsk+2rIAAA=',
     '13-ma-qr.webp': 'UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAA0APzmEuVOvKKWisAgB4CcJZgCdMoAB5SylKpo0yYAA/nDbmZ1W1TcASC3Y2LPKk+pmFmVou2L//+lg3LjANNK6IhYyuDES+rVZt6gAAA==',
     '16-skytree.webp': 'UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAA0APzmGulOvKSWisAgB4CcJQBOgBDsv37bOy0vj+AD6WM1CaQeMTCXt8n6itqU83DGI/Qt4AumvcoJe6iwNpSRhEHDKYuW46qO8YAA=',
+    'k1-cvcc.webp': 'UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoUAA0APzmGuVOvKSWisAgB4CcJZwAAXp+9GWn7CcvoAP501bjhl1aUwLWnb2kJi06oGY5dFtsdDVSlYZTuiBE2uVceyWEU3+Euk5AF1yz/Zdsv/5mVPtdaDvjAAA==',
+    'k2-cuon-thep.webp': 'UklGRpwAAABXRUJQVlA4IJAAAACwAwCdASoUAA8APzmEuVOvKKWisAgB4CcJQBUegpjxLXL9znuUwAD6Sz5Jk61Ks4sap/FmbKqqArntxEMV7kny4cWbBosMoxXn/gJUldlAIbydcJxYs6GV+maI1OHueLVMBhBl4Yk4/wquXvQ8wdDwRQGAFce9SVGd5viqsOJXfWtgHlJevxRr2BtNb43AAAA=',
+    'k2-day-dap.webp': 'UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoUAA8APzmEuVOvKKWisAgB4CcJZQDCgB9h2XnoF7Wq3oAAAL8t/avxJpNpvnQkEq3vCpcfBXeXZzcHYjdo72bs9GwThM8RXL/VaXBKR1yIqrbXXIqpqmQIIkAAAA==',
+    'k3-hop-sang.webp': 'UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoUAAwAPzmEuVOvKKWisAgB4CcJQBfJAVOK0tyDTBgAAPrmG9Y+5Cl6OzvvZqpiHWBvtFWZFBfubhYsHDNsZZj2pL8/hcJQA9eH4b20t8M5aFl9zHfpq2nHmaVNh7/s2kFRwvwzQAA=',
+    'k5-cong-truong.webp': 'UklGRnYAAABXRUJQVlA4IGoAAABwAwCdASoUAA8APzmEuVOvKKWisAgB4CcJQBkTAVQEcU1C3cAA/BSIGyLGyZ3gtn8p33qjdY1XTzeYQqCkmyWHxT+VvfJPxbuwBKCJmS+83EUy4OL5Z+fY/ADpCxEcRzFnA+QN+KNhxAAA',
+    'k5-xuong.webp': 'UklGRm4AAABXRUJQVlA4IGIAAABQAwCdASoUAA8APzmEuVOvKKWisAgB4CcJZwDKAA9m68kF4AD+tnDDyeDCWHzNRRBH2VGZbpo42Lw9sR/jnsU65fKXuAta3evDnjrtzl8WZYtXOf/w1kO6bJD5bDtQ1QAAAA==',
+    'k5-van-phong.webp': 'UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoUAA8APzmGuVOvKSWisAgB4CcJZgAD5XG2h/WfYa0yWuEAAMtBdiSo/91liD+sRzO2M5ijVkL7aOx8ko//eO1q74eUErKsuBs3d5JjHDs7On83tbfbLt6CyGv+BtXwn+Oeu0hufiQbGAudj9EH8eySlFk7ZV6ltQvwAAAA',
+    'k11-robot.webp': 'UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoUAA0APzmEuVOvKKWisAgB4CcJbACw7BoiHX8z9z5PoKZoAADNK/1/TmA2u+CTboavg4YUz52U6KOKjkCPqyt/o8+J/eQZK86YZwtP/b8J19QQepBW2rH3/HdcZRr08dWiGx0cw9LfH95JQAA=',
+    'k19-5s.webp': 'UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoUAA8APzmGuVOvKSWisAgB4CcJYwAAVH5DY4c9Fks0NAD+vkoPEB25C1Y5jeGgCGugO6d78qCeEHpnR3dH3O3LiONWc8S/Qc8eE1YYaszE3Kt0pxqJsF79AAA=',
     '01-be-ca.webp': 'UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUAA0APwFqrE8rJiQiMAgBYCAJbACdMoRwIr/fM+f/AeON+sCJ6Gq1+iAA/VNq+ApV40JEeZlslRxvjpu7lSNo/zFqzNjouU7flDFloDYz0uIJmtkHN6LlkQv3FunWqdQsI8TfxReCvgUcAAA=',
     '01-thanh-shuri.webp': 'UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoUAA0APwForE6rJaQiMAgBYCAJbACdMoR4GCWWbnGymumCT45AAPGZA1WzRZYaOjhFTSScL8KhNmrXqBNj/iLE3+AtGZcKHbWDK46fE6vTl5OzKlBv/gvP9oTaL3HIuJTF35900gAplEqnxAdJngKIAAA=',
     '02-sakurajima.webp': 'UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoUAA0APwForE6rJiQiMAgBYCAJbACdMoRwIr/S/4EBRMbp+bDdcAD+xRSFuDUtpv1qArf2yTCioMwAnjoyjoc7wFyXgvAMUtwdGoqSezaRhNKSGNqRyFdHjT5wpxmshkfIlKo1FO7sm5Y3igAAAA==',
@@ -167,14 +200,20 @@
       im.onerror = fail; late = W.setTimeout(fail, 15000); im.src = 'img/' + f + (k ? '?r=' + k : '');
     })();
   }
+  function cre(x) { var t = 'Ảnh: ' + esc(x.by) + (x.lic ? ', ' + esc(x.lic) : ''); return x.u ? '<a target="_blank" rel="noopener" href="' + x.u + '">' + t + '</a>' : '<span class="pht__n">' + t + '</span>'; }
+  function get(x) { return typeof x === 'string' ? P.k[x] : x; }
+  /* ảnh nhỏ nằm trong nút: không có chú thích, ghi tên người chụp bằng P.by ở dưới */
+  P.thumb = function (k) { var x = get(k), o; load(x.f); o = IM[x.f]; return '<span class="pht pht--t' + (o.ok ? ' pht--ok' : '') + '" data-f="' + x.f + '"><span class="pht__i" style="aspect-ratio:' + x.w + '/' + x.h + ';background-image:url(data:image/webp;base64,' + Q[x.f] + ')"><img' + (o.ok ? ' src="' + o.ok + '"' : '') + ' alt=""></span></span>'; };
+  P.by = function (l) { return '<p class="pht__l">Ảnh: ' + l.map(function (k) { var x = get(k); return '<a target="_blank" rel="noopener" href="' + x.u + '">' + esc(x.by) + ', ' + esc(x.lic) + '</a>'; }).join('; ') + '</p>'; };
   P.fig = function (x) {
-    if (!x) return ''; var o; load(x.f); o = IM[x.f];
-    return '<figure class="pht' + (o.ok ? ' pht--ok' : o.bad ? ' pht--bad' : '') + '" data-f="' + x.f + '"><span class="pht__i" style="aspect-ratio:' + x.w + '/' + x.h + (Q[x.f] ? ';background-image:url(data:image/webp;base64,' + Q[x.f] + ')' : '') + '"><img' + (o.ok ? ' src="' + o.ok + '"' : '') + ' width="' + x.w + '" height="' + x.h + '" alt="' + esc(x.alt) + '"><button type="button" class="pht__r">Tải lại ảnh</button></span><figcaption>' + esc(x.c) + ' <a target="_blank" rel="noopener" href="' + x.u + '">Ảnh: ' + esc(x.by) + ', ' + esc(x.lic) + '</a></figcaption></figure>';
+    if (x instanceof Array) return '<div class="pht2">' + x.map(P.fig).join('') + '</div>';
+    x = get(x); if (!x) return ''; var o; load(x.f); o = IM[x.f];
+    return '<figure class="pht' + (o.ok ? ' pht--ok' : o.bad ? ' pht--bad' : '') + '" data-f="' + x.f + '"><span class="pht__i" style="aspect-ratio:' + x.w + '/' + x.h + (Q[x.f] ? ';background-image:url(data:image/webp;base64,' + Q[x.f] + ')' : '') + '"><img' + (o.ok ? ' src="' + o.ok + '"' : '') + ' width="' + x.w + '" height="' + x.h + '" alt="' + esc(x.alt) + '"><button type="button" class="pht__r">Tải lại ảnh</button></span><figcaption>' + esc(x.c) + ' ' + cre(x) + '</figcaption></figure>';
   };
   /* ảnh của ga n: địa điểm, công nghệ, rồi ảnh trong các chặng */
   P.of = function (n) {
-    var s = W.CDKS_TRIP.stops[n], a = (W.CDKS_ACTS || {})[n], l = []; function add(x) { if (x && x.f && l.indexOf(x.f) < 0) l.push(x.f); }
-    if (!s) return l; add(P.p[n]); add((P.q || {})[n]); (s.tech || []).forEach(function (t) { add(P.t[t.v]); }); ((a && a.steps) || []).forEach(function (t) { add(t.ph); if (t.q3) add(t.q3.ph); }); return l;
+    var s = W.CDKS_TRIP.stops[n], a = (W.CDKS_ACTS || {})[n], l = []; function add(x) { if (x instanceof Array) { x.forEach(add); return; } x = get(x); if (x && x.f && l.indexOf(x.f) < 0) l.push(x.f); }
+    if (!s) return l; add(P.p[n]); add((P.q || {})[n]); (s.tech || []).forEach(function (t) { add(P.t[t.v]); }); ((a && a.steps) || []).forEach(function (t) { add(t.ph); if (t.q3) add(t.q3.ph); (t.reads || []).forEach(function (r) { add(P.r[r.i]); }); }); return l;
   };
   /* tải trước ga n, xong mới đến ga sau; máy bật chế độ tiết kiệm dữ liệu thì chỉ tải ga n */
   P.pre = function (n) {

@@ -22,7 +22,7 @@
     K.strict = {
       h: function (s) {
         var x = get(s), g = x.g || [], n = g.length, c = x.c || [], m = c.length, me = this, all = m === s.c.length;
-        return E.top(s) + s.g.slice(0, n + 1).map(function (z, i) {
+        return E.top(s) + E.photo(s.ph) + s.g.slice(0, n + 1).map(function (z, i) {
           var v = g[i]; return '<section class="gs1" id="gs' + i + '"><p class="lt">' + esc(z.q) + '</p><div class="opts opts--1">' + z.o.map(function (o, k) { return '<button type="button" class="opt' + (v == null ? '' : k === z.ok ? ' yes' : k === v ? ' non' : ' oth') + '" data-g="' + k + '"' + (v == null ? '' : ' disabled') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
             (v == null ? '' : '<blockquote class="gqt"><small>' + (v === z.ok ? 'Bạn đoán đúng rồi.' : 'Chuyện thật thì khác.') + ' Ông Fukui kể:</small><p lang="ja">「' + esc(z.ja) + '」</p><p>' + esc(z.vi) + '</p></blockquote>') + '</section>';
         }).join('') + (n < s.g.length ? '' : E.voiceH(s.end) + shinSay(s.why) + '<section class="srt pgs" id="srt"><h2 class="pgb" id="srh">' + esc(s.st) + '</h2>' + (all ? '' : '<p class="cap">' + esc(s.sp) + '</p>') + (m ? '<div class="srt__r" id="srr">' + me.fb(s, c, m - 1) + '</div>' : '') +
@@ -173,7 +173,7 @@
       h: function (s) {
         var x = get(s), full = x.w && x.a, me = this;
         function chips(k, l) { return '<div class="hbc">' + l.map(function (t, i) { return '<button type="button" class="cp" data-h="' + k + '" data-i="' + i + '" aria-pressed="' + (x[k] === t) + '">' + esc(t) + '</button>'; }).join('') + '</div><input type="text" maxlength="90" data-hi="' + k + '" value="' + esc(l.indexOf(x[k]) < 0 ? x[k] : '') + '" placeholder="Hoặc bạn tự viết" aria-label="' + (k === 'w' ? 'Khi nào' : 'Sẽ làm gì') + '">'; }
-        return E.top(s) + (s.up ? this.old(s) : '') + '<h2>Vì sao kỹ sư cần thói quen này?</h2>' + s.why.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+        return E.top(s) + (s.up ? this.old(s) : '') + '<h2>Vì sao kỹ sư cần thói quen này?</h2>' + s.why.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + E.photo(s.ph) +
           '<div class="hbf pgb"><p class="lt">Khi…</p>' + chips('w', s.w) + '</div><div class="hbf"><p class="lt">Tôi sẽ…</p>' + chips('a', s.a) + '</div>' +
           '<figure class="hbs pgb' + (full ? '' : ' off') + '" id="hs"><figcaption>Công thức của ' + esc(E.S().name || 'bạn') + '</figcaption><p id="hp">' + (full ? esc(this.say(x)) : 'Khi …, tôi sẽ …') + '</p></figure><div id="hg">' + this.go(s, x) + '</div>';
       },

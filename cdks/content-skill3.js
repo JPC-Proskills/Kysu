@@ -126,7 +126,7 @@
           after: 'Kế hoạch 5 năm của bạn cũng có ba thứ này: làm cho tốt, tốn bao nhiêu tiền và sức, và xong khi nào. Khi phải đổi một thứ, bạn nhớ xem hai thứ còn lại.',
           word: { ja: '納期', yomi: 'のうき', vi: 'Hạn giao hàng', note: '納期を 守る là “giữ đúng hạn giao”. Công ty Nhật rất coi trọng điều này.' },
           src: [['Blog công ty Yatabe Meiban, 28/8/2026', YATABE]] },
-        { k: 'habit', key: 'hb19', h: '5S: gọn và sạch mỗi ngày', ic: 'board', ga: 19, id: '5s', hc: '5S',
+        { k: 'habit', key: 'hb19', ph: 's5', h: '5S: gọn và sạch mỗi ngày', ic: 'board', ga: 19, id: '5s', hc: '5S',
           why: ['5S là bỏ bớt, sắp xếp, quét dọn, giữ sạch và tập thành nếp. Xưởng nào ở Nhật cũng có, và người mới được dạy việc này trước cả việc dùng máy.', 'Bàn gọn thì bạn tìm đồ nhanh, ít nhầm và ít hỏng. Khách Nhật đến xem xưởng cũng nhìn chỗ này đầu tiên.'],
           w: ['học xong, trước khi đứng lên', 'về đến phòng', 'chuẩn bị đi ngủ'], a: ['dọn bàn trong một phút', 'đặt ba món đồ về đúng chỗ', 'bỏ đi một thứ mình không dùng nữa'],
           note: 'Đây là thói quen cuối của khóa này. Bạn không cần giữ tất cả các thói quen cùng lúc. Bạn chọn một hoặc hai cái hợp với mình nhất, và mang theo sang Nhật nhé.' }
@@ -152,5 +152,5 @@
   W.CDKS_ACTS[19].saved.push(['sk19', 'Khi bị giục, bạn sẽ làm gì']);
   /* số bước (số lần bấm Tiếp) của từng màn, đo trên điện thoại cao 760 điểm. Thanh tiến độ cần số này để chia đoạn,
      vì có màn làm xong phần trên thì phần dưới mới hiện. Thêm hay bớt nội dung nhiều thì đo lại; lệch một hai bước cũng không sao. */
-  W.CDKS_GA.pg = { 1: [1, 2, 1, 2, 1, 1, 6, 3], 2: [2, 2, 3, 1, 3, 3], 3: [1, 2, 2, 2, 3, 3], 4: [2, 3, 2, 2, 2, 5, 3], 5: [2, 1, 3, 2, 1, 7, 3], 6: [1, 2, 3, 3, 3], 7: [4, 2, 1, 10], 8: [3, 3, 2, 9, 3], 9: [2, 2, 2], 10: [2, 2, 5, 5, 3, 3], 11: [2, 1, 3, 2, 9, 3], 12: [3, 2, 1, 2], 13: [3, 2, 3, 5, 6], 14: [3, 2, 4, 3, 6, 3], 15: [1, 2], 16: [1, 2, 2], 17: [2, 3, 7, 3], 18: [5, 2, 1, 3, 7, 3], 19: [2, 4, 1, 3, 5, 3] };
+  W.CDKS_GA.pg = { 1: [1, 2, 1, 2, 1, 1, 7, 3], 2: [2, 3, 3, 1, 3, 3], 3: [1, 2, 2, 2, 3, 3], 4: [2, 3, 2, 2, 2, 5, 3], 5: [2, 1, 3, 2, 1, 7, 3], 6: [1, 2, 3, 3, 3], 7: [4, 2, 1, 10], 8: [3, 3, 2, 9, 3], 9: [2, 2, 2], 10: [2, 2, 5, 5, 3, 3], 11: [2, 1, 3, 2, 9, 3], 12: [3, 2, 1, 2], 13: [3, 2, 3, 5, 6], 14: [3, 2, 4, 3, 6, 3], 15: [1, 2], 16: [1, 2, 2], 17: [2, 3, 7, 3], 18: [5, 2, 1, 3, 7, 3], 19: [2, 4, 1, 3, 5, 3] };
 })(window);

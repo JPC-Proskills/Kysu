@@ -9,7 +9,7 @@ var CDKS_SKILL = {
   1: {
     part: ['Vì sao sếp Nhật nghiêm khắc?', 'Đoán rồi nghe chuyện ở Honda, sau đó chọn một thói quen', 4],
     steps: [
-      { k: 'strict', key: 'sk1', ic: 'office', tg: 'Hiểu người hướng dẫn mình', h: 'Vì sao sếp Nhật nghiêm khắc?', need: 'Bạn đoán 2 câu, rồi xem đủ 6 tình huống nhé.',
+      { k: 'strict', key: 'sk1', ph: 'cvcc', ic: 'office', tg: 'Hiểu người hướng dẫn mình', h: 'Vì sao sếp Nhật nghiêm khắc?', need: 'Bạn đoán 2 câu, rồi xem đủ 6 tình huống nhé.',
         p: 'Đây là chuyện có thật của ông Fukui Takeo. Hồi còn là kỹ sư trẻ ở Honda, ông làm động cơ CVCC, loại động cơ thải ra ít khí độc hơn. Hầu như ngày nào ông Honda Soichiro, người lập ra công ty, cũng xuống tận nơi và giao một bài toán khó.',
         g: [
           { q: 'Hôm sau, ông Honda quay lại mà bài toán vẫn chưa giải xong. Bạn đoán ông nói gì?', o: ['“Cứ làm tiếp đi, xong thì báo tôi.”', '“Vẫn còn loay hoay à, đồ ngốc!”', '“Để tôi gọi người khác làm thay.”'], ok: 1,
@@ -92,7 +92,7 @@ var CDKS_SKILL = {
         after: '15 phút này để bạn sửa những chỗ nhỏ và bình tĩnh lại, chứ không phải để học thêm. Khi phỏng vấn online cũng vậy: trước giờ hẹn 15 phút, bạn mở máy, thử mic và tắt thông báo.',
         word: { ja: '10時に面接のお約束をいただいている[Tên]です。', yomi: '10じに めんせつの おやくそくを いただいている [Tên]です。', vi: 'Tôi là [Tên], có hẹn phỏng vấn lúc 10 giờ ạ.', note: 'Đây là câu bạn nói ở quầy lễ tân.' },
         src: [['Mynavi Agent, giờ đến và quầy lễ tân, 7/10/2026', 'https://mynavi-agent.jp/knowledge/interview/1539.html'], ['Recruit Agent, cách ứng xử khi phỏng vấn, 13/8/2026', 'https://www.r-agent.com/guide/?p=2555']] },
-      { k: 'habit', key: 'hb3', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
+      { k: 'habit', key: 'hb3', ph: 'hop', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
         why: ['Khi đi phỏng vấn, công ty bắt đầu nhìn bạn từ lúc bạn chào ở quầy lễ tân, chứ không đợi đến câu hỏi đầu tiên. Lúc hồi hộp, mình thường chỉ làm được những gì đã quen.', 'Ở nhà máy và công trường Nhật, mỗi sáng mọi người chào nhau “ご安全に” (go-anzen ni), nghĩa là chúc làm việc an toàn. Người mới chưa nói được nhiều tiếng Nhật thì lời chào là cách dễ nhất để mọi người nhớ mình.'],
         w: ['bước qua cổng trường hoặc cổng công ty', 'vào lớp và gặp thầy cô', 'được ai đó giúp'], a: ['nhìn vào mắt và chào trước bằng tiếng Nhật', 'dừng lại, cúi chào rồi mới đi tiếp', 'cảm ơn và nói rõ vì điều gì'] }
     ]

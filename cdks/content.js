@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.8';
+var CDKS_VER = '0.20.9';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -184,7 +184,7 @@ var CDKS_ACTS = {
     steps: [
       { k: 'video', key: 'age', h: 'Đoán xem người làm ra trò chơi này bao nhiêu tuổi?', p: 'Trước khi làm trò chơi này, người đó chưa từng học lập trình.', need: 'Bạn chọn một số tuổi nhé.', o: [19, 34, 56, 81], ans: 81, after: 'Đáp án: 81 tuổi. Đó là cô Masako Wakamiya, người Nhật.', p2: 'Clip dài khoảng 3 phút. Trong lúc xem, bạn thử tìm câu trả lời cho 3 câu hỏi này:', tiles: [['magnify', 'Vấn đề ở đây là gì?'], ['team', 'Ai đang gặp vấn đề đó?'], ['bulb', 'Để giải quyết, cô còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
         gist: ['Vấn đề: có rất ít trò chơi trên điện thoại phù hợp với người lớn tuổi.', 'Người gặp vấn đề: chính cô và những người bạn cùng tuổi.', 'Còn thiếu: cô chưa biết lập trình, nên cô mua sách về tự học và hỏi thầy qua mạng.'] },
-      { k: 'lab', key: 'q21', h: 'Hàng lỗi tăng lên. Tại ca đêm hay tại thép?', p: 'Leader nói: “Ca đêm làm ẩu.” Bạn hãy tự kiểm tra xem có đúng không. Bấm vào cửa sổ để đổi ca, bấm vào cuộn thép để đổi lô.', need: 'Bạn xem số liệu rồi chọn 1 kết luận nhé.', views: 4,
+      { k: 'lab', key: 'q21', ph: ['thep', 'dap'], h: 'Hàng lỗi tăng lên. Tại ca đêm hay tại thép?', p: 'Leader nói: “Ca đêm làm ẩu.” Xưởng này dập thép tấm lấy từ hai lô thép, lô A và lô B. Bạn hãy tự kiểm tra xem leader nói có đúng không nhé.', how: 'Bấm cửa sổ để đổi ca, bấm cuộn thép để đổi lô nhé.', need: 'Bạn xem số liệu rồi chọn 1 kết luận nhé.', views: 4,
         data: { dA: [2000, 24], dB: [800, 28], nA: [500, 6], nB: [1500, 53] },
         q: 'Dựa vào số liệu, kết luận nào đúng nhất?',
         opts: [
