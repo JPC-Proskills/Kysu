@@ -9,7 +9,7 @@ var CDKS_SKILL = {
   1: {
     part: ['Vì sao sếp Nhật nghiêm khắc?', 'Đoán rồi nghe chuyện ở Honda, sau đó chọn một thói quen', 4],
     steps: [
-      { k: 'strict', key: 'sk1', h: 'Vì sao sếp Nhật nghiêm khắc?', need: 'Bạn đoán 2 câu, rồi xem đủ 6 tình huống nhé.',
+      { k: 'strict', key: 'sk1', ic: 'office', tg: 'Hiểu người hướng dẫn mình', h: 'Vì sao sếp Nhật nghiêm khắc?', need: 'Bạn đoán 2 câu, rồi xem đủ 6 tình huống nhé.',
         p: 'Đây là chuyện có thật của ông Fukui Takeo. Hồi còn là kỹ sư trẻ ở Honda, ông làm động cơ CVCC, loại động cơ thải ra ít khí độc hơn. Hầu như ngày nào ông Honda Soichiro, người lập ra công ty, cũng xuống tận nơi và giao một bài toán khó.',
         g: [
           { q: 'Hôm sau, ông Honda quay lại mà bài toán vẫn chưa giải xong. Bạn đoán ông nói gì?', o: ['“Cứ làm tiếp đi, xong thì báo tôi.”', '“Vẫn còn loay hoay à, đồ ngốc!”', '“Để tôi gọi người khác làm thay.”'], ok: 1,
@@ -40,7 +40,7 @@ var CDKS_SKILL = {
   2: {
     part: ['Ba việc quan trọng hôm nay', 'Xếp việc buổi sáng ở xưởng, giữa chừng có việc gấp chen vào', 4],
     steps: [
-      { k: 'plan3', key: 'sk2', h: 'Sáng nay bạn làm việc nào trước?', need: 'Bạn xếp 3 việc, xem kết quả, rồi xử lý việc gấp nhé.',
+      { k: 'plan3', key: 'sk2', ic: 'plan', tg: 'Sắp xếp công việc', h: 'Sáng nay bạn làm việc nào trước?', need: 'Bạn xếp 3 việc, xem kết quả, rồi xử lý việc gấp nhé.',
         p: 'Bây giờ là 8 giờ sáng. Trên bàn có 8 việc, nhưng trước 11 giờ bạn chỉ kịp làm 3 việc. Bạn bấm chọn theo thứ tự sẽ làm.',
         /* v: tên, m: số phút, by: hạn (phút tính từ 0 giờ), bt: chữ của hạn, x: việc gì xảy ra nếu không làm kịp */
         t: [
@@ -73,7 +73,7 @@ var CDKS_SKILL = {
   3: {
     part: ['15 phút trước giờ phỏng vấn', 'Sửa những chỗ chưa ổn trong phòng chờ', 4],
     steps: [
-      { k: 'room', key: 'sk3', h: 'Trong phòng chờ có 6 chỗ chưa ổn', need: 'Bạn tìm đủ 6 chỗ, rồi xếp lại 4 việc nhé.',
+      { k: 'room', key: 'sk3', ic: 'calendar', tg: 'Tác phong khi đi phỏng vấn', h: 'Trong phòng chờ có 6 chỗ chưa ổn', need: 'Bạn tìm đủ 6 chỗ, rồi xếp lại 4 việc nhé.',
         p: 'Cuộc phỏng vấn bắt đầu lúc 10 giờ. Một ứng viên đang ngồi chờ với 8 thứ dưới đây. Bạn bấm vào chỗ mà mình thấy cần sửa.',
         /* [hình trong kinds-skill.js, tên, 1 = cần sửa, lời, tên sau khi sửa] */
         s: [
@@ -100,7 +100,7 @@ var CDKS_SKILL = {
   4: {
     part: ['Đổi nỗi lo thành câu hỏi', 'Lật thẻ, chọn câu hỏi và người để hỏi', 4],
     steps: [
-      { k: 'worry', key: 'sk4', h: 'Bạn đang lo điều gì nhất?', need: 'Bạn đổi 2 nỗi lo thành câu hỏi, xem người quản lý Nhật nghĩ gì, rồi chọn một câu mang lên lớp nhé.',
+      { k: 'worry', key: 'sk4', ic: 'bulb', tg: 'Biến nỗi lo thành việc làm được', h: 'Bạn đang lo điều gì nhất?', need: 'Bạn đổi 2 nỗi lo thành câu hỏi, xem người quản lý Nhật nghĩ gì, rồi chọn một câu mang lên lớp nhé.',
         p: 'Lo trước khi đi Nhật là chuyện bình thường. Người Nhật mới đi làm cũng lo: hơn một nửa sợ mình làm không được việc. Bạn lật 2 thẻ đúng với mình nhất.',
         src: ['Công ty Alue, khảo sát 412 nhân viên mới ở Nhật, tháng 4/2025', 'https://webtan.impress.co.jp/n/2025/05/23/49263'],
         who: { sp: ['Senpai đang ở Nhật', 'team'], gv: ['Thầy cô', 'board'], ct: ['Công ty, lúc phỏng vấn', 'office'], ld: ['Leader ở chỗ làm', 'crane'] },
@@ -127,7 +127,7 @@ var CDKS_SKILL = {
   5: {
     part: ['Kiểm tra trước khi gửi', 'Tìm lỗi trong một lá thư gửi bản vẽ', 4],
     steps: [
-      { k: 'point', key: 'sk5', h: 'Kiểm tra từng điểm', need: 'Bạn kiểm tra đủ 6 điểm, rồi chọn một chỗ để dùng cách này nhé.',
+      { k: 'point', key: 'sk5', ic: 'magnify', tg: 'Làm việc cẩn thận', h: 'Kiểm tra từng điểm', need: 'Bạn kiểm tra đủ 6 điểm, rồi chọn một chỗ để dùng cách này nhé.',
         ph: { f: '45-chi-tay.webp', w: 640, h: 512, by: 'mrhayata', lic: 'CC BY-SA 2.0', u: 'https://commons.wikimedia.org/wiki/File:Keio_Inokashira_Line_train_conductor_pointing_finger_Shimo-Kitazawa_Station_2020-08-16_.jpg', c: 'Ga Shimo-Kitazawa, Tokyo, năm 2020.', alt: 'Nhân viên tàu điện mặc đồng phục, đeo găng trắng, đứng ở cửa tàu và chỉ tay về phía trước' },
         q: 'Theo bạn, nhân viên tàu điện này đang làm gì?', o: ['Chỉ đường cho một hành khách ở xa', 'Chỉ vào chỗ cần kiểm tra trước khi tàu chạy', 'Ra hiệu cho hành khách lùi lại'], ok: 1,
         w: 'Trước khi tàu chạy, họ chỉ tay vào từng chỗ cần xem để chắc là mình có nhìn thật, chứ không chỉ liếc qua. Kỹ sư cũng dùng cách này trước khi gửi bản vẽ. Bạn thử nhé.',
@@ -174,14 +174,16 @@ var CDKS_CLASS = {
     fx: 'Từ tuần sau, bạn sẽ sửa thế nào?', sp: 'Tập nói 1 phút', sh: 'Bạn đọc theo dàn ý này, rồi thêm lời của mình.' }
 };
 
-(function (W) {
+/* nối các màn mới vào ga; content-skill2.js dùng lại hàm này. part[3] = 2: chặng chỉ có thói quen, không có góc kỹ năng */
+window.CDKS_ADDSK = function (SK, CL) {
   'use strict';
-  var n, p, a, z;
-  for (n in CDKS_SKILL) {
-    z = CDKS_SKILL[n]; a = W.CDKS_ACTS[n]; p = W.CDKS_GA.parts[n];
-    p.push([z.part[0], z.part[1], a.steps.length + 1, a.steps.length + z.steps.length, z.part[2], 1]); /* số 1 ở cuối: chặng Góc kỹ năng */
+  var W = window, n, p, a, z; W.CDKS_CLASS = W.CDKS_CLASS || {};
+  for (n in SK) {
+    z = SK[n]; a = W.CDKS_ACTS[n]; p = W.CDKS_GA.parts[n];
+    p.push([z.part[0], z.part[1], a.steps.length + 1, a.steps.length + z.steps.length, z.part[2], z.part[3] || 1]); /* số ở cuối: chặng Góc kỹ năng */
     a.steps = a.steps.concat(z.steps); a.src = (a.src || []).concat(z.steps.reduce(function (l, s) { var x = s.end ? [[s.end.d, s.end.u]] : s.mg ? [[s.mg.v[0].d + ', chuyện các công ty có nhân viên nước ngoài', s.mg.v[0].u]] : []; if (s.src) x = x.concat(typeof s.src[0] === 'string' ? [s.src] : s.src); return l.concat(x, s.nsrc ? [s.nsrc] : []); }, []));
   }
-  W.CDKS_ACTS[4].saved.push(['sk4', 'Nỗi lo đã đổi thành câu hỏi']);
-  W.CDKS_SKILL = CDKS_SKILL; W.CDKS_CLASS = CDKS_CLASS;
-})(window);
+  for (n in CL) W.CDKS_CLASS[n] = CL[n];
+};
+window.CDKS_ADDSK(CDKS_SKILL, CDKS_CLASS);
+window.CDKS_ACTS[4].saved.push(['sk4', 'Nỗi lo đã đổi thành câu hỏi']);

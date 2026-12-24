@@ -22,7 +22,7 @@
     K.strict = {
       h: function (s) {
         var x = get(s), g = x.g || [], n = g.length, c = x.c || [], m = c.length, me = this, all = m === s.c.length;
-        return head(s) + s.g.slice(0, n + 1).map(function (z, i) {
+        return E.top(s) + s.g.slice(0, n + 1).map(function (z, i) {
           var v = g[i]; return '<section class="gs1" id="gs' + i + '"><p class="lt">' + esc(z.q) + '</p><div class="opts opts--1">' + z.o.map(function (o, k) { return '<button type="button" class="opt' + (v == null ? '' : k === z.ok ? ' yes' : k === v ? ' non' : ' oth') + '" data-g="' + k + '"' + (v == null ? '' : ' disabled') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
             (v == null ? '' : '<blockquote class="gqt"><small>' + (v === z.ok ? 'Bạn đoán đúng rồi.' : 'Chuyện thật thì khác.') + ' Ông Fukui kể:</small><p lang="ja">「' + esc(z.ja) + '」</p><p>' + esc(z.vi) + '</p></blockquote>') + '</section>';
         }).join('') + (n < s.g.length ? '' : E.voiceH(s.end) + shinSay(s.why) + '<section class="srt pgs" id="srt"><h2 class="pgb" id="srh">' + esc(s.st) + '</h2>' + (all ? '' : '<p class="cap">' + esc(s.sp) + '</p>') + (m ? '<div class="srt__r" id="srr">' + me.fb(s, c, m - 1) + '</div>' : '') +
@@ -46,7 +46,7 @@
       line: function (s, l) { var t = 480; return l.map(function (v) { var z = E.find(s.t, v), a = t; t += z.m; return { z: z, a: a, b: t, late: !!z.by && t > z.by }; }); },
       h: function (s) {
         var x = get(s), l = x.l || [], L = this.line(s, l), nd = s.t.filter(function (z) { return z.by; }), mis = nd.filter(function (z) { return l.indexOf(z.v) < 0; }), lt = L.filter(function (y) { return y.late; }), good = !mis.length && !lt.length, u = s.ur;
-        return head(s) + (x.r ? '<ol class="pln" id="pln">' + L.map(function (y) { return '<li class="' + (y.late ? 'no' : y.z.by ? 'ok' : '') + '"><b>' + hm(y.a) + ' đến ' + hm(y.b) + '</b><p>' + esc(y.z.t) + '<small>' + (y.late ? 'Trễ hạn. ' : y.z.by ? 'Kịp hạn. ' : '') + esc(y.z.bt) + '</small></p></li>'; }).join('') + '</ol>' +
+        return E.top(s) + (x.r ? '<ol class="pln" id="pln">' + L.map(function (y) { return '<li class="' + (y.late ? 'no' : y.z.by ? 'ok' : '') + '"><b>' + hm(y.a) + ' đến ' + hm(y.b) + '</b><p>' + esc(y.z.t) + '<small>' + (y.late ? 'Trễ hạn. ' : y.z.by ? 'Kịp hạn. ' : '') + esc(y.z.bt) + '</small></p></li>'; }).join('') + '</ol>' +
           (good ? '' : '<div class="qbox qbox--n"><small>Đến 11 giờ thì chuyện gì xảy ra?</small>' + mis.concat(lt.map(function (y) { return y.z; })).map(function (z) { return '<p>' + esc(z.x) + '</p>'; }).join('') + '</div>') + shinSay(good ? s.good : mis.length ? s.bad : s.late, good ? 'proud' : 'think') + btn('re', 'Xếp lại 3 việc', good ? 'btn--link' : 'btn--soft') +
           (good || x.n > 1 || x.u != null ? (x.go || x.u != null ? '<section class="urg pgb" id="urg"><small>' + A.ic('phone', 16) + esc(u.h) + '</small><p class="urg__t">“' + esc(u.t) + '”</p><p>' + esc(u.now) + '</p><div class="opts opts--1">' + u.o.map(function (o, i) { var sel = x.u === i; if (x.u != null && !sel) return ''; return '<button type="button" class="opt' + (sel ? (o[1] ? ' yes' : ' non') : '') + '" data-u="' + i + '" aria-pressed="' + sel + '">' + esc(o[0]) + '</button>' + (sel ? '<p class="urg__r">' + esc(o[2]) + '</p>' : ''); }).join('') + '</div>' + (x.u == null ? '' : btn('ua', 'Xem các cách khác', 'btn--link')) + '</section>' + (x.u == null ? '' : shinSay(s.after, 'proud') + this.wd(s)) : btn('gu', 'Đi tiếp đến 8 giờ 40', 'btn--go')) : '') :
           '<div class="tsk">' + s.t.map(function (z) { var i = l.indexOf(z.v); return '<button type="button" class="tsk1" data-t="' + z.v + '" aria-pressed="' + (i >= 0) + '">' + A.pic(z.pic, 34) + '<span><b>' + esc(z.t) + '</b><small>' + (z.m < 60 ? z.m + ' phút' : z.m === 60 ? '1 tiếng' : '1 tiếng rưỡi') + '. ' + esc(z.bt) + '</small></span><i>' + (i >= 0 ? i + 1 : '') + '</i></button>'; }).join('') + '</div>' + (l.length === 3 ? btn('ck', 'Xem buổi sáng diễn ra thế nào', 'btn--soft') : ''));
@@ -80,7 +80,7 @@
     K.room = {
       h: function (s) {
         var x = get(s), f = x.r3 || {}, bad = s.s.filter(function (z) { return z[2]; }).length, n = s.s.filter(function (z) { return z[2] && f[z[0]]; }).length, u = E.U(), z = u.k == null ? null : s.s[u.k], all = n === bad, o = x.o || [], fin = all && o.length === s.o.length;
-        return '<h1>' + esc(s.h) + '</h1><div class="rmt pgk" role="status">' + (z ? '<div class="qbox qbox--y" id="rq"><small>' + esc(z[4] ? 'Sửa thế này nhé: ' + low(z[4]) : 'Chỗ này ổn rồi') + '</small><p>' + esc(z[3]) + '</p></div>' : '<p class="p">' + esc(s.p) + '</p>') + '</div><div class="rm3" role="group" aria-label="Đồ vật trong phòng chờ">' + s.s.map(function (y, i) { var v = f[y[0]]; return '<button type="button" class="' + (v ? (y[2] ? 'fx' : 'fn') : '') + (u.k === i ? ' at' : '') + '" data-k="' + i + '"><svg viewBox="0 0 120 90" aria-hidden="true">' + RM3[y[0]](v && y[2]) + '</svg><b>' + esc(v && y[4] || y[1]) + '</b>' + (v ? '<i>' + A.ic('check', 14) + '</i>' : '') + '</button>'; }).join('') + '<p class="rm3__n" role="status"><b>' + n + '/' + bad + '</b>chỗ đã sửa</p></div>' +
+        return E.top({ h: s.h, tg: s.tg, ic: s.ic }) + '<div class="rmt pgk" role="status">' + (z ? '<div class="qbox qbox--y" id="rq"><small>' + esc(z[4] ? 'Sửa thế này nhé: ' + low(z[4]) : 'Chỗ này ổn rồi') + '</small><p>' + esc(z[3]) + '</p></div>' : '<p class="p">' + esc(s.p) + '</p>') + '</div><div class="rm3" role="group" aria-label="Đồ vật trong phòng chờ">' + s.s.map(function (y, i) { var v = f[y[0]]; return '<button type="button" class="' + (v ? (y[2] ? 'fx' : 'fn') : '') + (u.k === i ? ' at' : '') + '" data-k="' + i + '"><svg viewBox="0 0 120 90" aria-hidden="true">' + RM3[y[0]](v && y[2]) + '</svg><b>' + esc(v && y[4] || y[1]) + '</b>' + (v ? '<i>' + A.ic('check', 14) + '</i>' : '') + '</button>'; }).join('') + '<p class="rm3__n" role="status"><b>' + n + '/' + bad + '</b>chỗ đã sửa</p></div>' +
           (all ? '<section id="ro" class="pgb"><h2>' + esc(s.ot) + '</h2><p class="cap">' + esc(s.op) + '</p><div class="opts opts--1 ord">' + (fin ? s.o.map(function (z, i) { return i; }) : s.sh).map(function (i) { var k = o.indexOf(i); return '<button type="button" class="opt" data-o="' + i + '"' + (k >= 0 ? ' disabled' : '') + '><i>' + (k >= 0 ? s.o[k][1] : '') + '</i><span>' + esc(s.o[i][0]) + '</span></button>'; }).join('') + '</div></section>' : '') + (fin ? shinSay(s.after, 'proud') + E.word(this.nm(s.word)) + src(s.src) : '');
       },
       nm: function (w) { var n = E.S().name || '', o = {}, k; for (k in w) o[k] = w[k].replace(/\[Tên\]/g, n); return o; },
@@ -102,7 +102,7 @@
       best: function (z) { return z.o.filter(function (o) { return o[1]; })[0][0]; },
       h: function (s) {
         var x = get(s), Q = x.q || {}, u = E.U(), op = E.find(s.c, u.c), n = Object.keys(Q).length, me = this;
-        return head(s) + '<div class="wrs">' + s.c.map(function (z) { var o = u.c === z.v, dn = Q[z.v]; return '<button type="button" class="wr' + (o ? ' on' : '') + (dn ? ' dn' : '') + '" data-w="' + z.v + '" aria-expanded="' + o + '"><span class="wr__i"><span class="wr__f">' + A.pic(z.pic, 44) + '<b>' + esc(z.t) + '</b></span><span class="wr__k">' + (dn ? A.ic('check', 18) + '<b>' + esc(me.best(z)) + '</b>' : '<b>Bạn chọn câu hỏi ở dưới nhé</b>') + '</span></span></button>'; }).join('') + '</div>' + src(s.src) +
+        return E.top(s) + '<div class="wrs">' + s.c.map(function (z) { var o = u.c === z.v, dn = Q[z.v]; return '<button type="button" class="wr' + (o ? ' on' : '') + (dn ? ' dn' : '') + '" data-w="' + z.v + '" aria-expanded="' + o + '"><span class="wr__i"><span class="wr__f">' + A.pic(z.pic, 44) + '<b>' + esc(z.t) + '</b></span><span class="wr__k">' + (dn ? A.ic('check', 18) + '<b>' + esc(me.best(z)) + '</b>' : '<b>Bạn chọn câu hỏi ở dưới nhé</b>') + '</span></span></button>'; }).join('') + '</div>' + src(s.src) +
           (op ? '<section class="wrq pgb" id="wq"><p class="lt">' + esc(op.t) + '. Câu nào giúp bạn biết phải làm gì tiếp theo?</p><div class="opts opts--1">' + op.o.map(function (o, i) { var sel = u.a === i; if (!sel && u.a != null && op.o[u.a][1]) return ''; return '<button type="button" class="opt' + (sel ? (o[1] ? ' yes' : ' non') : '') + '" data-a="' + i + '">“' + esc(o[0]) + '”</button>' + (sel ? '<p class="urg__r">' + esc(o[2]) + '</p>' : ''); }).join('') + '</div>' +
             (u.a != null && op.o[u.a][1] ? '<p class="lt" id="ww">Bạn nên hỏi ai?</p><div class="pick pick--w">' + Object.keys(s.who).map(function (k) { return '<button type="button" class="pk" data-p="' + k + '">' + A.pic(s.who[k][1]) + '<b>' + esc(s.who[k][0]) + '</b></button>'; }).join('') + '</div>' : '') + '</section>' : '') +
           (n >= 2 && !op ? '' + me.mg(s, x) + (x.mg == null ? '' : '<section id="wk" class="pgb"><h2>' + esc(s.keep) + '</h2><p class="cap">' + esc(s.kp) + '</p><div class="opts opts--1">' + s.c.filter(function (z) { return Q[z.v]; }).map(function (z) { return '<button type="button" class="opt" data-m="' + z.v + '" aria-pressed="' + (x.k === z.v) + '">' + esc(me.best(z)) + '<small> Hỏi: ' + esc(s.who[Q[z.v]][0]) + '</small></button>'; }).join('') + '</div>' + (x.k ? '<textarea id="wt" rows="3" maxlength="200" aria-label="Câu hỏi của bạn">' + esc(x.t) + '</textarea>' + shinSay(s.after, 'proud') : '') + '</section>') : n === 1 && !op ? '<p class="lt c">Bạn lật thêm một thẻ nữa nhé.</p>' : '');
@@ -132,7 +132,7 @@
       ask: function (s) { return '<figure class="pask"><figcaption>' + A.pic('board', 26) + esc(s.lt) + '</figcaption><p>' + esc(s.l) + '</p></figure>'; },
       h: function (s) {
         var x = get(s), m = x.m || {}, n = Object.keys(m).length, N = s.c.length, bad = s.c.filter(function (z) { return !z[3]; }), i = n, g = E.U().pt, h;
-        h = head(s) + E.photo(s.ph) + '<section class="pgt"><p class="lt">' + esc(s.q) + '</p><div class="opts opts--1">' + s.o.map(function (o, k) { return '<button type="button" class="opt' + (x.p == null ? '' : k === s.ok ? ' yes' : k === x.p ? ' non' : ' oth') + '" data-p="' + k + '"' + (x.p == null ? '' : ' disabled') + '>' + esc(o) + '</button>'; }).join('') + '</div></section>';
+        h = E.top(s) + E.photo(s.ph) + '<section class="pgt"><p class="lt">' + esc(s.q) + '</p><div class="opts opts--1">' + s.o.map(function (o, k) { return '<button type="button" class="opt' + (x.p == null ? '' : k === s.ok ? ' yes' : k === x.p ? ' non' : ' oth') + '" data-p="' + k + '"' + (x.p == null ? '' : ' disabled') + '>' + esc(o) + '</button>'; }).join('') + '</div></section>';
         if (x.p == null) return h;
         h += '<div id="pw">' + shinSay((x.p === s.ok ? 'Đúng rồi. ' : 'Bạn xem kỹ hướng tay nhé. ') + s.w, 'hi') + '</div>';
         /* lượt 1 */
@@ -163,15 +163,17 @@
     /* ---------- thói quen: vì sao cần, câu "Khi…, tôi sẽ…", rồi rèn ngay hoặc để sau. Lưu { w, a, go, n: ga, id, t0 } ---------- */
     K.habit = {
       ph: function () { return W.PS && W.PS.routineOn && W.PS.routineOn(); },
+      /* thói quen lên mức khó hơn: nhắc lại câu đã viết ở ga trước (s.up) */
+      old: function (s) { var o = E.S().d['hb' + s.up]; return '<p class="tip">' + (o && o.w && o.a ? 'Ở ga ' + s.up + ', bạn đã viết: “' + esc(this.say(o)) + '” ' : '') + esc(s.ut) + '</p>'; },
       say: function (x) { return 'Khi ' + x.w + ', tôi sẽ ' + x.a + '.'; },
       hub: function (s, x) {
         if (!x.go) return '';
-        return this.ph() ? '<a class="btn btn--soft" href="' + esc(s.id ? W.PS.routineURL(s.id, 'cdks') : W.PS.url('routine/index.html')) + '">Đánh dấu mỗi ngày trong Shin-routine</a>' : '<p class="tip">Bạn đánh dấu thói quen này mỗi ngày trong Shin-routine trên Oden Hub. ' + (s.id ? 'Tên thẻ là “' + esc(s.h) + '”.' : 'Bạn chọn mẫu “' + esc(s.h) + '”.') + '</p>';
+        return this.ph() ? '<a class="btn btn--soft" href="' + esc(s.id ? W.PS.routineURL(s.id, 'cdks') : W.PS.url('routine/index.html')) + '">Đánh dấu mỗi ngày trong Shin-routine</a>' : '<p class="tip">Bạn đánh dấu thói quen này mỗi ngày trong Shin-routine trên Oden Hub. ' + (s.id ? 'Tên thẻ là “' + esc(s.hc || s.h) + '”.' : 'Bạn chọn mẫu “' + esc(s.h) + '”.') + '</p>';
       },
       h: function (s) {
         var x = get(s), full = x.w && x.a, me = this;
         function chips(k, l) { return '<div class="hbc">' + l.map(function (t, i) { return '<button type="button" class="cp" data-h="' + k + '" data-i="' + i + '" aria-pressed="' + (x[k] === t) + '">' + esc(t) + '</button>'; }).join('') + '</div><input type="text" maxlength="90" data-hi="' + k + '" value="' + esc(l.indexOf(x[k]) < 0 ? x[k] : '') + '" placeholder="Hoặc bạn tự viết" aria-label="' + (k === 'w' ? 'Khi nào' : 'Sẽ làm gì') + '">'; }
-        return '<div class="hbt">' + A.pic(s.ic, 64) + '<h1>' + esc(s.h) + '</h1></div>' + (s.p ? '<p class="p">' + esc(s.p) + '</p>' : '') + '<h2>Vì sao kỹ sư cần thói quen này?</h2>' + s.why.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+        return E.top(s) + (s.up ? this.old(s) : '') + '<h2>Vì sao kỹ sư cần thói quen này?</h2>' + s.why.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
           '<div class="hbf pgb"><p class="lt">Khi…</p>' + chips('w', s.w) + '</div><div class="hbf"><p class="lt">Tôi sẽ…</p>' + chips('a', s.a) + '</div>' +
           '<figure class="hbs pgb' + (full ? '' : ' off') + '" id="hs"><figcaption>Công thức của ' + esc(E.S().name || 'bạn') + '</figcaption><p id="hp">' + (full ? esc(this.say(x)) : 'Khi …, tôi sẽ …') + '</p></figure><div id="hg">' + this.go(s, x) + '</div>';
       },
@@ -254,6 +256,8 @@
       }
     };
 
+    if (W.CDKS_LOP2) W.CDKS_LOP2(E, L, { ta: ta, has: has, miss: miss });
+
     /* ---------- vẽ ảnh: chạy hai lượt, lượt đầu đo chiều cao, lượt sau vẽ thật ---------- */
     function wrap(g, t, x, y, w, lh) { var l = ''; String(t).split('\n').forEach(function (p) { (/[぀-ヿ一-龯]/.test(p) ? p.split('') : p.split(/ +/).map(function (k) { return k + ' '; })).forEach(function (k) { if (g.measureText(l + k).width > w && l) { g.fillText(l.trim(), x, y); y += lh; l = ''; } l += k; }); g.fillText(l.trim(), x, y); y += lh; l = ''; }); return y; }
     function page(c, n, bl, sig) {
@@ -262,9 +266,11 @@
         var y = 116; g.fillStyle = '#2149A6'; g.fillRect(0, 0, 900, cv.height); g.fillStyle = '#fff'; g.fillRect(36, 36, 828, cv.height - 72); g.fillStyle = '#FFC93C'; g.fillRect(36, 36, 828, 20); g.textAlign = 'left';
         g.fillStyle = '#7A5200'; g.font = '700 27px ' + F; g.fillText(c.ses, 84, y); y += 62; g.fillStyle = '#2149A6'; g.font = '800 46px ' + F; y = wrap(g, c.t, 84, y, 732, 58) + 14;
         bl.forEach(function (b) {
+          if (b.pic) { var pw = b.cv ? 330 : 380, hh = pw * b.pic.height / b.pic.width; if (hh > 440) { pw = pw * 440 / hh; hh = 440; } g.drawImage(b.pic, 84, y - 26, pw, hh); y += hh + 22; return; }
           if (b.img) { if (sig && sig.width) { g.drawImage(sig, 470, y - 24, 340, 340 * sig.height / sig.width); y += 340 * sig.height / sig.width; } return; }
           if (b.l) { g.fillStyle = '#4A5275'; g.font = '700 26px ' + F; g.fillText(b.l, 84, y); y += 46; }
           if (b.ja) { g.fillStyle = '#18203F'; g.font = '700 36px ' + J; y = wrap(g, b.ja, 84, y + 4, 732, 50); g.fillStyle = '#4A5275'; g.font = '400 25px ' + J; y = wrap(g, b.yo, 84, y - 4, 732, 38) + 4; }
+          if (b.jl) { g.fillStyle = '#18203F'; g.font = '500 29px ' + J; y = wrap(g, b.jl, 84, y + 2, 732, 45); }
           if (b.li) b.li.forEach(function (t, i) { g.fillStyle = '#2C5BC4'; g.beginPath(); g.arc(104, y - 11, 21, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 25px ' + F; g.textAlign = 'center'; g.fillText(i + 1, 104, y - 2); g.textAlign = 'left'; g.fillStyle = '#18203F'; g.font = '600 32px ' + F; y = wrap(g, t, 144, y, 670, 44) + 8; });
           if (b.t) { g.fillStyle = '#18203F'; g.font = (b.big ? '700 39px ' : '500 31px ') + F; y = wrap(g, b.t, 84, y, 732, b.big ? 52 : 44); }
           if (b.line && !b.t) { g.strokeStyle = '#CBD3E8'; g.lineWidth = 3; for (var i = 0; i < b.line; i++) { g.beginPath(); g.moveTo(84, y + 14); g.lineTo(816, y + 14); g.stroke(); y += 58; } }
@@ -277,10 +283,14 @@
       cv.width = 900; cv.height = 40; var h = run(); cv.width = 900; cv.height = Math.ceil(h); run(); return cv.toDataURL('image/png');
     }
     function img(n, cb) {
-      var c = C[n], x = box(n), bl = L[c.k].blocks(c, x).filter(function (b) { return b.img || b.t || b.li || b.bar || b.ja || b.line || b.dots != null; }), s = bl.filter(function (b) { return b.img; })[0], m;
-      function out() { cb(page(c, n, bl, m)); }
+      var c = C[n], x = box(n), bl = L[c.k].blocks(c, x).filter(function (b) { return b.img || b.cv || b.ph || b.jl || b.t || b.li || b.bar || b.ja || b.line || b.dots != null; }), s = bl.filter(function (b) { return b.img; })[0], m;
+      function out() { cb(page(c, n, bl.filter(function (b) { return !(b.cv || b.ph) || b.pic; }), m)); }
+      /* ảnh đi kèm: b.cv = trang bìa ở ga 7, b.ph = ảnh học viên chụp */
+      function pics(next) {
+        var l = bl.filter(function (b) { return b.cv || b.ph; }); (function one() { var b = l.shift(), i; if (!b) { next(); return; } function load(u) { i = new Image(); i.onload = function () { b.pic = i; one(); }; i.onerror = one; i.src = u; } if (b.cv) { if (E.val(7, 'cover')) E.K.cover.png(load); else one(); } else load(b.ph); })();
+      }
       function go() { if (!s) { out(); return; } m = new Image(); m.onload = out; m.onerror = function () { m = null; out(); }; m.src = s.img; }
-      if (D.fonts && D.fonts.load) Promise.all(['700 30px "Be Vietnam Pro"', '700 30px "Noto Sans JP"'].map(function (f) { return D.fonts.load(f, 'ạ現').catch(function () {}); })).then(go); else go();
+      if (D.fonts && D.fonts.load) Promise.all(['400', '500', '600', '700', '800'].map(function (w) { return D.fonts.load(w + ' 30px "Be Vietnam Pro"', 'Aạđ').catch(function () {}); }).concat(['500', '700'].map(function (w) { return D.fonts.load(w + ' 30px "Noto Sans JP"', 'はジ' + JSON.stringify(bl.map(function (b) { return b.jl || ''; }))).catch(function () {}); }))).then(function () { pics(go); }); else pics(go);
     }
     var TI = 0;
     return {
@@ -300,6 +310,7 @@
         each('[data-c]', 'change', function (b) { x[b.getAttribute('data-c')] = +b.checked; up(); });
         each('[data-s]', 'click', function (b) { var k = b.getAttribute('data-s'); if (k === 'y' && x.y !== b.getAttribute('data-v')) x.f = null; x[k] = b.getAttribute('data-v'); E.save(); E.draw(1); if (k === 'y') E.show('#fx'); });
         on(q('#dyr'), 'input', function () { x.n = +this.value; q('#dyn').textContent = x.n + '/21 ngày'; qa('#dyd i').forEach(function (e, i) { e.classList.toggle('on', i < x.n); }); up(); });
+        if (l.w) l.w(x, function () { E.save(); E.draw(1); });
         shot(); tm();
       }
     };

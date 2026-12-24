@@ -1,7 +1,7 @@
 /* =========================================================
    CDKS · CHIA MỘT MÀN THÀNH NHIỀU TRANG NGẮN (pager.js), từ bản 0.18.0 — ES5.
    Mỗi phần tử con của .scr là một khối. Mỗi lần chỉ hiện vừa một màn hình, phần còn lại chờ học viên bấm Tiếp.
-   Khối đi liền với khối sau: h1, h2, .lt, .gk, .hbt, .pgk. Khối đi liền với khối trước: .cap, .pgt.
+   Khối đi liền với khối sau: h1, h2, .lt, .gk, .gkb (banner Góc kỹ năng), .pgk. Khối đi liền với khối trước: .cap, .pgt.
    .pgb = luôn bắt đầu trang mới. .pgs = hộp bọc, từng phần tử bên trong được tính là một khối.
    Người học bấm một lựa chọn mà nhận xét nằm ở trang sau: nút Tiếp sáng lên. Bấm nút lớn (.btn) thì tự mở trang có kết quả.
    ========================================================= */
@@ -18,7 +18,7 @@
     }
     function sig(e) { return e.tagName + '.' + (e.getAttribute('class') || '').split(' ')[0] + '#' + e.id; }
     function height(e) { var r = e.getBoundingClientRect().height, c; if (!r) return 0; c = W.getComputedStyle(e); return (e.offsetHeight || r) + Math.max(parseFloat(c.marginTop) || 0, parseFloat(c.marginBottom) || 0); }
-    function head(e) { return m(e, 'h1,h2,.lt,.gk,.hbt,.pgk'); }
+    function head(e) { return m(e, 'h1,h2,.lt,.gk,.gkb,.pgk'); }
     function groupStart(i) { while (i > 0 && (head(B[i - 1]) || m(B[i], KEEP)) && !m(B[i], '.pgb')) i--; return i; }
     function groupEnd(i, H) { var j = i; while (j < B.length - 1 && (head(B[j]) || !H[j])) j++; j++; while (j < B.length && (!H[j] || m(B[j], KEEP)) && !m(B[j], '.pgb')) j++; return j; }
     function room() { var h = o.app.querySelector('.ah'); return Math.max(380, Math.min(680, W.innerHeight - (h ? h.offsetHeight + 28 : 16) - 92)); }
@@ -57,7 +57,7 @@
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (o.on() && B.length && a === 0) layout('size'); });
     return {
       /* trang đang xem chỉ có lời dẫn, phần làm bài nằm ở trang sau */
-      intro: function () { return a === 0 && more() && B.slice(0, end).every(function (e) { return m(e, 'h1,p') || !e.offsetHeight; }); },
+      intro: function () { return a === 0 && more() && B.slice(0, end).every(function (e) { return m(e, 'h1,p,.gkb') || !e.offsetHeight; }); },
       layout: layout, more: more, into: into, first: function () { return a === 0; },
       part: function () { return B.length ? end / B.length : 1; }, many: function () { return a > 0 || more(); },
       open: function (s) { var e = o.app.querySelector(s), i = e ? at(e) : -1; if (i > 0) turn(groupStart(i)); }

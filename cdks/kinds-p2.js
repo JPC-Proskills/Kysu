@@ -146,6 +146,7 @@
       im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 300 400">' + l.art + '</svg>');
     }
     K.cover = {
+      png: function (cb) { coverPNG(E.stepOf(7, 'cover'), d().cover, cb); }, /* dùng ở phần Trước khi đến lớp */
       h: function (s) {
         var c = get(s), t = E.U().t || 'p'; if (c.c == null) { c.c = 0; c.n = 1; }
         var tabs = [['p', 'Nơi làm'], ['r', 'Vị trí'], ['h', 'Dòng chữ lớn'], ['n', 'Con số'], ['c', 'Màu']], has = { p: c.p, r: c.r && (c.r !== 'own' || (c.ro || '').trim()), h: (c.h || '').trim(), n: c.u, c: 1 }, b = '';
@@ -219,6 +220,8 @@
     function planVal(s, x) { var p = (x || d().plan || {}).p || {}, h = [], y; for (y = 0; y <= 5; y++) { var l = Object.keys(p).filter(function (k) { return p[k] === y; }).map(function (k) { return stone(k).t; }); if (l.length) h.push((y ? 'Năm ' + y : 'Trước khi bay') + ': ' + l.join('; ')); } return h.join('\n'); }
     W.CDKS_PLAN = { stone: stone, kset: kset, scan: scan, gaps: gaps, chip: chip, lanesH: lanesH, lanesW: lanesW, val: planVal, cat: function (k) { return (MS[k] || {}).c; } }; /* ga 18 và 19 dùng lại */
     K.plan5 = {
+      /* các mốc xếp theo năm, dùng ở phần Trước khi đến lớp: [{ n: năm, t: tên, l: [mốc] }] */
+      list: function () { var p = (d().plan || {}).p || {}; return [0, 1, 2, 3, 4, 5].map(function (n) { return { n: n, t: n ? 'Năm ' + n : 'Trước khi bay', l: Object.keys(p).filter(function (k) { return p[k] === n; }).map(function (k) { return stone(k).t; }) }; }).filter(function (y) { return y.l.length; }); },
       st: function (s) { var x = get(s); if (!x.p) x.p = {}; if (!x.own) x.own = {}; return x; },
       h: function (s) {
         var x = this.st(s), u = E.U(), t = u.t || 'ng', c = scan(x.p), n = Object.keys(x.p).length, g = gaps(x.p), bad = {}, tray; c.wa.forEach(function (z) { bad[z[0]] = ' wa'; }); c.no.forEach(function (z) { bad[z[0]] = ' no'; });
@@ -340,7 +343,7 @@
         b('Mục tiêu của ' + (E.S().name || 'mình'), x.g.trim(), 46, 800, '#2149A6'); b('Hạn', x.dl, 40, 700); b('Kiểm tra bằng', E.find(s.how, x.how).t + '. Người kiểm tra giúp: ' + x.by.trim(), 32, 600); b('Mỗi tuần', x.wk.trim(), 32, 600);
         g.fillStyle = '#4A5275'; g.font = '600 24px ' + F; g.fillText('Career Design cho Kỹ sư', 90, 920); return c.toDataURL('image/png');
       },
-      val: function (s, x) { return x.g ? [x.g.trim(), x.dl && 'Hạn: ' + x.dl, x.how && 'Kiểm tra bằng: ' + E.find(s.how, x.how).t, x.wk && 'Mỗi tuần: ' + x.wk, x.by && 'Người kiểm tra giúp: ' + x.by].filter(Boolean).join('\n') : ''; }
+      val: function (s, x) { return x.g ? [x.g.trim(), x.dl && 'Hạn: ' + String(x.dl).replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$3/$2/$1'), x.how && 'Kiểm tra bằng: ' + E.find(s.how, x.how).t, x.wk && 'Mỗi tuần: ' + x.wk, x.by && 'Người kiểm tra giúp: ' + x.by].filter(Boolean).join('\n') : ''; }
     };
     return K;
   };

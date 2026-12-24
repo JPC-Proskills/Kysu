@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.18.0.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.19.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -12,9 +12,9 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 - Ga 1 đến 19 có đủ các chặng và đúc kết. Clip xem ngay trong bài, riêng clip NHK mở trên YouTube vì NHK không cho nhúng.
 - Tab Kỹ thuật (`#/tg`): 23 thành tựu kỹ thuật từ năm 578 đến nay, lọc theo 8 ngành của học viên.
 - Mỗi ga có bài đọc thêm (bấm mới mở). Ga 2, 3, 5, 7, 8, 10, 11, 16 và 19 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
-- Khóa có 83 màn, khoảng 210 phút. Mỗi ga 7 đến 15 phút, chưa tính 2 phút đúc kết. Ga 1 đến 5 có thêm Góc kỹ năng, một thói quen để rèn và trang Trước khi đến lớp.
+- Khóa có 91 màn, khoảng 235 phút. Mỗi ga 7 đến 18 phút, chưa tính 2 phút đúc kết. Góc kỹ năng có ở ga 1 đến 5, 7, 8, 11, 13. Thói quen để rèn có ở ga 1 đến 6, 8, 10, 11; ga 12 có một gợi ý không bắt buộc.
 - Màn dài được chia thành từng phần ngắn, bấm Tiếp để sang phần sau, bấm "Phần trước" để quay lại.
-- Đúc kết của mỗi ga có ô ghi chú (không bắt buộc) và phần Trước khi đến lớp (ga 1 đến 5).
+- Đúc kết của mỗi ga có ô ghi chú (không bắt buộc) và phần Trước khi đến lớp (ga 1 đến 5, 7, 9, 11, 13). Ga không có thói quen mới thì có một câu hỏi thăm thói quen đang rèn.
 - Sổ có Việc đang làm: nhiều nhất 3 việc một lúc, lấy từ mục tiêu, kế hoạch và đúc kết của từng ga.
 - Bài làm lưu trên máy của người học (localStorage), không gửi đi đâu.
 
@@ -34,6 +34,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/content-p5.js` | Chữ của Phần 5 (ga 18 và 19): câu hỏi xem lại kế hoạch, cách chia 90 giây, câu tiếng Nhật cho trang kế hoạch, nguồn |
 | `cdks/kinds-p4.js` | Kiểu màn của Phần 4: xếp lịch tuần, tuần bận, 3 vé, chia giờ chuẩn bị cho kế hoạch A, B, C, rút thẻ, ghép số điện thoại |
 | `cdks/content-skill.js` | Chữ của Góc kỹ năng, thói quen và trang Trước khi đến lớp (ga 1 đến 5). Tệp này nối thêm màn vào cuối mỗi ga |
+| `cdks/content-skill2.js`, `cdks/kinds-skill2.js` | Chữ và cách chơi của Góc kỹ năng, thói quen, trang Trước khi đến lớp ở ga 6 đến 13 |
 | `cdks/kinds-skill.js` | Cách chơi của 5 góc, màn thói quen (nối Shin-routine khi chạy trên Oden Hub), trang Trước khi đến lớp và ảnh của trang |
 | `cdks/kinds-p5.js` | Kiểu màn của Phần 5: xem lại từng điểm, sửa kế hoạch, kéo để so hai bản, chia giây, trang kế hoạch thành ảnh, tập nói có đồng hồ |
 | `cdks/engine.js` | Bộ máy: các kiểu màn, chuyển màn, trang chính, Sổ của bạn |
@@ -41,7 +42,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/letter.js` | Ga 1: cảnh gấp thư, cất vào phong thư, đóng dấu sáp |
 | `cdks/pager.js` | Chia một màn dài thành các phần vừa màn hình điện thoại. Hai khối phải nằm cùng nhau thì thêm vào `KEEP`, muốn sang phần mới thì đặt lớp `pgb` |
 | `cdks/puzzle.js` | Trò ghép 12 mảnh hình ở Khởi động. Ga nào có thì thêm số ga vào `CDKS_GA.puz` (content.js), đang thử ở ga 1 |
-| `cdks/photos.js`, `cdks/img/` | 40 ảnh thật (39 ảnh ở Khởi động, 1 ảnh ở Góc kỹ năng của ga 5), kèm tên người chụp, giấy phép và trang gốc (Wikimedia Commons). Ảnh đã cắt và thu nhỏ, cả bộ khoảng 1,5 MB, mở ga nào mới tải ảnh ga đó |
+| `cdks/photos.js`, `cdks/img/` | 42 ảnh thật (39 ảnh ở Khởi động, 3 ảnh ở Góc kỹ năng của ga 5 và ga 7), kèm tên người chụp, giấy phép và trang gốc (Wikimedia Commons). Ảnh đã cắt và thu nhỏ, cả bộ khoảng 1,5 MB, mở ga nào mới tải ảnh ga đó |
 | `cdks/art.js` | Hình vẽ SVG: biểu tượng, đồng hồ, phong bì |
 | `cdks/pics.js` | Bộ hình nghề, giấy tờ, xưởng, cảnh, Giám đốc. Thêm hình mới ở đây |
 | `cdks/stories.js` | 18 hình cho các bài Đọc thêm. Bài đọc gọi hình bằng `i`, lời mô tả ở `ia` |
