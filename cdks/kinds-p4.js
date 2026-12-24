@@ -244,11 +244,11 @@
         on(q('#im'), 'click', function () { var p = me.png(s); q('#io').innerHTML = '<img class="cardimg" alt="Số điện thoại cần gọi ở Nhật" src="' + p + '"><a class="btn btn--soft" download="so-can-goi.png" href="' + p + '">Lưu ảnh vào máy</a><p class="cap">Trên iPhone, bạn nhấn giữ vào ảnh rồi chọn Lưu vào Ảnh.</p>'; E.show('#io'); });
       },
       png: function (s) {
-        var c = document.createElement('canvas'), g = c.getContext('2d'), F = '"Be Vietnam Pro","Noto Sans JP",sans-serif', y = 170; c.width = 900; c.height = 1200;
+        var c = document.createElement('canvas'), g = c.getContext('2d'), F = '"Be Vietnam Pro","Noto Sans JP",sans-serif', I = 'Inter,' + F, y = 170; c.width = 900; c.height = 1200;
         function wr(t, w, h) { var l = ''; t.split(' ').forEach(function (k) { if (g.measureText(l + k).width > w) { g.fillText(l, 80, y); y += h; l = ''; } l += k + ' '; }); g.fillText(l, 80, y); y += h; }
         g.fillStyle = '#2149A6'; g.fillRect(0, 0, 900, 1200); g.fillStyle = '#fff'; g.fillRect(36, 36, 828, 1128); g.fillStyle = '#18203F'; g.font = '800 38px ' + F; g.fillText('Số điện thoại cần gọi khi ở Nhật', 80, 108);
-        s.items.forEach(function (z) { g.fillStyle = '#4A5275'; g.font = '600 23px ' + F; wr(z.n, 740, 46); g.fillStyle = '#2149A6'; g.font = '800 40px ' + F; g.fillText(z.num, 80, y); y += 36; g.fillStyle = '#18203F'; g.font = '500 21px ' + F; wr(z.h, 740, 30); y += 28; });
-        g.fillStyle = '#4A5275'; g.font = '600 19px ' + F; g.fillText('Bạn nhớ kiểm tra lại giờ nghe máy trước khi bay. Career Design cho Kỹ sư, 12/2026', 80, 1136); return c.toDataURL('image/png');
+        s.items.forEach(function (z) { g.fillStyle = '#4A5275'; g.font = '600 23px ' + I; wr(z.n, 740, 46); g.fillStyle = '#2149A6'; g.font = '800 40px ' + F; g.fillText(z.num, 80, y); y += 36; g.fillStyle = '#18203F'; g.font = '500 21px ' + I; wr(z.h, 740, 30); y += 28; });
+        g.fillStyle = '#4A5275'; g.font = '600 19px ' + I; g.fillText('Bạn nhớ kiểm tra lại giờ nghe máy trước khi bay. Career Design cho Kỹ sư, 12/2026', 80, 1136); return c.toDataURL('image/png');
       },
       ok: function (s) { return (get(s).d || []).length === s.items.length; }
     };

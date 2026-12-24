@@ -262,7 +262,7 @@
     /* ---------- vẽ ảnh: chạy hai lượt, lượt đầu đo chiều cao, lượt sau vẽ thật ---------- */
     function wrap(g, t, x, y, w, lh) { var l = ''; String(t).split('\n').forEach(function (p) { (/[぀-ヿ一-龯]/.test(p) ? p.split('') : p.split(/ +/).map(function (k) { return k + ' '; })).forEach(function (k) { if (g.measureText(l + k).width > w && l) { g.fillText(l.trim(), x, y); y += lh; l = ''; } l += k; }); g.fillText(l.trim(), x, y); y += lh; l = ''; }); return y; }
     function page(c, n, bl, sig) {
-      var cv = D.createElement('canvas'), g = cv.getContext('2d'), F = '"Be Vietnam Pro",sans-serif', J = '"Noto Sans JP","Hiragino Sans",sans-serif';
+      var cv = D.createElement('canvas'), g = cv.getContext('2d'), F = '"Be Vietnam Pro",sans-serif', I = 'Inter,' + F, J = '"Noto Sans JP","Hiragino Sans",sans-serif';
       function run() {
         var y = 116; g.fillStyle = '#2149A6'; g.fillRect(0, 0, 900, cv.height); g.fillStyle = '#fff'; g.fillRect(36, 36, 828, cv.height - 72); g.fillStyle = '#FFC93C'; g.fillRect(36, 36, 828, 20); g.textAlign = 'left';
         g.fillStyle = '#7A5200'; g.font = '700 27px ' + F; g.fillText(c.ses, 84, y); y += 62; g.fillStyle = '#2149A6'; g.font = '800 46px ' + F; y = wrap(g, c.t, 84, y, 732, 58) + 14;
@@ -272,14 +272,14 @@
           if (b.l) { g.fillStyle = '#4A5275'; g.font = '700 26px ' + F; g.fillText(b.l, 84, y); y += 46; }
           if (b.ja) { g.fillStyle = '#18203F'; g.font = '700 36px ' + J; y = wrap(g, b.ja, 84, y + 4, 732, 50); g.fillStyle = '#4A5275'; g.font = '400 25px ' + J; y = wrap(g, b.yo, 84, y - 4, 732, 38) + 4; }
           if (b.jl) { g.fillStyle = '#18203F'; g.font = '500 29px ' + J; y = wrap(g, b.jl, 84, y + 2, 732, 45); }
-          if (b.li) b.li.forEach(function (t, i) { g.fillStyle = '#2C5BC4'; g.beginPath(); g.arc(104, y - 11, 21, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 25px ' + F; g.textAlign = 'center'; g.fillText(i + 1, 104, y - 2); g.textAlign = 'left'; g.fillStyle = '#18203F'; g.font = '600 32px ' + F; y = wrap(g, t, 144, y, 670, 44) + 8; });
-          if (b.t) { g.fillStyle = '#18203F'; g.font = (b.big ? '700 39px ' : '500 31px ') + F; y = wrap(g, b.t, 84, y, 732, b.big ? 52 : 44); }
+          if (b.li) b.li.forEach(function (t, i) { g.fillStyle = '#2C5BC4'; g.beginPath(); g.arc(104, y - 11, 21, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 25px ' + F; g.textAlign = 'center'; g.fillText(i + 1, 104, y - 2); g.textAlign = 'left'; g.fillStyle = '#18203F'; g.font = '600 32px ' + I; y = wrap(g, t, 144, y, 670, 44) + 8; });
+          if (b.t) { g.fillStyle = '#18203F'; g.font = (b.big ? '700 39px ' : '500 31px ') + (b.big ? F : I); y = wrap(g, b.t, 84, y, 732, b.big ? 52 : 44); }
           if (b.line && !b.t) { g.strokeStyle = '#CBD3E8'; g.lineWidth = 3; for (var i = 0; i < b.line; i++) { g.beginPath(); g.moveTo(84, y + 14); g.lineTo(816, y + 14); g.stroke(); y += 58; } }
-          if (b.bar) { var m = Math.max.apply(null, b.bar.map(function (z) { return z[1] || 0; })) || 1; b.bar.forEach(function (z) { g.fillStyle = '#18203F'; g.font = '600 28px ' + F; g.fillText(z[0], 84, y + 6); g.fillStyle = '#E9F0FC'; g.fillRect(210, y - 24, 470, 40); g.fillStyle = '#2C5BC4'; g.fillRect(210, y - 24, 470 * Math.max(0, z[1] || 0) / m, 40); g.fillStyle = '#18203F'; g.font = '700 30px ' + F; g.fillText(z[1] == null ? '' : String(z[1]).replace('.', ','), 700, y + 6); y += 58; }); }
+          if (b.bar) { var m = Math.max.apply(null, b.bar.map(function (z) { return z[1] || 0; })) || 1; b.bar.forEach(function (z) { g.fillStyle = '#18203F'; g.font = '600 28px ' + I; g.fillText(z[0], 84, y + 6); g.fillStyle = '#E9F0FC'; g.fillRect(210, y - 24, 470, 40); g.fillStyle = '#2C5BC4'; g.fillRect(210, y - 24, 470 * Math.max(0, z[1] || 0) / m, 40); g.fillStyle = '#18203F'; g.font = '700 30px ' + F; g.fillText(z[1] == null ? '' : String(z[1]).replace('.', ','), 700, y + 6); y += 58; }); }
           if (b.dots != null) { for (i = 0; i < 21; i++) { g.beginPath(); g.arc(106 + i % 7 * 58, y + Math.floor(i / 7) * 54, 21, 0, 7); g.fillStyle = i < b.dots ? '#1E9E5A' : '#E3E7F5'; g.fill(); } g.fillStyle = '#18203F'; g.font = '800 70px ' + F; g.fillText(b.dots + '/21', 540, y + 78); y += 176; }
           y += 24;
         });
-        g.fillStyle = '#4A5275'; g.font = '600 25px ' + F; g.fillText((E.S().name || '') + ' · Career Design cho Kỹ sư', 84, y + 26); return y + 96;
+        g.fillStyle = '#4A5275'; g.font = '600 25px ' + I; g.fillText((E.S().name || '') + ' · Career Design cho Kỹ sư', 84, y + 26); return y + 96;
       }
       cv.width = 900; cv.height = 40; var h = run(); cv.width = 900; cv.height = Math.ceil(h); run(); return cv.toDataURL('image/png');
     }
@@ -291,9 +291,9 @@
         var l = bl.filter(function (b) { return b.cv || b.ph; }); (function one() { var b = l.shift(), i; if (!b) { next(); return; } function load(u) { i = new Image(); i.onload = function () { b.pic = i; one(); }; i.onerror = one; i.src = u; } if (b.cv) { if (E.val(7, 'cover')) E.K.cover.png(load); else one(); } else load(b.ph); })();
       }
       function go() { if (!s) { out(); return; } m = new Image(); m.onload = out; m.onerror = function () { m = null; out(); }; m.src = s.img; }
-      if (D.fonts && D.fonts.load) Promise.all(['400', '500', '600', '700', '800'].map(function (w) { return D.fonts.load(w + ' 30px "Be Vietnam Pro"', 'Aạđ').catch(function () {}); }).concat(['500', '700'].map(function (w) { return D.fonts.load(w + ' 30px "Noto Sans JP"', 'はジ' + JSON.stringify(bl.map(function (b) { return b.jl || ''; }))).catch(function () {}); }))).then(function () { pics(go); }); else pics(go);
+      if (D.fonts && D.fonts.load) Promise.all(['400', '500', '600', '700', '800'].map(function (w) { return D.fonts.load(w + ' 30px ' + (w >= 700 ? '"Be Vietnam Pro"' : 'Inter'), 'Aạđ').catch(function () {}); }).concat(['500', '700'].map(function (w) { return D.fonts.load(w + ' 30px "Noto Sans JP"', 'はジ' + JSON.stringify(bl.map(function (b) { return b.jl || ''; }))).catch(function () {}); }))).then(function () { pics(go); }); else pics(go);
     }
-    function page0(c, bl, cb) { function go() { cb(page(c, 0, bl)); } if (D.fonts && D.fonts.load) Promise.all(['500', '600', '700', '800'].map(function (w) { return D.fonts.load(w + ' 30px "Be Vietnam Pro"', 'Aạđ').catch(function () {}); })).then(go); else go(); }
+    function page0(c, bl, cb) { function go() { cb(page(c, 0, bl)); } if (D.fonts && D.fonts.load) Promise.all(['500', '600', '700', '800'].map(function (w) { return D.fonts.load(w + ' 30px ' + (w >= 700 ? '"Be Vietnam Pro"' : 'Inter'), 'Aạđ').catch(function () {}); })).then(go); else go(); }
     var TI = 0;
     return {
       card: function (c, bl, cb) { page0(c, bl, cb); }, /* vẽ một trang báo cáo cùng kiểu */

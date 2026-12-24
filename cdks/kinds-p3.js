@@ -252,10 +252,10 @@
         on(q('#ifi'), 'input', function () { var o = !!q('#im'); x.n = this.value; q('#ifn').textContent = x.n || '…'; q('#ifn').className = has(x.n) ? '' : 'e'; E.save(); if (me.ok(s) !== o) { q('#ifg').innerHTML = o ? '' : me.end(s); img(); } E.nav(); }); img();
       },
       png: function (s, x) {
-        var c = document.createElement('canvas'), g = c.getContext('2d'), F = '"Be Vietnam Pro",sans-serif', y = 190; c.width = 900; c.height = 900;
-        g.fillStyle = '#2149A6'; g.fillRect(0, 0, 900, 900); g.fillStyle = '#fff'; g.fillRect(40, 40, 820, 820); g.fillStyle = '#FFC93C'; g.fillRect(40, 40, 820, 20); g.fillStyle = '#4A5275'; g.font = '600 26px ' + F; g.fillText('Kế hoạch cho ngày nản của ' + (E.S().name || 'mình'), 90, 122);
+        var c = document.createElement('canvas'), g = c.getContext('2d'), F = '"Be Vietnam Pro",sans-serif', I = 'Inter,' + F, y = 190; c.width = 900; c.height = 900;
+        g.fillStyle = '#2149A6'; g.fillRect(0, 0, 900, 900); g.fillStyle = '#fff'; g.fillRect(40, 40, 820, 820); g.fillStyle = '#FFC93C'; g.fillRect(40, 40, 820, 20); g.fillStyle = '#4A5275'; g.font = '600 26px ' + I; g.fillText('Kế hoạch cho ngày nản của ' + (E.S().name || 'mình'), 90, 122);
         function b(l, t) { var w = t.split(' '), ln = ''; g.fillStyle = '#2149A6'; g.font = '700 28px ' + F; g.fillText(l, 90, y); y += 54; g.fillStyle = '#18203F'; g.font = '700 42px ' + F; w.forEach(function (k) { if (g.measureText(ln + k).width > 700) { g.fillText(ln, 90, y); y += 54; ln = ''; } ln += k + ' '; }); g.fillText(ln, 90, y); y += 78; }
-        b('Khi', s.a[x.a]); b('thì mình sẽ', s.b[x.b]); b('và nhắn cho', x.n.trim()); g.fillStyle = '#4A5275'; g.font = '600 22px ' + F; g.fillText('Career Design cho Kỹ sư', 90, 826); return c.toDataURL('image/png');
+        b('Khi', s.a[x.a]); b('thì mình sẽ', s.b[x.b]); b('và nhắn cho', x.n.trim()); g.fillStyle = '#4A5275'; g.font = '600 22px ' + I; g.fillText('Career Design cho Kỹ sư', 90, 826); return c.toDataURL('image/png');
       },
       val: function (s, x) { return x.b == null || x.a == null ? '' : 'Khi: ' + s.a[x.a] + '\nThì: ' + s.b[x.b] + '\nNhắn cho: ' + (x.n || ''); }
     };

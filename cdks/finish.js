@@ -8,7 +8,7 @@
 (function (W, D) {
   'use strict';
   W.CDKS_FINISH = function (E) {
-    var A = E.A, TR = W.CDKS_TRIP, esc = E.esc, q = E.q, on = E.on, each = E.each, F = '"Be Vietnam Pro",sans-serif', J = '"Noto Sans JP","Hiragino Sans",sans-serif';
+    var A = E.A, TR = W.CDKS_TRIP, esc = E.esc, q = E.q, on = E.on, each = E.each, F = '"Be Vietnam Pro",sans-serif', I = 'Inter,' + F, J = '"Noto Sans JP","Hiragino Sans",sans-serif';
     function S() { return E.S(); } function d() { return S().d; }
     function has(t) { return !!(t && String(t).trim()); }
     function dmy(t) { var x = new Date(t); return x.getDate() + '/' + (x.getMonth() + 1) + '/' + x.getFullYear(); }
@@ -44,7 +44,7 @@
       t.sort(function (a, b) { return a - b; });
       return { goal: (g.g || '').trim(), goalFull: E.val(9, 'goal'), dl: g.dl, p: p, hb: hb, t0: t[0] || Date.now(), t1: t[t.length - 1] || Date.now(), lop: E.lopN(), slg: (d().slg || '').trim(), ask: ((d().rp || {}).m || '').trim() };
     }
-    function fonts(cb) { var l = ['500', '600', '700', '800'].map(function (w) { return w + ' 30px "Be Vietnam Pro"'; }); if (D.fonts && D.fonts.load) Promise.all(l.map(function (f) { return D.fonts.load(f, 'Aạđ').catch(function () {}); }).concat(D.fonts.load('700 30px "Noto Sans JP"', '修了記念乗車券匠首里札幌').catch(function () {}))).then(cb); else cb(); }
+    function fonts(cb) { var l = ['500', '600', '700', '800'].map(function (w) { return w + ' 30px "Be Vietnam Pro"'; }); if (D.fonts && D.fonts.load) Promise.all(l.concat('500 30px Inter', '600 30px Inter').map(function (f) { return D.fonts.load(f, 'Aạđ').catch(function () {}); }).concat(D.fonts.load('700 30px "Noto Sans JP"', '修了記念乗車券匠首里札幌').catch(function () {}))).then(cb); else cb(); }
     function lines(g, t, w, mx) { var l = [], c = ''; String(t).trim().split(/\s+/).forEach(function (k) { if (c && g.measureText(c + ' ' + k).width > w) { l.push(c); c = k; } else c = c ? c + ' ' + k : k; }); if (c) l.push(c); if (l.length > mx) { l = l.slice(0, mx); l[mx - 1] = l[mx - 1].replace(/\s*\S*$/, '…'); } return l; }
     /* tấm vé hoàn thành, 1000 × 1430 */
     function ticket() {
@@ -53,7 +53,7 @@
       g.fillStyle = gr; g.beginPath(); g.moveTo(40, 0); g.lineTo(960, 0); g.quadraticCurveTo(1000, 0, 1000, 40); g.lineTo(1000, 1160); g.arc(1000, 1190, 30, -Math.PI / 2, Math.PI / 2, true); g.lineTo(1000, 1390); g.quadraticCurveTo(1000, 1430, 960, 1430); g.lineTo(40, 1430); g.quadraticCurveTo(0, 1430, 0, 1390); g.lineTo(0, 1220); g.arc(0, 1190, 30, Math.PI / 2, -Math.PI / 2, true); g.lineTo(0, 40); g.quadraticCurveTo(0, 0, 40, 0); g.fill();
       g.strokeStyle = '#FFD666'; g.lineWidth = 4; g.strokeRect(28, 28, 944, 1130); g.lineWidth = 2; g.globalAlpha = .6; g.strokeRect(40, 40, 920, 1106); g.globalAlpha = 1;
       g.setLineDash([16, 14]); g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 4; g.beginPath(); g.moveTo(44, 1190); g.lineTo(956, 1190); g.stroke(); g.setLineDash([]);
-      function T(t, xx, yy, s, w, k, f, al) { g.fillStyle = k; g.font = w + ' ' + s + 'px ' + (f || F); g.textAlign = al || 'center'; g.fillText(t, xx, yy); }
+      function T(t, xx, yy, s, w, k, f, al) { g.fillStyle = k; g.font = w + ' ' + s + 'px ' + (f || (w >= 700 ? F : I)); g.textAlign = al || 'center'; g.fillText(t, xx, yy); }
       T('修了記念乗車券', 500, 122, 44, 700, '#FFE9B0', J); T('Vé hoàn thành hành trình', 500, 170, 30, 600, '#fff');
       T('Ghi nhận bạn', 500, 252, 28, 500, '#DCE6FB'); z = 84; do { g.font = '800 ' + z + 'px ' + F; z -= 4; } while (z > 40 && g.measureText(S().name || 'Bạn').width > 840); T(S().name || 'Bạn', 500, 338, z + 4, 800, '#fff');
       T('đã đi hết 19 ga của khóa', 500, 402, 30, 500, '#DCE6FB'); T('Career Design cho Kỹ sư', 500, 452, 42, 700, '#FFD666');
@@ -65,7 +65,7 @@
       g.fillStyle = 'rgba(255,255,255,.96)'; g.beginPath();
       var H, B = [['Mục tiêu quan trọng của mình', x.goal || 'Đi theo kế hoạch 5 năm mà mình đã viết', 38, 700, 2], ['Hướng đi trong 5 năm tới', x.p.dir, 31, 600, 1], ['Việc đang làm mỗi tuần', x.p.now, 31, 600, 2], ['Thói quen đang rèn', x.slg ? '' : x.hb[x.hb.length - 1], 31, 600, 2]].filter(function (b) { return has(b[1]); });
       var M = x.slg ? 370 : 480; /* chỗ trống cho ô mục tiêu; dài quá thì bỏ bớt mục ở cuối */
-      B.forEach(function (b) { g.font = b[3] + ' ' + b[2] + 'px ' + F; b.l = lines(g, b[1], 760, b[4]); });
+      B.forEach(function (b) { g.font = b[3] + ' ' + b[2] + 'px ' + (b[3] >= 700 ? F : I); b.l = lines(g, b[1], 760, b[4]); });
       function tall() { return B.reduce(function (n, b) { return n + b[2] + 8 + b.l.length * (b[2] + 12) + 22; }, 52) - 18 - B[B.length - 1][2] + 12; }
       while (B.length > 1 && tall() > M) B.pop(); H = tall(); z = (M - H) / 2;
       a = [80, 642 + z, 840, H]; if (g.roundRect) g.roundRect(a[0], a[1], a[2], a[3], 24); else g.rect(a[0], a[1], a[2], a[3]); g.fill();

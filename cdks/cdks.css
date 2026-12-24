@@ -3,7 +3,7 @@
   --c:#2C5BC4;--c-l:#4472D6;--c-d:#2149A6;--c-dd:#1A3A85;--c-t:#E9F0FC;--c-t2:#D3E0F6;--c-rgb:44,91,196;--c-dd-rgb:26,58,133;
   --ink:#18203F;--ink2:#4A5275;--rule:#E3E7F5;--line:#CBD3E8;--bg:#F4F6FE;--go:#FFC93C;--go-d:#D99A0B;--ok:#1E9E5A;--ok-t:#E3F5EA;--no:#C2402C;--no-t:#FDEBE6;--tt-t:#FFF4D6;--ins:#7A55D3;
   --ease:cubic-bezier(.32,.72,0,1);--sh:0 10px 28px -18px rgba(24,32,63,.45);
-  --f:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--j:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+  --h:"Be Vietnam Pro",Inter,system-ui,sans-serif;--f:Inter,"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--j:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
 *{box-sizing:border-box}
 /* dùng như ứng dụng: không phóng to, không kéo xuống để tải lại, không bôi đen chữ (ô viết vẫn chọn được) */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);overflow-x:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
@@ -682,3 +682,7 @@ details[open]>summary::after{transform:rotate(180deg);background-color:var(--c-t
 .nv__bk{border:0;padding:0;cursor:pointer}#out{text-decoration:none}#out .ic{stroke-width:2}
 /* ===== 0.20.2: thanh bước chia đoạn ===== */
 .sgb{display:flex;gap:11px;margin:9px -118px 0 0}.sgb span{display:flex;gap:5px;min-width:0}.sgb i{flex:1;min-width:3px;height:6px;border-radius:6px;background:rgba(20,24,60,.13);transition:background-color .15s}.sgb .on{background:var(--c)}.sgb .cur{background:var(--go)}
+
+/* ===== 0.20.3: chữ thường dùng Inter (--f), tiêu đề giữ Be Vietnam Pro (--h) ===== */
+h1,h2,h3,.lt,summary,.ah b,.banner__lab,.scr header b,.scr a b,.home a b,.trip a b,.shin>p>b:first-child,.ins b,.ltr>li>b,.scr article>b,.scr button b,.lpc__s b,.dos__t b,.cv [font-weight="700"],.cv [font-weight="800"]{font-family:var(--h)}
+.scr [lang=ja],.home [lang=ja],.trip [lang=ja]{font-family:var(--j)}

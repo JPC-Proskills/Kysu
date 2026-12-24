@@ -122,8 +122,8 @@
     };
 
     /* bìa tạp chí: một bố cục dùng chung cho hình trên màn (SVG) và ảnh lưu về (canvas) */
-    var F = '"Be Vietnam Pro",sans-serif', MC = document.createElement('canvas').getContext('2d');
-    function lines(t, sz, wt, w, mx) { var l = [], c = ''; MC.font = wt + ' ' + sz + 'px ' + F; t.split(/\s+/).forEach(function (k) { if (c && MC.measureText(c + ' ' + k).width > w) { l.push(c); c = k; } else c = c ? c + ' ' + k : k; }); if (c) l.push(c); return l.slice(0, mx); }
+    var F = '"Be Vietnam Pro",sans-serif', I = 'Inter,' + F, MC = document.createElement('canvas').getContext('2d');
+    function lines(t, sz, wt, w, mx) { var l = [], c = ''; MC.font = wt + ' ' + sz + 'px ' + (wt >= 700 ? F : I); t.split(/\s+/).forEach(function (k) { if (c && MC.measureText(c + ' ' + k).width > w) { l.push(c); c = k; } else c = c ? c + ' ' + k : k; }); if (c) l.push(c); return l.slice(0, mx); }
     function yr10() { return new Date().getFullYear() + 10; }
     function role(s, c) { return c.r === 'own' ? { t: (c.ro || '').trim() || 'Vị trí bạn tự viết', pic: 'pen' } : E.find(s.roles, c.r) || s.roles[0]; }
     function layout(s, c) {
@@ -142,7 +142,7 @@
     function coverSVG(s, c, cl) { var l = layout(s, c); return '<svg class="cv ' + (cl || '') + '" viewBox="0 0 300 400" role="img" aria-label="Trang bìa của bạn">' + l.art + l.t.map(function (x) { return '<text x="' + x.x + '" y="' + x.y + '" font-size="' + x.z + '" font-weight="' + x.w + '" fill="' + x.f + '" text-anchor="' + x.a + '">' + esc(x.t) + '</text>'; }).join('') + '</svg>'; }
     function coverPNG(s, c, cb) {
       var l = layout(s, c), im = new Image(), cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = 900; cv.height = 1200;
-      im.onload = function () { g.drawImage(im, 0, 0, 900, 1200); g.scale(3, 3); l.t.forEach(function (x) { g.fillStyle = x.f; g.font = x.w + ' ' + x.z + 'px ' + F; g.textAlign = x.a === 'end' ? 'right' : 'left'; g.fillText(x.t, x.x, x.y); }); cb(cv.toDataURL('image/png')); };
+      im.onload = function () { g.drawImage(im, 0, 0, 900, 1200); g.scale(3, 3); l.t.forEach(function (x) { g.fillStyle = x.f; g.font = x.w + ' ' + x.z + 'px ' + (x.w >= 700 ? F : I); g.textAlign = x.a === 'end' ? 'right' : 'left'; g.fillText(x.t, x.x, x.y); }); cb(cv.toDataURL('image/png')); };
       im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 300 400">' + l.art + '</svg>');
     }
     K.cover = {
@@ -339,9 +339,9 @@
       png: function (s, x) {
         var c = document.createElement('canvas'), g = c.getContext('2d'), y = 150; c.width = 900; c.height = 1000;
         g.fillStyle = '#2149A6'; g.fillRect(0, 0, 900, 1000); g.fillStyle = '#fff'; g.fillRect(40, 40, 820, 920); g.fillStyle = '#FFC93C'; g.fillRect(40, 40, 820, 22);
-        function b(l, t, z, w, f) { g.fillStyle = '#4A5275'; g.font = '600 26px ' + F; g.fillText(l, 90, y); y += z + 14; g.fillStyle = f || '#18203F'; g.font = w + ' ' + z + 'px ' + F; lines(t, z, w, 720, 4).forEach(function (k) { g.fillText(k, 90, y); y += z * 1.28; }); y += 30; }
+        function b(l, t, z, w, f) { g.fillStyle = '#4A5275'; g.font = '600 26px ' + I; g.fillText(l, 90, y); y += z + 14; g.fillStyle = f || '#18203F'; g.font = w + ' ' + z + 'px ' + (w >= 700 ? F : I); lines(t, z, w, 720, 4).forEach(function (k) { g.fillText(k, 90, y); y += z * 1.28; }); y += 30; }
         b('Mục tiêu của ' + (E.S().name || 'mình'), x.g.trim(), 46, 800, '#2149A6'); b('Hạn', x.dl, 40, 700); b('Kiểm tra bằng', E.find(s.how, x.how).t + '. Người kiểm tra giúp: ' + x.by.trim(), 32, 600); b('Mỗi tuần', x.wk.trim(), 32, 600);
-        g.fillStyle = '#4A5275'; g.font = '600 24px ' + F; g.fillText('Career Design cho Kỹ sư', 90, 920); return c.toDataURL('image/png');
+        g.fillStyle = '#4A5275'; g.font = '600 24px ' + I; g.fillText('Career Design cho Kỹ sư', 90, 920); return c.toDataURL('image/png');
       },
       val: function (s, x) { return x.g ? [x.g.trim(), x.dl && 'Hạn: ' + String(x.dl).replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$3/$2/$1'), x.how && 'Kiểm tra bằng: ' + E.find(s.how, x.how).t, x.wk && 'Mỗi tuần: ' + x.wk, x.by && 'Người kiểm tra giúp: ' + x.by].filter(Boolean).join('\n') : ''; }
     };

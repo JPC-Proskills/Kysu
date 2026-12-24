@@ -8,7 +8,7 @@
   'use strict';
   W.CDKS_MORE5 = function (E) {
     var A = E.A, K = {}, esc = E.esc, q = E.q, qa = E.qa, on = E.on, each = E.each, head = E.head, btn = E.btn, shinSay = E.shinSay, SRC = W.CDKS_SRC5, DIR = W.CDKS_DIRS, PL = W.CDKS_PLAN;
-    var F = '"Be Vietnam Pro","Noto Sans JP",sans-serif', YR = ['Trước khi bay', 'Năm 1', 'Năm 2', 'Năm 3', 'Năm 4', 'Năm 5'], DAY = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+    var F = '"Be Vietnam Pro","Noto Sans JP",sans-serif', I = 'Inter,' + F, YR = ['Trước khi bay', 'Năm 1', 'Năm 2', 'Năm 3', 'Năm 4', 'Năm 5'], DAY = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
     function d() { return E.S().d; }
     function get(s) { return d()[s.key] || (d()[s.key] = {}); }
     function redo() { E.save(); E.draw(1); }
@@ -172,10 +172,10 @@
     function pagePNG(s) {
       var x = page(), p = hasPlan() ? fin().p : {}, c = document.createElement('canvas'), g = c.getContext('2d'), y, f = E.find(W.CDKS_FIELDS, d().field || (d().pf || {}).f), b = abcDir('b'), j = s.ja[pdir()][x.j || 0], ms, dt = new Date();
       c.width = 1000; c.height = 1414; g.fillStyle = '#fff'; g.fillRect(0, 0, 1000, 1414); g.fillStyle = x.c; g.fillRect(0, 0, 1000, 250);
-      function T(t, X, Y, z, w, k) { g.fillStyle = k || '#18203F'; g.font = w + ' ' + z + 'px ' + F; g.fillText(t, X, Y); }
+      function T(t, X, Y, z, w, k) { g.fillStyle = k || '#18203F'; g.font = w + ' ' + z + 'px ' + (w >= 700 ? F : I); g.fillText(t, X, Y); }
       T('5年後の わたし', 70, 84, 28, 600, 'rgba(255,255,255,.88)'); g.font = '800 56px ' + F; T(wrapT(g, E.S().name || 'Kế hoạch của mình', 860, 1)[0], 70, 156, 56, 800, '#fff'); T((f ? f.t + '. ' : '') + 'Hướng chính: ' + dir(pdir()).t, 70, 208, 26, 600, '#fff');
       y = 316;
-      function box(l, t, n) { T(l, 70, y, 23, 700, x.c); y += 42; g.font = '500 29px ' + F; wrapT(g, t || '…', 860, n).forEach(function (z) { T(z, 70, y, 29, 500); y += 40; }); y += 28; }
+      function box(l, t, n) { T(l, 70, y, 23, 700, x.c); y += 42; g.font = '500 29px ' + I; wrapT(g, t || '…', 860, n).forEach(function (z) { T(z, 70, y, 29, 500); y += 40; }); y += 28; }
       box(s.l.why[0], x.why, 3); T('Các mốc chính', 70, y, 23, 700, x.c); y += 30;
       ms = x.m.filter(function (k) { return p[k] != null; }).sort(function (a, e) { return p[a] - p[e]; });
       ms.forEach(function (k, i) { if (i < ms.length - 1) { g.fillStyle = '#CBD3E8'; g.fillRect(87, y + 34, 6, 68); } g.fillStyle = x.c; g.beginPath(); g.arc(90, y + 32, 15, 0, 7); g.fill(); T(YR[p[k]], 130, y + 23, 21, 700, '#4A5275'); g.font = '700 30px ' + F; T(wrapT(g, PL.stone(k).t, 800, 1)[0], 130, y + 60, 30, 700); y += 84; }); y += 44;

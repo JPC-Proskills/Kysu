@@ -334,11 +334,11 @@
   };
   function wrap(g, t, x, y, w, lh) { var l = ''; t.split(' ').forEach(function (k) { if (g.measureText(l + k).width > w && l) { g.fillText(l.trim(), x, y); y += lh; l = ''; } l += k + ' '; }); g.fillText(l.trim(), x, y); return y + lh; }
   function cardPNG(s) {
-    var c = D.createElement('canvas'), g, y, F = '"Be Vietnam Pro",sans-serif'; c.width = 900; c.height = 900; g = c.getContext('2d');
+    var c = D.createElement('canvas'), g, y, F = '"Be Vietnam Pro",sans-serif', I = 'Inter,' + F; c.width = 900; c.height = 900; g = c.getContext('2d');
     g.fillStyle = '#2149A6'; g.fillRect(0, 0, 900, 900); g.fillStyle = '#fff'; g.fillRect(40, 40, 820, 820); g.fillStyle = '#FFC93C'; g.fillRect(40, 40, 820, 22);
     g.fillStyle = '#2149A6'; g.font = '800 50px ' + F; y = wrap(g, s.head, 90, 160, 720, 62) + 50;
-    S.d[s.key].forEach(function (i, n) { g.fillStyle = '#2C5BC4'; g.beginPath(); g.arc(118, y - 14, 30, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 32px ' + F; g.textAlign = 'center'; g.fillText(n + 1, 118, y - 3); g.textAlign = 'left'; g.fillStyle = '#18203F'; g.font = '600 40px ' + F; y = wrap(g, s.opts[i], 172, y, 640, 52) + 46; });
-    g.fillStyle = '#4A5275'; g.font = '600 28px ' + F; g.fillText((S.name || '') + ' · Career Design cho Kỹ sư', 90, 815); return c.toDataURL('image/png');
+    S.d[s.key].forEach(function (i, n) { g.fillStyle = '#2C5BC4'; g.beginPath(); g.arc(118, y - 14, 30, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 32px ' + F; g.textAlign = 'center'; g.fillText(n + 1, 118, y - 3); g.textAlign = 'left'; g.fillStyle = '#18203F'; g.font = '600 40px ' + I; y = wrap(g, s.opts[i], 172, y, 640, 52) + 46; });
+    g.fillStyle = '#4A5275'; g.font = '600 28px ' + I; g.fillText((S.name || '') + ' · Career Design cho Kỹ sư', 90, 815); return c.toDataURL('image/png');
   }
 
   function guardSay(s, b) { var g = S.d.guard, n = g && s.bars.filter(function (x) { return x[0] === g; })[0]; return n ? 'Điều bạn muốn giữ: ' + n[1] + '. Đầu ngày ' + s.start[g] + ', cuối ngày ' + b[g] + '/10. ' : ''; }
