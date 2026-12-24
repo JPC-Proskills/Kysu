@@ -54,7 +54,7 @@
         var x = get(s), u = E.U(), r = x.r;
         each('[data-i]', 'click', function (b) { u.i = +at(b, 'data-i'); redo(); });
         each('[data-t]', 'click', function (b) { r[u.i] = at(b, 'data-t'); redo(); E.show('#nx'); });
-        on(q('#nx'), 'click', function () { var k = 0; while (k < s.who.length && r[k]) k++; u.i = Object.keys(r).length < s.min ? k : -1; redo(); q('h1').scrollIntoView({ block: 'start' }); });
+        on(q('#nx'), 'click', function () { var k = 0; while (k < s.who.length && r[k]) k++; u.i = Object.keys(r).length < s.min ? k : -1; redo(); E.into(q('h1'), { block: 'start' }); });
         each('[data-h]', 'click', function (b) { x.h = +at(b, 'data-h'); redo(); E.show('.fl'); }); typing(x, 'w');
       },
       ok: function (s) { var x = get(s); return Object.keys(x.r || {}).length >= s.min && x.h != null && has(x.w); },
@@ -75,9 +75,9 @@
       },
       w: function (s) {
         var x = get(s);
-        each('[data-q]', 'click', function (b) { x.q.push(+at(b, 'data-q')); redo(); q('.b3a').scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+        each('[data-q]', 'click', function (b) { x.q.push(+at(b, 'data-q')); redo(); E.into(q('.b3a'), { block: 'center', behavior: 'smooth' }); });
         each('[data-v]', 'click', function (b) { var v = +at(b, 'data-v'); if (v !== x.v) x.o = 0; x.v = v; redo(); E.show('#b3w'); });
-        on(q('#se'), 'click', function () { if (!has(x.w)) { E.say('Bạn viết lý do trước nhé.'); return; } x.o = 1; redo(); q('#b3o').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+        on(q('#se'), 'click', function () { if (!has(x.w)) { E.say('Bạn viết lý do trước nhé.'); return; } x.o = 1; redo(); E.into(q('#b3o'), { block: 'start', behavior: 'smooth' }); });
         on(q('#re'), 'click', function () { d()[s.key] = {}; redo(); W.scrollTo(0, 0); }); typing(x, 'w');
       },
       ok: function (s) { var x = get(s); return !!x.o && has(x.w); },
@@ -110,7 +110,7 @@
     K.proof = {
       h: function (s) {
         var x = get(s), r = x.r || (x.r = {}), all = s.items.every(function (z) { return r[z[0]] != null; }), low = all && s.items.filter(function (z) { return !r[z[0]]; })[0];
-        return head(s) + '<div class="prf">' + s.items.map(function (z) { var v = r[z[0]]; return '<div>' + A.pic(z[0], 38) + '<p><b>' + esc(z[1]) + '</b><small>' + esc(z[2]) + '</small></p><span>' + s.lv.map(function (t, i) { return '<button type="button" data-k="' + z[0] + '" data-i="' + i + '" aria-pressed="' + (v === i) + '">' + esc(t) + '</button>'; }).join('') + '</span></div>'; }).join('') + '</div>' +
+        return head(s) + '<div class="prf pgs">' + s.items.map(function (z) { var v = r[z[0]]; return '<div>' + A.pic(z[0], 38) + '<p><b>' + esc(z[1]) + '</b><small>' + esc(z[2]) + '</small></p><span>' + s.lv.map(function (t, i) { return '<button type="button" data-k="' + z[0] + '" data-i="' + i + '" aria-pressed="' + (v === i) + '">' + esc(t) + '</button>'; }).join('') + '</span></div>'; }).join('') + '</div>' +
           (all ? '<div id="pfw">' + area(s.l, x.w, s.ph, 'w') + '<ul class="req req--v" id="rq">' + this.chk(x) + '</ul>' + (low ? '<p class="cap">Điều bạn cần chuẩn bị trước: ' + esc(low[1]) + '. ' + esc(low[2]) + '.</p>' : '') + shinSay(s.after) + '</div>' : '');
       },
       chk: function (x) { var t = x.w || ''; return [[/\d/.test(t), 'Có con số'], [t.trim().length >= 40, 'Có đủ 3 ý: việc gì, bạn làm phần nào, kết quả ra sao'], [has(t) && !/chăm chỉ|hòa đồng|hoà đồng|nhiệt tình|cầu tiến|cố gắng/i.test(t), 'Không dùng những từ chung chung như chăm chỉ, hòa đồng']].map(function (z) { return '<li class="' + (z[0] ? 'on' : '') + '">' + z[1] + '</li>'; }).join(''); },
@@ -147,7 +147,7 @@
         on(q('#ep'), 'click', function () { hear(.95); }); on(q('#es'), 'click', function () { hear(.65); }); on(q('#et'), 'click', function () { u.t = 1; E.draw(1); });
         each('[data-p]', 'click', function (b) { pick(+at(b, 'data-p')); }); each('[data-z]', 'click', function (b) { pick(+at(b, 'data-z')); }); each('[data-z]', 'keydown', function (b, e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+at(b, 'data-z')); } });
         each('[data-q]', 'click', function (b) { var k = +at(b, 'data-q'), m = u.s.indexOf(k); if (u.ok) return; if (!u.n && E.voice()) { E.say('Bạn bấm nút loa để nghe trước nhé.'); return; } if (m >= 0) u.s.splice(m); else u.s.push(k); u.no = null; if (u.s.length === z.o.length) { var o = u.s; done(o); if (!u.ok) { u.s = []; E.draw(1); } } else E.draw(1); });
-        on(q('#en'), 'click', function () { u.i++; u.n = 0; u.e = 0; u.ok = u.w = u.no = u.s = u.t = null; redo(); q('h1').scrollIntoView({ block: 'start' }); });
+        on(q('#en'), 'click', function () { u.i++; u.n = 0; u.e = 0; u.ok = u.w = u.no = u.s = u.t = null; redo(); E.into(q('h1'), { block: 'start' }); });
       },
       ok: function (s) { return its(s).every(function (z, i) { return (get(s).r || [])[i]; }); }
     };
@@ -266,7 +266,7 @@
       ok: function (s) { var a = this.st(s); return a.t <= s.max && !a.miss.length; },
       h: function (s) {
         var x = get(s), a = this.st(s), c = x.c, u = E.U(), z = u.l != null && c[u.l] && s.items[u.l], ok = this.ok(s), mx = 100;
-        return head(s) + '<div class="trm"><div class="trm__t' + (a.t > s.max ? ' no' : ' ok') + '"><b>' + a.t + ' giây</b><span><u style="width:' + Math.min(100, a.t / mx * 100) + '%"></u><em style="left:' + s.max / mx * 100 + '%"></em></span></div><ul>' + s.keys.map(function (y) { return '<li class="' + (a.k[y[0]] ? 'on' : '') + '">' + esc(y[1]) + '</li>'; }).join('') + '</ul></div>' + '<div class="trl">' + s.items.map(function (y, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + !!c[i] + '" class="' + (c[i] ? 'cut' : '') + '"><span>' + esc(y.t) + '</span><i>' + (c[i] ? 'Đã bỏ' : y.s + ' giây') + '</i></button>' + (z && u.l === i ? '<p class="trl__w ' + (y.k && !a.k[y.k] ? 'no' : '') + '">' + esc(y.k ? (a.k[y.k] ? 'Bỏ câu này được, vì vẫn còn một câu khác nói về ý này.' : s.miss[y.k]) : y.w) + '</p>' : ''); }).join('') + '</div>' + (ok ? shinSay(s.after, 'proud') : '');
+        return head(s) + '<div class="trm"><div class="trm__t' + (a.t > s.max ? ' no' : ' ok') + '"><b>' + a.t + ' giây</b><span><u style="width:' + Math.min(100, a.t / mx * 100) + '%"></u><em style="left:' + s.max / mx * 100 + '%"></em></span></div><ul>' + s.keys.map(function (y) { return '<li class="' + (a.k[y[0]] ? 'on' : '') + '">' + esc(y[1]) + '</li>'; }).join('') + '</ul></div>' + '<div class="trl pgs">' + s.items.map(function (y, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + !!c[i] + '" class="' + (c[i] ? 'cut' : '') + '"><span>' + esc(y.t) + '</span><i>' + (c[i] ? 'Đã bỏ' : y.s + ' giây') + '</i></button>' + (z && u.l === i ? '<p class="trl__w ' + (y.k && !a.k[y.k] ? 'no' : '') + '">' + esc(y.k ? (a.k[y.k] ? 'Bỏ câu này được, vì vẫn còn một câu khác nói về ý này.' : s.miss[y.k]) : y.w) + '</p>' : ''); }).join('') + '</div>' + (ok ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) { var x = get(s), me = this; each('.trl button', 'click', function (b) { var i = +at(b, 'data-i'), o = me.ok(s); x.c[i] = x.c[i] ? 0 : 1; E.U().l = i; redo(); if (!o && me.ok(s)) E.show('.shin'); }); }
     };

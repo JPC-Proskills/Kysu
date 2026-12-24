@@ -1,8 +1,8 @@
 /* CDKS · chạy được khi mất mạng. Trang và tệp không có ?v= lấy từ mạng trước, tệp có ?v= và ảnh trong img lấy từ máy trước.
    Ảnh trong img không tải sẵn: học viên mở ga nào mới tải ảnh của ga đó.
    Đổi C theo CDKS_VER mỗi lần ra bản mới để xóa tệp cũ. */
-var C = 'cdks-0.17.0', V = '?v=0.17.0';
-var F = ['./', 'manifest.webmanifest', 'icons/app-192.png', 'cdks.css' + V].concat(['store', 'shin', 'art', 'pics', 'stories', 'trip', 'app', 'news', 'content', 'content-p2', 'content-p3', 'content-p4', 'content-p5', 'content-skill', 'kinds-p1', 'kinds-p2', 'kinds-p3', 'kinds-p4', 'kinds-p5', 'kinds-skill', 'letter', 'puzzle', 'photos', 'engine'].map(function (n) { return n + '.js' + V; }));
+var C = 'cdks-0.18.0', V = '?v=0.18.0';
+var F = ['./', 'manifest.webmanifest', 'icons/app-192.png', 'cdks.css' + V].concat(['store', 'shin', 'art', 'pics', 'stories', 'trip', 'app', 'news', 'content', 'content-p2', 'content-p3', 'content-p4', 'content-p5', 'content-skill', 'kinds-p1', 'kinds-p2', 'kinds-p3', 'kinds-p4', 'kinds-p5', 'kinds-skill', 'letter', 'puzzle', 'photos', 'pager', 'engine'].map(function (n) { return n + '.js' + V; }));
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(F); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('cdks-') === 0 && n !== C; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {

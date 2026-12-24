@@ -1,8 +1,8 @@
 /* =========================================================
-   CDKS · GÓC KỸ NĂNG, THÓI QUEN, MANG LÊN LỚP (content-skill.js) — chữ của ga 1 đến 5, có từ bản 0.17.0.
+   CDKS · GÓC KỸ NĂNG, THÓI QUEN, TRƯỚC KHI ĐẾN LỚP (content-skill.js) — chữ của ga 1 đến 5, có từ bản 0.17.0.
    Nạp sau content.js. Tệp này nối thêm màn vào CUỐI danh sách màn của ga, nên số thứ tự các màn cũ không đổi.
    CDKS_SKILL[ga] = { part: chặng thêm vào CDKS_GA.parts, steps: hai màn thêm vào (góc kỹ năng và thói quen) }.
-   CDKS_CLASS[ga] = trang Mang lên lớp: buổi học nào, mang gì, ở lớp sẽ làm gì. Cách chơi nằm ở kinds-skill.js.
+   CDKS_CLASS[ga] = trang Trước khi đến lớp: buổi học nào, mang gì, ở lớp sẽ làm gì. Cách chơi nằm ở kinds-skill.js.
    Thẻ Shin-routine dùng ở đây: id trong bộ 14 thẻ của Oden Hub (memo, chao, camxuc, som). Ga 1 là thẻ mẫu, không có id.
    ========================================================= */
 var CDKS_SKILL = {
@@ -71,21 +71,20 @@ var CDKS_SKILL = {
     ]
   },
   3: {
-    part: ['15 phút trước giờ phỏng vấn', 'Tìm những chỗ chưa ổn trong phòng chờ', 4],
+    part: ['15 phút trước giờ phỏng vấn', 'Sửa những chỗ chưa ổn trong phòng chờ', 4],
     steps: [
       { k: 'room', key: 'sk3', h: 'Trong phòng chờ có 6 chỗ chưa ổn', need: 'Bạn tìm đủ 6 chỗ, rồi xếp lại 4 việc nhé.',
-        p: 'Cuộc phỏng vấn bắt đầu lúc 10 giờ. Người trong hình đang ngồi chờ ở công ty. Bạn bấm vào chỗ nào mà mình thấy cần sửa.',
-        /* [tên, trái %, trên %, rộng %, cao %, 1 = chỗ chưa ổn, lời] */
+        p: 'Cuộc phỏng vấn bắt đầu lúc 10 giờ. Một ứng viên đang ngồi chờ với 8 thứ dưới đây. Bạn bấm vào chỗ mà mình thấy cần sửa.',
+        /* [hình trong kinds-skill.js, tên, 1 = cần sửa, lời, tên sau khi sửa] */
         s: [
-          ['clock', 'Đồng hồ', 41, 3, 17, 21, 1, 'Mới 9 giờ 25 mà đã ngồi trong công ty. Đến sớm quá 30 phút thì người phỏng vấn chưa kịp chuẩn bị để đón bạn. Bạn chờ ở gần đó, rồi báo với quầy lễ tân trước giờ hẹn khoảng 5 phút.'],
-          ['coat', 'Áo khoác', 72, 62, 24, 24, 1, 'Áo khoác đang vứt trên ghế bên cạnh. Ở Nhật, bạn cởi áo khoác trước khi bước vào tòa nhà, gấp lại rồi cầm trên tay.'],
-          ['phone', 'Điện thoại', 12.5, 56, 13, 19, 1, 'Điện thoại đang sáng và có chuông. Bạn tắt máy hoặc để im lặng, rồi cất vào túi trước khi vào công ty.'],
-          ['cup', 'Hộp cơm và ly nước', 26, 55, 13.5, 20, 1, 'Ăn uống trong phòng chờ dễ để lại mùi và rác. Bạn ăn xong từ trước, ở ngoài công ty nhé.'],
-          ['cv', 'Hồ sơ', 0, 56, 12.5, 19, 1, 'Hồ sơ bị quăn góc và có vết nước. Bạn để hồ sơ trong bìa cứng, lúc lấy ra sẽ phẳng và sạch.'],
-          ['shoe', 'Giày', 44.5, 82, 18, 17, 1, 'Dây giày bị tuột và giày dính bùn. Người phỏng vấn nhìn thấy đôi giày ngay từ lúc bạn bước vào. Bạn mang theo khăn giấy để lau.'],
-          ['note', 'Cuốn sổ trên tay', 45, 53, 17, 17, 0, 'Chỗ này ổn. Đọc lại 3 câu hỏi công ty trong lúc chờ là cách dùng thời gian rất tốt.'],
-          ['bag', 'Cặp', 31, 78, 13, 19, 0, 'Chỗ này ổn. Cặp dựng đứng dưới sàn, ngay cạnh chân, không chiếm ghế của người khác.'],
-          ['plant', 'Chậu cây', 1, 20, 12, 30, 0, 'Chậu cây này không sao cả.']
+          ['clock', 'Đến lúc 9:25', 1, 'Đến sớm quá 30 phút thì người phỏng vấn chưa kịp chuẩn bị để đón bạn. Bạn chờ ở gần đó, rồi báo với quầy lễ tân trước giờ hẹn khoảng 5 phút.', 'Báo lễ tân lúc 9:55'],
+          ['phone', 'Điện thoại đang reo', 1, 'Bạn tắt máy hoặc để im lặng, rồi cất vào túi trước khi vào công ty.', 'Tắt chuông và cất đi'],
+          ['note', 'Sổ ghi 3 câu hỏi', 0, 'Đọc lại 3 câu hỏi công ty trong lúc chờ là cách dùng thời gian rất tốt.', ''],
+          ['coat', 'Áo khoác vứt trên ghế', 1, 'Ở Nhật, bạn cởi áo khoác trước khi bước vào tòa nhà. Áo gấp gọn thì không chiếm ghế của người khác.', 'Gấp lại, cầm trên tay'],
+          ['cv', 'Hồ sơ nhăn, có vết nước', 1, 'Bạn để hồ sơ trong bìa cứng thì lúc lấy ra sẽ phẳng và sạch.', 'Để trong bìa cứng'],
+          ['bag', 'Cặp đặt cạnh chân', 0, 'Cặp dựng đứng dưới sàn, ngay cạnh chân, không chiếm ghế của người khác.', ''],
+          ['cup', 'Hộp cơm và ly nước', 1, 'Ăn uống trong phòng chờ dễ để lại mùi và rác. Bạn ăn xong từ trước, ở ngoài công ty nhé.', 'Ăn xong từ trước'],
+          ['shoe', 'Giày bẩn, tuột dây', 1, 'Người phỏng vấn nhìn thấy đôi giày ngay từ lúc bạn bước vào. Bạn mang theo khăn giấy để lau.', 'Lau sạch, buộc dây']
         ],
         ot: 'Bây giờ bạn xếp lại 15 phút trước giờ phỏng vấn', op: 'Bấm lần lượt từ việc làm trước đến việc làm sau.',
         o: [['Đến trước tòa nhà, cởi áo khoác', '9:45'], ['Tắt điện thoại, chỉnh lại quần áo và giày', '9:50'], ['Báo với lễ tân: tên mình, hẹn 10 giờ', '9:55'], ['Ngồi chờ, đọc lại 3 câu hỏi', '9:57']],
@@ -101,7 +100,7 @@ var CDKS_SKILL = {
   4: {
     part: ['Đổi nỗi lo thành câu hỏi', 'Lật thẻ, chọn câu hỏi và người để hỏi', 4],
     steps: [
-      { k: 'worry', key: 'sk4', h: 'Bạn đang lo điều gì nhất?', need: 'Bạn đổi 2 nỗi lo thành câu hỏi, rồi chọn một câu mang lên lớp nhé.',
+      { k: 'worry', key: 'sk4', h: 'Bạn đang lo điều gì nhất?', need: 'Bạn đổi 2 nỗi lo thành câu hỏi, xem người quản lý Nhật nghĩ gì, rồi chọn một câu mang lên lớp nhé.',
         p: 'Lo trước khi đi Nhật là chuyện bình thường. Người Nhật mới đi làm cũng lo: hơn một nửa sợ mình làm không được việc. Bạn lật 2 thẻ đúng với mình nhất.',
         src: ['Công ty Alue, khảo sát 412 nhân viên mới ở Nhật, tháng 4/2025', 'https://webtan.impress.co.jp/n/2025/05/23/49263'],
         who: { sp: ['Senpai đang ở Nhật', 'team'], gv: ['Thầy cô', 'board'], ct: ['Công ty, lúc phỏng vấn', 'office'], ld: ['Leader ở chỗ làm', 'crane'] },
@@ -113,6 +112,11 @@ var CDKS_SKILL = {
           { v: 'tieng', pic: 'calendar', t: 'Sợ học tiếng Nhật không kịp', o: [['Muốn đậu N3 trong 12 tháng thì mỗi tuần em cần tự học mấy giờ ạ?', 1, 'Có đích, có thời hạn, nên thầy cô tính giúp bạn được ngay.'], ['Em học chậm, không biết có đậu không ạ?', 0, 'Thầy cô chỉ có thể động viên bạn, vì chưa biết bạn cần giúp chỗ nào.'], ['Có cách nào học nhanh không ạ?', 0, 'Bạn sẽ được chỉ rất nhiều cách, nhưng vẫn chưa biết mình thiếu bao nhiêu giờ học.']], w: ['gv', 'sp'] },
           { v: 'mot', pic: 'house', t: 'Sợ ở một mình, lúc buồn không có ai', o: [['Anh chị có buồn không ạ?', 0, 'Ai cũng có lúc buồn. Biết vậy thì bạn đỡ tủi, nhưng chưa biết phải làm gì.'], ['Tháng đầu ở Nhật, lúc buồn nhất anh chị đã làm gì và gọi cho ai ạ?', 1, 'Bạn sẽ nghe được một chuyện thật và một cách đã giúp được người khác.'], ['Ở đó có nhiều người Việt không ạ?', 0, 'Có người Việt ở gần thì tốt, nhưng chưa chắc đã giúp được bạn lúc cần.']], w: ['sp'] }
         ],
+        mg: { h: 'Người quản lý Nhật nghĩ gì khi bạn nói ra nỗi lo?', p: 'Nhiều bạn ngại nói vì sợ bị đánh giá là yếu. Theo bạn, giám đốc của một công ty Nhật có nhân viên nước ngoài sẽ nghĩ thế nào?',
+          o: ['Người mới nào cũng lo, cứ để vài tháng là quen', 'Hay lo như vậy thì chưa nên giao việc quan trọng', 'Phải hỏi han thường xuyên, đừng để họ tự xoay xở'], ok: 2,
+          v: [{ cap: 'Giám đốc một công ty máy móc ở Nagasaki', ja: '外国人材は日本での業務や仕事に様々な不安を抱えています。そこで、活躍のためには、とにかく放ったらかしにしないことが大切です。', vi: 'Nhân viên nước ngoài có nhiều nỗi lo về công việc ở Nhật. Vì vậy, muốn họ làm tốt thì quan trọng nhất là đừng bỏ mặc họ.', who: 'Ông 元山二九郎, giám đốc điều hành công ty Daichi Trade', d: 'Cục Kinh tế Kyushu, 3/2021', u: 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html' },
+            { cap: 'Chủ tịch một công ty điện', ja: '1か月に1回のヒアリングを行って、こまめにフォローする体制をつくっています。', vi: 'Mỗi tháng chúng tôi hỏi chuyện nhân viên một lần, để theo sát và giúp kịp thời.', who: 'Ông 北口功幸, chủ tịch công ty 亀山電機', d: 'Cục Kinh tế Kyushu, 3/2021', u: 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html' }],
+          s: 'Không phải công ty nào cũng làm được như vậy. Nhưng khi quản lý hỏi “Dạo này em thế nào?”, bạn đừng chỉ trả lời “Dạ, em ổn ạ”. Đó là lúc hợp nhất để đưa ra câu hỏi mà bạn vừa viết.' },
         keep: 'Bạn mang câu nào lên lớp?', kp: 'Bạn chọn một câu, rồi sửa lại theo cách nói của mình nếu muốn.',
         after: 'Nỗi lo để trong đầu thì cứ lặp đi lặp lại. Viết thành câu hỏi rồi thì bạn biết mình cần hỏi ai, và hỏi xong là có việc để làm.' },
       { k: 'habit', key: 'hb4', h: 'Nhận biết và điều chỉnh cảm xúc', ic: 'pulse', ga: 4, id: 'camxuc',
@@ -121,16 +125,32 @@ var CDKS_SKILL = {
     ]
   },
   5: {
-    part: ['Chỉ tay, gọi tên', 'Chơi 2 lượt và so số lần bấm nhầm', 4],
+    part: ['Kiểm tra trước khi gửi', 'Tìm lỗi trong một lá thư gửi bản vẽ', 4],
     steps: [
-      { k: 'yoshi', key: 'sk5', h: 'Chỉ tay, gọi tên có giúp bớt nhầm không?', need: 'Bạn chơi đủ 2 lượt nhé.',
-        p: 'Nhân viên tàu điện ở Nhật luôn chỉ tay vào tín hiệu và nói to: “よし!”, nghĩa là “Được rồi!”. Bạn thử làm người vận hành: đọc lệnh trên bảng, rồi bấm đúng nút của van.',
-        r: [['Lượt 1: làm thật nhanh', 'Có 8 lệnh, mỗi lệnh chỉ có 2 giây rưỡi. Bạn thấy lệnh thì bấm ngay.'], ['Lượt 2: chỉ tay, gọi tên', 'Vẫn 8 lệnh như vậy. Lần này, bạn chạm vào bảng lệnh và đọc to lên trước, rồi các nút mới sáng.']],
-        ch: { t: 'Số lần bấm nhầm trong 100 lần', u: 'Thí nghiệm của Viện Nghiên cứu Đường sắt Nhật Bản, năm 1994', r: [['Không làm gì', 2.38], ['Chỉ gọi tên', 1], ['Chỉ dùng tay chỉ', .75], ['Vừa chỉ vừa gọi', .38, 1]], k: 'Vừa chỉ tay vừa gọi tên: số lần nhầm còn khoảng 1/6', n: 'Trò chơi ở trên ngắn nên kết quả của bạn có thể khác.' },
+      { k: 'point', key: 'sk5', h: 'Kiểm tra từng điểm', need: 'Bạn kiểm tra đủ 6 điểm, rồi chọn một chỗ để dùng cách này nhé.',
+        ph: { f: '45-chi-tay.webp', w: 640, h: 512, by: 'mrhayata', lic: 'CC BY-SA 2.0', u: 'https://commons.wikimedia.org/wiki/File:Keio_Inokashira_Line_train_conductor_pointing_finger_Shimo-Kitazawa_Station_2020-08-16_.jpg', c: 'Ga Shimo-Kitazawa, Tokyo, năm 2020.', alt: 'Nhân viên tàu điện mặc đồng phục, đeo găng trắng, đứng ở cửa tàu và chỉ tay về phía trước' },
+        q: 'Theo bạn, nhân viên tàu điện này đang làm gì?', o: ['Chỉ đường cho một hành khách ở xa', 'Chỉ vào chỗ cần kiểm tra trước khi tàu chạy', 'Ra hiệu cho hành khách lùi lại'], ok: 1,
+        w: 'Trước khi tàu chạy, họ chỉ tay vào từng chỗ cần xem để chắc là mình có nhìn thật, chứ không chỉ liếc qua. Kỹ sư cũng dùng cách này trước khi gửi bản vẽ. Bạn thử nhé.',
+        t1: 'Lượt 1: bạn nhìn lướt lá thư', t2h: 'Lượt 2: bạn kiểm tra từng điểm', t3h: 'Kết quả kiểm tra', lt: 'Leader nhờ bạn', l: 'Em gửi bản vẽ giá đỡ động cơ MB-204, bản sửa lần C, cho anh Mori Kenji ở công ty Yamada nhé. Thép SS400, 20 cái, họ cần hàng ngày 19/1.',
+        mt: 'Thư bạn sắp gửi', q1: 'Nhìn khoảng 5 giây, bạn thấy mấy chỗ chưa đúng lời leader?', a1: ['0 chỗ', '1 chỗ', '2 chỗ', '3 chỗ', '4 chỗ'],
+        t2: 'Bây giờ bạn đi lần lượt từng điểm. Mỗi điểm, bạn nhìn lại lời leader rồi mới bấm.',
+        /* [điểm, lời leader, trong thư, 1 = khớp, chuyện xảy ra nếu gửi luôn, hình] */
+        c: [
+          ['Người nhận', 'leader dặn gửi anh Mori Kenji.', 'Mori Kenta, công ty Yamada', 0, 'Công ty Yamada có hai người họ Mori. Bản vẽ nằm trong hộp thư của người khác, còn anh Kenji vẫn đang chờ.', 'team'],
+          ['Số bản vẽ', 'cả hai chỗ đều là MB-204.', 'MB-204, giá đỡ động cơ', 1],
+          ['Tệp đính kèm', 'leader dặn gửi bản sửa lần C.', 'MB-204_B.pdf', 0, 'Xưởng làm theo bản B, là bản cũ. 20 cái làm xong có thể phải bỏ hết.', 'plan'],
+          ['Vật liệu', 'cả hai chỗ đều là SS400.', 'Thép SS400', 1],
+          ['Số lượng', 'cả hai chỗ đều là 20 cái.', '20 cái', 1],
+          ['Ngày cần hàng', 'họ cần hàng ngày 19/1.', 'Ngày 29/1', 0, 'Hàng đến trễ 10 ngày, và dây chuyền của khách phải chờ.', 'calendar']
+        ],
+        bt: 'Nếu gửi luôn thì chuyện gì xảy ra?',
+        ct: 'Chỉ tay có giúp bớt nhầm thật không?', ch: { t: 'Số lần bấm nhầm trong 100 lần', u: 'Thí nghiệm của Viện Nghiên cứu Đường sắt Nhật Bản, năm 1994', r: [['Không làm gì', 2.38], ['Chỉ gọi tên', 1], ['Chỉ dùng tay chỉ', .75, 1], ['Vừa chỉ vừa gọi', .38]], k: 'Chỉ dùng tay chỉ, không nói: số lần nhầm còn khoảng 1/3', n: 'Người tham gia bấm nút theo tín hiệu hiện ra.' },
+        quiet: 'Ở nhà hay trong lớp, bạn không cần nói to. Chỉ dùng ngón tay chạm vào từng điểm là đã bớt nhầm nhiều rồi. Khi vào xưởng Nhật, bạn làm theo mọi người: vừa chỉ, vừa nói “よし!”, nghĩa là “Được rồi!”.',
         src: ['Bộ Lao động Nhật, trang An toàn ở chỗ làm', 'https://anzeninfo.mhlw.go.jp/yougo/yougo72_1.html'],
-        ut: 'Kỹ sư dùng cách này lúc nào?', use: [['plan', 'Trước khi gửi bản vẽ', 'Chỉ vào số bản vẽ và số lần sửa: “Bản B, よし!”'], ['wrench', 'Trước khi bấm nút chạy máy', 'Chỉ vào từng chỗ: “Tay kẹp, よし! Cửa, よし!”'], ['house', 'Trước khi ra khỏi nhà', 'Chỉ vào bếp, cửa sổ, ổ khóa. Người Nhật cũng hay làm vậy.']],
-        after: 'Ở xưởng hay công trường, người mới thấy ngại khi phải nói to một mình. Nhưng ở đó ai cũng làm, kể cả người đã làm 30 năm. Kỷ luật là làm đủ các bước cả khi không có ai nhìn.',
-        word: { ja: '指差呼称', yomi: 'しさ こしょう', vi: 'Chỉ tay, gọi tên', note: 'Nhiều công ty cũng đọc là “ゆびさし こしょう”.' } },
+        ut: 'Tuần này bạn thử cách này ở đâu?', up: 'Bạn chọn một chỗ mà mình hay làm nhanh cho xong.',
+        use: [['doc', 'Trước khi nộp bài hoặc gửi hồ sơ', 'Chạm vào tên, ngày sinh, số điện thoại, tệp đính kèm'], ['talk', 'Trước khi gửi một tin nhắn quan trọng', 'Chạm vào tên người nhận, giờ hẹn, địa điểm'], ['house', 'Trước khi ra khỏi nhà', 'Chỉ vào bếp, cửa sổ, ổ khóa, ví và điện thoại']],
+        after: 'Người mới hay nghĩ kiểm tra nhiều là chậm. Ở Nhật thì ngược lại: 30 giây kiểm tra rẻ hơn nhiều so với một ngày làm lại, và người ta giao việc khó cho người ít phải làm lại.',
+        word: { ja: '指差確認', yomi: 'ゆびさし かくにん', vi: 'Chỉ tay để kiểm tra', note: 'Vừa chỉ vừa nói to thì gọi là 指差呼称 (しさ こしょう).' } },
       { k: 'habit', key: 'hb5', h: 'Đúng giờ, đúng hẹn', ic: 'calendar', ga: 5, id: 'som',
         why: ['Ở nhà máy, một người đến trễ thì máy sau phải chờ. Ở công trường, xe bê tông đến lúc 8 giờ thì mọi người phải sẵn sàng từ trước 8 giờ.', 'Đúng hẹn không chỉ là đến đúng giờ. Khi biết mình sẽ trễ, bạn báo sớm và nói rõ mấy giờ xong. Người khác nhờ vậy mới tin và giao việc khó hơn cho bạn.'],
         w: ['có giờ học hoặc giờ hẹn', 'nhận một việc có hạn nộp', 'biết là mình sẽ trễ'], a: ['đến nơi trước 5 phút', 'ghi ngay hạn nộp vào lịch, và đặt nhắc trước một ngày', 'nhắn ngay cho người đang chờ và nói rõ mấy giờ mình tới'] }
@@ -138,7 +158,7 @@ var CDKS_SKILL = {
   }
 };
 
-/* ---------- Mang lên lớp: mỗi buổi học một trang, lưu được thành ảnh. k = kiểu trang trong kinds-skill.js ---------- */
+/* ---------- Trước khi đến lớp: mỗi buổi học một trang, lưu được thành ảnh. k = kiểu trang trong kinds-skill.js ---------- */
 var CDKS_CLASS = {
   1: { k: 'loi', ses: 'Buổi khai giảng', t: 'Lý do và lời hứa của mình', d: 'Hai lý do, lời nhắn đã ký và một câu để kể trước lớp', at: 'Bạn đọc câu này cho nhóm nghe, rồi nghe lý do của các bạn khác.', q: 'Nếu chỉ được nói một câu về lý do đi Nhật, bạn sẽ nói gì?', ph: 'Ví dụ: Tôi muốn 5 năm nữa tự thiết kế được một dây chuyền nhỏ.' },
   2: { k: 'so3', ses: 'Học phần 1, buổi 1', t: 'Số liệu 3 ngày', d: 'Một vấn đề của bạn và ba con số đã ghi', at: 'Bạn cho nhóm xem số liệu. Cả nhóm cùng hỏi “vì sao” để tìm nguyên nhân.', q: 'Bạn đếm hoặc đo cái gì?', ph: 'Ví dụ: số phút học tiếng Nhật mỗi tối', u: 'Ba con số', q2: 'Nhìn ba con số, bạn thấy điều gì?', ph2: 'Ví dụ: Ngày thứ hai chỉ còn 10 phút, vì tôi về muộn.' },
@@ -160,7 +180,7 @@ var CDKS_CLASS = {
   for (n in CDKS_SKILL) {
     z = CDKS_SKILL[n]; a = W.CDKS_ACTS[n]; p = W.CDKS_GA.parts[n];
     p.push([z.part[0], z.part[1], a.steps.length + 1, a.steps.length + z.steps.length, z.part[2], 1]); /* số 1 ở cuối: chặng Góc kỹ năng */
-    a.steps = a.steps.concat(z.steps); a.src = (a.src || []).concat(z.steps.reduce(function (l, s) { var x = s.end ? [[s.end.d, s.end.u]] : []; if (s.src) x = x.concat(typeof s.src[0] === 'string' ? [s.src] : s.src); return l.concat(x, s.nsrc ? [s.nsrc] : []); }, []));
+    a.steps = a.steps.concat(z.steps); a.src = (a.src || []).concat(z.steps.reduce(function (l, s) { var x = s.end ? [[s.end.d, s.end.u]] : s.mg ? [[s.mg.v[0].d + ', chuyện các công ty có nhân viên nước ngoài', s.mg.v[0].u]] : []; if (s.src) x = x.concat(typeof s.src[0] === 'string' ? [s.src] : s.src); return l.concat(x, s.nsrc ? [s.nsrc] : []); }, []));
   }
   W.CDKS_ACTS[4].saved.push(['sk4', 'Nỗi lo đã đổi thành câu hỏi']);
   W.CDKS_SKILL = CDKS_SKILL; W.CDKS_CLASS = CDKS_CLASS;

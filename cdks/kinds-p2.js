@@ -110,13 +110,13 @@
     K.match = {
       h: function (s) {
         var x = get(s), u = E.U(), a = u.a, dn = x.d || (x.d = []), left = s.who.filter(function (w, i) { return dn.indexOf(i) < 0; });
-        return head(s) + dn.map(function (i) { var w = s.who[i]; return '<article class="mtc mtc--ok"><header>' + A.pic(w.pic, 40) + '<p><b>' + esc(w.n) + '</b><small>' + esc(w.r) + '</small></p></header><ol>' + w.p.map(function (z) { return '<li><i>' + esc(z[0]) + '</i><span>' + esc(z[1]) + '</span></li>'; }).join('') + '</ol></article>'; }).join('') +
-          (left.length ? '<p class="lt">Lúc mới sang Nhật</p><div class="mtl">' + s.who.map(function (w, i) { return dn.indexOf(i) >= 0 ? '' : '<button type="button" class="mts1" data-a="' + i + '" aria-pressed="' + (a === i) + '">' + A.pic(w.pic, 40) + '<span><b>' + esc(w.n) + '</b><small>' + esc(w.s) + '</small></span></button>'; }).join('') + '</div><p class="lt" id="mr">Nhiều năm sau' + (a == null ? '' : ': chọn cho ' + esc(s.who[a].n.replace(/^A/, 'a'))) + '</p><div class="mtr">' + s.ord.map(function (i) { return dn.indexOf(i) >= 0 ? '' : '<button type="button" class="mte' + (u.bad === i ? ' bad' : '') + '" data-b="' + i + '">' + A.pic(s.who[i].ep, 36) + '<b>' + esc(s.who[i].e) + '</b></button>'; }).join('') + '</div>' + (u.bad != null ? '<div class="qbox qbox--n"><p>' + esc(s.who[u.ba].no) + '</p></div>' : '') : '<p class="lt" id="mq1">' + esc(s.quiz.q) + '</p>' + E.opts(s.quiz));
+        return (left.length && dn.length ? '<h1>' + esc(s.h) + '</h1>' : head(s)) + (left.length ? dn.slice(-1) : dn).map(function (i) { var w = s.who[i]; return '<article class="mtc mtc--ok"><header>' + A.pic(w.pic, 40) + '<p><b>' + esc(w.n) + '</b><small>' + esc(w.r) + '</small></p></header><ol>' + w.p.map(function (z) { return '<li><i>' + esc(z[0]) + '</i><span>' + esc(z[1]) + '</span></li>'; }).join('') + '</ol></article>'; }).join('') +
+          (left.length ? '<p class="lt">' + (a == null ? 'Lúc mới sang Nhật' : 'Người bạn chọn (bấm lại để đổi)') + '</p><div class="mtl">' + s.who.map(function (w, i) { return dn.indexOf(i) >= 0 ? '' : '<button type="button" class="mts1" data-a="' + i + '" aria-pressed="' + (a === i) + '">' + A.pic(w.pic, 40) + '<span><b>' + esc(w.n) + '</b><small>' + esc(w.s) + '</small></span></button>'; }).join('') + '</div><p class="lt" id="mr">Nhiều năm sau' + (a == null ? '' : ': chọn cho ' + esc(s.who[a].n.replace(/^A/, 'a'))) + '</p><div class="mtr">' + s.ord.map(function (i) { return dn.indexOf(i) >= 0 ? '' : '<button type="button" class="mte' + (u.bad === i ? ' bad' : '') + '" data-b="' + i + '">' + A.pic(s.who[i].ep, 36) + '<b>' + esc(s.who[i].e) + '</b></button>'; }).join('') + '</div>' + (u.bad != null ? '<div class="qbox qbox--n"><p>' + esc(s.who[u.ba].no) + '</p></div>' : '') : '<p class="lt" id="mq1">' + esc(s.quiz.q) + '</p>' + E.opts(s.quiz));
       },
       w: function (s) {
         var x = get(s), u = E.U(); E.optsW(s.quiz);
-        each('[data-a]', 'click', function (b) { u.a = +b.getAttribute('data-a'); u.bad = null; E.draw(1); E.show('.mtr'); });
-        each('[data-b]', 'click', function (b) { var i = +b.getAttribute('data-b'); if (u.a == null) { E.say('Bạn chọn một người ở trên trước nhé.'); return; } if (i === u.a) { x.d.push(i); u.a = u.bad = null; redo(); var c = qa('.mtc'); c[c.length - 1].scrollIntoView({ block: 'center', behavior: 'smooth' }); } else { u.bad = i; u.ba = u.a; E.draw(1); E.show('.qbox--n'); } });
+        each('[data-a]', 'click', function (b) { var i = +b.getAttribute('data-a'); u.a = u.a === i ? null : i; u.bad = null; E.draw(1); if (u.a != null) E.show('.mtr'); });
+        each('[data-b]', 'click', function (b) { var i = +b.getAttribute('data-b'); if (u.a == null) { E.say('Bạn chọn một người ở trên trước nhé.'); return; } if (i === u.a) { x.d.push(i); u.a = u.bad = null; redo(); var c = qa('.mtc'); E.into(c[c.length - 1], { block: 'center', behavior: 'smooth' }); } else { u.bad = i; u.ba = u.a; E.draw(1); E.show('.qbox--n'); } });
       },
       ok: function (s) { return (get(s).d || []).length === s.who.length && d()[s.quiz.key] != null; }
     };
@@ -270,7 +270,7 @@
       w: function (s) {
         var x = get(s), u = E.U();
         each('.pc', 'click', function (b) { var k = b.getAttribute('data-k'); u.c[k] = +b.getAttribute('data-i'); qa('.pc[data-k="' + k + '"]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); });
-        on(q('#as'), 'click', function () { if ([0, 1, 2].some(function (k) { return u.c[k] == null; })) { E.say('Bạn chọn đủ cả 3 phần nhé.'); return; } u.r = u.c.slice(); if (u.r.every(function (v, k) { return s.items[x.n || 0].slots[k].o[v].ok; })) { x.n = (x.n || 0) + 1; E.save(); } E.draw(1); q('.jg__w').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+        on(q('#as'), 'click', function () { if ([0, 1, 2].some(function (k) { return u.c[k] == null; })) { E.say('Bạn chọn đủ cả 3 phần nhé.'); return; } u.r = u.c.slice(); if (u.r.every(function (v, k) { return s.items[x.n || 0].slots[k].o[v].ok; })) { x.n = (x.n || 0) + 1; E.save(); } E.draw(1); E.into(q('.jg__w'), { block: 'start', behavior: 'smooth' }); });
         on(q('#ra'), 'click', function () { x.n = 0; u.c = []; u.r = null; E.save(); E.draw(); });
       },
       ok: function (s) { return (get(s).n || 0) >= s.items.length; }

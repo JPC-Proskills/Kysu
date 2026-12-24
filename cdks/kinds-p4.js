@@ -50,7 +50,7 @@
       w: function (s) {
         var x = get(s), n = 0, u = E.U(); while (n < s.items.length && x.r[n] != null) n++;
         on(q('#gr'), 'input', function () { q('#gv').textContent = this.value + ' ' + s.items[n].u; u.m = 1; });
-        on(q('#gg'), 'click', function () { if (!u.m) { E.say('Bạn kéo thanh để đoán trước nhé.'); return; } x.r[n] = +q('#gr').value; u.m = 0; redo(); q('#gn' + n).scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+        on(q('#gg'), 'click', function () { if (!u.m) { E.say('Bạn kéo thanh để đoán trước nhé.'); return; } x.r[n] = +q('#gr').value; u.m = 0; redo(); E.into(q('#gn' + n), { block: 'start', behavior: 'smooth' }); });
       },
       ok: function (s) { var r = get(s).r || {}; return s.items.every(function (z, i) { return r[i] != null; }); }
     };
@@ -137,7 +137,7 @@
         return head(s) + (z ? '<div class="bnq"><small>' + (n + 1) + '/' + s.items.length + '</small><p>' + esc(z.t) + '</p></div><div class="bnb">' + s.bins.map(function (b) { return '<button type="button" data-b="' + b[0] + '">' + A.pic(b[2], 36) + '<b>' + esc(b[1]) + '</b></button>'; }).join('') + '</div>' : '') +
           s.items.slice(0, n).map(function (y, i) { var g = r[i] === y.a; return '<article class="bna' + (g ? '' : ' no') + '"><b>' + esc(y.t) + '</b><span>' + esc(nm(y.a)) + (g ? '' : '<small>Bạn chọn: ' + esc(nm(r[i])) + '</small>') + '</span><p>' + esc(y.w) + '</p></article>'; }).reverse().join('') + (z ? '' : shinSay(s.after, 'proud') + btn('re', 'Làm lại', 'btn--link'));
       },
-      w: function (s) { var x = get(s), n = Object.keys(x.r).length; each('[data-b]', 'click', function (b) { x.r[n] = at(b, 'data-b'); redo(); q('h1').scrollIntoView({ block: 'start' }); }); on(q('#re'), 'click', function () { x.r = {}; redo(); }); },
+      w: function (s) { var x = get(s), n = Object.keys(x.r).length; each('[data-b]', 'click', function (b) { x.r[n] = at(b, 'data-b'); redo(); E.into(q('h1'), { block: 'start' }); }); on(q('#re'), 'click', function () { x.r = {}; redo(); }); },
       ok: function (s) { return Object.keys(get(s).r || {}).length >= s.items.length; }
     };
 
@@ -185,12 +185,12 @@
     K.abc = {
       h: function (s) {
         var x = plans(), u = E.U(), p = u.p || (u.p = PL.filter(function (k) { return !x[k].v || tot(x[k]) < 10; })[0] || 'a'), y = x[p], us = PL.map(function (k) { return x[k].v; });
-        return head(s) + '<div class="abt" role="tablist">' + PL.map(function (k) { var z = x[k]; return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === p) + '" class="' + (z.v && tot(z) === 10 ? 'dn' : '') + '"><b>' + k.toUpperCase() + '</b><small>' + (z.v ? esc(dir(z.v).t) : 'Chưa chọn') + '</small></button>'; }).join('') + '</div><section class="abp"><p class="lt">Kế hoạch ' + p.toUpperCase() + ' đi theo hướng nào?</p><div class="sug sug--u">' + DIR.map(function (m) { var o = us.indexOf(m.v); return '<button type="button" data-v="' + m.v + '" aria-pressed="' + (y.v === m.v) + '"' + (o >= 0 && PL[o] !== p ? ' disabled' : '') + '>' + esc(m.t) + '</button>'; }).join('') + '</div><p class="lt">' + (tot(y) < 10 ? 'Còn ' + (10 - tot(y)) + ' giờ mỗi tuần' : 'Đã dùng hết 10 giờ mỗi tuần') + '</p>' + bar(y) + s.c.map(function (c) { return '<div class="abc__r" style="--p:' + CO[c[0]] + '">' + A.pic(c[2], 34) + '<p><b>' + c[1] + '</b><small>' + c[6] + '</small></p><button type="button" data-c="' + c[0] + '" data-d="-1"' + (y[c[0]] ? '' : ' disabled') + ' aria-label="Bớt ' + c[1] + '">−</button><i>' + y[c[0]] * c[4] + '<small>' + c[5] + '</small></i><button type="button" data-c="' + c[0] + '" data-d="1"' + (tot(y) + c[3] <= 10 ? '' : ' disabled') + ' aria-label="Thêm ' + c[1] + '">+</button></div>'; }).join('') + (y.v && tot(y) === 10 && p !== 'c' ? btn('nx', 'Sang kế hoạch ' + PL[PL.indexOf(p) + 1].toUpperCase(), 'btn--soft') : '') + '</section><p class="cap">' + esc(s.note) + '</p>';
+        return head(s) + '<div class="abt" role="tablist">' + PL.map(function (k) { var z = x[k]; return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === p) + '" class="' + (z.v && tot(z) === 10 ? 'dn' : '') + '"><b>' + k.toUpperCase() + '</b><small>' + (z.v ? esc(dir(z.v).t) : 'Chưa chọn') + '</small></button>'; }).join('') + '</div><section class="abp"><p class="lt">Kế hoạch ' + p.toUpperCase() + ' đi theo hướng nào?</p><div class="sug sug--u">' + DIR.map(function (m) { var o = us.indexOf(m.v); if (y.v && !u.ed && m.v !== y.v) return ''; return '<button type="button" data-v="' + m.v + '" aria-pressed="' + (y.v === m.v) + '"' + (o >= 0 && PL[o] !== p ? ' disabled' : '') + '>' + esc(m.t) + '</button>'; }).join('') + (y.v && !u.ed ? '<button type="button" id="edv">Đổi hướng</button>' : '') + '</div>' + (y.v && !u.ed ? '' : '<div hidden>') + '<p class="lt">' + (tot(y) < 10 ? 'Còn ' + (10 - tot(y)) + ' giờ mỗi tuần' : 'Đã dùng hết 10 giờ mỗi tuần') + '</p>' + bar(y) + s.c.map(function (c) { return '<div class="abc__r" style="--p:' + CO[c[0]] + '">' + A.pic(c[2], 34) + '<p><b>' + c[1] + '</b><small>' + c[6] + '</small></p><button type="button" data-c="' + c[0] + '" data-d="-1"' + (y[c[0]] ? '' : ' disabled') + ' aria-label="Bớt ' + c[1] + '">−</button><i>' + y[c[0]] * c[4] + '<small>' + c[5] + '</small></i><button type="button" data-c="' + c[0] + '" data-d="1"' + (tot(y) + c[3] <= 10 ? '' : ' disabled') + ' aria-label="Thêm ' + c[1] + '">+</button></div>'; }).join('') + (y.v && !u.ed ? '' : '</div>') + (y.v && tot(y) === 10 && p !== 'c' ? btn('nx', 'Sang kế hoạch ' + PL[PL.indexOf(p) + 1].toUpperCase(), 'btn--soft') : '') + '</section><p class="cap">' + esc(s.note) + '</p>';
       },
       w: function () {
         var x = plans(), u = E.U();
         function ch() { d().st16 = {}; redo(); }
-        each('[data-p]', 'click', function (b) { u.p = at(b, 'data-p'); redo(); }); each('[data-v]', 'click', function (b) { x[u.p].v = at(b, 'data-v'); ch(); });
+        each('[data-p]', 'click', function (b) { u.p = at(b, 'data-p'); redo(); }); each('[data-v]', 'click', function (b) { x[u.p].v = at(b, 'data-v'); u.ed = 0; ch(); }); on(q('#edv'), 'click', function () { u.ed = 1; redo(); });
         each('[data-c]', 'click', function (b) { x[u.p][at(b, 'data-c')] += +at(b, 'data-d'); ch(); }); on(q('#nx'), 'click', function () { u.p = PL[PL.indexOf(u.p) + 1]; redo(); E.show('.abt'); });
       },
       ok: function () { var x = plans(); return PL.every(function (k) { return x[k].v && tot(x[k]) === 10; }); },
@@ -235,11 +235,11 @@
       h: function (s) {
         var x = get(s), dn = x.d || (x.d = []), u = E.U(), a = u.a, all = dn.length === s.items.length;
         return head(s) + (all ? '' : '<div class="phq">' + s.items.map(function (z, i) { return dn.indexOf(i) >= 0 ? '' : '<button type="button" data-a="' + i + '" aria-pressed="' + (a === i) + '">' + A.pic(z.pic, 34) + '<span>' + esc(z.t) + '</span></button>'; }).join('') + '</div><p class="lt" id="phl">Bạn sẽ gọi hoặc nói với ai?</p><div class="phb">' + s.ord.map(function (i) { var z = s.items[i]; return dn.indexOf(i) >= 0 ? '' : '<button type="button" data-b="' + i + '" class="' + (u.bad === i ? 'bad' : '') + '">' + esc(z.n) + '</button>'; }).join('') + '</div>' + (u.bad != null ? '<div class="qbox qbox--n"><p>' + esc(s.items[a].no) + ' Bạn chọn lại nhé.</p></div>' : '')) +
-          (dn.length ? '<div class="phc">' + dn.map(function (i) { var z = s.items[i]; return '<article><small>' + esc(z.t) + '</small><b>' + esc(z.n) + '</b><strong' + (/^\d/.test(z.num) ? '' : ' lang="ja"') + '>' + esc(z.num) + '</strong><p>' + esc(z.h) + '</p>' + src(z.s) + '</article>'; }).join('') + '</div>' : '') + (all ? shinSay(s.after, 'proud') + btn('im', 'Tạo ảnh để lưu', 'btn--soft') + '<div id="io"></div>' : '');
+          (dn.length ? '<div class="phc' + (all ? ' pgs' : '') + '">' + (all ? dn : dn.slice(-1)).map(function (i) { var z = s.items[i]; return '<article><small>' + esc(z.t) + '</small><b>' + esc(z.n) + '</b><strong' + (/^\d/.test(z.num) ? '' : ' lang="ja"') + '>' + esc(z.num) + '</strong><p>' + esc(z.h) + '</p>' + src(z.s) + '</article>'; }).join('') + '</div>' : '') + (all ? shinSay(s.after, 'proud') + btn('im', 'Tạo ảnh để lưu', 'btn--soft') + '<div id="io"></div>' : '');
       },
       w: function (s) {
         var x = get(s), u = E.U(), me = this;
-        each('[data-a]', 'click', function (b) { u.a = +at(b, 'data-a'); u.bad = null; E.draw(1); E.show('#phl'); });
+        each('[data-a]', 'click', function (b) { var i = +at(b, 'data-a'); u.a = u.a === i ? null : i; u.bad = null; E.draw(1); if (u.a != null) E.show('.phb'); });
         each('[data-b]', 'click', function (b) { var i = +at(b, 'data-b'); if (u.a == null) { E.say('Bạn chọn một chuyện ở trên trước nhé.'); return; } if (i === u.a) { x.d.push(i); u.a = u.bad = null; redo(); E.show('.phc article:last-child'); } else { u.bad = i; E.draw(1); E.show('.qbox--n'); } });
         on(q('#im'), 'click', function () { var p = me.png(s); q('#io').innerHTML = '<img class="cardimg" alt="Số điện thoại cần gọi ở Nhật" src="' + p + '"><a class="btn btn--soft" download="so-can-goi.png" href="' + p + '">Lưu ảnh vào máy</a><p class="cap">Trên iPhone, bạn nhấn giữ vào ảnh rồi chọn Lưu vào Ảnh.</p>'; E.show('#io'); });
       },

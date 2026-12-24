@@ -45,7 +45,7 @@
               '<p class="nw__r' + (v === z.ok ? ' yes' : '') + '">' + (v === z.ok ? 'Bạn đoán đúng rồi.' : 'Bạn đoán: ' + esc(z.o[v]) + '.') + '</p><p>' + esc(z.w) + '</p><div class="nw__m"><small>Điều này có nghĩa gì với bạn?</small><p>' + esc(z.me) + '</p></div><a class="nw__u" target="_blank" rel="noopener" href="' + z.u + '">Đọc bài gốc</a>') + '</article>';
         }).join('');
       },
-      w: function (s) { var x = get(s); each('[data-k]', 'click', function (b) { var i = +b.getAttribute('data-n'); x[i] = +b.getAttribute('data-k'); redo(); q('#nw' + i).scrollIntoView({ block: 'start', behavior: E.RM ? 'auto' : 'smooth' }); }); },
+      w: function (s) { var x = get(s); each('[data-k]', 'click', function (b) { var i = +b.getAttribute('data-n'); x[i] = +b.getAttribute('data-k'); redo(); E.into(q('#nw' + i), { block: 'start', behavior: E.RM ? 'auto' : 'smooth' }); }); },
       rev: function (s) { return this.ok(s); },
       ok: function (s) { var x = get(s); return W.CDKS_NEWS.every(function (z, i) { return x[i] != null; }); }
     };
