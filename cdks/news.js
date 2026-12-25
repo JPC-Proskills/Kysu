@@ -7,7 +7,7 @@
 var CDKS_NEWS = [
   { d: '16/10/2026', s: 'Kyodo, đăng trên Kumanichi', u: 'https://kumanichi.com/articles/2047152', pic: 'team',
     a: 'Tính đến cuối tháng 6/2026, có', b: 'người đang ở Nhật bằng visa 技人国, là loại visa mà Kỹ sư đang dùng.', o: ['khoảng 96.000', 'khoảng 236.000', 'khoảng 516.000'], ok: 2, full: '516.184',
-    w: 'Chỉ trong nửa năm đã tăng 8,5%. Con số này tính cả người làm văn phòng và phiên dịch, vì họ dùng chung một loại visa với Kỹ sư.', me: 'Như vậy, công ty có nhiều người để lựa chọn. Đến ga 10, bạn sẽ thấy họ chọn người dựa vào những điều gì.' },
+    w: 'Chỉ trong nửa năm, số người này đã tăng 8,5%. Con số này tính cả người làm văn phòng và phiên dịch, vì họ dùng chung một loại visa với Kỹ sư.', me: 'Như vậy, công ty có nhiều người để lựa chọn. Đến ga 10, bạn sẽ thấy họ chọn người dựa vào những điều gì.' },
   { d: '26/11/2026', s: 'Nikkei', u: 'https://ngc.nikkei.com/hclab/article/DGXZQOCD205JB020112026000000/?n_cid=TPRN0002', pic: 'office',
     a: 'Báo Nikkei hỏi các công ty lớn vì sao họ tuyển người nước ngoài có trình độ cao. Lý do được nhiều công ty chọn nhất là', b: '', o: ['đang thiếu người', 'cần cho việc ở nước ngoài', 'muốn công ty đa dạng hơn'], ok: 1, full: 'cần cho việc ở nước ngoài',
     w: 'Có 63% công ty chọn lý do này, và chỉ 25% chọn lý do thiếu người.', me: 'Bạn hiểu Việt Nam, và sau này sẽ hiểu cả cách làm việc của Nhật. Đây là một điểm mạnh, nên bạn hãy chuẩn bị sẵn một câu để nói khi phỏng vấn.' },

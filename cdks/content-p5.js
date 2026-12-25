@@ -18,7 +18,7 @@ CDKS_ACTS[18] = {
     { k: 'audit', key: 'aud18', h: 'Kế hoạch cũ có còn hợp không?', p: 'Bạn lập kế hoạch này từ ga 8. Từ đó đến giờ, bạn đã biết thêm nhiều điều. Bạn hãy so từng điều với kế hoạch cũ nhé.', need: 'Bạn xem hết từng điều nhé.',
       o: [['keep', 'Vẫn hợp'], ['move', 'Cần dời sang năm khác'], ['add', 'Cần thêm hoặc bỏ mốc']],
       q: {
-        jp: { t: 'Tiếng Nhật', pic: 'jp', q: 'Với số giờ học này, bạn đặt mốc vào năm đó có còn hợp lý không?' },
+        jp: { t: 'Tiếng Nhật', pic: 'jp', q: 'Với số giờ học này, mốc bạn đặt ở năm đó có còn hợp lý không?' },
         dir: { t: 'Hướng đi', pic: 'plan', q: 'Trong kế hoạch đã có mốc nào giúp bạn đi theo hướng này chưa?' },
         bad: { t: 'Chuyện không may', pic: 'shield', q: 'Trong kế hoạch đã có mốc nào giúp bạn lo được chuyện này chưa?' },
         week: { t: 'Thời gian mỗi tuần', pic: 'calendar', q: 'Vào năm có nhiều mốc nhất, với số giờ này thì bạn có làm kịp không?' },

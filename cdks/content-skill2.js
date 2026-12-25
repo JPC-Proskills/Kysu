@@ -13,7 +13,7 @@
       steps: [
         { k: 'habit', key: 'hb6', note: 'Câu hỏi ngắn cũng được. Hôm nào chưa tìm ra câu trả lời, bạn để đó, hôm sau tìm tiếp.', h: 'Mỗi ngày một câu hỏi về nghề', ic: 'bulb', ga: 6, id: 'memo', hc: 'Quan sát, hỏi và ghi lại', up: 2,
           ut: 'Bây giờ bạn lên mức khó hơn: ngoài việc ghi lại, bạn tự đặt một câu hỏi rồi đi tìm câu trả lời.',
-          why: ['Mỗi ngày đi làm, bạn hỏi thêm một câu “vì sao”. Sau một năm, bạn đã có hơn 200 câu trả lời về nghề của mình.'],
+          why: ['Nếu mỗi ngày đi làm, bạn hỏi thêm một câu “vì sao”, thì sau một năm bạn sẽ có hơn 200 câu trả lời về nghề của mình.'],
           w: ['nhìn thấy một chiếc máy hoặc một công trình', 'học xong một từ chuyên môn mới', 'ngồi vào bàn học buổi tối'], a: ['viết một câu hỏi “vì sao” vào sổ', 'viết câu hỏi hôm nay, hôm sau tự tìm câu trả lời', 'hỏi một người trong nghề, rồi ghi lại câu trả lời'] }
       ]
     },
@@ -38,7 +38,7 @@
           sg: ['Bút', 'Kéo', 'Máy tính cầm tay', 'Xe máy', 'Nồi cơm điện', 'Quạt', 'Dây kéo YKK', 'Đồng hồ'],
           f: [['v', 'Món đồ bạn chọn', 'Ví dụ: Kéo cắt giấy của hãng Plus'], ['a', 'Nó giúp bớt khó chịu ở chỗ nào?', 'Ví dụ: Cắt giấy dày mà không mỏi tay.'], ['b', 'Chi tiết nào làm được việc đó?', 'Ví dụ: Lưỡi kéo hơi cong, nên lực cắt đều từ đầu đến cuối.'], ['c', 'Muốn có chi tiết đó thì phải chịu điều gì? (chưa biết thì bạn để trống)', 'Ví dụ: Khó tự mài lại ở nhà.']],
           im: 'Chụp hoặc chọn ảnh chi tiết đó (không bắt buộc)',
-          after: 'Công ty hay hỏi vì sao bạn thích kỹ thuật Nhật. Kể một chi tiết mà mình tự quan sát thì người nghe nhớ hơn là nói “vì hàng Nhật bền”.',
+          after: 'Công ty hay hỏi vì sao bạn thích kỹ thuật Nhật. Nếu bạn kể một chi tiết mà mình tự quan sát, người nghe sẽ nhớ lâu hơn là khi bạn nói “vì hàng Nhật bền”.',
           src: [['Impress Watch: cách bút Kuru Toga hoạt động, 30/8/2010', 'https://kaden.watch.impress.co.jp/docs/column_review/yajreview/389808.html'], ['Impress Watch: các đời bút Kuru Toga, 24/4/2026', 'https://www.watch.impress.co.jp/docs/series/yoshimura/2102135.html'], ['President Online: chuyện làm ra bút Kuru Toga, 30/6/2010', 'https://president.jp/articles/-/2273'], ['O-BIC Osaka: dao rọc giấy OLFA', 'https://www.o-bic.net/j/attractive/pdf/bland2.pdf']] }
       ]
     },
@@ -97,7 +97,7 @@
           /* l: hai đầu của thanh, r: khoảng ý thật (0 đến 100), u = 1: thanh đo mức gấp */
           t: [
             { s: 'Bạn đề nghị công ty khách hàng đổi sang loại thép rẻ hơn. Họ trả lời:', ja: '検討します。', yomi: 'けんとうします。', vi: 'Chúng tôi sẽ xem xét.', q: 'Họ đồng ý đến mức nào?', l: ['Không đồng ý', 'Đồng ý'], r: [15, 50], m: 'Họ chưa đồng ý. Có thể họ sẽ xem xét thật, cũng có thể họ đang từ chối nhẹ nhàng. Bạn đừng vội mua thép mới.', d: { ja: 'いつごろ お返事を いただけますか。', yomi: 'いつごろ おへんじを いただけますか。', vi: 'Khoảng khi nào em có thể nhận được câu trả lời ạ?' }, w: 'Nếu họ nói được một ngày cụ thể thì họ đang xem xét thật.' },
-            { s: 'Bạn xin lùi hạn nộp bản vẽ thêm 3 ngày. Leader im lặng một lúc rồi nói:', ja: 'それは ちょっと 難しいですね。', yomi: 'それは ちょっと むずかしいですね。', vi: 'Cái đó thì hơi khó nhỉ.', q: 'Leader đồng ý đến mức nào?', l: ['Không đồng ý', 'Đồng ý'], r: [0, 18], m: 'Gần như là “không được”. Chữ “hơi” ở đây chỉ để câu nói nhẹ đi. Bạn đừng hiểu là “hơi khó nhưng vẫn làm được”.', d: { ja: '何日なら だいじょうぶですか。', yomi: 'なんにちなら だいじょうぶですか。', vi: 'Vậy ngày nào thì được ạ?' }, w: 'Bạn hỏi như vậy thì hai bên tìm được một ngày ở giữa.' },
+            { s: 'Bạn xin lùi hạn nộp bản vẽ thêm 3 ngày. Leader im lặng một lúc rồi nói:', ja: 'それは ちょっと 難しいですね。', yomi: 'それは ちょっと むずかしいですね。', vi: 'Cái đó thì hơi khó nhỉ.', q: 'Leader đồng ý đến mức nào?', l: ['Không đồng ý', 'Đồng ý'], r: [0, 18], m: 'Gần như là “không được”. Chữ “hơi” ở đây chỉ để câu nói nhẹ đi. Bạn đừng hiểu là “hơi khó nhưng vẫn làm được”.', d: { ja: '何日なら だいじょうぶですか。', yomi: 'なんにちなら だいじょうぶですか。', vi: 'Vậy ngày nào thì được ạ?' }, w: 'Bạn hỏi như vậy thì hai bên dễ tìm được một ngày phù hợp.' },
             { s: 'Bạn hỏi senpai có cần mình in thêm một bản nữa không. Senpai xua tay và nói:', ja: 'あ、だいじょうぶです。', yomi: 'あ、だいじょうぶです。', vi: 'À, không sao đâu / được rồi.', q: 'Senpai có cần bản in không?', l: ['Không cần', 'Cần'], r: [0, 15], m: 'Senpai không cần. だいじょうぶです có thể là “được”, cũng có thể là “thôi, không cần”. Bạn phải nhìn tay, nét mặt và nhớ lại mình vừa hỏi câu gì.', d: { ja: 'では、印刷しません。', yomi: 'では、いんさつしません。', vi: 'Vậy em không in nữa ạ.' }, w: 'Nói lại một câu ngắn như vậy là hai bên chắc chắn hiểu giống nhau.' },
             { s: 'Chiều thứ Hai, leader đưa cho bạn một tập số liệu và nói:', ja: 'できるだけ 早く お願いします。', yomi: 'できるだけ はやく おねがいします。', vi: 'Làm càng sớm càng tốt giúp tôi nhé.', q: 'Việc này gấp đến mức nào?', l: ['Không gấp', 'Rất gấp'], u: 1, r: [78, 100], m: 'Rất gấp. Tài liệu của tỉnh Saga ghi rằng người Nhật nói câu này khi việc đang gấp, còn người Việt có thể nghĩ là chưa gấp, nên làm xong những việc có ghi hạn rồi mới đến việc này. Tài liệu kể ví dụ một bạn người Việt bị nhắc vì chuyện này.', d: { ja: '今日の 5時までで いいですか。', yomi: 'きょうの ごじまでで いいですか。', vi: 'Trước 5 giờ hôm nay thì được không ạ?' }, w: 'Khi không ai nói hạn, bạn tự đưa ra một giờ cụ thể.' }
           ],
@@ -160,7 +160,7 @@
   /* hỏi thăm thói quen ở những ga không có thói quen mới. x = gợi ý thêm cho riêng một ga */
   W.CDKS_HCHK = {
     h: 'Thói quen của bạn đến đâu rồi?',
-    o: [['Mình vẫn làm đều', 'Tốt lắm. Khi nào thấy dễ quá, bạn tăng độ khó lên một chút, hoặc rèn thêm một thói quen nữa nhé.'], ['Có ngày mình quên', 'Quên một ngày thì không sao, miễn là đừng quên hai ngày liền. Tối nay bạn làm bản ngắn nhất, chỉ một phút thôi cũng được.'], ['Mình đang dừng', 'Có thể việc này hơi nhiều, hoặc chưa gắn đúng lúc. Bạn mở lại thói quen trong Sổ tay, chọn một lúc khác trong ngày rồi bắt đầu lại nhé.']],
+    o: [['Mình vẫn làm đều', 'Tốt lắm. Khi nào thấy dễ quá, bạn tăng độ khó lên một chút, hoặc rèn thêm một thói quen nữa nhé.'], ['Có ngày mình quên', 'Quên một ngày thì không sao, miễn là đừng quên hai ngày liền. Tối nay bạn làm bản ngắn nhất, chỉ một phút thôi cũng được.'], ['Mình đang dừng', 'Có thể việc này hơi nhiều, hoặc bạn chưa chọn đúng lúc để làm. Bạn mở lại thói quen trong Sổ tay, chọn một lúc khác trong ngày rồi bắt đầu lại nhé.']],
     x: { 12: 'Nếu bạn hay thấy thiếu giờ học, trong Shin-routine có thẻ “Tận dụng 05 phút”: có 5 phút trống thì ôn một nhóm chữ. Bạn thấy cần thì thêm thẻ này nhé.' }
   };
   W.CDKS_ADDSK(SK, CL);

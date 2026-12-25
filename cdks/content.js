@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.13';
+var CDKS_VER = '0.20.14';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -59,7 +59,7 @@ var CDKS_DAY = {
       { t: 'Họp xong, đọc lại 4 điểm để chỉ huy sửa cho', e: { n: 1, c: 1, s: -1 }, r: 'Chỉ huy biết bạn hiểu được đến đâu. Nhưng lúc đó còn ba người khác cũng đang đợi để hỏi chỉ huy.' },
       { t: 'Xem hình trên bảng an toàn rồi tự đoán', e: { t: 1, c: -1 }, r: 'Bảng có hình nên bạn hiểu khá nhanh. Nhưng điểm mới thay đổi sáng nay thì chưa có trên bảng.' } ] },
     { h: 10, bg: 'day', sc: [['blueprint', 92, 12, 1.9], ['caliper', 10, 60, 1.1], ['phone', 246, 56, 1]], t: 'Bạn chụp ảnh cốt thép trước khi đổ bê tông, và thấy có một chỗ đo được không giống bản vẽ.', o: [
-      { t: 'Chụp đủ ảnh, ghi số đo lại, chưa nói với ai', e: { t: 1, c: -1 }, r: 'Hồ sơ của bạn đúng và đủ. Nhưng đổ bê tông xong rồi thì chỗ đó không sửa được nữa.' },
+      { t: 'Chụp đủ ảnh, ghi lại số đo, chưa nói với ai', e: { t: 1, c: -1 }, r: 'Hồ sơ của bạn đúng và đủ. Nhưng đổ bê tông xong rồi thì chỗ đó không sửa được nữa.' },
       { t: 'Gọi chỉ huy đến xem ngay', e: { c: 1, n: 1, s: -1 }, r: 'Chỉ huy xem và quyết định được có cần sửa hay không. Nhưng đội làm thép phải dừng tay chờ, nên họ không vui lắm.' },
       { t: 'Nhờ đội làm thép chỉnh lại luôn', e: { t: 1, n: 1, c: -1 }, r: 'Chỗ đó được chỉnh rất nhanh. Nhưng bạn đã tự ý giao việc cho đội khác khi chưa hỏi chỉ huy.' } ] },
     { h: 12, bg: 'food', sc: [['bento', 104, 24, 1.75], ['water', 16, 34, 1], ['calendar', 246, 46, .95]], t: 'Bạn được nghỉ trưa một tiếng, ngoài trời đang 33 độ. 13 giờ có cuộc họp với các đội thi công.', o: [
@@ -68,11 +68,11 @@ var CDKS_DAY = {
       { t: 'Xem trước bản vẽ cho phần việc buổi chiều', e: { n: 1, t: 1, s: -2 }, r: 'Bạn theo kịp cuộc họp. Nhưng trưa không nghỉ mà chiều lại làm ngoài nắng thì rất dễ kiệt sức.' } ] },
     { h: 15, bg: 'dusk', sc: [['digger', 88, 26, 1.8], ['water', 16, 14, 1], ['phone', 246, 54, 1]], t: 'Trời sắp mưa mà còn một phần ba khối bê tông chưa đổ xong. Chỉ huy thì đang nghe điện thoại.', o: [
       { t: 'Bảo đội làm nhanh hơn cho kịp', e: { t: 1, c: -1 }, r: 'Có thể sẽ xong trước khi mưa. Nhưng làm vội thì dễ bị lỗi, mà bạn cũng chưa có quyền quyết định việc này.' },
-      { t: 'Cho dừng lại, chờ chỉ huy nghe điện thoại xong', e: { c: 1, t: -1 }, r: 'Không ai làm sai gì. Nhưng xe bê tông phải đứng chờ, và bạn cũng chưa nói được là mình nghĩ nên làm thế nào.' },
-      { t: 'Xem dự báo mưa, tính phần còn lại rồi đề xuất 2 cách', e: { t: 1, c: 1, s: -1 }, r: 'Nghe xong, chỉ huy quyết định được ngay. Nhưng nếu mưa đến sớm hơn dự báo thì mấy phút bạn ngồi tính là quá lâu.' } ] },
+      { t: 'Cho dừng lại, chờ chỉ huy nghe điện thoại xong', e: { c: 1, t: -1 }, r: 'Không ai làm sai gì. Nhưng xe bê tông phải đứng chờ, và bạn cũng chưa nêu được ý kiến của mình.' },
+      { t: 'Xem dự báo mưa, tính phần còn lại rồi đề xuất 2 cách', e: { t: 1, c: 1, s: -1 }, r: 'Nghe xong, chỉ huy quyết định được ngay. Nhưng nếu mưa đến sớm hơn dự báo thì bạn không còn đủ thời gian để tính.' } ] },
     { h: 17, bg: 'dusk', sc: [['docpen', 96, 22, 1.8], ['jp', 14, 26, 1], ['exit', 240, 48, 1.05]], t: 'Đã hết giờ làm nhưng còn nhật ký công trường phải viết và 60 tấm ảnh phải sắp xếp. 18 giờ 30 bạn có lớp tiếng Nhật.', o: [
       { t: 'Về nghỉ, sáng mai làm tiếp', e: { s: 2, c: -1 }, r: 'Bạn giữ được sức cho cả tuần. Nhưng sáng mai chỉ huy hỏi đến ảnh thì bạn chưa có để đưa.' },
-      { t: 'Ở lại làm cho xong cùng chỉ huy', e: { t: 2, c: 1, s: -2, n: -1 }, r: 'Chỉ huy chỉ cho bạn cách viết nhật ký công trường. Nhưng bạn lỡ mất buổi học tiếng Nhật. Bạn cũng nhớ hỏi rõ công ty xem ở lại như vậy có được tính giờ làm thêm không.' },
+      { t: 'Ở lại làm cho xong cùng chỉ huy', e: { t: 2, c: 1, s: -2, n: -1 }, r: 'Chỉ huy hướng dẫn bạn cách viết nhật ký công trường. Nhưng bạn lỡ mất buổi học tiếng Nhật. Bạn cũng nhớ hỏi rõ công ty xem ở lại như vậy có được tính giờ làm thêm không.' },
       { t: 'Viết nhật ký 20 phút rồi đi học', e: { n: 1, c: 1, s: -2 }, r: 'Bạn làm được cả hai việc, nhưng việc nào cũng chỉ được một nửa. Hôm nay bạn sẽ rất mệt, và không thể ngày nào cũng làm như vậy.' } ] },
     CDKS_DAY21
   ] },
@@ -90,7 +90,7 @@ var CDKS_DAY = {
         { t: 'Tra trước 8 từ mới trong tài liệu họp', e: { n: 1, t: 1, s: -2 }, r: 'Bạn theo kịp cuộc họp. Nhưng đến chiều thì bạn sẽ rất buồn ngủ.' } ] },
       { h: 15, bg: 'shop', sc: [['micro', 96, 8, 1.9], ['stop', 22, 60, .9], ['phone', 244, 54, 1]], t: 'Có một chi tiết lệch 0,02 mm, đúng bằng mức tối đa cho phép. Leader đang họp, 30 phút nữa mới xong.', o: [
         { t: 'Cho qua và ghi lại số đo', e: { t: 1, c: -1 }, r: 'Theo bản vẽ thì bạn làm đúng. Nhưng số đo sát mức cho phép có thể là dấu hiệu máy đang lệch dần.' },
-        { t: 'Dừng máy, chờ leader ra', e: { c: 1, t: -1 }, r: 'Xưởng không làm ra thêm hàng lỗi. Nhưng cả dây chuyền phải dừng 30 phút, và bạn cũng chưa nói được là mình nghĩ nên làm thế nào.' },
+        { t: 'Dừng máy, chờ leader ra', e: { c: 1, t: -1 }, r: 'Xưởng không làm ra thêm hàng lỗi. Nhưng cả dây chuyền phải dừng 30 phút, và bạn cũng chưa nêu được ý kiến của mình.' },
         { t: 'Chạy tiếp, cứ 5 cái đo 1 cái, và nhắn cho leader', e: { t: 1, c: 1, s: -1 }, r: 'Vừa kịp tiến độ, vừa có số liệu để báo cáo. Nhưng nếu máy lệch nhanh hơn bạn nghĩ thì sẽ có vài cái bị lỗi, và bạn phải chịu trách nhiệm.' } ] },
       { h: 17, bg: 'dusk', sc: [['jig', 96, 24, 1.8], ['jp', 14, 26, 1], ['exit', 240, 48, 1.05]], t: 'Hết giờ làm, nhưng nhóm lắp đồ gá đang thiếu một người. 18 giờ 30 bạn có lớp tiếng Nhật.', o: [
         { t: 'Về nghỉ', e: { s: 2, c: -1 }, r: 'Bạn giữ được sức cho cả tuần. Nhưng nếu về nghỉ luôn thì bạn mất cả buổi học lẫn dịp học thêm việc.' },
@@ -136,8 +136,8 @@ var CDKS_ACTS = {
         opts: [
           { v: 'new', pic: 'cap', t: 'Mới tốt nghiệp', rep: 'Bạn chưa đi làm nên chưa có gì để so sánh. Vì vậy, bạn hãy đọc kỹ những câu chuyện của người thật trong khóa nhé.' },
           { v: 'y2', pic: 'laptop', t: 'Đi làm 1–2 năm', rep: 'Bạn đã từng đi làm, nên khóa học sẽ có nhiều chỗ để bạn so sánh với công ty Nhật.' },
-          { v: 'y4', pic: 'blueprint', t: 'Đi làm từ 3 năm', rep: 'Khi sang Nhật, có thể công ty chưa tính đến kinh nghiệm này ngay. Ở ga 5 có một tình huống đúng về chuyện đó.' },
-          { v: 'lead', pic: 'team', t: 'Từng là Teamleader', rep: 'Bạn đã quen giao việc cho người khác. Nhưng thời gian đầu ở Nhật, bạn sẽ là người được giao việc. Ở ga 5 có một tình huống đúng về chuyện đó.' }
+          { v: 'y4', pic: 'blueprint', t: 'Đi làm từ 3 năm', rep: 'Khi sang Nhật, có thể công ty chưa tính đến kinh nghiệm này ngay. Ở ga 5 có một tình huống nói về chuyện này.' },
+          { v: 'lead', pic: 'team', t: 'Từng là Teamleader', rep: 'Bạn đã quen giao việc cho người khác. Nhưng thời gian đầu ở Nhật, bạn sẽ là người được giao việc. Ở ga 5 có một tình huống nói về chuyện này.' }
         ] },
       { k: 'stamp', key: 'why', max: 2, h: 'Hai lý do lớn nhất khiến bạn chọn Nhật là gì?', p: 'Bạn chọn 2 lý do mà nếu thiếu thì bạn sẽ không đi nữa.', need: 'Bạn chọn đủ 2 lý do nhé.',
         opts: [
@@ -147,10 +147,10 @@ var CDKS_ACTS = {
           { v: 'dai', pic: 'house', t: 'Sống lâu dài ở Nhật', rep: 'Khi bạn gia hạn visa, công việc và thu nhập của bạn sẽ được xem xét. Khi xin vĩnh trú thì còn xét thêm tiếng Nhật.' },
           { v: 've', pic: 'plane', t: 'Tích lũy vốn và tay nghề rồi về nước', rep: 'Anh Hoàng Văn Thiệu cũng đi theo hướng này. Bạn sẽ gặp anh ở ga 12.' },
           { v: 'nha', pic: 'heart', t: 'Lo cho gia đình', rep: 'Bạn nên tính trước mỗi tháng gửi về nhà bao nhiêu và giữ lại bao nhiêu để đi học.' },
-          { v: 'doi', pic: 'swap', t: 'Muốn thay đổi môi trường', rep: 'Bạn nên viết rõ ra mình muốn tránh điều gì ở chỗ cũ. Vì sang nước khác chưa chắc đã hết điều đó.' },
+          { v: 'doi', pic: 'swap', t: 'Muốn thay đổi môi trường', rep: 'Bạn nên viết rõ mình muốn tránh điều gì ở chỗ cũ, vì sang nước khác chưa chắc bạn đã tránh được điều đó.' },
           { v: 'khac', pic: 'pen', t: 'Lý do khác', own: 1, rep: 'Bạn viết càng cụ thể thì sau này càng dễ chọn công ty.' }
         ] },
-      { k: 'road', key: 'road', h: 'Từ hôm nay đến ngày bay', p: 'Bạn sẽ phỏng vấn đậu ở Việt Nam trước, rồi mới sang Nhật làm việc. Hiện giờ tiếng Nhật của bạn đến đâu rồi?', need: 'Bạn chọn trình độ tiếng Nhật hiện tại và bước mà bạn thấy khó nhất nhé.',
+      { k: 'road', key: 'road', h: 'Từ hôm nay đến ngày bay', p: 'Bạn sẽ đi phỏng vấn ở Việt Nam, đậu rồi mới sang Nhật làm việc. Hiện giờ tiếng Nhật của bạn đến đâu rồi?', need: 'Bạn chọn trình độ tiếng Nhật hiện tại và bước mà bạn thấy khó nhất nhé.',
         /* m: [ít nhất, nhiều nhất] số tháng đào tạo theo Tikme; at = bước bạn đang đứng */
         opts: [{ v: 'n0', t: 'Mới bắt đầu', m: [12, 18], at: 0 }, { v: 'n4', t: 'Khoảng N4', m: [8, 12], at: 0 }, { v: 'n3', t: 'Đã có N3', d: 'và đã có kinh nghiệm đi làm', m: [4, 6], at: 1 }],
         stops: [
@@ -200,7 +200,7 @@ var CDKS_ACTS = {
           { t: 'Việc tiếp theo', o: [['Chiều nay em sẽ chạy thử hai lô trên cùng một máy, và 17 giờ em báo kết quả.', ''], ['Em sẽ kiểm tra thêm rồi báo lại ạ.', 'Kiểm tra cái gì? Mấy giờ báo?'], ['Em xin ý kiến của Trưởng phòng ạ.', 'Trước hết, em đề xuất nên làm gì?']] }
         ],
         done: { ja: '了解です。17時に待っています。', yomi: 'りょうかいです。じゅうしちじに まっています。', vi: 'Tôi hiểu rồi. 17 giờ tôi chờ kết quả của em.' },
-        after: 'Tin nhắn này có đủ 3 phần: số liệu đã tách riêng theo từng lô, điều bạn mới chỉ đoán thì nói rõ là đoán, và giờ sẽ báo lại.',
+        after: 'Tin nhắn này có đủ 3 phần: số liệu đã tách riêng theo từng lô, điều bạn mới chỉ đoán, và giờ sẽ báo lại.',
         word: { ja: '不良率', yomi: 'ふりょうりつ', vi: 'tỷ lệ lỗi', note: 'Muốn nói lô B lỗi 3,5%, bạn nói: Bロットの不良率は3.5％です。' },
         voice: { cap: 'Người Nhật giao việc nghĩ gì?', ja: 'ミスは誰にでも起こります。それを隠して後々大きな問題になるよりは正直に報告をしてどのような対応をすべきなのか相談をしましょう。', vi: 'Ai cũng có lúc làm sai. Thay vì giấu đi rồi sau này thành chuyện lớn, hãy cứ nói thật và cùng nhau bàn cách xử lý.', who: 'Suzuki Takamasa (鈴木孝政), công ty thiết kế OGN, viết về việc làm chung với kỹ sư người Việt', d: '3/11/2025', u: 'https://www.ogncorp.com/no17/' },
         reads: [{ t: 'なぜなぜ分析: hỏi “vì sao” 5 lần', i: 'naze', ia: 'Năm bậc thang hỏi vì sao, từ sản phẩm bị nứt xuống đến phiếu kiểm tra có thêm mục độ cứng', m: 3, p: [
@@ -240,7 +240,7 @@ var CDKS_ACTS = {
         ] },
       { k: 'sim', key: 'sim3', h: 'Làm ở hiện trường bao lâu thì được?', p: 'Với hồ sơ này, visa khó được duyệt. Bạn thử chỉnh lại cho đến khi thanh bên dưới chuyển sang màu xanh.', need: 'Bạn chỉnh cho đến khi thanh chuyển sang màu xanh nhé.', start: { t: 24, n: 3, jp: 1, pl: 0 },
         l: { t: 'Thời gian ở hiện trường', n: 'Dự kiến làm việc ở Nhật', jp: 'Nhân viên Nhật mới vào cũng làm như vậy', pl: 'Có kế hoạch đào tạo bằng văn bản' },
-        r: { jp: 'Nếu chỉ người nước ngoài phải làm thì khó được chấp nhận.', big: 'Thời gian đào tạo chiếm phần lớn thời gian làm việc ở Nhật thì khó được chấp nhận.', pl: 'Đào tạo quá 1 năm thì công ty phải nộp kế hoạch đào tạo.', ok: 'Đã đủ các điều kiện chính.' },
+        r: { jp: 'Nếu chỉ người nước ngoài phải làm thì khó được chấp nhận.', big: 'Nếu thời gian đào tạo chiếm phần lớn thời gian làm việc ở Nhật thì khó được chấp nhận.', pl: 'Đào tạo quá 1 năm thì công ty phải nộp kế hoạch đào tạo.', ok: 'Đã đủ các điều kiện chính.' },
         after: 'Khi công ty nói “em ra hiện trường trước nhé”, bạn hãy hỏi đúng 4 điều này. Đây là cách tính đơn giản để dễ học, còn thực tế thì từng hồ sơ được xét riêng.',
         voice: { ja: '日本人の補助ではなく、メインの業務を担当させるべきです。', vi: 'Nên giao cho các bạn ấy công việc chính, chứ không phải chỉ để phụ việc cho người Nhật.', who: 'Ông Shimada Hideki, Giám đốc công ty gia công kim loại Shinei Seiki, Osaka. 13 trong 28 người ở đây có visa Kỹ sư', d: 'Phỏng vấn tháng 8/2021', u: 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/shinneiseiki.pdf' },
         reads: [{ t: 'Quy định về đào tạo ở hiện trường, bản rút gọn', i: 'xuong', ia: 'Hai nhân viên mới cùng được chỉ việc ở xưởng. Bên dưới là thanh thời gian: đoạn đào tạo ngắn, đoạn làm công việc chuyên môn dài', m: 3, p: [
@@ -286,7 +286,7 @@ var CDKS_ACTS = {
           { g: 's', ja: 'そのあと、どんな仕事をしますか。', yomi: 'そのあと、どんな しごとを しますか。', vi: 'Sau đó em sẽ làm công việc gì ạ?', to: 'few' },
           { end: 1, ja: 'ありません。ありがとうございます。', yomi: 'ありません。ありがとうございます。', vi: 'Dạ không ạ. Em cảm ơn.', m: 1 }
         ],
-        res: { full: 'Bạn đã hỏi được đủ thông tin để quyết định. Vậy bạn có nhận lời làm ở công ty này không? Vì sao?', part: 'Bạn vẫn còn thiếu thông tin. Chỉ biết chừng này thì bạn chưa biết công việc có đúng với visa Kỹ sư hay không. Bạn thử lại với cách hỏi khác nhé.', soft: 'Có một câu trả lời chưa chắc chắn. Khi bạn tự đoán con số rồi hỏi “phải không ạ”, người ta rất dễ gật đầu cho qua.' },
+        res: { full: 'Bạn đã hỏi được đủ thông tin để quyết định. Vậy bạn có nhận lời làm ở công ty này không? Vì sao?', part: 'Bạn vẫn còn thiếu thông tin. Với chừng này thông tin, bạn chưa biết được công việc có đúng với visa Kỹ sư hay không. Bạn thử lại với cách hỏi khác nhé.', soft: 'Có một câu trả lời chưa chắc chắn. Khi bạn tự đoán con số rồi hỏi “phải không ạ”, người ta rất dễ gật đầu cho qua.' },
         reads: [
           { t: 'Anh Long: chỉ giỏi phần mềm thôi thì chưa đủ', m: '1 phút 10 giây', yt: 'a1K8plvezAY', start: 487, end: 557, title: 'Anh Lê Xuân Long nói về chuyên môn và tiếng Nhật', from: 'Anh Lê Xuân Long, kỹ sư thiết kế máy ở Tokyo, sang Nhật cuối năm 2015',
             gist: ['Phần mềm chỉ là công cụ để mình vẽ ra ý tưởng.', 'Nếu chuyên môn chưa chắc, bản vẽ của mình có khi xưởng không gia công được. Mà gia công được rồi thì cũng chưa chắc đã bền, chưa chắc đã lắp vừa.', 'Nếu hai bên không hiểu tiếng của nhau thì mình giỏi đến đâu cũng khó làm được việc.'],
@@ -307,7 +307,7 @@ var CDKS_ACTS = {
   4: {
     t: 'Đọc một lời mời làm việc', sub: 'Tin trên báo Nhật, giấy mời làm việc, và số tiền còn lại mỗi tháng', min: 10, lv: 'Khó',
     steps: [
-      { k: 'video', h: 'Cùng một loại visa mà hai công việc khác hẳn nhau', p: 'Hai người Việt trong clip đều có visa Kỹ sư. Một người được lập trình máy, còn một người phải đi dọn vệ sinh. Bạn thử tìm xem lúc nào người thứ hai còn kịp làm khác đi.', ext: 'Bạn xem từ 1:05 đến 4:01, khoảng 3 phút, rồi quay lại đây nhé.', yt: 'coHMpWAbFNY', start: 65, end: 241, title: 'Phóng sự của NHK WORLD-JAPAN', from: 'NHK WORLD-JAPAN, 17/4/2025', subs: 1,
+      { k: 'video', h: 'Cùng một loại visa mà hai công việc khác hẳn nhau', p: 'Hai người Việt trong clip đều có visa Kỹ sư. Một người được lập trình máy, còn một người phải đi dọn vệ sinh. Bạn thử tìm xem đến lúc nào thì người thứ hai vẫn còn kịp tránh được chuyện này.', ext: 'Bạn xem từ 1:05 đến 4:01, khoảng 3 phút, rồi quay lại đây nhé.', yt: 'coHMpWAbFNY', start: 65, end: 241, title: 'Phóng sự của NHK WORLD-JAPAN', from: 'NHK WORLD-JAPAN, 17/4/2025', subs: 1,
         gist: ['Có người được làm đúng ngành kỹ thuật và công ty rất cần họ.', 'Có người đóng nhiều tiền cho môi giới, rồi bị giao những việc không đúng ngành.', 'Đến khi mất việc, người đó không biết hỏi ai.'] },
       { k: 'news', key: 'news4', h: 'Báo Nhật nói gì về kỹ sư nước ngoài?', p: 'Đây là ba tin mới. Mỗi tin bị che mất một chỗ, bạn đoán thử trước rồi mở ra xem.', need: 'Bạn mở đủ 3 tin nhé.',
         reads: [{ t: 'Vào làm rồi, công ty đánh giá tiếng Nhật của bạn thế nào?', i: 'lop', ia: 'Lớp tiếng Nhật trong giờ làm việc, một nhân viên đang tập nghe điện thoại', m: 3, p: [
@@ -411,8 +411,8 @@ var CDKS_GA = {
   keep: {
     1: { k: ['Lý do đi Nhật phải là lý do của chính mình. Lúc nản, bạn hãy nhớ lại lý do đó.', 'Từ hôm nay đến ngày bay có 5 bước. Học tiếng Nhật là bước dài nhất, nên bạn bắt đầu ngay nhé.', 'Chưa có kế hoạch 5 năm cũng không sao. Đến cuối khóa, bạn sẽ viết xong.'], do: 'Kể cho một người thân nghe hai lý do mình muốn đi Nhật, rồi hỏi xem người đó nghĩ gì.', eng: 'Muốn làm tấm acrylic dày 60 cm thì phải dán nhiều tấm lại với nhau. Hãng Nippura đã tự làm ra loại keo để dán. Khi chưa có ai làm trước, kỹ sư phải tự tìm ra cách.' },
     2: { k: ['Khi nghe ai đó giải thích, bạn hãy kiểm tra bằng số liệu rồi hãy tin.', 'Muốn so sánh hai nhóm, bạn tách số liệu ra trước: ca nào, lô nào.', 'Một báo cáo tốt có 3 phần: số liệu, điều mình đang đoán, và giờ sẽ báo lại.'], do: 'Chọn một vấn đề ở trường hoặc ở chỗ làm, rồi ghi số liệu trong 3 ngày.', eng: 'Hayabusa2 đặt mục tiêu lấy về 0,1 gam đất đá, và thực tế đã mang về khoảng 5,4 gam. Mục tiêu có con số cụ thể thì mình mới biết là đã đạt hay chưa.' },
-    3: { k: ['Muốn có visa Kỹ sư cần đủ 4 điều: việc cần chuyên môn, hợp với ngành đã học, lương bằng người Nhật, và công ty có đủ việc kỹ thuật để giao.', 'Thời gian đầu, bạn vẫn có thể ra hiện trường, miễn đó là đào tạo, có thời hạn rõ, và người Nhật mới vào cũng làm như vậy.', 'Khi phỏng vấn, bạn nhớ hỏi 3 điều: làm ở hiện trường bao lâu, người Nhật có làm không, và sau đó mình làm gì.'], do: 'Mỗi ngày dành 5 phút đọc to 3 câu hỏi công ty bằng tiếng Nhật.', eng: 'Sony chuyển phần dây dẫn ra phía sau cảm biến, nhờ vậy ánh sáng vào được nhiều hơn. Có khi chỉ cần đổi cách sắp xếp là giải quyết được vấn đề.' },
+    3: { k: ['Muốn có visa Kỹ sư cần đủ 4 điều: việc cần chuyên môn, hợp với ngành đã học, lương bằng người Nhật, và công ty có đủ việc kỹ thuật để giao.', 'Thời gian đầu, bạn vẫn có thể ra hiện trường, miễn là để đào tạo, có thời hạn rõ, và người Nhật mới vào cũng làm như vậy.', 'Khi phỏng vấn, bạn nhớ hỏi 3 điều: làm ở hiện trường bao lâu, người Nhật có làm không, và sau đó mình làm gì.'], do: 'Mỗi ngày dành 5 phút đọc to 3 câu hỏi công ty bằng tiếng Nhật.', eng: 'Sony chuyển phần dây dẫn ra phía sau cảm biến, nhờ vậy ánh sáng vào được nhiều hơn. Có khi chỉ cần đổi cách sắp xếp là giải quyết được vấn đề.' },
     4: { k: ['Cùng một loại visa nhưng công việc có thể khác nhau rất nhiều. Vì vậy, bạn cần xem cụ thể mình sẽ làm việc gì.', 'Chỗ nào chưa rõ thì hỏi trước khi ký. Nhìn cách công ty trả lời, bạn sẽ biết thêm nhiều điều về công ty đó.', 'Lương ghi trên giấy khác với số tiền nhận được. Bạn tính xem còn lại bao nhiêu, rồi mới hứa gửi về nhà.'], do: 'Nhờ một người bạn đóng vai công ty, rồi tập hỏi 3 điều cần hỏi trước khi ký.', eng: 'Người ta hạ chiếc cần trục ở Nagasaki xuống để kiểm tra trước, rồi mới tính cách giữ gìn. Kỹ sư kiểm tra từ trước, chứ không đợi đến lúc hỏng.' },
-    5: { k: ['Chọn cách nào cũng có cái được và cái mất. Bạn cần biết điều gì là quan trọng nhất với mình.', 'Ở lại phụ đồng nghiệp thì học nghề nhanh hơn. Nhưng bạn cần hỏi rõ công ty: những giờ đó có được tính lương làm thêm không?', 'Muốn được giao việc khó hơn, bạn vừa phải làm chắc việc đang có, vừa phải nói rõ mình muốn làm gì.'], do: 'Mỗi tối, ghi lại một việc mình đã làm tốt và một việc mình muốn làm khác đi.', eng: 'Hãng Yaskawa làm động cơ điện từ năm 1915, nhưng đến năm 1977 mới bán con robot chạy điện đầu tiên. Họ làm được robot là nhờ nghề động cơ vốn đã giỏi từ trước.' }
+    5: { k: ['Chọn cách nào cũng có cái được và cái mất. Bạn cần biết điều gì là quan trọng nhất với mình.', 'Ở lại phụ đồng nghiệp thì học nghề nhanh hơn. Nhưng bạn cần hỏi rõ công ty: những giờ đó có được tính lương làm thêm không?', 'Muốn được giao việc khó hơn, bạn vừa phải làm chắc việc đang có, vừa phải nói rõ mình muốn làm gì.'], do: 'Mỗi tối, ghi lại một việc mình đã làm tốt và một việc mình muốn làm khác đi.', eng: 'Hãng Yaskawa làm động cơ điện từ năm 1915, nhưng đến năm 1977 mới bán con robot chạy điện đầu tiên. Họ làm được robot là nhờ đã giỏi về động cơ từ trước.' }
   }
 };

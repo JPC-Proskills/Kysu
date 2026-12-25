@@ -55,12 +55,12 @@ var CDKS_SKILL = {
         ],
         good: 'Bạn chọn đúng 3 việc mà có người khác đang chờ, và việc nào cũng kịp giờ. Năm việc còn lại vẫn làm được vào buổi chiều.',
         bad: 'Việc nhanh, việc dễ hay việc mình thích thường được làm trước. Nhưng ở chỗ làm, việc cần làm trước là việc mà nếu trễ thì người khác phải dừng lại. Bạn thử xếp lại nhé.',
-        late: 'Bạn chọn đúng việc, nhưng thứ tự này làm trễ hạn. Bạn thử xem việc nào có hạn sớm nhất và mất bao lâu nhé.',
+        late: 'Bạn chọn đúng việc, nhưng làm theo thứ tự này thì bị trễ hạn. Bạn thử xem việc nào có hạn sớm nhất và mất bao lâu nhé.',
         ur: { h: '8 giờ 40, leader gọi', t: 'Máy số 3 dừng rồi. Em ra đo giúp để tìm nguyên nhân nhé, chắc mất khoảng 1 tiếng.', now: 'Lúc này bạn đang đo dở 20 chi tiết, còn 50 phút nữa mới xong. Trưởng phòng cần số liệu lúc 10 giờ. Bạn làm thế nào?',
           o: [
             ['Đo nốt cho xong rồi mới ra máy số 3, vì mình đã hứa với Trưởng phòng trước.', 0, 'Giữ lời hứa là tốt. Nhưng máy số 3 sẽ dừng thêm 50 phút, và leader không biết để gọi người khác. Nếu chọn cách này, bạn phải nói với leader ngay.'],
             ['Ra máy số 3 ngay và nhắn Trưởng phòng: “Số liệu sẽ xong lúc 10 giờ 30 ạ.”', 1, 'Bạn chọn đúng việc gấp hơn, và Trưởng phòng biết trước 80 phút nên còn kịp đổi thứ tự cuộc họp.'],
-            ['Ra máy số 3 ngay. Lúc nộp số liệu trễ thì mình xin lỗi và giải thích.', 0, 'Bạn chọn đúng việc cần làm trước, nhưng Trưởng phòng ngồi trong cuộc họp mới biết là không có số liệu. Báo trước thì chỉ mất một phút.'],
+            ['Ra máy số 3 ngay. Lúc nộp số liệu trễ thì mình xin lỗi và giải thích.', 0, 'Bạn chọn đúng việc cần làm trước, nhưng đến khi ngồi họp, Trưởng phòng mới biết là không có số liệu. Báo trước thì chỉ mất một phút.'],
             ['Nói với leader: “10 giờ em phải nộp số liệu cho Trưởng phòng. Em nên làm việc nào trước ạ?”', 1, 'Người mới vào làm nên hỏi như vậy. Leader biết hết các việc nên sẽ quyết định nhanh hơn, và có thể gọi thêm người.']
           ] },
         after: 'Có việc gấp thì đổi thứ tự là bình thường. Bạn nhớ báo cho người đang chờ, và báo trước giờ hẹn.',

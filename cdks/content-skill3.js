@@ -69,7 +69,7 @@
           word: { ja: '不良', yomi: 'ふりょう', vi: 'Hàng lỗi', note: 'Ở xưởng, bạn sẽ nghe từ này hằng ngày. 不良が 3個 あります là “có 3 cái bị lỗi”.' },
           src: [['Cục Kinh tế Kansai: phỏng vấn Daiko Seisakusho, 7/2021', DAIKO]] },
         { k: 'habit', key: 'hb17', note: 'Một câu ngắn là đủ: việc gì, đã xong chưa, còn vướng chỗ nào.', h: 'Báo cáo và xác nhận', ic: 'talk', ga: 17, id: 'horenso',
-          why: ['Gặp chuyện khó mà nói sớm thì chuyện nhỏ không thành chuyện lớn. Nhưng lúc rối thì khó mở lời lắm, nên ngày thường bạn phải tập báo cho quen.', 'Bạn tập ngay ở lớp được: thầy cô giao bài, bạn làm xong thì báo một câu. Đừng đợi thầy cô hỏi.'],
+          why: ['Gặp chuyện khó mà nói sớm thì chuyện nhỏ không thành chuyện lớn. Nhưng lúc rối thì khó mở lời lắm, nên ngày thường bạn phải tập báo cho quen.', 'Bạn có thể tập ngay ở lớp: làm xong bài thầy cô giao thì bạn báo một câu. Đừng đợi thầy cô hỏi.'],
           w: ['làm xong một việc được giao', 'thấy mình sắp trễ hoặc làm sai', 'biết có người đang đợi việc của mình'], a: ['báo ngay trong ngày hôm đó', 'nhắn một câu có con số và có giờ', 'báo một câu, rồi hỏi người đó cần gì thêm không'] }
       ]
     },
@@ -116,7 +116,7 @@
           st: 'Bạn thử tính với xưởng', sp: 'Bạn đổi từng dòng rồi xem ba người nói gì. Các con số ở đây là giả định, để bạn tập tính.',
           l: { ot: ['Làm thêm buổi tối', 'buổi'], ex: ['Thuê công ty khác hàn giúp', ['Không', 'Có']], in: ['Kiểm tra', ['Cả 300 cái', 'Một phần', 'Bỏ qua']], sp: ['Giao hàng', ['Một lần', 'Giao trước 100 cái']] },
           ask: 'Hỏi khách: ngày thứ 7 cần bao nhiêu cái?', asked: 'Khách trả lời: “Ngày thứ 7 bên tôi chỉ lắp thử, cần 100 cái thôi. Phần còn lại 10 ngày cũng được.”', askt: 'Vẫn có người chưa đồng ý. Có một điều bạn chưa hỏi khách.',
-          g: ['Ngày giao', 'Chi phí thêm', 'Lỗi có thể lọt'],
+          g: ['Ngày giao', 'Chi phí thêm', 'Hàng lỗi bị sót'],
           f: [['Khách hàng', 'plan'], ['Giám đốc', 'office'], ['Tổ trưởng ở xưởng', 'wrench']],
           say: { k0: '“Vẫn trễ hơn ngày tôi cần.”', k1: '“Kịp ngày, nhưng nếu có hàng lỗi thì tôi phải dừng cả dây chuyền.”', k2: '“100 cái đầu kịp ngày lắp thử. Cảm ơn nhé.”', k3: '“Kịp ngày rồi, cảm ơn nhé.”', k4: '“Khoan đã. Ngày thứ 7 tôi mới cần 100 cái, sớm hơn thì tôi không có chỗ để.”', g0: '“Lô này lãi khoảng 250.000 yên. Tốn thêm vậy thì gần như làm không công.”', g1: '“Chi phí như vậy thì được.”', x0: '“Làm thêm nhiều tối liền như vậy, anh em mệt thì dễ bị thương.”', x1: '“Được, xưởng làm được.”' },
           win: 'Cả ba người đều đồng ý, vì bạn đã hỏi đúng một câu. Khách chỉ cần đúng ngày cho 100 cái, chứ không phải cả 300 cái.',
