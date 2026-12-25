@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.15';
+var CDKS_VER = '0.20.16';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -155,7 +155,7 @@ var CDKS_ACTS = {
         opts: [{ v: 'n0', t: 'Mới bắt đầu', m: [12, 18], at: 0 }, { v: 'n4', t: 'Khoảng N4', m: [8, 12], at: 0 }, { v: 'n3', t: 'Đã có N3', d: 'và đã có kinh nghiệm đi làm', m: [4, 6], at: 1 }],
         stops: [
           ['jp', 'Học tiếng Nhật đến N3', 'Phần lớn công ty muốn tuyển kỹ sư có tiếng Nhật từ N3 trở lên. Đây là bước mất nhiều thời gian nhất.', 'Đến ga 9, bạn sẽ tính được mình còn phải học bao nhiêu giờ nữa.'],
-          ['blueprint', 'Học tiếng Nhật và kỹ thuật chuyên ngành', 'Bạn học từ chuyên ngành, cách đọc bản vẽ theo chuẩn JIS, CAD, 5S và Kaizen.', 'Đến ga 11, bạn sẽ được tập nghe những câu người Nhật hay nói ở chỗ làm.'],
+          ['blueprint', 'Học tiếng Nhật và kỹ thuật chuyên ngành', 'Bạn học từ chuyên ngành, cách đọc bản vẽ theo tiêu chuẩn Nhật (JIS), vẽ CAD, giữ xưởng gọn và sạch (5S), và cải tiến từng chút một (kaizen).', 'Đến ga 11, bạn sẽ được tập nghe những câu người Nhật hay nói ở chỗ làm.'],
           ['talk', 'Làm CV và đi phỏng vấn', 'Công ty sẽ hỏi về những việc bạn đã làm, và để ý xem bạn trả lời thế nào.', 'Đến ga 13, bạn sẽ tập tự giới thiệu và thu âm lại để nghe thử.'],
           ['docpen', 'Nhận lời mời làm việc và xin visa', 'Bạn đọc kỹ hợp đồng rồi mới ký. Sau đó công ty nộp hồ sơ xin visa ở Nhật, còn bạn chuẩn bị giấy tờ của mình.', 'Ga 3 và ga 4 sẽ giúp bạn chuẩn bị cho bước này.'],
           ['plane', 'Bay sang Nhật', 'Đây là lúc bạn bắt đầu đi làm, và kế hoạch 5 năm của bạn cũng bắt đầu từ đây.', 'Đến ga 5, bạn sẽ được thử một ngày đi làm ở Nhật.']
@@ -167,7 +167,7 @@ var CDKS_ACTS = {
       { k: 'sign', key: 'sign', h: 'Viết cho chính mình lúc nản', p: 'Nếu có lúc bạn muốn bỏ cuộc, bạn cần nhớ lại điều gì? Bạn viết 1 đến 3 câu rồi ký tên. Đến ga 12, bạn sẽ đọc lại lời nhắn này.', need: 'Bạn viết lời nhắn và ký tên nhé.',
         let: 'letter', nx: 'Cất lời nhắn', ph: 'Ví dụ: Mình đã nghỉ việc ở công ty cũ để theo con đường này. Trước khi bỏ cuộc, hãy nói chuyện với Thầy Cô một lần đã.', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
         reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', i: 'lan20', ia: 'Bảng 20 tờ kết quả phỏng vấn: 19 tờ trượt, một người vừa dán tờ thứ 20, đậu', m: 2, p: [
-          'Anh Hà Ngọc Bách học Bách khoa Đà Nẵng, sau đó vào học lớp KS5. Lúc đầu anh nghĩ mình đã có bằng đại học thì chuyện học tiếng Nhật và phỏng vấn chắc sẽ không khó.',
+          'Anh Hà Ngọc Bách học Bách khoa Đà Nẵng, sau đó vào học lớp kỹ sư KS5 của Esuhai. Lúc đầu anh nghĩ mình đã có bằng đại học thì chuyện học tiếng Nhật và phỏng vấn chắc sẽ không khó.',
           'Nhưng thực tế, anh phải phỏng vấn đến 20 lần mới đậu và mất hơn 15 tháng học. Anh nói: “Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.”',
           'Chờ lâu như vậy cũng có một cái hay: trước khi bay, anh đã đậu N2. Nhờ đó, sang Nhật anh không phải vừa đi làm vừa học lại tiếng Nhật cơ bản, và có nhiều thời gian hơn để học chuyên môn.',
           'Về bằng cấp, anh nói: “...bằng cấp chỉ là một điều kiện cần! Bởi, có những việc mà người có bằng cấp lại không thể làm được mà những người không có bằng lại có thể làm tốt hơn, giỏi hơn.”',
@@ -228,7 +228,7 @@ var CDKS_ACTS = {
     steps: [
       { k: 'read', h: 'Thử làm người xét visa', p: 'Trong mỗi cặp hồ sơ chỉ có một hồ sơ được duyệt. Muốn được duyệt thì phải đủ 4 điều kiện này:', tiles: [['bulb', 'Công việc cần có chuyên môn'], ['link', 'Công việc phù hợp với ngành đã học'], ['yen', 'Lương bằng người Nhật'], ['office', 'Công ty ổn định, có đủ việc kỹ thuật để giao']],
         word: { ja: '技人国', yomi: 'ぎじんこく', vi: 'cách gọi tắt của visa Kỹ sư', note: 'Tên đầy đủ: 技術・人文知識・国際業務.' } },
-      { k: 'pairs', key: 'pairs3', wide: 1, h: 'Hồ sơ nào được duyệt?', p: 'Bạn đóng dấu 許可 (cho phép) lên một hồ sơ. Sau đó bấm vào dòng khiến hai hồ sơ có kết quả khác nhau.', need: 'Bạn làm hết 3 cặp nhé.',
+      { k: 'pairs', key: 'pairs3', wide: 1, h: 'Hồ sơ nào được duyệt?', p: 'Bạn đóng dấu 許可 (きょか, cho phép) lên một hồ sơ. Sau đó bấm vào dòng khiến hai hồ sơ có kết quả khác nhau.', need: 'Bạn làm hết 3 cặp nhé.',
         /* rows: [mã, tên dòng, hồ sơ A, hồ sơ B]; r = dòng quyết định; near = dòng gần đúng, kèm lời giải thích */
         items: [
           { ok: 'b', pa: 'laptop', pb: 'code', rows: [['ng', 'Ngành học', 'Khối kỹ thuật', 'Phát triển hệ thống thông tin'], ['ct', 'Công ty', 'Dịch vụ máy tính', 'Sản xuất thiết bị điện'], ['vi', 'Công việc', 'Kỹ sư', 'Viết chương trình, lắp mạng cho hệ thống ở xưởng'], ['lu', 'Lương', '135.000 yên. Người Nhật làm cùng việc: 180.000 yên', 'Bằng người Nhật làm cùng việc']],
@@ -238,7 +238,7 @@ var CDKS_ACTS = {
           { ok: 'b', pa: 'bento', pb: 'office', rows: [['ct', 'Nơi tuyển dụng', 'Trụ sở của chuỗi nhà hàng', 'Trụ sở của chuỗi siêu thị'], ['vi', 'Công việc lúc đầu', 'Phục vụ, nấu ăn', 'Xếp hàng, thu ngân'], ['tg', 'Thời gian làm ở cửa hàng', 'Vài năm, chưa có thời hạn rõ', 'Đúng 2 năm'], ['sa', 'Sau đó', 'Chỉ người được chọn mới lên trụ sở', 'Ai cũng được chuyển lên trụ sở, giống nhân viên Nhật']],
             r: ['tg', 'sa'], near: { vi: 'Lúc đầu, cả hai đều làm việc không cần chuyên môn, nên dòng này không phải là chỗ khác nhau.' }, why: 'Công ty được cho nhân viên học việc ở cửa hàng, nếu có thời hạn rõ ràng và ai cũng phải học như nhau.' }
         ] },
-      { k: 'sim', key: 'sim3', h: 'Làm ở hiện trường bao lâu thì được?', p: 'Với hồ sơ này, visa khó được duyệt. Bạn thử chỉnh lại cho đến khi thanh bên dưới chuyển sang màu xanh.', need: 'Bạn chỉnh cho đến khi thanh chuyển sang màu xanh nhé.', start: { t: 24, n: 3, jp: 1, pl: 0 },
+      { k: 'sim', key: 'sim3', h: 'Làm ở hiện trường bao lâu thì được?', p: 'Với hồ sơ này, visa khó được duyệt. Bạn thử chỉnh lại cho đến khi ô màu đỏ bên dưới chuyển sang màu xanh lá.', need: 'Bạn chỉnh cho đến khi ô màu đỏ chuyển sang màu xanh lá nhé.', start: { t: 24, n: 3, jp: 1, pl: 0 },
         l: { t: 'Thời gian ở hiện trường', n: 'Dự kiến làm việc ở Nhật', jp: 'Nhân viên Nhật mới vào cũng làm như vậy', pl: 'Có kế hoạch đào tạo bằng văn bản' },
         r: { jp: 'Nếu chỉ người nước ngoài phải làm thì khó được chấp nhận.', big: 'Nếu thời gian đào tạo chiếm phần lớn thời gian làm việc ở Nhật thì khó được chấp nhận.', pl: 'Đào tạo quá 1 năm thì công ty phải nộp kế hoạch đào tạo.', ok: 'Đã đủ các điều kiện chính.' },
         after: 'Khi công ty nói “em ra hiện trường trước nhé”, bạn hãy hỏi đúng 4 điều này. Đây là cách tính đơn giản để dễ học, còn thực tế thì từng hồ sơ được xét riêng.',
@@ -334,7 +334,7 @@ var CDKS_ACTS = {
       { k: 'card3', key: 'card', max: 3, h: 'Trước khi ký, bạn sẽ hỏi 3 điều gì?', p: 'Bạn chỉ được hỏi 3 điều. Hãy chọn những điều mà nếu hiểu sai thì bạn sẽ thiệt nhiều nhất.', need: 'Bạn chọn đủ 3 điều nhé.', head: 'Trước khi ký, mình sẽ hỏi', pics: ['office', 'wrench', 'calendar', 'yen', 'wallet', 'nofee', 'docpen', 'phone'],
         opts: ['Mình ký với công ty nào và làm việc ở đâu', 'Hằng ngày làm những việc gì, mỗi việc bao nhiêu thời gian', 'Làm ở hiện trường bao lâu, sau đó làm gì', 'Lương cơ bản và cách tính tiền làm thêm', 'Số tiền thật sự nhận được mỗi tháng', 'Tất cả các khoản phí và tiền cọc', 'Hợp đồng bao lâu, cần gì để được gia hạn', 'Số điện thoại để gọi khi gặp chuyện'],
         after: 'Bạn thử giải thích cho một người bạn nghe: vì sao mình không chọn 5 điều còn lại?',
-        word: { ja: '手取り', yomi: 'てどり', vi: 'số tiền thật sự nhận được sau khi trừ các khoản', note: 'Muốn hỏi công ty, bạn nói: 手取りは いくらですか。' } }
+        word: { ja: '手取り', yomi: 'てどり', vi: 'số tiền thật sự nhận được sau khi trừ các khoản', note: 'Muốn hỏi công ty, bạn nói: 手取りは いくらですか。(Trừ hết các khoản rồi thì em nhận được bao nhiêu ạ?)' } }
     ],
     saved: [['offer4', 'Những dòng bạn muốn hỏi lại'], ['net4', 'Tiền mỗi tháng'], ['card', 'Ba điều cần hỏi trước khi ký']],
     src: [['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], ['NHK WORLD-JAPAN, 17/4/2025', 'https://www.youtube.com/watch?v=coHMpWAbFNY'], ['Kyodo, đăng trên Kumanichi, 16/10/2026', 'https://kumanichi.com/articles/2047152'], ['Nikkei, 26/11/2026', 'https://ngc.nikkei.com/hclab/article/DGXZQOCD205JB020112026000000/?n_cid=TPRN0002'], ['axxis, 14/4/2026: các khoản trừ từ lương 23 man', 'https://axxis.co.jp/magazine/59237'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'], ['Cục Kinh tế Kyushu: tập chuyện công ty tuyển người nước ngoài, tháng 3/2023 (はじめての高度外国人材採用事例集), công ty Uematsu, trang 5', 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html'], ['Bộ Đất đai, Hạ tầng Nhật, 31/3/2026, trang 55', 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/002003879.pdf'], ['Kyodo, đăng trên Akita Sakigake, 3/4/2026', 'https://www.sakigake.jp/news/article/20260403CO0174/'], ['Cục Xuất nhập cảnh Nhật', 'https://www.moj.go.jp/isa/applications/status/gijinkoku.html']]
@@ -353,11 +353,11 @@ var CDKS_ACTS = {
           'Mahmoud là người Ai Cập, vào công ty năm 2020. Công ty cho nhân viên tự chọn giờ bắt đầu làm, nên tan làm là Mahmoud đi tập kickboxing. Ngày nghỉ thì Mahmoud đi câu cá ở Kanagawa.',
           'Aurélien là người Pháp, từng làm một năm ở nhà máy điện hạt nhân bên Pháp, rồi vào công ty này năm 2023. Aurélien học tiếng Nhật qua phim, còn cuối tuần thì đi leo núi với bạn bè.'], q: 'Sang Nhật rồi, bạn vẫn muốn giữ thói quen nào của mình?', s: ['Connect Times: kỹ sư nước ngoài ở SOLIZE', 'http://media.connectiu.com/workinjapan/solize'] }] },
       { k: 'video', by: {
-          ct: { h: 'Kỹ sư công trường làm những việc gì?', p: 'Ở màn trước, bạn đã chọn công trường. Trong 42 giây này, hai kỹ sư của Esuhai kể về công việc của mình. Bạn thử đếm xem có mấy việc.', yt: 'HHQaCJMbbCQ', start: 68, end: 110, title: 'Hai kỹ sư công trường kể về công việc', from: 'Anh Nguyễn Thanh Huy và anh Huỳnh Mai Bảo Lâm, lớp KS15, sang Nhật năm 2019',
+          ct: { h: 'Kỹ sư công trường làm những việc gì?', p: 'Ở chặng 1, bạn đã chọn công trường. Trong 42 giây này, hai kỹ sư của Esuhai kể về công việc của mình. Bạn thử đếm xem có mấy việc.', yt: 'HHQaCJMbbCQ', start: 68, end: 110, title: 'Hai kỹ sư công trường kể về công việc', from: 'Anh Nguyễn Thanh Huy và anh Huỳnh Mai Bảo Lâm, lớp KS15, sang Nhật năm 2019',
             gist: ['Nhận bản vẽ từ công ty giao công trình, xử lý lại, rồi làm việc với các nhà thầu phụ.', 'Lập kế hoạch thi công theo bản vẽ, và trao đổi với công nhân để làm đúng tiến độ, đúng chất lượng.', 'Quản lý an toàn, vệ sinh, và chụp ảnh, quay video từng bước thi công.'] },
-          xg: { h: 'Công ty Nhật dạy việc như thế nào?', p: 'Ở màn trước, bạn đã chọn xưởng. Anh Long từng đi làm ở Việt Nam rồi mới sang Nhật. Trong 51 giây này, anh so sánh cách dạy việc ở hai nước.', yt: 'a1K8plvezAY', start: 223, end: 274, title: 'Anh Lê Xuân Long kể về cách công ty Nhật dạy việc', from: 'Anh Lê Xuân Long, kỹ sư thiết kế máy ở Tokyo, sang Nhật cuối năm 2015',
+          xg: { h: 'Công ty Nhật dạy việc như thế nào?', p: 'Ở chặng 1, bạn đã chọn xưởng. Anh Long từng đi làm ở Việt Nam rồi mới sang Nhật. Trong 51 giây này, anh so sánh cách dạy việc ở hai nước.', yt: 'a1K8plvezAY', start: 223, end: 274, title: 'Anh Lê Xuân Long kể về cách công ty Nhật dạy việc', from: 'Anh Lê Xuân Long, kỹ sư thiết kế máy ở Tokyo, sang Nhật cuối năm 2015',
             gist: ['Dù đã có kinh nghiệm hay chưa, bạn đều được dạy từ những việc cơ bản nhất.', 'Khi bạn đã làm chắc việc đơn giản, công ty mới giao dần những việc khó hơn.', 'Còn ở nhiều công ty Việt Nam, người mới vào phải làm được việc ngay.'] },
-          vp: { h: 'Chưa biết hết mọi thứ thì có làm được không?', p: 'Ở màn trước, bạn đã chọn văn phòng kỹ thuật. Trong 37 giây này, một kỹ sư IT của Esuhai trả lời câu hỏi đó.', yt: 'm_Vu5Z2Gnjg', start: 142, end: 179, title: 'Kỹ sư IT ở công ty Technohama kể về công việc', from: 'Kỹ sư IT người Việt ở công ty Technohama',
+          vp: { h: 'Chưa biết hết mọi thứ thì có làm được không?', p: 'Ở chặng 1, bạn đã chọn văn phòng kỹ thuật. Trong 37 giây này, một kỹ sư IT của Esuhai trả lời câu hỏi đó.', yt: 'm_Vu5Z2Gnjg', start: 142, end: 179, title: 'Kỹ sư IT ở công ty Technohama kể về công việc', from: 'Kỹ sư IT người Việt ở công ty Technohama',
             gist: ['Lúc đầu, bạn ấy nghĩ làm IT ở Nhật chắc là khó lắm.', 'Nếu có kiến thức nền từ đại học thì về cơ bản là làm được, rồi vừa làm vừa học thêm.', 'Tiếng Nhật phải đủ tốt để trao đổi công việc với mọi người.'] }
         } },
       { k: 'trade', key: 'senior', h: 'Đã ba tháng mà bạn vẫn chỉ được giao việc đo', need: 'Bạn chọn 1 cách và viết lý do nhé.', ph: 'Bạn sẽ mở lời với leader thế nào?', ql: 'Trưởng phòng có thể sẽ hỏi lại',

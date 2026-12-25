@@ -46,7 +46,7 @@
       part: ['Hai cuộc gọi báo trễ hạn', 'Chọn lúc báo, rồi sửa lại một cuộc gọi', 5],
       steps: [
         { k: 'late', key: 'sk8', ic: 'phone', tg: 'Báo cáo sớm khi sắp trễ hạn', h: 'Bạn biết mình sẽ trễ. Báo lúc nào?', need: 'Bạn xem ít nhất 3 lúc báo, chọn một cuộc gọi, rồi sửa đủ 4 câu nhé.',
-          p: 'Bạn phải gửi bản vẽ đồ gá cho xưởng trước 17 giờ thứ Năm. Chiều thứ Ba, kích thước lỗ bị đổi. Bạn tính lại thì thấy phải đến chiều thứ Sáu mới xong.',
+          p: 'Bạn phải gửi bản vẽ đồ gá (dụng cụ giữ chi tiết) cho xưởng trước 17 giờ thứ Năm. Chiều thứ Ba, kích thước lỗ bị đổi. Bạn tính lại thì thấy phải đến chiều thứ Sáu mới xong.',
           /* [thứ, giờ, số cách còn lại, lời] */
           tp: 'Bạn bấm vào từng lúc để xem Trưởng phòng còn làm được gì.',
           t: [['Thứ Ba', '15 giờ', 5, 'Bạn báo ngay khi vừa tính ra. Còn hai ngày, nên cách nào cũng làm được.'], ['Thứ Tư', '17 giờ', 3, 'Bạn đợi thêm một ngày vì mong là sẽ kịp. Người rảnh đã nhận việc khác, và xưởng đã chốt lịch máy cho thứ Sáu.'], ['Thứ Năm', '16 giờ 30', 1, 'Còn 30 phút là đến hạn. Chỉ còn cách gọi cho khách để xin lỗi và dời ngày.'], ['Thứ Sáu', 'khi bị hỏi', 0, 'Xưởng chờ cả buổi sáng, máy để không. Trưởng phòng biết chuyện từ người khác, và lần sau sẽ phải hỏi bạn từng việc.']],
@@ -110,10 +110,10 @@
           ],
           v: { cap: 'Người Nhật cũng phải học cách nói', ja: '入社してくる彼らに『日本語を勉強しろ』と言うだけではダメだと思ったんです。', vi: 'Tôi nghĩ, chỉ bảo các bạn mới vào làm ‘hãy học tiếng Nhật đi’ thì không được.', n: 'Công ty có kỹ sư người Nepal. Ông đã đi học một khóa dạy tiếng Nhật trong 2 tháng để hiểu người nước ngoài hay vướng ở đâu.', who: 'Ông Marui (圓井), Giám đốc công ty Marui, làm máy thử độ bền vật liệu ở Osaka', d: 'Nankai, 18/12/2026', u: NANKAI },
           after: 'Khi chưa chắc, bạn hỏi thêm một câu có ngày, giờ hoặc con số. Người Nhật không thấy phiền khi bạn hỏi như vậy đâu. Họ phiền hơn khi bạn hiểu sai mà không hỏi.',
-          word: { ja: '確認ですが、', yomi: 'かくにんですが、', vi: 'Em xin xác nhận lại ạ, …', note: 'Bạn đặt câu này ở đầu, rồi nói lại điều mình hiểu. Ví dụ: 確認ですが、今日の 5時までですね。' },
+          word: { ja: '確認ですが、', yomi: 'かくにんですが、', vi: 'Em xin xác nhận lại ạ, …', note: 'Bạn đặt câu này ở đầu, rồi nói lại điều mình hiểu. Ví dụ: 確認ですが、今日の 5時までですね。(Em xin xác nhận lại ạ, hạn là 5 giờ hôm nay đúng không ạ?)' },
           src: [['Tỉnh Saga: làm việc cùng nhân viên người nước ngoài, 26/6/2026', 'https://jsite.mhlw.go.jp/saga-roudoukyoku/content/contents/002701633.pdf'], ['CM Plus: vì sao chỉ dẫn hay bị hiểu nhầm ở Việt Nam, 5/10/2026', SAITO], ['Bộ Kinh tế Nhật (METI): hiểu nhầm trong giao tiếp ở chỗ làm, 2021', 'https://www.meti.go.jp/policy/economy/jinzai/gaikokujin/20210426003-1.pdf'], ['Nankai: ba công ty ở vùng Kansai và kỹ sư người Nepal, 18/12/2026', NANKAI]] },
         { k: 'habit', key: 'hb11', note: 'Một câu thôi, sai cũng được. Hôm nay nói sai thì ngày mai bạn nói lại cho đúng.', h: 'Mỗi ngày nói thử một câu tiếng Nhật', ic: 'jp', ga: 11, id: 'viecko', hc: 'Dám thử việc khó',
-          why: ['Biết câu 確認ですが là một chuyện, nói ra được lúc leader đang đứng trước mặt lại là chuyện khác. Miệng phải quen trước thì lúc cần mới nói được.', 'Nói sai với bạn cùng lớp thì không sao cả, nên bây giờ là lúc tập tốt nhất.'],
+          why: ['Biết câu 確認ですが (em xin xác nhận lại ạ) là một chuyện, nói ra được lúc leader đang đứng trước mặt lại là chuyện khác. Miệng phải quen trước thì lúc cần mới nói được.', 'Nói sai với bạn cùng lớp thì không sao cả, nên bây giờ là lúc tập tốt nhất.'],
           w: ['Thầy Cô hỏi cả lớp', 'gặp bạn cùng lớp trước giờ học', 'muốn hỏi một điều mà định nói bằng tiếng Việt'], a: ['nói thử một câu tiếng Nhật, sai cũng được', 'hỏi lại một câu bằng tiếng Nhật', 'dùng một câu vừa học ở ga này'] }
       ]
     },

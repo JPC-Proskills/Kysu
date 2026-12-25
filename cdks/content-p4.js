@@ -53,7 +53,7 @@ CDKS_ACTS[14] = {
       ], after: 'Giờ học trên lớp chỉ là một phần nhỏ. Phần lớn thời gian học là sau giờ làm, nên bạn cần tự xếp lịch cho mình.' },
     { k: 'week', key: 'week14', h: 'Một tuần của bạn ở Nhật', p: 'Bạn chọn một việc rồi bấm vào ô trống, bấm lần nữa để xóa. Ngày thường, mỗi ô là 1 giờ. Cuối tuần, mỗi ô là 2 giờ.', need: 'Bạn xếp cho gần kín cả tuần và sửa những chỗ màu đỏ nhé.',
       pal: [['jp', 'Tiếng Nhật', 'jp', '#2C5BC4'], ['ng', 'Học chuyên môn', 'wrench', '#7A55D3'], ['nha', 'Việc nhà', 'house', '#C46A12'], ['ngh', 'Nghỉ ngơi', 'heart', '#137A45'], ['goi', 'Gọi về nhà', 'phone', '#B03A6A']],
-      after: 'Với một tuần bình thường thì lịch này ổn rồi. Màn sau sẽ là một tuần nhiều chuyện xảy ra.' },
+      after: 'Với một tuần bình thường thì lịch này ổn rồi. Ở chặng 2, bạn sẽ gặp một tuần có nhiều chuyện xảy ra.' },
     { k: 'shock', key: 'shock14', h: 'Tuần này có nhiều chuyện xảy ra', p: 'Có ba chuyện rơi vào đúng lịch mà bạn vừa xếp. Mỗi chuyện, bạn chọn một cách xử lý.', need: 'Bạn xử lý đủ cả 3 chuyện nhé.',
       ev: [
         { t: 'Thứ Ba và thứ Năm phải làm thêm đến 21 giờ', pic: 'factory', l: [[1, 1], [1, 2], [3, 1], [3, 2]] },
@@ -68,7 +68,7 @@ CDKS_ACTS[14] = {
         { t: 'Máy kêu khác với mọi ngày.', a: 'now', w: 'Có thể máy đang hỏng, hoặc đang nguy hiểm cho người đứng gần. Bạn hãy báo ngay, dù chưa chắc chắn.' },
         { t: 'Trên bản vẽ có ghi 2-φ12. Bạn chưa biết ký hiệu này nghĩa là gì.', a: 'self', w: 'Ký hiệu này có trong sách vẽ kỹ thuật: 2 lỗ, đường kính 12 mm. Bạn tra xong thì ghi vào sổ, lần sau khỏi phải tra lại.' },
         { t: 'Vì sao chi tiết này phải đo đến 3 lần, chứ không phải 1 lần?', a: 'lat', w: 'Câu này rất nên hỏi, nhưng không gấp. Bạn đợi lúc người chỉ việc rảnh rồi hỏi thì sẽ được giải thích kỹ hơn.' },
-        { t: 'Cấp trên dặn 例のやつ (cái hôm trước ấy) phải xong trước 15 giờ. Bạn không biết đó là cái nào.', a: 'now', w: 'Việc có giờ phải xong mà bạn chưa rõ là việc gì thì phải hỏi ngay. Làm nhầm là mất cả buổi.' },
+        { t: 'Cấp trên dặn 例のやつ (れいのやつ, cái hôm trước ấy) phải xong trước 15 giờ. Bạn không biết đó là cái nào.', a: 'now', w: 'Việc có giờ phải xong mà bạn chưa rõ là việc gì thì phải hỏi ngay. Làm nhầm là mất cả buổi.' },
         { t: 'Trong email có một chữ Hán mà bạn chưa đọc được.', a: 'self', w: 'Bạn dùng điện thoại tra 10 giây là ra. Tra xong mà vẫn không hiểu cả câu thì lúc đó mới hỏi.' },
         { t: 'Bản vẽ của bạn bị sửa 5 chỗ. Có 3 chỗ bạn chưa hiểu vì sao.', a: 'lat', w: 'Bạn đánh dấu 3 chỗ đó, viết sẵn ra mình đang hiểu thế nào, rồi mang bản vẽ đi hỏi một lần.' }
       ], after: 'Hỏi nhiều thì không sao, nhưng đừng hỏi lại một câu nhiều lần. Hỏi xong, bạn ghi lại ngay nhé.' }
@@ -149,7 +149,7 @@ CDKS_ACTS[16] = {
       reads: [{ t: 'Kỹ sư Waseem: ba lần chọn lại, qua ba nước', i: 'banuoc', ia: 'Một kỹ sư mang bản vẽ đi qua ba nơi: làm đường, xây nhà, và nhà chống động đất ở Nhật', m: 2, p: [
         'Fares Waseem là kỹ sư xây dựng người Syria. Tốt nghiệp xong, anh làm đường và cống thoát nước cho tòa thị chính. Được khoảng 2 năm thì nội chiến nổ ra.',
         'Anh sang Lebanon, học thêm AutoCAD, rồi làm kỹ sư kết cấu cho hơn 15 căn biệt thự và 5 tòa nhà. Càng làm, anh càng muốn học kỹ thuật chống động đất của Nhật, dù lúc đó anh chỉ biết đúng một từ tiếng Nhật: どうも.',
-        'Nhờ học bổng của JICA, anh học xong tiến sĩ ở Okinawa, và có bốn công ty muốn nhận anh. Hôm anh đi phỏng vấn ở Yamaguchi thì có bão, chuyến bay bị hủy. Anh bay vòng qua Hiroshima, và chính Giám đốc ra sân bay đón. Hiện nay, anh đang quản lý thi công ở công ty đó.',
+        'Nhờ học bổng của JICA (Cơ quan Hợp tác Quốc tế Nhật Bản), anh học xong tiến sĩ ở Okinawa, và có bốn công ty muốn nhận anh. Hôm anh đi phỏng vấn ở Yamaguchi thì có bão, chuyến bay bị hủy. Anh bay vòng qua Hiroshima, và chính Giám đốc ra sân bay đón. Hiện nay, anh đang quản lý thi công ở công ty đó.',
         'Anh Waseem đã sống ở ba nước khác nhau. Nhưng kiến thức về bê tông và kết cấu thì ở đâu cũng dùng được.'],
         q: 'Nếu phải chuyển đến một nơi khác để sống, kiến thức nào của bạn vẫn dùng được?', s: CDKS_SRC4.nin }, { t: 'Anh Ahmad: từ thực tập sinh quay lại làm kỹ sư', i: 'trongluccho', ia: 'Buổi tối, một người ngồi cạnh máy học tiếng Nhật bằng điện thoại. Ngoài cửa sổ, máy bay chưa cất cánh', m: 2, p: [
         'Anh Ahmad là người Indonesia, học ngành cơ khí ở đại học. Trong thời gian học, anh sang Nhật làm thực tập sinh 3 năm, và muốn sau này quay lại làm việc lâu dài.',
@@ -180,7 +180,7 @@ CDKS_ACTS[17] = {
         { t: 'Không có bạn bè ở Nhật', who: 'May, người Myanmar, kỹ sư ở SOLIZE từ 2019', pic: 'heart', p: 'Trước khi sang Nhật, May lo nhất là không có bạn. Giám đốc Suzuki của công ty Suzuki Hightech ở Yamagata cũng nói: với người nước ngoài, khổ nhất là cô đơn.',
           o: [['Chơi với người cùng nước cho đỡ nhớ nhà', 'Thấy dễ chịu ngay, nhưng tiếng Nhật sẽ chậm tiến bộ.'], ['Tham gia một lớp gần nhà, học môn mình thích', 'Vài buổi đầu sẽ ngại, nhưng tuần nào bạn cũng gặp lại những người đó nên dần dần sẽ quen.'], ['Tập trung làm việc đã, bạn bè để sau hãy tính', 'Công việc tiến bộ nhanh, nhưng lúc mệt thì không có ai để nói chuyện.']], a: 1,
           r: 'May đi tập yoga và quen được bạn ở đó. Đến kỳ nghỉ dài, May cùng bạn đi chèo thuyền và bay dù lượn.', k: 'Tham gia một lớp để tuần nào cũng gặp mọi người', s: 'sol', s2: 'jcci' },
-        { t: 'Đề thi lấy bằng toàn tiếng Nhật', who: 'Hai kỹ sư nước ngoài ngành xây dựng, gọi là F và H trong khảo sát năm 2021', pic: 'docpen', p: 'Muốn lên quản lý, hai người này cần có bằng 技術士. Nhưng đề thi chỉ có tiếng Nhật, và phải viết tay bài luận. Vì vậy, người nước ngoài phải mất nhiều năm hơn mới đậu.',
+        { t: 'Đề thi lấy bằng toàn tiếng Nhật', who: 'Hai kỹ sư nước ngoài ngành xây dựng, gọi là F và H trong khảo sát năm 2021', pic: 'docpen', p: 'Muốn lên quản lý, hai người này cần có bằng 技術士 (ぎじゅつし, bằng quốc gia cấp cao dành cho kỹ sư). Nhưng đề thi chỉ có tiếng Nhật, và phải viết tay bài luận. Vì vậy, người nước ngoài phải mất nhiều năm hơn mới đậu.',
           o: [['Bỏ bằng này, đi hướng khác', 'Đỡ mất nhiều năm, nhưng bạn sẽ không vào được nhiều vị trí quản lý.'], ['Vẫn ôn thi, chấp nhận lâu hơn người Nhật', 'Chậm, nhưng càng ôn thì càng hiểu sâu nghề của mình.'], ['Lấy các bằng dễ hơn trước, rồi mới thi bằng này', 'Sớm có kết quả, nhưng lấy được bằng này thì muộn hơn.']], a: -1,
           r: 'Hai người này nghĩ khác hẳn nhau. F thấy mình không còn cách nào để đi lên ở Nhật nữa. Còn H thì xem thời gian ôn thi dài là dịp để hiểu sâu chuyên môn. Cùng một khó khăn, mỗi người nghĩ một cách, và không ai sai cả.', k: 'Tự hỏi trước: hướng đi của mình có cần bằng này không?', s: 'jsce' },
         { t: 'Việc gì cũng làm, mà không giỏi hẳn việc nào', who: 'Một kỹ sư điều hòa, thông gió 28 tuổi, tốt nghiệp Bách khoa Hà Nội, hơn 4 năm ở Nhật', pic: 'aircon', p: 'Kỹ sư này có thu nhập khoảng 900 triệu đồng mỗi năm, làm quản lý thi công điều hòa và đường ống. Nhưng ngày nào người này cũng thấy mình “như một cái máy”, việc gì cũng biết một ít mà không sâu việc nào. Bố mẹ thì lại ở xa.',

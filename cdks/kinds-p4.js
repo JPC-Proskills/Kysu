@@ -89,7 +89,7 @@
       h: function (s) {
         var x = wk(), u = E.U(), c = this.chk(x), on1 = u.p || (u.p = 'jp');
         return head(s) + '<div class="wkp" role="group" aria-label="Chọn việc">' + s.pal.map(function (z) { return '<button type="button" data-p="' + z[0] + '" aria-pressed="' + (on1 === z[0]) + '" style="--p:' + z[3] + '">' + A.pic(z[2], 28) + '<b>' + esc(z[1]) + '</b><i>' + c.t[z[0]] + ' giờ</i></button>'; }).join('') + '</div>' +
-          '<div class="row wkr"><button type="button" class="cp" id="cp">Chép thứ Hai đến thứ Sáu</button><button type="button" class="cp" id="sa" aria-pressed="' + !!x.sat + '">Thứ Bảy đi làm</button></div>' + grid(s.pal, x, x.c) + '<div class="chk">' + c.l.map(function (z) { return '<p class="' + z[0] + '">' + esc(z[1]) + '</p>'; }).join('') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '');
+          '<div class="row wkr"><button type="button" class="cp" id="cp">Chép T2 sang T3 đến T6</button><button type="button" class="cp" id="sa" aria-pressed="' + !!x.sat + '">Thứ Bảy đi làm</button></div>' + grid(s.pal, x, x.c) + '<div class="chk">' + c.l.map(function (z) { return '<p class="' + z[0] + '">' + esc(z[1]) + '</p>'; }).join('') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) {
         var x = wk(), u = E.U();
@@ -116,7 +116,7 @@
       },
       h: function (s) {
         var x = get(s), r = x.r || (x.r = {}), P = E.stepOf(14, 'week14').pal, w = wk(), n = 0, c, pct, hit; while (n < s.ev.length && r[n] != null) n++;
-        if (!sum(w.c).n) return head({ h: s.h, p: 'Bạn chưa xếp lịch tuần. Bạn quay lại màn trước để xếp nhé.' });
+        if (!sum(w.c).n) return head({ h: s.h, p: 'Bạn chưa xếp lịch tuần. Bạn quay lại chặng 1 để xếp nhé.' });
         c = this.calc(s, x); pct = c.a ? Math.round(c.keep / c.a * 100) : 0;
         hit = function (i, k) { return s.ev.slice(0, n + 1).some(function (e, j) { return r[j] !== 'st' && e.l.some(function (p) { return p[0] === i && p[1] === k; }); }); };
         return head(s) + grid(P, w, w.c, hit) + '<div class="shk">' + s.ev.map(function (e, i) {
@@ -199,7 +199,7 @@
       f: function (e, p) { return Object.keys(e.m).every(function (k) { return p[k] >= e.m[k]; }); },
       h: function (s) {
         var x = get(s), P = plans(), me = this, sc, mx, good;
-        if (!PL.every(function (k) { return tot(P[k]) === 10; })) return head({ h: s.h, p: 'Ở màn trước, bạn chưa dùng hết 10 giờ cho cả ba kế hoạch. Bạn quay lại chọn tiếp nhé.' });
+        if (!PL.every(function (k) { return tot(P[k]) === 10; })) return head({ h: s.h, p: 'Ở chặng 1, bạn chưa dùng hết 10 giờ cho cả ba kế hoạch. Bạn quay lại chọn tiếp nhé.' });
         sc = PL.map(function (k) { return s.ev.filter(function (e) { return me.f(e, P[k]); }).length; }); mx = Math.max.apply(null, sc); good = x.g != null && sc[x.g] === mx;
         return head(s) + '<div class="stg">' + PL.map(function (k, i) { return '<button type="button" data-g="' + i + '" aria-pressed="' + (x.g === i) + '"' + (x.o ? ' disabled' : '') + '><b>' + k.toUpperCase() + '</b><small>' + esc(P[k].v ? dir(P[k].v).t : '') + '</small><small class="stg__n">' + P[k].t + ' tháng tiền sống, ' + P[k].n + ' chứng chỉ, ' + P[k].q * 2 + ' người quen</small>' + '</button>'; }).join('') + '</div>' + (x.g != null && !x.o ? btn('go', 'Xem kết quả', 'btn--soft') : '') +
           (x.o ? '<div id="sto"><table class="stt"><thead><tr><th>Chuyện không may</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>' + s.ev.map(function (e) { return '<tr><th>' + esc(e.t) + '<small>Cần: ' + esc(e.l) + '</small></th>' + PL.map(function (k) { var y = me.f(e, P[k]); return '<td class="' + (y ? 'y' : 'n') + '">' + (y ? A.ic('check', 20) + '<span class="vh">Vượt qua được</span>' : '<b aria-label="Chưa vượt qua được">✕</b>') + '</td>'; }).join('') + '</tr>'; }).join('') + '<tr class="t"><th>Vượt qua được</th>' + sc.map(function (n) { return '<td><b>' + n + '/5</b></td>'; }).join('') + '</tr></tbody></table><p class="cap">' + esc(s.note) + '</p>' + shinSay((Math.min.apply(null, sc) === mx ? 'Cả ba kế hoạch đều vượt qua được số chuyện như nhau. ' : good ? 'Bạn đoán đúng rồi. ' : 'Bạn đoán là ' + PL[x.g].toUpperCase() + ', nhưng thật ra ' + PL.filter(function (k, i) { return sc[i] === mx; }).map(function (k) { return k.toUpperCase(); }).join(' và ') + ' vượt qua được nhiều chuyện hơn. ') + s.after) + '<p class="lt">Kế hoạch A còn chưa lo được chuyện nào? Bạn chọn 1 chuyện mà mình sẽ chuẩn bị thêm.</p><div class="sug sug--u">' + s.ev.map(function (e, i) { return me.f(e, P.a) ? '' : '<button type="button" data-e="' + i + '" aria-pressed="' + (x.e === i) + '">' + esc(e.t) + '</button>'; }).join('') + '</div></div>' : '');
@@ -217,7 +217,7 @@
           g = r[i]; return '<button type="button" class="btn btn--link fr__b" id="bk">' + A.ic('back', 18) + ' Xem các thẻ</button><article class="dkc"><header>' + A.pic(z.pic, 48) + '<div><h1>' + esc(z.t) + '</h1><small>' + esc(z.who) + '</small></div></header><p>' + esc(z.p) + '</p><p class="fr__q">Bạn sẽ làm gì?</p><div class="dko">' + z.o.map(function (o, k) { return '<button type="button" data-o="' + k + '" aria-pressed="' + (g === k) + '"' + (g == null ? '' : ' disabled') + '><b>' + esc(o[0]) + '</b>' + (g == null ? '' : '<small>' + esc(o[1]) + '</small>') + '</button>'; }).join('') + '</div>' +
             (g == null ? '' : '<div id="dkr"><p class="fr__w"><small>' + (z.a < 0 ? 'Người khác đã nghĩ gì' : 'Người thật đã làm gì') + '</small>' + esc(z.r) + '</p>' + src(z.s) + src(z.s2) + '<div class="dkk"><small>Cách làm rút ra từ chuyện này</small><b>' + esc(z.k) + '</b><button type="button" id="kp" aria-pressed="' + (kp.indexOf(i) >= 0) + '">' + (kp.indexOf(i) >= 0 ? 'Đã lưu' : 'Mình sẽ dùng cách này') + '</button></div>' + btn('ok', n < s.items.length ? 'Rút thẻ khác' : 'Quay về các thẻ', 'btn--soft') + '</div>') + '</article>';
         }
-        return head(s) + (has((d().feel || {}).worry) ? '<div class="qbox"><small>Ở ga 5, đây là điều bạn lo nhất</small><p>' + esc(d().feel.worry) + '</p></div>' : '') + '<p class="cap">Bạn đã rút ' + n + ' thẻ và lưu ' + kp.length + ' cách.</p><div class="dkg">' + s.items.map(function (y, k) { var o = r[k] != null; return '<button type="button" data-i="' + k + '" class="' + (o ? 'dn' : '') + '">' + (o ? A.pic(y.pic, 40) + '<b>' + esc(y.t) + '</b>' + (kp.indexOf(k) >= 0 ? '<em>Đã lưu</em>' : '') : '<i>?</i><b>Thẻ ' + (k + 1) + '</b>') + '</button>'; }).join('') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '');
+        return head(s) + (has((d().feel || {}).worry) ? '<div class="qbox"><small>Ở ga 5, đây là điều bạn lo nhất</small><p>' + esc(d().feel.worry) + '</p></div>' : '') + '<p class="cap">Bạn đã rút ' + n + ' thẻ, và chọn được ' + kp.length + ' cách để dùng.</p><div class="dkg">' + s.items.map(function (y, k) { var o = r[k] != null; return '<button type="button" data-i="' + k + '" class="' + (o ? 'dn' : '') + '">' + (o ? A.pic(y.pic, 40) + '<b>' + esc(y.t) + '</b>' + (kp.indexOf(k) >= 0 ? '<em>Đã lưu</em>' : '') : '<i>?</i><b>Thẻ ' + (k + 1) + '</b>') + '</button>'; }).join('') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) {
         var x = get(s), u = E.U();
@@ -239,7 +239,7 @@
       w: function (s) {
         var x = get(s), u = E.U(), me = this;
         each('[data-a]', 'click', function (b) { var i = +at(b, 'data-a'); u.a = u.a === i ? null : i; u.bad = null; E.draw(1); if (u.a != null) E.show('.phb'); });
-        each('[data-b]', 'click', function (b) { var i = +at(b, 'data-b'); if (u.a == null) { E.say('Bạn chọn một chuyện ở trên trước nhé.'); return; } if (i === u.a) { x.d.push(i); u.a = u.bad = null; redo(); E.show('.phc article:last-child'); } else { u.bad = i; E.draw(1); E.show('.qbox--n'); } });
+        each('[data-b]', 'click', function (b) { var i = +at(b, 'data-b'); if (u.a == null) { E.say('Bạn chọn một chuyện trước nhé.'); return; } if (i === u.a) { x.d.push(i); u.a = u.bad = null; redo(); E.show('.phc article:last-child'); } else { u.bad = i; E.draw(1); E.show('.qbox--n'); } });
         on(q('#im'), 'click', function () { var p = me.png(s); q('#io').innerHTML = '<img class="cardimg" alt="Số điện thoại cần gọi ở Nhật" src="' + p + '"><a class="btn btn--soft" download="so-can-goi.png" href="' + p + '">Lưu ảnh vào máy</a><p class="cap">Trên iPhone, bạn nhấn giữ vào ảnh rồi chọn Lưu vào Ảnh.</p>'; E.show('#io'); });
       },
       png: function (s) {

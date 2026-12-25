@@ -20,7 +20,7 @@
     function dir(v) { return E.find(DIR, v); }
     function plan1() { var p = (d().plan || {}).p || {}, o = {}, k; for (k in p) if (PL.stone(k).t) o[k] = p[k]; return o; } /* đổi ngành sau ga 8 thì có mốc không còn chữ */
     function hasPlan() { return Object.keys(plan1()).length > 0; }
-    function noPlan(s) { return head({ h: s.h }) + shinSay('Màn này dùng đến kế hoạch ở ga 8. Bạn xếp kế hoạch xong rồi quay lại đây nhé.') + '<a class="btn btn--soft" href="#/8/2">Đi đến kế hoạch ở ga 8</a>'; }
+    function noPlan(s) { return head({ h: s.h }) + shinSay('Phần này dùng đến kế hoạch ở ga 8. Bạn xếp kế hoạch xong rồi quay lại đây nhé.') + '<a class="btn btn--soft" href="#/8/2">Đi đến kế hoạch ở ga 8</a>'; }
     /* bản cuối bắt đầu là bản sao của bản đầu */
     function fin() { var x = d().fin18 || (d().fin18 = {}), k; if (!x.p) { x.p = {}; for (k in plan1()) x.p[k] = plan1()[k]; } if (!x.own) x.own = {}; if (!x.t) x.t = {}; for (k in x.p) if (!PL.stone(k).t) delete x.p[k]; return x; }
     function where(p, l) { return l.map(function (k) { return [PL.stone(k), p[k] == null ? 'chưa có' : YR[p[k]]]; }); }
@@ -47,7 +47,7 @@
         return head(s) + l.map(function (z, i) {
           var m = s.q[z[0]], v = r[z[0]]; if (i > n) return '';
           return '<section class="aud' + (v ? ' is-' + v : '') + '" id="au' + i + '"><header>' + A.pic(m.pic, 38) + '<b>' + esc(m.t) + '</b></header><div class="aud__g"><div><small>Bạn đã viết</small><p>' + esc(z[1]) + '</p></div><div><small>Trong kế hoạch ở ga 8</small>' + (z[2].map(function (k) { return '<p class="aud__m' + (k[1] === 'chưa có' ? ' nil' : '') + '"><b>' + esc(k[0].t) + '</b><i>' + esc(k[1]) + '</i></p>'; }).join('') || '<p class="aud__m nil"><b>Năm này bạn chưa có mốc nào</b></p>') + '</div></div><p class="fr__q">' + esc(m.q) + '</p><div class="aud__o">' + s.o.map(function (o) { return '<button type="button" data-a="' + z[0] + '" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div></section>';
-        }).join('') + (n >= l.length ? shinSay(fx ? 'Bạn có ' + fx + ' chỗ muốn sửa. Danh sách này sẽ hiện lại ở màn sau để bạn không quên.' : 'Bạn giữ nguyên tất cả. Như vậy cũng được. Ở màn sau, bạn nhìn lại cả 5 năm một lần nữa rồi quyết định nhé.', 'proud') : '');
+        }).join('') + (n >= l.length ? shinSay(fx ? 'Bạn có ' + fx + ' chỗ muốn sửa. Danh sách này sẽ hiện lại ở chặng 2 để bạn không quên.' : 'Bạn giữ nguyên tất cả. Như vậy cũng được. Ở chặng 2, bạn nhìn lại cả 5 năm một lần nữa rồi quyết định nhé.', 'proud') : '');
       },
       w: function (s) { var x = get(s), l = hasPlan() ? points() : []; each('[data-a]', 'click', function (b) { var nw = !x.r[at(b, 'data-a')], n = 0; x.r[at(b, 'data-a')] = at(b, 'data-v'); (d().fin18 || {}).t = {}; redo(); if (!nw) return; while (n < l.length && x.r[l[n][0]]) n++; if (n < l.length) E.into(q('#au' + n), { block: 'start', behavior: 'smooth' }); else E.show('.shin'); }); },
       ok: function (s) { var r = get(s).r || {}; return hasPlan() && points().every(function (z) { return r[z[0]]; }); }
@@ -110,7 +110,7 @@
     K.level2 = {
       h: function (s) {
         var o = E.stepOf(1, 'clear0'), a = d().clear0, v = d()[s.key], n = v == null || a == null ? 0 : v - a;
-        return head(s) + '<div class="lvl"><div>' + A.years(v || 0) + '</div><b>' + (v == null ? 'Bạn chưa chọn' : esc(o.lv[v])) + '</b><div class="lvl__x lv2">' + o.lv.map(function (t, i) { return '<button type="button" data-i="' + i + '" class="' + (a === i ? 'was' : '') + '" aria-pressed="' + (v === i) + '" aria-label="' + esc(t) + (a === i ? ', mức mà bạn đã chọn ở ga 1' : '') + '">' + (i + 1) + '</button>'; }).join('') + '</div>' + (a == null ? '' : '<p class="cap">Vòng màu vàng là mức mà bạn đã chọn ở ga 1: ' + esc(low(o.lv[a])) + '.</p>') + '</div>' + (v == null ? '' : a == null ? shinSay('Kế hoạch của bạn đang được lưu trong Sổ tay.') : shinSay(n > 0 ? s.up.replace('{n}', n) : n ? s.dn : s.eq, n > 0 ? 'proud' : 'hi'));
+        return head(s) + '<div class="lvl"><div>' + A.years(v || 0) + '</div><b>' + (v == null ? 'Bạn chưa chọn' : esc(o.lv[v])) + '</b><div class="lvl__x lv2">' + o.lv.map(function (t, i) { return '<button type="button" data-i="' + i + '" class="' + (a === i ? 'was' : '') + '" aria-pressed="' + (v === i) + '" aria-label="' + esc(t) + (a === i ? ', mức mà bạn đã chọn ở ga 1' : '') + '">' + (i + 1) + '</button>'; }).join('') + '</div><div class="lvl__e"><span>Chưa có</span><span>Đã rõ</span></div>' + (a == null ? '' : '<p class="cap">Vòng màu vàng là mức mà bạn đã chọn ở ga 1: ' + esc(low(o.lv[a])) + '.</p>') + '</div>' + (v == null ? '' : a == null ? shinSay('Kế hoạch của bạn đang được lưu trong Sổ tay.') : shinSay(n > 0 ? s.up.replace('{n}', n) : n ? s.dn : s.eq, n > 0 ? 'proud' : 'hi'));
       },
       w: function (s) { each('.lvl__x button', 'click', function (b) { d()[s.key] = +at(b, 'data-i'); redo(); E.show('.shin'); }); },
       ok: function (s) { return d()[s.key] != null; },
@@ -194,7 +194,7 @@
           '<p class="lt">Chọn câu tiếng Nhật ở cuối trang</p><div class="tch">' + j.map(function (z, i) { return '<button type="button" data-j="' + i + '" aria-pressed="' + (x.j === i) + '"><b lang="ja">' + esc(s.five[0] + z[0]) + '</b></button>'; }).join('') + '</div>' + (x.j == null ? '' : '<div id="pgj">' + E.jpH({ ja: s.five[0] + j[x.j][0], yomi: s.five[1] + j[x.j][1], vi: s.five[2] + low(j[x.j][2]) }) + '</div>') +
           '<div id="pge">' + this.end(s) + '</div>';
       },
-      end: function (s) { return this.ok(s) ? '<a class="btn btn--soft" id="dl" download="ke-hoach-5-nam.png">Lưu trang này vào máy</a><p class="cap">Trên iPhone, bạn nhấn giữ vào ảnh ở đầu màn rồi chọn Lưu vào Ảnh.</p>' + shinSay(s.after, 'proud') : ''; },
+      end: function (s) { return this.ok(s) ? '<a class="btn btn--soft" id="dl" download="ke-hoach-5-nam.png">Lưu trang này vào máy</a><p class="cap">Trên iPhone, bạn nhấn giữ vào ảnh ở đầu trang rồi chọn Lưu vào Ảnh.</p>' + shinSay(s.after, 'proud') : ''; },
       w: function (s) {
         if (!hasPlan()) return; var x = page(), me = this, t = 0;
         function pic() { var i = q('#pgi'), u; if (!i) return; u = pagePNG(s); i.src = u; if (q('#dl')) q('#dl').href = u; }

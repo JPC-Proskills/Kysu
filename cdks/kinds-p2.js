@@ -32,7 +32,7 @@
         var x = get(s), r = x.r || (x.r = []), n = r.length, z = seq(s, r), g = Math.min(1, Math.floor(n / 4)), p = n < 8 && words(s, z.l[n]);
         if (p) return head(s) + '<div class="dl" id="dl"><small class="dl__n">Cặp ' + (n + 1) + '/8. Ngoài những điều ghi ở đây, hai công ty giống hệt nhau.</small><div class="dl__p">' + p.map(function (c) { return '<button type="button" class="dlc" data-v="' + c.v + '">' + A.scene(V(c.v).bg, V(c.v).sc).replace('0 0 320 150', '12 0 236 150') + '<b>' + esc(V(c.v).t) + '</b><span>' + esc(c.t) + '</span></button>'; }).join('<em>hay</em>') + '</div></div>' +
           '<div class="dl__b">' + s.gs[g].map(function (v) { var w = r.slice(g * 4).filter(function (y) { return y === v; }).length; return '<div>' + A.pic(V(v).pic, 30) + '<b>' + esc(V(v).t) + '</b><i>' + [1, 2].map(function (k) { return '<u' + (k <= w ? ' class="on"' : '') + '></u>'; }).join('') + '</i></div>'; }).join('') + '</div>' + (n ? btn('un', 'Chọn lại cặp trước', 'btn--link') : '');
-        return head({ h: s.end }) + '<div class="ct">' + four(r).map(function (v) { return '<div class="ctc">' + A.pic(V(v).pic, 52) + '<b>' + esc(V(v).t) + '</b></div>'; }).join('') + '</div>' + shinSay('Bốn điều kia vẫn tốt. Nhưng khi buộc phải chọn, bạn đã chọn 4 điều này. Ở màn sau, bạn sẽ phải bỏ bớt một điều nữa.', 'proud') + btn('ra', 'So lại từ đầu', 'btn--link');
+        return head({ h: s.end }) + '<div class="ct">' + four(r).map(function (v) { return '<div class="ctc">' + A.pic(V(v).pic, 52) + '<b>' + esc(V(v).t) + '</b></div>'; }).join('') + '</div>' + shinSay('Bốn điều kia vẫn tốt. Nhưng khi buộc phải chọn, bạn đã chọn 4 điều này. Ở chặng 2, bạn sẽ phải bỏ bớt một điều nữa.', 'proud') + btn('ra', 'So lại từ đầu', 'btn--link');
       },
       w: function (s) {
         var x = get(s), r = x.r; function clr() { d().top = null; d().price = null; }
@@ -46,7 +46,7 @@
     /* còn 4 điều: bỏ 1, rồi xếp thứ tự 3 điều còn lại */
     K.cut4 = {
       h: function (s) {
-        var t = d().top, l = four((d()[s.from] || {}).r || []), y = d().why || [], hit; if (!l.length && !(t && t.l)) return head(s) + shinSay('Bạn so xong 8 cặp ở màn trước, rồi quay lại đây nhé.'); if (!t) t = d().top = { l: l };
+        var t = d().top, l = four((d()[s.from] || {}).r || []), y = d().why || [], hit; if (!l.length && !(t && t.l)) return head(s) + shinSay('Bạn so xong 8 cặp ở chặng 1, rồi quay lại đây nhé.'); if (!t) t = d().top = { l: l };
         if (!t.cut) return head(s) + '<div class="ct">' + t.l.map(function (v) { return '<button type="button" class="ctc" data-v="' + v + '" aria-pressed="' + (E.U().c === v) + '">' + A.pic(V(v).pic, 52) + '<b>' + esc(V(v).t) + '</b></button>'; }).join('') + '</div>' + (E.U().c ? '<div class="det" id="det"><b class="det__t">Nếu bỏ ' + esc(V(E.U().c).t) + '</b><p>Bạn sẽ phải chấp nhận: ' + esc(V(E.U().c).loss) + '.</p>' + btn('cx', 'Bỏ điều này', 'btn--soft') + '</div>' : '');
         hit = y.filter(function (v) { return (P2.why[v] || []).some(function (z) { return t.o.indexOf(z) >= 0; }); }).length; /* hai lý do ở ga 1 có nằm trong 3 điều này không */
         return head({ h: s.h2, p: s.p2 }) + '<ol class="rk3">' + t.o.map(function (v, i) { return '<li><i>' + (i + 1) + '</i>' + A.pic(V(v).pic, 44) + '<b>' + esc(V(v).t) + '</b><span><button type="button" data-u="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Đưa ' + esc(V(v).t) + ' lên">▲</button><button type="button" data-w="' + i + '"' + (i < 2 ? '' : ' disabled') + ' aria-label="Đưa ' + esc(V(v).t) + ' xuống">▼</button></span></li>'; }).join('') + '</ol><p class="ctx">' + A.pic(V(t.cut).pic, 30) + 'Đã bỏ: ' + esc(V(t.cut).t) + ' ' + btn('cb', 'Chọn lại', 'btn--link') + '</p>' + area('Vì sao bạn bỏ được ' + V(t.cut).t + '?', t.w, 'Ví dụ: Mình còn trẻ, nên vài năm đầu có thiếu điều này cũng được.') + (y.length ? shinSay(hit === y.length ? 'Ở ga 1, bạn đã chọn hai lý do để đi Nhật. Cả hai đều khớp với 3 điều này.' : hit ? 'Ở ga 1, bạn đã chọn hai lý do để đi Nhật. Một lý do khớp với 3 điều này, còn một lý do thì không. Theo bạn thì vì sao?' : 'Ba điều này khác với hai lý do mà bạn đã chọn ở ga 1. Khác thì cũng không sao, nhưng bạn nên biết vì sao mình đổi ý.', 'curious') : '');
@@ -72,14 +72,14 @@
       say: function (o, x) {
         var a = this, i, j, lo = o.filter(function (v) { return x[v] <= 3; })[0];
         for (i = 0; i < 3; i++) for (j = i + 1; j < 3; j++) if (o[i] !== 'tien' && o[j] !== 'tien' && x[o[j]] > x[o[i]] + 1) return { t: 'Bạn xếp ' + V(o[i]).t + ' cao hơn ' + V(o[j]).t + ', nhưng lại phải được bù nhiều hơn mới chịu bỏ ' + V(o[j]).t + '. Bạn muốn đổi thứ tự hay giữ nguyên?', sw: 1 };
-        if (o.every(function (v) { return x[v] >= a.mx; })) return { t: 'Cả ba điều này bạn đều nhất định không bỏ. Nhưng có lúc hai điều sẽ không thể có cùng nhau, và bạn vẫn phải chọn. Lúc đó, bạn hãy dùng thứ tự mà mình đã xếp ở màn trước.' };
+        if (o.every(function (v) { return x[v] >= a.mx; })) return { t: 'Cả ba điều này bạn đều nhất định không bỏ. Nhưng có lúc hai điều sẽ không thể có cùng nhau, và bạn vẫn phải chọn. Lúc đó, bạn hãy dùng thứ tự mà mình vừa xếp.' };
         if (lo) return { t: 'Với ' + V(lo).t + ', chỉ cần được ' + (lo === 'tien' ? 'bớt ' : 'thêm ') + x[lo] + (lo === 'tien' ? ' giờ làm mỗi tuần' : ' man mỗi tháng') + ' là bạn đã đồng ý bỏ. Vậy điều này có thật sự nằm trong 3 điều quan trọng nhất của bạn không?' };
         return { t: 'Thứ tự và mức bù mà bạn chọn khớp với nhau. Sau này, khi đọc một lời mời làm việc, bạn hãy so mức lương chênh lệch với các con số này.' };
       },
       h: function (s) {
-        var o = top3(), x = d()[s.key], me = this, all, r; if (!o.length) return head(s) + shinSay('Bạn chọn 3 điều ở màn trước, rồi quay lại đây nhé.');
+        var o = top3(), x = d()[s.key], me = this, all, r; if (!o.length) return head(s) + shinSay('Bạn chọn 3 điều ở phần trước, rồi quay lại đây nhé.');
         if (!x) x = d()[s.key] = {}; all = o.every(function (v) { return x[v] != null; }); r = all && this.say(o, x);
-        return head(s) + o.map(function (v, i) { return '<div class="prc" data-v="' + v + '"><div class="prc__h">' + A.pic(V(v).pic, 44) + '<p><small>Bỏ ' + esc(V(v).t) + '</small><b>' + esc(V(v).loss) + '</b></p></div><div class="prc__p">' + me.pile(x[v] || 0, v) + '</div>' + E.pmH(v, me.sh(v, x[v]), 'Mức bù cho ' + V(v).t) + '<p class="prc__l' + (x[v] == null ? ' off' : '') + '">' + (x[v] == null ? 'Bạn bấm dấu cộng đến mức mà mình bắt đầu đồng ý' : me.lab(v, x[v])) + '</p><button type="button" class="prc__n" data-no="' + v + '" aria-pressed="' + (x[v] >= me.mx) + '">Bao nhiêu mình cũng không bỏ</button></div>'; }).join('') +
+        return head(s) + o.map(function (v, i) { return '<div class="prc" data-v="' + v + '"><div class="prc__h">' + A.pic(V(v).pic, 44) + '<p><small>Bỏ ' + esc(V(v).t) + '</small><b>' + esc(V(v).loss) + '</b></p></div><div class="prc__p">' + me.pile(x[v] || 0, v) + '</div>' + E.pmH(v, me.sh(v, x[v]), 'Mức bù cho ' + V(v).t) + '<p class="prc__l' + (x[v] == null ? ' off' : '') + '">' + (x[v] == null ? 'Bạn bấm dấu cộng đến mức mà mình bắt đầu đồng ý' : me.lab(v, x[v])) + '</p><button type="button" class="prc__n" data-no="' + v + '" aria-pressed="' + (x[v] >= me.mx) + '">Có bù bao nhiêu mình cũng không bỏ</button></div>'; }).join('') +
           '<div id="pr">' + (r ? shinSay(r.t, r.sw ? 'curious' : 'proud') + (r.sw ? btn('sw', 'Xếp lại theo mức bù này', 'btn--soft') : '') : '') + '</div>';
       },
       w: function (s) {
@@ -97,6 +97,7 @@
     K.sign3 = {
       h: function (s) {
         var x = get(s), o = top3(), n = 0; while (n < o.length && x[o[n]] != null) n++;
+        if (!o.length) return head(s) + shinSay('Bạn chọn 3 điều ở chặng 2 trước, rồi quay lại đây nhé.');
         return head(s) + o.map(function (v, i) {
           var g = V(v), c = x[v]; if (i > n) return '';
           return '<section class="sg"><header>' + A.pic(g.pic, 40) + '<b>' + esc(g.t) + '</b></header><div class="opts opts--1">' + g.sign.map(function (z, k) { return '<button type="button" class="opt opt--q' + (c == null ? '' : z[2] ? ' yes' : k === c ? ' non' : ' oth') + '" data-v="' + v + '" data-i="' + k + '"' + (c == null ? '' : ' disabled') + '>' + (c != null && (z[2] || k === c) ? '<small class="mk">' + (z[2] ? (k === c ? 'Bạn chọn đúng rồi' : 'Chỗ này nên xem lại') : 'Bạn chọn') + '</small>' : '') + '<b>' + esc(z[0]) + '</b>' + (c == null || !(z[2] || k === c) ? '' : '<span>' + esc(z[1]) + '</span>') + '</button>'; }).join('') + '</div>' + (c == null ? '' : '<div class="qa"><small class="lab">Câu bạn nên hỏi công ty</small>' + E.jpH(g.ask) + '</div>') + '</section>';
@@ -118,7 +119,7 @@
       w: function (s) {
         var x = get(s), u = E.U(); E.optsW(s.quiz);
         each('[data-a]', 'click', function (b) { var i = +b.getAttribute('data-a'); u.a = u.a === i ? null : i; u.bad = null; E.draw(1); if (u.a != null) E.show('.mtr'); });
-        each('[data-b]', 'click', function (b) { var i = +b.getAttribute('data-b'); if (u.a == null) { E.say('Bạn chọn một người ở trên trước nhé.'); return; } if (i === u.a) { x.d.push(i); u.a = u.bad = null; redo(); var c = qa('.mtc'); E.into(c[c.length - 1], { block: 'center', behavior: 'smooth' }); } else { u.bad = i; u.ba = u.a; E.draw(1); E.show('.qbox--n'); } });
+        each('[data-b]', 'click', function (b) { var i = +b.getAttribute('data-b'); if (u.a == null) { E.say('Bạn chọn một người trước nhé.'); return; } if (i === u.a) { x.d.push(i); u.a = u.bad = null; redo(); var c = qa('.mtc'); E.into(c[c.length - 1], { block: 'center', behavior: 'smooth' }); } else { u.bad = i; u.ba = u.a; E.draw(1); E.show('.qbox--n'); } });
       },
       ok: function (s) { return (get(s).d || []).length === s.who.length && d()[s.quiz.key] != null; }
     };
@@ -191,7 +192,7 @@
       h: function (s) {
         var x = this.pos(s), u = E.U(), left = s.items.filter(function (m) { return m.fix && x.f.indexOf(m.id) < 0; }).length, it = {}; s.items.forEach(function (m) { it[m.id] = m; });
         return head(s) + '<div class="who">' + A.pic('cap', 40) + '<p>' + esc(s.who) + '</p><b>' + (left ? 'Còn ' + left + ' lỗi' : 'Hết lỗi') + '</b></div><p class="cap">' + esc(s.note) + '</p>' + lanesH(s.lanes, x.p, function (k) { return it[k]; }, u.m, function (k) { return x.f.indexOf(k) >= 0 ? ' ok' : ''; }) +
-          '<div id="cm">' + (u.n ? '<div class="qbox' + (u.n[0] ? '' : ' qbox--n') + '"><p>' + esc(u.n[1]) + '</p></div>' : left ? '<p class="cap">' + (u.m ? 'Bạn bấm vào năm mà mình muốn chuyển đến.' : 'Bạn bấm vào một mốc, rồi bấm vào năm mới. Bạn cũng có thể kéo mốc bằng tay nắm ở bên phải.') + '</p>' : '') + '</div>' + (left && x.e >= 3 ? btn('hn', 'Cho mình một gợi ý', 'btn--link') : '') + (left ? '' : shinSay(s.after, 'proud'));
+          '<div id="cm">' + (u.n ? '<div class="qbox' + (u.n[0] ? '' : ' qbox--n') + '"><p>' + esc(u.n[1]) + '</p></div>' : left ? '<p class="cap">' + (u.m ? 'Bạn bấm vào năm mà mình muốn chuyển đến.' : 'Bạn bấm vào một mốc, rồi bấm vào năm mới. Bạn cũng có thể giữ vào các chấm nhỏ bên phải để kéo mốc.') + '</p>' : '') + '</div>' + (left && x.e >= 3 ? btn('hn', 'Cho mình một gợi ý', 'btn--link') : '') + (left ? '' : shinSay(s.after, 'proud'));
       },
       w: function (s) {
         var x = this.pos(s), u = E.U();
@@ -232,7 +233,7 @@
           (u.m ? '<div class="tip1 on"><b>' + esc(stone(u.m).t) + '</b><span>Bạn bấm vào một năm để đặt mốc này.</span>' + (x.p[u.m] != null ? '<button type="button" id="rm">Bỏ khỏi kế hoạch</button>' : '') + '</div>' : '') +
           lanesH([[0, 'Trước khi bay'], [1, 'Năm 1'], [2, 'Năm 2'], [3, 'Năm 3'], [4, 'Năm 4'], [5, 'Năm 5']], x.p, stone, u.m, function (k) { return bad[k] || ''; }) +
           '<div class="chk" id="ck1">' + c.no.map(function (z) { return '<p class="no">' + esc(z[1]) + '</p>'; }).join('') + c.wa.map(function (z) { return '<p class="wa">' + esc(z[1]) + '</p>'; }).join('') + (u.i ? '<p class="in">' + esc(u.i) + '</p>' : '') + '</div>' +
-          '<ul class="req"><li class="' + (n >= s.min ? 'on' : '') + '">' + n + '/' + s.min + ' mốc</li><li class="' + (g.length ? '' : 'on') + '">' + (g.length ? 'Bạn chưa có mốc cho năm ' + g.join(', ') : 'Năm nào cũng đã có mốc') + '</li><li class="' + (n && !c.no.length ? 'on' : '') + '">' + (c.no.length ? c.no.length + ' chỗ cần sửa' : 'Các mốc không mâu thuẫn với nhau') + '</li></ul>' + (this.ok(s) ? shinSay(c.wa.length ? 'Kế hoạch này làm được. Vẫn còn ' + c.wa.length + ' chỗ màu vàng. Nếu có lý do thì bạn cứ giữ như vậy cũng được.' : 'Bạn đã xong bản kế hoạch đầu tiên. Ở màn sau, mình cùng xem mốc nào không được trễ nhé.', 'proud') : '');
+          '<ul class="req"><li class="' + (n >= s.min ? 'on' : '') + '">' + n + '/' + s.min + ' mốc</li><li class="' + (g.length ? '' : 'on') + '">' + (g.length ? 'Bạn chưa có mốc cho năm ' + g.join(', ') : 'Năm nào cũng đã có mốc') + '</li><li class="' + (n && !c.no.length ? 'on' : '') + '">' + (c.no.length ? c.no.length + ' chỗ cần sửa' : 'Các mốc không mâu thuẫn với nhau') + '</li></ul>' + (this.ok(s) ? shinSay(c.wa.length ? 'Kế hoạch này làm được. Vẫn còn ' + c.wa.length + ' chỗ màu vàng. Nếu có lý do thì bạn cứ giữ như vậy cũng được.' : 'Bạn đã xong bản kế hoạch đầu tiên. Ở chặng 3, mình cùng xem mốc nào không được trễ nhé.', 'proud') : '');
       },
       w: function (s) {
         var x = this.st(s), u = E.U();
@@ -292,7 +293,7 @@
         return { wk: wk, t: t, b: b, k: k, m: m, e: e, pw: pw };
       },
       lv: function (h) { return h < 325 ? 'dưới mức N5' : h < 575 ? 'khoảng N5' : h < 950 ? 'khoảng N4' : 'khoảng N3'; },
-      dt: function (e) { return (e.getDate() < 10 ? '0' : '') + e.getDate() + '/' + (e.getMonth() + 1) + '/' + e.getFullYear(); },
+      dt: function (e) { return e.getDate() + '/' + (e.getMonth() + 1) + '/' + e.getFullYear(); },
       body: function (s, x) {
         var c = this.calc(s, x), mx = Math.max(c.b[1] * 1.08, c.t * 1.25), Y = function (h) { return (150 - h / mx * 132).toFixed(1); }, y1 = Y(c.t), col = { no: '#C2402C', wa: '#D99A0B', ok: '#1E9E5A' }[c.k];
         return '<svg class="pcg" viewBox="0 0 320 178" role="img" aria-label="Đến kỳ thi bạn học được khoảng ' + c.t + ' giờ"><rect x="34" y="' + Y(c.b[1]) + '" width="276" height="' + (Y(c.b[0]) - Y(c.b[1])).toFixed(1) + '" fill="#E3F5EA"/><path d="M34 ' + Y(c.b[0]) + 'h276" stroke="#1E9E5A" stroke-width="2" stroke-dasharray="6 5"/><path d="M34 12v138h276" fill="none" stroke="#A9B8DA" stroke-width="2"/><text x="40" y="' + (Y(c.b[0]) - 6) + '" font-size="13" font-weight="600" fill="#0F6237">' + x.g.toUpperCase() + ': từ ' + nf(c.b[0]) + ' giờ</text><path d="M34 ' + Y(x.h) + 'L286 ' + y1 + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="' + Y(x.h) + '" r="6" fill="#2C5BC4"/><circle cx="286" cy="' + y1 + '" r="8" fill="' + col + '" stroke="#fff" stroke-width="3"/><text x="290" y="' + (y1 - 13) + '" font-size="14" font-weight="800" fill="#18203F" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="end">' + nf(c.t) + ' giờ</text><text x="34" y="168" font-size="13" fill="#4A5275">Hôm nay</text><text x="310" y="168" font-size="13" fill="#4A5275" text-anchor="end">' + this.dt(c.e) + ', còn ' + c.wk + ' tuần</text></svg><div class="lamp lamp--' + c.k + '"><i></i><b>' + ({ no: 'Không kịp', wa: 'Vừa sát giờ', ok: 'Kịp' })[c.k] + '</b><span>' + esc(c.m) + '</span></div>';
@@ -301,14 +302,14 @@
         var x = this.st(s), ex = exams(), me = this;
         return head(s) + '<div class="seg2"><div>' + ['n3', 'n2'].map(function (g) { return '<button type="button" class="cp" data-g="' + g + '" aria-pressed="' + (x.g === g) + '">' + g.toUpperCase() + '</button>'; }).join('') + '</div><div>' + ex.map(function (e, i) { return '<button type="button" class="cp" data-e="' + i + '" aria-pressed="' + (x.e === i) + '">' + (e.getMonth() + 1) + '/' + e.getFullYear() + '</button>'; }).join('') + '</div></div><div class="pcb" id="pcb">' + this.body(s, x) + '</div><div class="ctl">' +
           [['h', 'Đã học', 0, 1500, 25], ['d', 'Mỗi ngày', .5, 9, .5], ['w', 'Mỗi tuần', 2, 7, 1]].map(function (r) { return '<label><span class="ctl__l"><b>' + r[1] + '</b><i data-l="' + r[0] + '">' + me.lab(r[0], x) + '</i></span><input type="range" min="' + r[2] + '" max="' + r[3] + '" step="' + r[4] + '" value="' + x[r[0]] + '" data-k="' + r[0] + '"></label>'; }).join('') + '</div><p class="cap">' + esc(s.src) + '</p>' +
-          (x.set ? '<p class="picked" id="pk1">' + A.ic('check', 20) + esc(me.val(s, x)) + '</p>' : '') + btn('st', x.set ? 'Đổi sang mức đang chọn' : 'Chọn mức này', 'btn--soft') + (x.set ? shinSay(s.after, 'proud') : '');
+          (x.set ? '<p class="picked" id="pk1">' + A.ic('check', 20) + esc(me.val(s, x)) + '</p>' : '') + btn('st', x.set ? 'Đổi sang giờ học đang chọn' : 'Chọn giờ học này', 'btn--soft') + (x.set ? shinSay(s.after, 'proud') : '');
       },
       lab: function (k, x) { return k === 'h' ? nf(x.h) + ' giờ, ' + this.lv(x.h) : k === 'd' ? String(x.d).replace('.', ',') + ' giờ' : x.w + ' ngày'; },
       w: function (s) {
         var x = this.st(s), me = this;
         each('[data-g]', 'click', function (b) { x.g = b.getAttribute('data-g'); redo(); }); each('[data-e]', 'click', function (b) { x.e = +b.getAttribute('data-e'); redo(); });
         each('.ctl input', 'input', function (b) { var k = b.getAttribute('data-k'); x[k] = +b.value; q('[data-l="' + k + '"]').textContent = me.lab(k, x); q('#pcb').innerHTML = me.body(s, x); E.save(); });
-        on(q('#st'), 'click', function () { var c = me.calc(s, x); if (c.k === 'no') { E.say('Với mức này thì bạn chưa kịp. Bạn chỉnh thêm nhé.'); return; } x.set = { g: x.g, t: me.dt(c.e), d: x.d, w: x.w }; redo(); E.show('#pk1'); });
+        on(q('#st'), 'click', function () { var c = me.calc(s, x); if (c.k === 'no') { E.say('Với giờ học này thì bạn chưa kịp. Bạn chỉnh thêm nhé.'); return; } x.set = { g: x.g, t: me.dt(c.e), d: x.d, w: x.w }; redo(); E.show('#pk1'); });
       },
       ok: function (s) { return get(s).set; },
       val: function (s, x) { var z = x.set; return z ? 'Thi ' + z.g.toUpperCase() + ' ngày ' + z.t + ', học ' + String(z.d).replace('.', ',') + ' giờ mỗi ngày, ' + z.w + ' ngày mỗi tuần' : ''; }

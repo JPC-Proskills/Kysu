@@ -49,8 +49,8 @@ var CDKS_SKILL = {
           { v: 'don', pic: 'doc', t: 'Dọn lại thư mục bản vẽ cũ', m: 60, bt: 'Không có hạn' },
           { v: 'gui', pic: 'plan', t: 'Gửi bản vẽ đã sửa cho xưởng gia công', m: 30, by: 630, bt: 'Bên đó bắt đầu cắt lúc 10 giờ 30', x: 'Lúc 10 giờ 30, xưởng gia công cắt theo bản vẽ cũ. Cả lô phải làm lại.' },
           { v: 'hop', pic: 'chart', t: 'Làm biểu đồ cho cuộc họp sáng mai', m: 60, bt: 'Cần xong trong chiều nay' },
-          { v: 'hoc', pic: 'magnify', t: 'Nhờ senpai chỉ cách dùng máy đo mới', m: 40, bt: 'Senpai rảnh đến 3 giờ chiều' },
-          { v: 'ga', pic: 'jig', t: 'Kiểm tra đồ gá bị báo lệch từ hôm qua', m: 30, by: 660, bt: 'Máy chạy lại lúc 11 giờ', x: 'Máy chạy lại lúc 11 giờ với đồ gá đang lệch, nên hàng lỗi lại ra tiếp.' },
+          { v: 'hoc', pic: 'magnify', t: 'Nhờ senpai (người vào làm trước) chỉ cách dùng máy đo mới', m: 40, bt: 'Senpai rảnh đến 3 giờ chiều' },
+          { v: 'ga', pic: 'jig', t: 'Kiểm tra đồ gá (dụng cụ giữ chi tiết), vì hôm qua bị báo lệch', m: 30, by: 660, bt: 'Máy chạy lại lúc 11 giờ', x: 'Máy chạy lại lúc 11 giờ với đồ gá đang lệch, nên hàng lỗi lại ra tiếp.' },
           { v: 'bao', pic: 'pen', t: 'Viết báo cáo ngày', m: 20, bt: 'Nộp trước khi về' }
         ],
         good: 'Bạn chọn đúng 3 việc mà có người khác đang chờ, và việc nào cũng kịp giờ. Năm việc còn lại vẫn làm được vào buổi chiều.',

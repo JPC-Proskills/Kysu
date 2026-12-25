@@ -139,7 +139,7 @@
       for (i = 0; i < n; i++) { z = (z * 73 + 41) % 400; while (bad[z]) z = (z + 1) % 400; bad[z] = 1; }
       for (i = 0; i < 400; i++) t += '<rect x="' + (i % 40) * 8 + '" y="' + Math.floor(i / 40) * 8 + '" width="6" height="6" rx="1" fill="' + (bad[i] ? '#C2402C' : '#C3CEE6') + '"/>';
       return head(s) + photo(s.ph) + '<div class="lab">' + A.press(ca, lo) + '<p class="lab__h">' + esc(s.how) + '</p><div class="lab__c"><div>' + chip('ca', 'all', 'Cả hai ca', ca) + chip('ca', 'd', 'Ngày', ca) + chip('ca', 'n', 'Đêm', ca) + '</div><div>' + chip('lo', 'all', 'Cả hai lô', lo) + chip('lo', 'A', 'Lô A', lo) + chip('lo', 'B', 'Lô B', lo) + '</div></div>' +
-        '<div class="lab__r"><b>' + pc(x.r) + ' lỗi</b><span>' + x.e + '/' + x.p + ' sản phẩm bị lỗi</span></div><svg class="lab__d" viewBox="0 0 318 78" role="img" aria-label="Khoảng ' + n + ' trong số 400 sản phẩm bị lỗi">' + t + '</svg></div>' +
+        '<div class="lab__r"><b>' + pc(x.r) + ' lỗi</b><span>' + x.e + ' trong ' + String(x.p).replace(/\B(?=(\d{3})+$)/g, '.') + ' sản phẩm bị lỗi</span></div><svg class="lab__d" viewBox="0 0 318 78" role="img" aria-label="Khoảng ' + n + ' trong số 400 sản phẩm bị lỗi">' + t + '</svg></div>' +
         '<p class="lt">Những lần bạn đã xem</p><div class="cmp">' + d.map(function (k) { var a = k.split('|'), y = me.cut(s, a[0], a[1]); return '<div' + (k === ca + '|' + lo ? ' class="cur"' : '') + '><span>' + me.nm(a[0], a[1]) + '</span><i><u style="width:' + y.r / 4 * 100 + '%"></u></i><b>' + pc(y.r) + '</b></div>'; }).join('') + '</div>' +
         (d.length < s.views && S.d[s.key] == null ? '<p class="cap">Bạn xem thêm ' + (s.views - d.length) + ' cách lọc nữa thì câu hỏi sẽ mở ra.</p>' : '<p class="lt" id="lq">' + esc(s.q) + '</p>' + optsH(s));
     },
@@ -404,7 +404,7 @@
   function step() { return steps()[cur.s - 1]; }
   function okS(s) { var k = K[s.k]; return !k.ok || !!k.ok(s); }
   function okNow() { var s = step(); return okS(s) && (!s.sub || okS(s.sub)); }
-  function needNow() { var s = step(), t = s.sub && okS(s) ? s.sub : s; return t.need || 'Bạn làm xong màn này nhé.'; }
+  function needNow() { var s = step(), t = s.sub && okS(s) ? s.sub : s; return t.need || 'Bạn làm xong phần này nhé.'; }
   function subH(s) { return s.sub && okS(s) ? '<section class="sub" id="sub">' + K[s.sub.k].h(s.sub).replace(/<(\/?)h1>/g, '<$1h2>') + '</section>' : ''; }
   var RDY = [1, ''], PGD = 0, PG = W.CDKS_PAGER({ app: APP, bar: BAR, on: function () { return cur.v === 'act' || cur.v === 'tham' || cur.v === 'dk' || cur.v === 've'; }, paint: function () { paint(); }, turned: function (p) { stk = stk.concat(hs() + '|' + p.h.length); keepAt(hs(), 1, p); if (cur.v === 'act') { S.d.pgp = { s: cur.a + '/' + cur.s, h: p.h, a: p.a }; save(); } }, rm: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) }); /* PGD = màn đang hiện đã chia trang xong */
   function nav() { if (!q('#nxt') || cur.v !== 'act') return; ready1(okNow(), needNow()); if (PG && PGD) PG.layout('sync'); }
@@ -499,7 +499,7 @@
     on(D.getElementById('prv'), 'click', stepBack);
     return '<a id="out" href="' + (v === 've' ? '#/' : '#/ga/' + cur.a) + '">' + A.ic(v === 've' ? 'map' : 'train', 16) + (v === 've' ? 'Bản đồ' : 'Trang ga') + '</a>';
   }
-  function ah(l, t, r) { return '<header class="ah' + (r ? ' ah--r' : '') + '"><small>' + esc(l) + '</small><b>' + esc(t) + '</b>' + (r ? '<button type="button" id="rdo" aria-label="Làm lại màn này"' + (r === 2 ? '' : ' hidden') + '>' + A.ic('redo', 20) + '</button>' : '') + '<div class="sgb" id="stp" role="img"></div></header>'; }
+  function ah(l, t, r) { return '<header class="ah' + (r ? ' ah--r' : '') + '"><small>' + esc(l) + '</small><b>' + esc(t) + '</b>' + (r ? '<button type="button" id="rdo" aria-label="Làm lại phần này"' + (r === 2 ? '' : ' hidden') + '>' + A.ic('redo', 20) + '</button>' : '') + '<div class="sgb" id="stp" role="img"></div></header>'; }
   function drawAct() {
     var n = cur.a, s = step(), i = partAt(n, cur.s), p = partsOf(n)[i], last = cur.s === p[3];
     D.title = p[0] + ' · Career Design cho Kỹ sư';
@@ -511,7 +511,7 @@
       go('#/ga/' + n); if (!was) snd('stamp');
     }
     on(q('#nxt'), 'click', function () { if (!okNow()) { say(needNow()); return; } if (!K[s.k].leave || !K[s.k].leave(s, next)) next(); });
-    on(q('#rdo'), 'click', function () { twice(this, 'Bạn bấm lần nữa để xóa câu trả lời cũ và làm lại màn này nhé.', function () { wipeAt(n, cur.s); save(); U = {}; draw(); say('Bạn làm lại từ đầu màn này nhé.'); }); });
+    on(q('#rdo'), 'click', function () { twice(this, 'Bạn bấm lần nữa để xóa câu trả lời cũ và làm lại phần này nhé.', function () { wipeAt(n, cur.s); save(); U = {}; draw(); say('Bạn làm lại từ đầu phần này nhé.'); }); });
     if (K[s.k].w) K[s.k].w(s); if (q('#sub') && K[s.sub.k].w) K[s.sub.k].w(s.sub); nav();
   }
   /* bản lưu của một mục → chữ để hiện ở màn kết thúc và Sổ của bạn */

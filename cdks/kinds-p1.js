@@ -65,7 +65,7 @@
       h: function (s) {
         var x = this.st(s);
         return head(s) + '<div class="seg2"><div>' + ['Năm đầu', 'Từ tháng 6 năm thứ hai'].map(function (t, i) { return '<button type="button" class="cp" data-y="' + i + '" aria-pressed="' + (+!!x.y === i) + '">' + t + '</button>'; }).join('') + '</div></div><div class="ntw" id="nb1">' + this.body(s, x) + '</div><div class="ctl">' + ['l', 'h', 'a', 'g'].map(function (k) { var r = s.l[k]; return '<label><span class="ctl__l"><b>' + esc(r[0]) + '</b><i data-l="' + k + '">' + mn(x[k]) + '</i></span><input type="range" min="' + r[1] + '" max="' + r[2] + '" step="' + (k === 'l' ? 1 : .5) + '" value="' + x[k] + '" data-k="' + k + '"></label>'; }).join('') + '</div>' +
-          (x.y2 ? shinSay('Từ tháng 6 của năm thứ hai, lương sẽ bị trừ thêm thuế cư trú. Vì vậy, dù lương không đổi thì số còn lại vẫn ít đi. Nếu định hứa với gia đình về số tiền gửi về, bạn nên tính theo năm thứ hai.', 'proud') : '<p class="lt">Bạn bấm “Từ tháng 6 năm thứ hai” để xem số còn lại thay đổi thế nào nhé.</p>') + '<p class="cap">' + esc(s.cap) + src(s.src) + '</p>';
+          (x.y2 ? shinSay('Từ tháng 6 của năm thứ hai, lương sẽ bị trừ thêm thuế cư trú. Vì vậy, dù lương không đổi thì số còn lại vẫn ít đi. Nếu định hứa với gia đình về số tiền gửi về, bạn nên tính theo năm thứ hai.', 'proud') : '<p class="lt">Bạn bấm cả nút “Từ tháng 6 năm thứ hai” ở đầu phần này, để xem số còn lại thay đổi thế nào nhé.</p>') + '<p class="cap">' + esc(s.cap) + src(s.src) + '</p>';
       },
       w: function (s) {
         var x = this.st(s), me = this;

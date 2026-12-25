@@ -31,7 +31,7 @@
           v: { cap: 'Một trưởng phòng kỹ thuật nói về ba kỹ sư người Việt', ja: '疑問に思った部分は納得するまで聞いてくるし、他部署とも積極的にやりとりしています。', vi: 'Chỗ nào thắc mắc thì các bạn hỏi đến khi hiểu mới thôi, và cũng chủ động trao đổi với các phòng khác.', who: 'Ông Motomura (本村), trưởng phòng kỹ thuật một công ty làm xe công trình có khoảng 200 nhân viên', d: 'Đăng trên trang của Persol Excel HR Partners, không ghi ngày', u: PERSOL },
           jt: 'Hai câu dùng được ngay trong nhóm', j: [{ ja: 'ほかに 変わった ことは ありますか。', yomi: 'ほかに かわった ことは ありますか。', vi: 'Còn gì thay đổi nữa không ạ?' }, { ja: '終わりました。何か 手伝う ことは ありますか。', yomi: 'おわりました。なにか てつだう ことは ありますか。', vi: 'Em làm xong rồi ạ. Có việc gì em giúp được không?' }],
           after: 'Ở công ty Nhật, phần của bạn xong thì vẫn chưa gọi là xong. Cả nhóm xong thì mới là xong.',
-          word: { ja: '共有します', yomi: 'きょうゆうします', vi: 'Em xin chia sẻ để cả nhóm cùng biết', note: 'Bạn dùng khi gửi một thông tin vào nhóm chung. Ví dụ: 変更を 共有します。' },
+          word: { ja: '共有します', yomi: 'きょうゆうします', vi: 'Em xin chia sẻ để cả nhóm cùng biết', note: 'Bạn dùng khi gửi một thông tin vào nhóm chung. Ví dụ: 変更を 共有します。(Em xin chia sẻ chỗ vừa thay đổi ạ.)' },
           src: [['Persol Excel HR Partners: ba kỹ sư Việt Nam ở công ty làm xe công trình', PERSOL]] },
         { k: 'habit', key: 'hb14', h: 'Giúp đỡ một việc', ic: 'team', ga: 14, id: 'giup',
           why: ['Tuần nào cũng có người bận hơn bạn, và cũng có tuần bạn là người bận nhất. Người hay giúp người khác thì lúc cần cũng dễ nhờ hơn.', 'Giúp một việc nhỏ còn cho bạn biết người khác đang làm gì. Biết việc của nhau thì cả nhóm ít bị sót.'],
