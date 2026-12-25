@@ -250,6 +250,7 @@
         s.items.forEach(function (z) { g.fillStyle = '#4A5275'; g.font = '600 23px ' + I; wr(z.n, 740, 46); g.fillStyle = '#2149A6'; g.font = '800 40px ' + F; g.fillText(z.num, 80, y); y += 36; g.fillStyle = '#18203F'; g.font = '500 21px ' + I; wr(z.h, 740, 30); y += 28; });
         g.fillStyle = '#4A5275'; g.font = '600 19px ' + I; g.fillText('Bạn nhớ kiểm tra lại giờ nghe máy trước khi bay. Career Design cho Kỹ sư, 12/2026', 80, 1136); return c.toDataURL('image/png');
       },
+      hold: function (s) { return [['.phq', E.U().a != null, 'Bạn bấm chọn một chuyện trước nhé.']]; },
       ok: function (s) { return (get(s).d || []).length === s.items.length; }
     };
 

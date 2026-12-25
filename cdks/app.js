@@ -31,7 +31,8 @@
   if ('serviceWorker' in N && (W.location.protocol === 'https:' || W.location.hostname === 'localhost')) W.addEventListener('load', function () { N.serviceWorker.register('sw.js').catch(function () {}); });
 
   /* ---------- âm thanh: tàu vào ga, chuông ga, đóng dấu ---------- */
-  function env(c, t, a, peak, dec, vol) { var g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + a); g.gain.setValueAtTime(vol, t + a + peak); g.gain.exponentialRampToValueAtTime(.0001, t + a + peak + dec); g.connect(c.destination); return g; }
+  var OUT = null, PRT = null; /* OUT: tiếng máy in đi qua một nút riêng để tắt được giữa chừng */
+  function env(c, t, a, peak, dec, vol) { var g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + a); g.gain.setValueAtTime(vol, t + a + peak); g.gain.exponentialRampToValueAtTime(.0001, t + a + peak + dec); g.connect(OUT || c.destination); return g; }
   function noise(c) { if (!NZ) { var n = Math.floor(c.sampleRate * 1.5), d, i; NZ = c.createBuffer(1, n, c.sampleRate); d = NZ.getChannelData(0); for (i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } return NZ; }
   function nz(c, t, dur, vol, type, f) { var s = c.createBufferSource(), l = c.createBiquadFilter(); s.buffer = noise(c); l.type = type; l.frequency.value = f; s.connect(l); l.connect(env(c, t, .005, 0, dur, vol)); s.start(t, Math.random() * .4); s.stop(t + dur + .06); }
   function tone(c, t, f, dur, vol) { var o = c.createOscillator(); o.frequency.value = f; o.connect(env(c, t, .006, 0, dur, vol)); o.start(t); o.stop(t + dur + .05); }
@@ -41,6 +42,12 @@
       AC = AC || new (W.AudioContext || W.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
       var c = AC, t0 = c.currentTime + .03, t, gap = .22, vol = .15, i, m = k === 'done' ? [523, 659, 784, 1047] : [1047, 1319, 1568, 1319, 1760, 1568];
       if (k === 'tick') { bell(c, t0, 1568, .3, .06); return; }
+      if (k === 'print' || k === 'ting') { /* trang vừa mở lại, chưa chạm vào máy thì trình duyệt không cho phát, bỏ qua để khỏi kêu muộn */
+        if (N.userActivation && !N.userActivation.hasBeenActive) return; if (k === 'ting') { bell(c, t0, 2093, .9, .09); return; }
+        OUT = PRT = c.createGain(); OUT.connect(c.destination);
+        for (t = t0, i = 0; t < t0 + 2.75; i++) { nz(c, t, .045, .16, 'bandpass', i % 2 ? 1500 : 1850); tone(c, t, i % 2 ? 196 : 220, .05, .035); t += i % 9 === 8 ? .2 : .075; }
+        OUT = null; return;
+      }
       if (k === 'stamp') { nz(c, t0, .12, .3, 'lowpass', 420); tone(c, t0, 110, .14, .2); return; }
       if (k === 'train') { /* bánh xe chậm dần, xì phanh, rồi chuông ga */
         for (t = t0 + .3; t < t0 + 1.75; t += gap) { nz(c, t, .05, vol, 'lowpass', 900); nz(c, t + gap * .3, .05, vol * .8, 'lowpass', 820); gap *= 1.17; vol *= .93; }
@@ -49,5 +56,6 @@
       for (i = 0; i < m.length; i++) bell(c, t0 + i * .17, m[i], i === m.length - 1 ? 1 : .5, .07);
     } catch (e) {}
   };
+  P.quiet = function () { if (PRT) try { PRT.gain.value = 0; } catch (e) {} PRT = null; };
   W.CDKS_APP = P;
 })(window, document);

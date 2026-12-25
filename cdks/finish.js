@@ -25,7 +25,7 @@
       on(q('#slf'), 'submit', function (e) { e.preventDefault(); d().slg = q('#sli').value.trim(); E.save(); q('#slg').innerHTML = slgH(); slgW(re); if (re) re(); });
     }
     function back(n, tot) {
-      var h = '', i; for (i = 1; i <= tot; i++) h += '<li class="' + (S().done[i] ? 'on' : '') + '"><i>' + (S().done[i] ? A.ic('check', 14) : i) + '</i>' + esc(TR.stops[i].ga) + '</li>';
+      var h = '', i; for (i = 1; i <= tot; i++) h += '<li class="' + (S().done[i] ? 'on' : '') + '"><i>' + (S().done[i] ? A.ic('check', 14) : i) + '</i>' + (E.gaOn(i) ? esc(TR.stops[i].ga) : 'Ga ' + i) + '</li>';
       return '<section class="hero vtk vtk--b" aria-label="Mặt sau vé"><div class="hero__b"><div class="vtk__h"><p><b lang="ja">旅の記録</b><small>Các ga đã qua</small></p><span>' + n + '/' + tot + '</span></div><ul class="vst">' + h + '</ul></div><div class="hero__f slg" id="slg">' + slgH() + '</div></section>';
     }
     function flipW() {

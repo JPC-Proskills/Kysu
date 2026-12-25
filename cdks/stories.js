@@ -76,7 +76,7 @@
   ST.lan20 = function () {
     var t = room('#E6EEFB') + re(20, 16, 190, 124, 6, '#D9B98A') + re(26, 22, 178, 112, 3, '#EBD3AC'), i, x, y;
     for (i = 0; i < 20; i++) { x = 34 + (i % 5) * 34; y = 27 + Math.floor(i / 5) * 26.500; t += '<g transform="rotate(' + [-3, 2, -1, 3, -2][(i * 3) % 5] + ' ' + (x + 12) + ' ' + (y + 11) + ')">' + (i < 19 ? re(x, y, 25, 22, 2, '#F4F6FB') + ln('M' + (x + 4) + ' ' + (y + 5) + 'h17', '#C5CEE2', 2) + ln('M' + (x + 8) + ' ' + (y + 10) + 'l8 8m0-8l-8 8', '#C98A7C', 2.600) : re(x - 2, y - 2, 30, 26, 2, '#fff') + ok(x + 13, y + 11, 9)) + ci(x + 12.500, y + 1, 1.800, i < 19 ? BM : RD) + '</g>'; }
-    return t + fig({ x: 238, y: 180, s: 1.12, c: '#2B3A6B', q: 'suit', hair: 'side', m: 'big', d: -1, a: [[-31, -88, -43, -73], [21, -68, 17, -50]], h: '' }) + plant(296, 176, 1);
+    return t + fig({ x: 238, y: 180, s: 1.12, c: '#2B3A6B', q: 'suit', hair: 'side', m: 'big', d: -1, a: [[-29, -74, -43, -59], [20, -68, 19, -48]], h: '' }) + plant(296, 176, 1);
   };
 
   /* ga 2 · hỏi vì sao 5 lần, bậc cuối là phiếu kiểm tra có thêm một mục */

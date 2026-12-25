@@ -16,20 +16,24 @@
     K.road = {
       mon: function (n) { var t = new Date(); t = new Date(t.getFullYear(), t.getMonth() + n, 1); return (t.getMonth() + 1) + '/' + t.getFullYear(); },
       h: function (s) {
-        var x = get(s), o = E.find(s.opts, x.v), u = E.U(), op = u.o == null ? (x.b == null ? (o ? o.at : 0) : x.b) : u.o, me = this;
+        var x = get(s), o = E.find(s.opts, x.v), u = E.U(), op = u.o == null ? x.b || 0 : u.o, me = this; if (o) (x.sn = x.sn || {})[op] = 1; /* x.sn = các bước đã xem */
         return head(s) + '<div class="rdo">' + s.opts.map(function (z) { return '<button type="button" class="cp" data-v="' + z.v + '" aria-pressed="' + (x.v === z.v) + '"><b>' + esc(z.t) + '</b>' + (z.d ? '<small>' + esc(z.d) + '</small>' : '') + '</button>'; }).join('') + '</div>' +
-          (o ? '<div class="rdm" id="rdm"><b>' + o.m[0] + ' đến ' + o.m[1] + ' tháng</b><span>Nếu bắt đầu học từ hôm nay, bạn sẽ học xong vào khoảng tháng ' + me.mon(o.m[0]) + ' đến tháng ' + me.mon(o.m[1]) + '.</span></div>' +
-            '<ol class="rds">' + s.stops.map(function (z, i) {
+          (o ? '<div class="rdm" id="rdm"><b>' + o.m[0] + ' đến ' + o.m[1] + ' tháng</b><span>Nếu bắt đầu học từ hôm nay, bạn sẽ học xong vào khoảng tháng ' + me.mon(o.m[0]) + ' đến tháng ' + me.mon(o.m[1]) + '.</span></div><p class="cap">' + esc(s.cap) + src(s.src) + '</p>' +
+            (x.b == null ? '<p class="rdt">Bạn bấm <b>Tiếp</b> để xem từng bước, xem đủ ' + s.stops.length + ' bước rồi chọn bước khó nhất nhé.</p>' : '') + '<ol class="rds">' + s.stops.map(function (z, i) {
               var on1 = op === i; return '<li class="' + (i < o.at ? 'dn' : i === o.at ? 'at' : '') + (on1 ? ' on' : '') + '"><button type="button" data-i="' + i + '" aria-expanded="' + on1 + '"><i>' + A.pic(z[0], 40) + '</i><span><b>' + esc(z[1]) + '</b>' + (i === o.at ? '<em>Bạn đang ở đây</em>' : i < o.at ? '<em class="k">Đã xong</em>' : '') + (x.b === i ? '<em class="b">Mình cần cố nhiều nhất</em>' : '') + '</span></button>' +
-                (on1 ? '<div class="rds__b"><p>' + esc(z[2]) + '</p>' + (x.b === i ? '' : i < o.at ? '<p class="cap">Bước này bạn đã xong rồi, bạn chọn một bước khác nhé.</p>' : btn('hd', 'Đây là bước mình cần cố nhiều nhất', 'btn--soft btn--s')) + '</div>' : '') + '</li>';
-            }).join('') + '</ol>' + (x.b == null ? '<p class="lt">' + esc(s.ask) + '</p>' : shinSay(s.stops[x.b][3], 'proud')) + '<p class="cap">' + esc(s.cap) + src(s.src) + '</p>' : '');
+                (on1 ? '<div class="rds__b"><p>' + esc(z[2]) + '</p></div>' : '') + '</li>';
+            }).join('') + '</ol>' + '<section class="rdq pgb"><h2>' + esc(s.ask) + '</h2><div class="opts opts--1">' + s.stops.map(function (z, i) { return i < o.at ? '' : '<button type="button" class="opt opt--i" data-b="' + i + '" aria-pressed="' + (x.b === i) + '">' + A.pic(z[0], 30) + '<span>' + esc(z[1]) + '</span></button>'; }).join('') + '</div></section>' + (x.b == null ? '' : shinSay(s.stops[x.b][3], 'proud')) : '');
       },
       w: function (s) {
         var x = get(s), u = E.U();
         each('[data-v]', 'click', function (b) { x.v = b.getAttribute('data-v'); u.o = null; if (x.b != null && x.b < E.find(s.opts, x.v).at) x.b = null; redo(); });
         each('[data-i]', 'click', function (b) { u.o = +b.getAttribute('data-i'); E.draw(1); });
-        on(q('#hd'), 'click', function () { x.b = +q('.rds .on [data-i]').getAttribute('data-i'); redo(); E.show('.shin'); });
+        each('[data-b]', 'click', function (b) { x.b = +b.getAttribute('data-b'); redo(); E.show('.shin'); });
       },
+      /* bấm Tiếp thì mở bước kế tiếp, xem đủ 5 bước mới sang phần chọn */
+      nx: function (s) { var x = get(s), i; if (!x.v || x.b != null || !E.vis(q('.rds'))) return -1; for (i = 0; i < s.stops.length; i++) if (!(x.sn || {})[i]) return i; return -1; },
+      nxl: function (s) { var i = this.nx(s); return i < 0 ? '' : 'Tiếp: bước ' + (i + 1) + '/' + s.stops.length; },
+      hold: function (s) { var x = get(s), i = this.nx(s), e; if (i >= 0) { E.U().o = i; redo(); e = q('.rds .on'); if (e) e.scrollIntoView({ block: 'nearest', behavior: E.RM ? 'auto' : 'smooth' }); return 1; } return [['.rdo', x.v, 'Bạn chọn trình độ tiếng Nhật của mình nhé.'], ['.rdq', x.b != null, 'Bạn chọn một bước nhé.']]; },
       ok: function (s) { var x = get(s); return x.v && x.b != null; },
       val: function (s, x) { var o = E.find(s.opts, x.v); return o ? 'Tiếng Nhật: ' + o.t + '. Thời gian đào tạo: ' + o.m[0] + ' đến ' + o.m[1] + ' tháng' + (x.b == null ? '' : '\nBước cần cố nhiều nhất: ' + s.stops[x.b][1]) : ''; }
     };
@@ -73,6 +77,7 @@
         each('.ctl input', 'input', function (b) { var k = b.getAttribute('data-k'); x[k] = +b.value; q('[data-l="' + k + '"]').textContent = mn(x[k]); q('#nb1').innerHTML = me.body(s, x); E.save(); E.nav(); });
       },
       ok: function (s) { var x = this.st(s); return x.y2 && this.calc(x, 1).r >= 0; },
+      hold: function (s) { return [['[data-y="1"]', this.st(s).y2, 'Bạn bấm thêm nút “Từ tháng 6 năm thứ hai” để so sánh nhé.']]; },
       val: function (s, x) { return x.y2 ? 'Lương ' + mn(x.l) + ', gửi về nhà ' + mn(x.g) + ', còn lại ' + mn(this.calc(x, 1).r) + ' mỗi tháng (tính từ năm thứ hai)' : ''; }
     };
     return K;

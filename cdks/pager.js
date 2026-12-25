@@ -75,7 +75,7 @@
       e.scrollIntoView(opt || { block: 'nearest', behavior: o.rm ? 'auto' : 'smooth' });
     }
     D.addEventListener('click', function (e) { big = !!(e.target.closest && e.target.closest('.btn,.dots button')); }, true);
-    o.bar.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#nxt') && more()) { e.stopPropagation(); e.preventDefault(); turn(end); } }, true);
+    o.bar.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#nxt') && o.hold && o.hold()) { e.stopPropagation(); e.preventDefault(); return; } if (e.target.closest && e.target.closest('#nxt') && more()) { e.stopPropagation(); e.preventDefault(); turn(end); } }, true);
     W.addEventListener('resize', function () { var f = D.activeElement; if (W.innerWidth === vw && f && /INPUT|TEXTAREA/.test(f.tagName) && f.type !== 'range') return; vw = W.innerWidth; if (o.on() && B.length) { pa = -1; layout('size'); } });
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (o.on() && B.length && a === 0) layout('size'); });
     return {

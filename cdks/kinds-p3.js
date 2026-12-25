@@ -117,6 +117,7 @@
       },
       chk: function (x) { var t = x.w || ''; return [[/\d/.test(t), 'Có con số'], [t.trim().length >= 40, 'Có đủ 3 ý: việc gì, bạn làm phần nào, kết quả ra sao'], [has(t) && !/chăm chỉ|hòa đồng|hoà đồng|nhiệt tình|cầu tiến|cố gắng/i.test(t), 'Không dùng những từ chung chung như chăm chỉ, hòa đồng']].map(function (z) { return '<li class="' + (z[0] ? 'on' : '') + '">' + z[1] + '</li>'; }).join(''); },
       w: function (s) { var x = get(s), me = this; each('.prf button', 'click', function (b) { var n = !q('#pfw'); x.r[at(b, 'data-k')] = +at(b, 'data-i'); redo(); if (n && q('#pfw')) E.show('#pfw'); }); each('textarea', 'input', function (t) { x.w = t.value; q('#rq').innerHTML = me.chk(x); E.save(); E.nav(); }); },
+      hold: function (s) { var r = get(s).r || {}; return s.items.map(function (z, i) { return ['.prf>div:nth-child(' + (i + 1) + ')', r[z[0]] != null, 'Bạn chọn một mức cho mục “' + z[1] + '” nhé.']; }); },
       ok: function (s) { var x = get(s); return s.items.every(function (z) { return (x.r || {})[z[0]] != null; }) && has(x.w) && /\d/.test(x.w); },
       val: function (s, x) { return x.w || ''; }
     };
@@ -240,6 +241,7 @@
     /* khi ... thì ... và nhắn ... ; lưu thành ảnh */
     K.ifthen = {
       ok: function (s) { var x = get(s); return x.a != null && x.b != null && has(x.n) && !this.no(s, x); },
+      hold: function (s) { var x = get(s); return [['[data-a]', x.a != null, 'Bạn chọn một dấu hiệu nhé.', 1], ['[data-b]', x.b != null, 'Bạn chọn một việc nhỏ nhé.', 1], ['#ifi', has(x.n), 'Bạn viết tên một người để nhắn nhé.']]; },
       no: function (s, x) { return x.a != null && x.b != null && (s.bad[x.a] || []).indexOf(x.b) >= 0 ? s.badt[x.a] : ''; },
       card: function (s, x) { return '<div class="ift"><small>Khi</small><p' + (x.a == null ? ' class="e"' : '') + '>' + (x.a == null ? '…' : esc(s.a[x.a].replace(/^Mình/, 'mình').replace(/^Điểm/, 'điểm'))) + '</p><small>thì mình sẽ</small><p' + (x.b == null ? ' class="e"' : '') + '>' + (x.b == null ? '…' : esc(s.b[x.b])) + '</p><small>và nhắn cho</small><p id="ifn"' + (has(x.n) ? '' : ' class="e"') + '>' + (esc(x.n) || '…') + '</p></div>'; },
       h: function (s) {

@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.22';
+var CDKS_VER = '0.21.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -178,18 +178,20 @@ var CDKS_ACTS = {
           ['docpen', 'Nhận lời mời làm việc và xin visa', 'Bạn đọc kỹ hợp đồng rồi mới ký. Sau đó công ty nộp hồ sơ xin visa ở Nhật, còn bạn chuẩn bị giấy tờ của mình.', 'Ga 3 và ga 4 sẽ giúp bạn chuẩn bị cho bước này.'],
           ['plane', 'Bay sang Nhật', 'Đây là lúc bạn bắt đầu đi làm, và kế hoạch 5 năm của bạn cũng bắt đầu từ đây.', 'Đến ga 5, bạn sẽ được thử một ngày đi làm ở Nhật.']
         ],
-        ask: 'Bạn thấy bước nào sẽ khó nhất với mình?', cap: 'Đây là thời gian đào tạo theo Tikme, chưa tính lúc chờ phỏng vấn và chờ visa. Bạn hỏi thêm Thầy Cô nhé.', tik: ['Chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su', 'Nói kỹ hơn về chương trình và thời gian đào tạo.'] },
+        ask: 'Bạn thấy bước nào sẽ khó nhất?', cap: 'Đây là thời gian đào tạo theo Tikme, chưa tính lúc chờ phỏng vấn và chờ visa. Bạn hỏi thêm Thầy Cô nhé.', tik: ['Chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su', 'Nói kỹ hơn về chương trình và thời gian đào tạo.'] },
       { k: 'level', key: 'clear0', art: 'years', h: 'Bạn đã có kế hoạch 5 năm chưa?', p: 'Bạn bấm vào mức đúng với mình lúc này. Đến cuối khóa, mình sẽ hỏi lại.', need: 'Bạn chọn một mức nhé.',
         lv: ['Chưa nghĩ đến bao giờ', 'Có nghĩ rồi nhưng chưa viết ra', 'Biết sẽ làm ngành gì, nhưng chưa biết cụ thể là việc gì', 'Đã có mục tiêu cho 1 đến 2 năm đầu', 'Đã có mục tiêu cho cả 5 năm và biết cách tự kiểm tra'],
         rep: ['Không sao cả. Phần 1 sẽ cho bạn thông tin cần biết, sang Phần 2 bạn sẽ viết ra kế hoạch của mình.', 'Khi viết ra, bạn sẽ thấy ngay mình còn thiếu chỗ nào. Đến ga 8 bạn sẽ viết nhé.', 'Đến ga 5, bạn sẽ được xem từng năm kỹ sư ngành mình làm những việc gì.', 'Bạn đã đi trước nhiều người rồi. Hãy dùng khóa này để kiểm tra xem các mục tiêu đó có hợp lý không.', 'Tốt quá. Trong Phần 1, bạn thử tìm xem có thông tin nào khiến kế hoạch của mình phải thay đổi không nhé.'] },
       { k: 'sign', key: 'sign', h: 'Viết cho chính mình lúc nản', p: 'Nếu có lúc bạn muốn bỏ cuộc, bạn cần nhớ lại điều gì? Bạn viết 1 đến 3 câu rồi ký tên. Đến ga 12, bạn sẽ đọc lại lời nhắn này.', need: 'Bạn viết lời nhắn và ký tên nhé.',
-        let: 'letter', nx: 'Cất lời nhắn', ph: 'Ví dụ: Mình đã nghỉ việc ở công ty cũ để theo con đường này. Trước khi bỏ cuộc, hãy nói chuyện với Thầy Cô một lần đã.', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
-        reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', i: 'lan20', ia: 'Bảng 20 tờ kết quả phỏng vấn: 19 tờ trượt, một người vừa dán tờ thứ 20, đậu', m: 2, p: [
-          'Anh Hà Ngọc Bách học Bách khoa Đà Nẵng, sau đó vào học lớp kỹ sư KS5 của Esuhai. Lúc đầu anh nghĩ mình đã có bằng đại học thì chuyện học tiếng Nhật và phỏng vấn chắc sẽ không khó.',
-          'Nhưng thực tế, anh phải phỏng vấn đến 20 lần mới đậu và mất hơn 15 tháng học. Anh nói: “Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.”',
-          'Chờ lâu như vậy cũng có một cái hay: trước khi bay, anh đã đậu N2. Nhờ đó, sang Nhật anh không phải vừa đi làm vừa học lại tiếng Nhật cơ bản, và có nhiều thời gian hơn để học chuyên môn.',
-          'Về bằng cấp, anh nói: “...bằng cấp chỉ là một điều kiện cần! Bởi, có những việc mà người có bằng cấp lại không thể làm được mà những người không có bằng lại có thể làm tốt hơn, giỏi hơn.”',
-          'Sau 2,5 năm ở Nhật, anh về Việt Nam và giữ một vị trí chủ chốt ở chi nhánh Đà Nẵng của chính công ty Nhật nơi anh từng làm.'],
+        let: 'letter', nx: 'Cất lời nhắn', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
+        reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', i: 'lan20', ia: 'Bảng 20 tờ kết quả phỏng vấn: 19 tờ trượt, một người vừa dán tờ thứ 20, đậu', m: 2,
+          /* bài dạng trò chuyện: [câu hỏi của học viên, lời anh Bách lấy nguyên văn từ bài gốc, dòng kể thêm]. Không tự viết lời cho người thật */
+          chat: { n: 'Anh Hà Ngọc Bách', r: 'Kỹ sư, cựu học viên lớp KS5', av: '212 34 40 40', l: [
+            ['Hồi sinh viên, anh đã định đi Nhật chưa ạ?', 'Trong những năm học tại trường, mình chưa bao giờ nghĩ rằng sẽ chọn Nhật Bản, thậm chí là chưa được định hướng tương lai.'],
+            ['Anh có bằng đại học rồi, chắc phỏng vấn dễ đậu lắm ạ?', 'Trước đây mình đã từng nghĩ bản thân tốt nghiệp đại học thì rất oai. Nhưng thực chất, bằng cấp chỉ là một điều kiện cần!', 'Anh Bách phỏng vấn 20 lần mới đậu, và học hơn 15 tháng.'],
+            ['Trượt nhiều như vậy, có lúc nào anh muốn bỏ không ạ?', 'Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.', 'Trước khi bay, anh đã đậu N2.'],
+            ['Anh khuyên em học tiếng Nhật thế nào ạ?', 'Cách khắc phục tốt nhất là đọc mỗi ngày, nói bất cứ khi nào có cơ hội.'],
+            ['Còn học chuyên môn thì sao ạ?', 'Phải tự học mới biết chỗ nào chưa hiểu và đi hỏi người khác, từ đó mới phát triển chuyên môn tốt hơn.', 'Sau 2,5 năm ở Nhật, anh về Việt Nam và giữ một vị trí chủ chốt ở chi nhánh Đà Nẵng của công ty Nhật.']] },
           q: 'Nếu trượt phỏng vấn 5 lần liên tiếp, đến lần thứ 6 bạn sẽ thay đổi điều gì?', s: ['Esuhai: chuyện anh Hà Ngọc Bách', 'https://esuhai.vn/news/3E5F0/ban-nan-chi-vi-rot-phong-van-xem-ngay-ky-luc-gia-20-lan-rot-phong-van-di-nhat-nay-nhe.html'] }] }
     ],
     saved: [['pf', 'Kinh nghiệm và ngành'], ['why', 'Hai lý do lớn nhất'], ['road', 'Đường đến ngày bay'], ['clear0', 'Kế hoạch 5 năm tới rõ đến đâu']],
@@ -432,7 +434,6 @@ var CDKS_GA = {
     5: [['Một ngày làm việc', 'Sáu lần phải quyết định, theo đúng ngành của bạn', 1, 1, 4], ['Chuyện thật ở chỗ làm', 'Kỹ sư của Esuhai kể, rồi đến một tình huống khó', 2, 3, 4], ['Sáu năm đầu của ngành bạn', 'Xem từng năm, rồi viết điều bạn hiểu thêm', 4, 5, 3]]
   },
   /* xong một chặng thì trang ga nhắc lại ý chính của chặng đó: mỗi số là một điều trong keep[ga].k, đếm từ 0; -1 là không nhắc */
-  kt: { 1: [0, 1, 2], 2: [-1, 1, 2], 3: [0, 2], 4: [0, -1, 2, 1], 5: [0, 1, 2], 6: [-1, 0, 1], 7: [0, 2], 8: [0, 2, 1], 9: [0, 2, 1], 10: [0, 1, 2], 11: [0, 1, 2], 12: [0, 1, 2], 13: [1, 0, 2], 14: [0, 1, 2], 15: [0, 2], 16: [0, 1, 2], 17: [0, 2], 18: [0, 1, 2], 19: [0, 1, -1, 2] },
   keep: {
     1: { k: ['Lý do đi Nhật phải là lý do của chính mình. Lúc nản, bạn hãy nhớ lại lý do đó.', 'Từ hôm nay đến ngày bay có 5 bước. Học tiếng Nhật là bước dài nhất, nên bạn bắt đầu ngay nhé.', 'Chưa có kế hoạch 5 năm cũng không sao. Đến cuối khóa, bạn sẽ viết xong.'], do: 'Kể cho một người thân nghe hai lý do mình muốn đi Nhật, rồi hỏi xem người đó nghĩ gì.', eng: 'Muốn làm tấm acrylic dày 60 cm thì phải dán nhiều tấm lại với nhau. Hãng Nippura đã tự làm ra loại keo để dán. Khi chưa có ai làm trước, kỹ sư phải tự tìm ra cách.' },
     2: { k: ['Khi nghe ai đó giải thích, bạn hãy kiểm tra bằng số liệu rồi hãy tin.', 'Muốn so sánh hai nhóm, bạn tách số liệu ra trước: ca nào, lô nào.', 'Một báo cáo tốt có 3 phần: số liệu, điều mình đang đoán, và giờ sẽ báo lại.'], do: 'Chọn một vấn đề ở trường hoặc ở chỗ làm, rồi ghi số liệu trong 3 ngày.', eng: 'Hayabusa2 đặt mục tiêu lấy về 0,1 gam đất đá, và thực tế đã mang về khoảng 5,4 gam. Mục tiêu có con số cụ thể thì mình mới biết là đã đạt hay chưa.' },

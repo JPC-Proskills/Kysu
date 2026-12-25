@@ -121,6 +121,7 @@
         each('[data-a]', 'click', function (b) { var i = +b.getAttribute('data-a'); u.a = u.a === i ? null : i; u.bad = null; E.draw(1); if (u.a != null) E.show('.mtr'); });
         each('[data-b]', 'click', function (b) { var i = +b.getAttribute('data-b'); if (u.a == null) { E.say('Bạn chọn một người trước nhé.'); return; } if (i === u.a) { x.d.push(i); u.a = u.bad = null; redo(); var c = qa('.mtc'); E.into(c[c.length - 1], { block: 'center', behavior: 'smooth' }); } else { u.bad = i; u.ba = u.a; E.draw(1); E.show('.qbox--n'); } });
       },
+      hold: function (s) { return [['.mtl', E.U().a != null, 'Bạn bấm chọn một người trước nhé.']]; },
       ok: function (s) { return (get(s).d || []).length === s.who.length && d()[s.quiz.key] != null; }
     };
 
@@ -170,6 +171,11 @@
         each('[data-num]', 'input', function (b) { var v = parseInt(b.value, 10); if (v > 0) { c.n = Math.min(999, v); rf(); } });
         each('[data-un]', 'click', function (b) { c.u = b.getAttribute('data-un'); redo(); }); each('[data-c]', 'click', function (b) { c.c = +b.getAttribute('data-c'); redo(); });
         on(q('#im'), 'click', function () { coverPNG(s, c, function (p) { var o = q('#io'); if (!o) return; o.innerHTML = '<img class="cardimg" alt="Trang bìa của bạn" src="' + p + '"><a class="btn btn--soft" download="trang-bia-' + yr10() + '.png" href="' + p + '">Lưu ảnh vào máy</a><p class="cap">Trên iPhone, bạn nhấn giữ vào ảnh rồi chọn Lưu vào Ảnh.</p>'; E.show('#io'); }); });
+      },
+      /* bấm Tiếp thì mở thẻ còn thiếu */
+      hold: function (s) {
+        var c = get(s), u = E.U(), t = !c.p ? 'p' : !c.r || (c.r === 'own' && !(c.ro || '').trim()) ? 'r' : !(c.h || '').trim() ? 'h' : !c.u ? 'n' : '', m = { p: 'Bạn chọn nơi làm nhé.', r: 'Bạn chọn vị trí của mình nhé.', h: 'Bạn viết dòng chữ lớn, hoặc chọn một câu có sẵn nhé.', n: 'Bạn chọn con số và đơn vị nhé.' }[t];
+        if (!t || !E.vis(q('.cvt'))) return []; if ((u.t || 'p') !== t) { u.t = t; E.draw(1); } return [['.cvb', 0, m]];
       },
       ok: function (s) { var c = get(s); return c.p && c.r && (c.r !== 'own' || (c.ro || '').trim()) && (c.h || '').trim() && c.u; },
       val: function (s, c) { return c.h ? c.h + '\n' + role(s, c).t + '\n' + c.n + ' ' + (c.u || '') : ''; }
@@ -241,6 +247,10 @@
         lanesW(function (k, y) { x.p[k] = y; u.m = null; u.i = k === 'cc1' ? P2.cert[fld()] || '' : (MS[k] || {}).i || ''; d().slip = null; redo(); });
         on(q('#rm'), 'click', function () { delete x.p[u.m]; if (/^own/.test(u.m)) delete x.own[u.m]; u.m = null; d().slip = null; redo(); });
         on(q('#of'), 'submit', function (e) { e.preventDefault(); var t = q('#oi').value.trim(), i; if (!t) return; for (i = 1; i < 4; i++) if (x.own['own' + i] == null) { x.own['own' + i] = t; u.m = 'own' + i; break; } redo(); });
+      },
+      hold: function (s) {
+        var x = this.st(s), n = Object.keys(x.p).length, g = gaps(x.p);
+        return [['.try', n, 'Bạn bấm vào một mốc, rồi bấm vào năm để đặt mốc đó nhé.'], ['.try', n >= s.min, 'Bạn mới đặt ' + n + ' mốc. Bạn đặt ít nhất ' + s.min + ' mốc nhé.'], ['.try', !g.length, 'Bạn chưa có mốc cho năm ' + g.join(', ') + '. Bạn đặt thêm nhé.']];
       },
       ok: function (s) { var x = this.st(s); return Object.keys(x.p).length >= s.min && !gaps(x.p).length && !scan(x.p).no.length; },
       val: planVal
@@ -338,6 +348,7 @@
         each('[data-s]', 'change', function (b) { x.dl = b.value; rf(); });
         each('[data-hw]', 'click', function (b) { x.how = b.getAttribute('data-hw'); qa('[data-hw]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); rf(); }); img();
       },
+      hold: function (s) { var x = get(s); function t(k) { return (x[k] || '').trim(); } return [['textarea[data-k="g"]', t('g'), 'Bạn viết mục tiêu của mình nhé.'], ['[data-s]', x.dl, 'Bạn chọn hạn nhé.'], ['[data-t="by"]', t('by'), 'Bạn viết tên người kiểm tra giúp nhé.'], ['.opts', x.how, 'Bạn chọn cách kiểm tra nhé.'], ['textarea[data-k="wk"]', t('wk'), 'Bạn viết việc sẽ làm mỗi tuần nhé.']]; },
       ok: function (s) { var x = get(s); return !!(x.by || '').trim() && this.test(s, x).every(function (z) { return z[0]; }); },
       png: function (s, x) {
         var c = document.createElement('canvas'), g = c.getContext('2d'), y = 150; c.width = 900; c.height = 1000;
