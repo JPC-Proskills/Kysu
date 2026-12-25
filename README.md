@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.20.20.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.20.21.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -8,11 +8,12 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 
 - Chạy như ứng dụng trên điện thoại: thanh điều hướng ở đáy, thanh bước chia đoạn ở đầu mỗi màn như Career Design 01, không phóng to, không kéo xuống để tải lại, cài được lên màn hình chính, mở được khi mất mạng (clip và âm đọc thì cần mạng hoặc giọng đọc của máy).
 - Trang chính là bản đồ Nhật Bản có 19 ga, từ Okinawa đến Sapporo. Vào ga mới có cảnh tàu vào ga, rồi trang ga: banner, khởi động, các chặng, đúc kết.
-- Khởi động (thăm ga) có ở cả 19 ga: địa điểm, văn hóa, chuyện kỹ thuật Nhật Bản, 1 câu đoán.
+- Khởi động (thăm ga) có ở cả 19 ga: địa điểm, văn hóa, chuyện kỹ thuật Nhật Bản, 1 câu đoán. Từ ga 2 có thêm một câu “Bạn còn nhớ không?” hỏi lại bài của ga trước.
+- Học theo từng chặng ngắn, phần lớn 2 đến 5 phút: trang chính mở thẳng chặng tiếp theo, trang ga ghi số phút còn lại, gợi ý chia ngày và nhắc ý chính của chặng vừa xong. Đang học dở thì vào lại đúng trang đang xem.
 - Ga 1 đến 19 có đủ các chặng và đúc kết. Clip xem ngay trong bài, riêng clip NHK mở trên YouTube vì NHK không cho nhúng.
 - Tab Kỹ thuật (`#/tg`): 23 thành tựu kỹ thuật từ năm 578 đến nay, lọc theo 8 ngành của học viên.
 - Mỗi ga có bài đọc thêm (bấm mới mở). Ga 2, 3, 5, 7, 8, 10, 11, 16 và 19 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
-- Khóa có 99 màn, khoảng 255 phút, chưa tính 2 phút đúc kết mỗi ga. Góc kỹ năng có ở ga 1 đến 5, 7, 8, 11, 13, 14, 17, 18, 19. Thói quen để rèn có ở ga 1 đến 6, 8, 10, 11, 14, 17, 18, 19; ga 12 và 14 có thêm một gợi ý không bắt buộc.
+- Khóa có 81 chặng (99 màn), khoảng 275 phút, chưa tính 2 phút đúc kết mỗi ga. Góc kỹ năng có ở ga 1 đến 5, 7, 8, 11, 13, 14, 17, 18, 19. Thói quen để rèn có ở ga 1 đến 6, 8, 10, 11, 14, 17, 18, 19; ga 12 và 14 có thêm một gợi ý không bắt buộc.
 - Màn dài được chia thành từng phần ngắn, bấm Tiếp để sang phần sau, nút lùi ở thanh đáy và nút back của điện thoại đều về đúng bước ngay trước đó, ở bước đầu tiên thì về trang ga. Nút "Trang ga" ở góc trên để ra ngoài ngay.
 - Đúc kết của mỗi ga có ô ghi chú (không bắt buộc) và phần Trước khi đến lớp (ga 1 đến 5, 7, 9, 11, 13, 15, 17, 18, 19). Ga không có thói quen mới thì có một câu hỏi thăm thói quen đang rèn.
 - Vé hành trình ở trang chính bấm vào thì lật mặt sau: các ga đã qua và câu slogan của học viên (không bắt buộc). Qua đủ 19 ga thì có trang vé hoàn thành (`#/ve`): vé ghi nhận, mục tiêu mang theo và báo cáo gửi thầy cô.
@@ -36,6 +37,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/kinds-p4.js` | Kiểu màn của Phần 4: xếp lịch tuần, tuần bận, 3 vé, chia giờ chuẩn bị cho kế hoạch A, B, C, rút thẻ, ghép số điện thoại |
 | `cdks/content-skill.js` | Chữ của Góc kỹ năng, thói quen và trang Trước khi đến lớp (ga 1 đến 5). Tệp này nối thêm màn vào cuối mỗi ga |
 | `cdks/content-skill2.js`, `cdks/kinds-skill2.js` | Chữ và cách chơi của Góc kỹ năng, thói quen, trang Trước khi đến lớp ở ga 6 đến 13 |
+| `cdks/recall.js` | 18 câu “Bạn còn nhớ không?” ở đầu Khởi động, từ ga 2 đến ga 19 |
 | `cdks/content-skill3.js`, `cdks/kinds-skill3.js` | Như trên, cho ga 14 đến 19 (Học phần 3) |
 | `cdks/finish.js` | Mặt sau vé, câu slogan, vé hoàn thành, báo cáo gửi thầy cô. Trên Oden Hub thì gửi qua `PS.evidence` và `PS.sendReport` |
 | `cdks/kinds-skill.js` | Cách chơi của 5 góc, màn thói quen (nối Shin-routine khi chạy trên Oden Hub), trang Trước khi đến lớp và ảnh của trang |

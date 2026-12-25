@@ -43,7 +43,7 @@
       ]
     },
     8: {
-      part: ['Hai cuộc gọi báo trễ hạn', 'Chọn lúc báo, rồi sửa lại một cuộc gọi', 5],
+      part: ['Hai cuộc gọi báo trễ hạn', 'Chọn lúc báo, rồi sửa lại một cuộc gọi', 6],
       steps: [
         { k: 'late', key: 'sk8', ic: 'phone', tg: 'Báo cáo sớm khi sắp trễ hạn', h: 'Bạn biết mình sẽ trễ. Báo lúc nào?', need: 'Bạn xem ít nhất 3 lúc báo, chọn một cuộc gọi, rồi sửa đủ 4 câu nhé.',
           p: 'Bạn phải gửi bản vẽ đồ gá (dụng cụ giữ chi tiết) cho xưởng trước 17 giờ thứ Năm. Chiều thứ Ba, kích thước lỗ bị đổi. Bạn tính lại thì thấy phải đến chiều thứ Sáu mới xong.',

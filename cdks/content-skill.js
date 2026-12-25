@@ -7,7 +7,7 @@
    ========================================================= */
 var CDKS_SKILL = {
   1: {
-    part: ['Vì sao sếp Nhật nghiêm khắc?', 'Đoán rồi nghe chuyện ở Honda, sau đó chọn một thói quen', 4],
+    part: ['Vì sao sếp Nhật nghiêm khắc?', 'Đoán rồi nghe chuyện ở Honda', 3],
     steps: [
       { k: 'strict', key: 'sk1', ph: 'cvcc', ic: 'office', tg: 'Hiểu người hướng dẫn mình', h: 'Vì sao sếp Nhật nghiêm khắc?', need: 'Bạn đoán 2 câu, rồi xem đủ 6 tình huống nhé.',
         p: 'Hồi còn là kỹ sư trẻ ở Honda, ông Fukui Takeo làm động cơ CVCC, loại thải ra ít khí độc hơn. Hầu như ngày nào ông Honda Soichiro, người lập ra công ty, cũng xuống giao một bài toán khó.',
@@ -38,7 +38,7 @@ var CDKS_SKILL = {
     ]
   },
   2: {
-    part: ['Ba việc quan trọng hôm nay', 'Xếp việc buổi sáng ở xưởng, giữa chừng có việc gấp chen vào', 4],
+    part: ['Ba việc quan trọng hôm nay', 'Xếp việc buổi sáng ở xưởng, giữa chừng có việc gấp chen vào', 3],
     steps: [
       { k: 'plan3', key: 'sk2', ic: 'plan', tg: 'Sắp xếp công việc', h: 'Sáng nay bạn làm việc nào trước?', need: 'Bạn xếp 3 việc, xem kết quả, rồi xử lý việc gấp nhé.',
         p: 'Bây giờ là 8 giờ sáng. Trên bàn có 8 việc, nhưng trước 11 giờ bạn chỉ kịp làm 3 việc. Bạn bấm chọn theo thứ tự sẽ làm.',
@@ -174,13 +174,16 @@ var CDKS_CLASS = {
     fx: 'Từ tuần sau, bạn sẽ sửa thế nào?', sp: 'Tập nói 1 phút', sh: 'Bạn đọc theo dàn ý này, rồi thêm lời của mình.' }
 };
 
-/* nối các màn mới vào ga; content-skill2.js dùng lại hàm này. part[3] = 2: chặng chỉ có thói quen, không có góc kỹ năng */
+/* nối các màn mới vào ga; content-skill2.js dùng lại hàm này. part[3] = 2: chặng chỉ có thói quen, không có góc kỹ năng.
+   Từ 0.20.21, ga có cả hai thì tách thành hai chặng: Góc kỹ năng (số phút ở part[2]) và Thói quen (2 phút). */
 window.CDKS_ADDSK = function (SK, CL) {
   'use strict';
-  var W = window, n, p, a, z; W.CDKS_CLASS = W.CDKS_CLASS || {};
+  var W = window, n, p, a, z, e, h; W.CDKS_CLASS = W.CDKS_CLASS || {};
   for (n in SK) {
     z = SK[n]; a = W.CDKS_ACTS[n]; p = W.CDKS_GA.parts[n];
-    p.push([z.part[0], z.part[1], a.steps.length + 1, a.steps.length + z.steps.length, z.part[2], z.part[3] || 1]); /* số ở cuối: chặng Góc kỹ năng */
+    e = a.steps.length + z.steps.length; h = z.steps[z.steps.length - 1]; h = z.steps.length > 1 && h.k === 'habit' ? h : null;
+    p.push([z.part[0], z.part[1], a.steps.length + 1, h ? e - 1 : e, z.part[2], z.part[3] || 1]); /* số ở cuối: 1 là Góc kỹ năng, 2 là Thói quen */
+    if (h) p.push([h.h, 'Chọn một việc nhỏ để làm mỗi ngày', e, e, 2, 2]);
     a.steps = a.steps.concat(z.steps); a.src = (a.src || []).concat(z.steps.reduce(function (l, s) { var x = s.end ? [[s.end.d, s.end.u]] : s.mg ? [[s.mg.v[0].d + ', chuyện các công ty có nhân viên nước ngoài', s.mg.v[0].u]] : []; if (s.src) x = x.concat(typeof s.src[0] === 'string' ? [s.src] : s.src); return l.concat(x, s.nsrc ? [s.nsrc] : []); }, []));
   }
   for (n in CL) W.CDKS_CLASS[n] = CL[n];

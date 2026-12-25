@@ -8,7 +8,7 @@
   var OTSUKA = 'https://www.otksm.co.jp/wp-content/uploads/2023/03/%E3%82%AB%E3%82%A4%E3%82%BC%E3%83%B3%E6%88%A6%E5%A3%AB.pdf', YATABE = 'https://www.yatabenp.jp/blog/think/5104/', DAIKO = 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/img/daiko.pdf', KAWAI = 'https://www.itmedia.co.jp/business/spv/1803/27/news033.html', PERSOL = 'https://client.persol-hrpartners.co.jp/case/vietnam_02';
   var SK = {
     14: {
-      part: ['Một bản vẽ, bốn người', 'Mỗi người biết một phần, cả nhóm mới làm xong', 5],
+      part: ['Một bản vẽ, bốn người', 'Mỗi người biết một phần, cả nhóm mới làm xong', 4],
       steps: [
         { k: 'quad', key: 'sk14', ic: 'team', tg: 'Làm việc nhóm: hỏi đúng người', h: 'Bản vẽ còn thiếu 4 chỗ. Bạn hỏi ai?', need: 'Bạn điền đủ 4 chỗ, chọn bu lông, rồi trả lời 2 câu cuối nhé.',
           p: 'Nhóm bạn làm một giá đỡ để gắn máy ảnh lên bệ máy của khách. Bạn giữ bản vẽ lắp. Trong ba người còn lại, mỗi người biết một phần mà bạn không biết.',
@@ -74,7 +74,7 @@
       ]
     },
     18: {
-      part: ['Kaizen 5 phút', 'Tìm chỗ mất công trong xưởng, rồi viết một phiếu đề xuất', 5],
+      part: ['Kaizen 5 phút', 'Tìm chỗ mất công trong xưởng, rồi viết một phiếu đề xuất', 3],
       steps: [
         { k: 'kzn', key: 'sk18', ic: 'bulb', tg: 'Dám hỏi, dám cải tiến', h: 'Trong xưởng này, chỗ nào đang mất công?', need: 'Bạn tìm ít nhất 4 chỗ, chọn một đề xuất, rồi viết phiếu của mình nhé.',
           p: 'Bạn vừa sửa kế hoạch của mình cho tốt hơn. Người Nhật gọi việc sửa từng chút một như vậy là kaizen (改善, cải tiến). Bạn thử làm kaizen cho một xưởng nhỏ nhé.',
@@ -108,7 +108,7 @@
       ]
     },
     19: {
-      part: ['Khách muốn nhận hàng sớm 3 ngày', 'Giữ chất lượng, chi phí và ngày giao cùng một lúc', 5],
+      part: ['Khách muốn nhận hàng sớm 3 ngày', 'Giữ chất lượng, chi phí và ngày giao cùng một lúc', 4],
       steps: [
         { k: 'qcd', key: 'sk19', ic: 'scale', tg: 'Chất lượng, chi phí, ngày giao', h: 'Khách muốn sớm 3 ngày. Bạn trả lời sao?', need: 'Bạn trả lời khách, tìm ra cách làm mà cả 3 người đều đồng ý, rồi chọn câu cuối nhé.',
           p: 'Công ty bạn đang làm 300 cái giá đỡ, hẹn giao sau 10 ngày. Sáng nay, khách gọi: “Bên tôi cần sớm hơn 3 ngày, được không?” Trưởng phòng hỏi ý bạn.',

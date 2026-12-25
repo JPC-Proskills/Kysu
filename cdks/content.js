@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.20';
+var CDKS_VER = '0.20.21';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -148,7 +148,7 @@ var CDKS_ACTS = {
     t: 'Mục tiêu của bạn', sub: 'Vì sao bạn chọn Nhật, và từ giờ đến lúc bay còn bao nhiêu việc?', min: 8, lv: 'Làm quen',
     steps: [
       { k: 'read', h: 'Chào [Tên]!', p: 'Trước khi bắt đầu, bạn xem qua cách học khóa này nhé.',
-        rows: [['calendar', 'Mỗi lần một ga', 'Mỗi ga mất 15 đến 25 phút. Dừng giữa chừng thì bài làm vẫn được lưu.'], ['bulb', 'Cuối ga, chọn một điều', 'Bạn chọn một điều để áp dụng ngay trong tuần.'], ['doc', 'Chuẩn bị trước khi đến lớp', 'Có 13 ga cho bạn điền sẵn một trang để mang lên lớp.']],
+        rows: [['calendar', 'Mỗi lần một chặng', 'Phần lớn các chặng chỉ mất 2 đến 5 phút, nên bạn học lúc chờ xe hay trước khi ngủ đều được. Dừng giữa chừng thì bài làm vẫn được lưu.'], ['bulb', 'Cuối ga, chọn một điều', 'Bạn chọn một điều để áp dụng ngay trong tuần.'], ['doc', 'Chuẩn bị trước khi đến lớp', 'Có 13 ga cho bạn điền sẵn một trang để mang lên lớp.']],
         note: 'Những câu hỏi về bạn thì không có đúng sai, bạn chỉ cần nói được lý do. Đến ga 19, bạn sẽ có kế hoạch 5 năm gọn trong 1 trang.' },
       { k: 'profile', key: 'pf', h: 'Bạn đã đi làm bao lâu rồi?', p: 'Mình hỏi để chọn tình huống trong khóa cho hợp với bạn.', need: 'Bạn chọn kinh nghiệm và ngành của mình nhé.', fl: 'Ngành của bạn',
         opts: [
@@ -428,9 +428,11 @@ var CDKS_GA = {
     1: [['Vì sao bạn chọn Nhật', 'Kinh nghiệm, ngành và hai lý do lớn nhất của bạn', 1, 3, 3], ['Đường đến ngày bay', 'Có năm bước, xem bạn đang ở bước nào', 4, 4, 2], ['Năm năm tới', 'Xem kế hoạch rõ đến đâu, viết lời nhắn và ký tên', 5, 6, 3]],
     2: [['Người lập trình 81 tuổi', 'Đoán tuổi trước, rồi xem clip', 1, 1, 3], ['Tìm nguyên nhân gây lỗi', 'Tự lọc số liệu của xưởng để kiểm tra', 2, 2, 3], ['Báo cáo cho Trưởng phòng', 'Ghép tin nhắn, rồi viết về một vấn đề của bạn', 3, 4, 3]],
     3: [['Xét hồ sơ visa', 'Đóng dấu cho phép hồ sơ đạt yêu cầu', 1, 3, 5], ['Hỏi công ty bằng tiếng Nhật', 'Đọc to 3 câu hỏi, rồi phỏng vấn thử', 4, 4, 4]],
-    4: [['Kỹ sư nước ngoài trên báo Nhật', 'Phóng sự NHK và ba tin mới', 1, 2, 4], ['Lời mời làm việc và tiền lương', 'Tìm dòng cần hỏi lại, tính số tiền còn lại', 3, 4, 4], ['Ba điều cần hỏi trước khi ký', 'Lưu thành ảnh để mang theo', 5, 5, 2]],
+    4: [['Hai kỹ sư, cùng một loại visa', 'Phóng sự NHK, dài khoảng 3 phút', 1, 1, 4], ['Ba tin trên báo Nhật', 'Đoán chỗ bị che, rồi mở ra xem', 2, 2, 3], ['Lời mời làm việc và tiền lương', 'Tìm dòng cần hỏi lại, tính số tiền còn lại', 3, 4, 4], ['Ba điều cần hỏi trước khi ký', 'Lưu thành ảnh để mang theo', 5, 5, 2]],
     5: [['Một ngày làm việc', 'Sáu lần phải quyết định, theo đúng ngành của bạn', 1, 1, 4], ['Chuyện thật ở chỗ làm', 'Kỹ sư của Esuhai kể, rồi đến một tình huống khó', 2, 3, 4], ['Sáu năm đầu của ngành bạn', 'Xem từng năm, rồi viết điều bạn hiểu thêm', 4, 5, 3]]
   },
+  /* xong một chặng thì trang ga nhắc lại ý chính của chặng đó: mỗi số là một điều trong keep[ga].k, đếm từ 0; -1 là không nhắc */
+  kt: { 1: [0, 1, 2], 2: [-1, 1, 2], 3: [0, 2], 4: [0, -1, 2, 1], 5: [0, 1, 2], 6: [-1, 0, 1], 7: [0, 2], 8: [0, 2, 1], 9: [0, 2, 1], 10: [0, 1, 2], 11: [0, 1, 2], 12: [0, 1, 2], 13: [1, 0, 2], 14: [0, 1, 2], 15: [0, 2], 16: [0, 1, 2], 17: [0, 2], 18: [0, 1, 2], 19: [0, 1, -1, 2] },
   keep: {
     1: { k: ['Lý do đi Nhật phải là lý do của chính mình. Lúc nản, bạn hãy nhớ lại lý do đó.', 'Từ hôm nay đến ngày bay có 5 bước. Học tiếng Nhật là bước dài nhất, nên bạn bắt đầu ngay nhé.', 'Chưa có kế hoạch 5 năm cũng không sao. Đến cuối khóa, bạn sẽ viết xong.'], do: 'Kể cho một người thân nghe hai lý do mình muốn đi Nhật, rồi hỏi xem người đó nghĩ gì.', eng: 'Muốn làm tấm acrylic dày 60 cm thì phải dán nhiều tấm lại với nhau. Hãng Nippura đã tự làm ra loại keo để dán. Khi chưa có ai làm trước, kỹ sư phải tự tìm ra cách.' },
     2: { k: ['Khi nghe ai đó giải thích, bạn hãy kiểm tra bằng số liệu rồi hãy tin.', 'Muốn so sánh hai nhóm, bạn tách số liệu ra trước: ca nào, lô nào.', 'Một báo cáo tốt có 3 phần: số liệu, điều mình đang đoán, và giờ sẽ báo lại.'], do: 'Chọn một vấn đề ở trường hoặc ở chỗ làm, rồi ghi số liệu trong 3 ngày.', eng: 'Hayabusa2 đặt mục tiêu lấy về 0,1 gam đất đá, và thực tế đã mang về khoảng 5,4 gam. Mục tiêu có con số cụ thể thì mình mới biết là đã đạt hay chưa.' },
