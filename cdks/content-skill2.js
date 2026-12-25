@@ -13,7 +13,7 @@
       steps: [
         { k: 'habit', key: 'hb6', note: 'Câu hỏi ngắn cũng được. Hôm nào chưa tìm ra câu trả lời, bạn để đó, hôm sau tìm tiếp.', h: 'Mỗi ngày một câu hỏi về nghề', ic: 'bulb', ga: 6, id: 'memo', hc: 'Quan sát, hỏi và ghi lại', up: 2,
           ut: 'Bây giờ bạn lên mức khó hơn: ngoài việc ghi lại, bạn tự đặt một câu hỏi rồi đi tìm câu trả lời.',
-          why: ['Ở ga này, bạn đã chọn 3 điều quan trọng nhất. Nếu “được học nghề” là một trong số đó, bạn không cần đợi đến lúc vào công ty mới bắt đầu.', 'Hai người cùng vào làm một ngày. Một người chỉ làm theo lời chỉ dẫn, một người mỗi ngày hỏi thêm một câu “vì sao”. Sau một năm, người thứ hai đã có hơn 200 câu trả lời về nghề của mình.'],
+          why: ['Mỗi ngày đi làm, bạn hỏi thêm một câu “vì sao”. Sau một năm, bạn đã có hơn 200 câu trả lời về nghề của mình.'],
           w: ['nhìn thấy một chiếc máy hoặc một công trình', 'học xong một từ chuyên môn mới', 'ngồi vào bàn học buổi tối'], a: ['viết một câu hỏi “vì sao” vào sổ', 'viết câu hỏi hôm nay, hôm sau tự tìm câu trả lời', 'hỏi một người trong nghề, rồi ghi lại câu trả lời'] }
       ]
     },
@@ -28,7 +28,7 @@
           q1: { q: 'Theo bạn, vì sao nét của bút bên phải không dày lên?', o: ['Ruột chì cứng hơn nên không bị mòn', 'Mỗi lần viết một nét, ruột chì tự xoay một chút', 'Ruột chì nhỏ hơn ruột chì thường'], ok: 1,
             w: 'Chi tiết màu cam trong ảnh là bánh răng nối với ruột chì. Mỗi lần bạn ấn bút xuống giấy, bánh răng xoay 9 độ. Viết 40 nét thì xoay đủ một vòng, nên ruột chì mòn đều các phía và lúc nào cũng nhọn.' },
           q2: { q: 'Có bánh răng thì cũng phải chịu một điều. Theo bạn, người dùng đời bút đầu tiên không thích điểm nào?', o: ['Phải thay pin thường xuyên', 'Khi viết, ruột chì hơi lún xuống', 'Bút nặng nên mỏi tay'], ok: 1,
-            w: 'Bánh răng cần ruột chì nhích lên nhích xuống một chút thì mới xoay được. Vì vậy, có người thấy đầu bút hơi lún và không quen. Các đời sau, hãng đã sửa lại để đầu bút bớt lún.' },
+            w: 'Ruột chì phải nhích lên nhích xuống một chút thì bánh răng mới xoay, nên có người thấy đầu bút hơi lún. Các đời sau, hãng đã sửa cho bớt lún.' },
           v: { cap: 'Người trong nhóm phát triển kể lại', ja: '数年かけてやっと生まれたアイデア。', vi: 'Đây là ý tưởng mà chúng tôi mất mấy năm trời mới có được.', n: 'Tháng 11/2005, ông mang bộ bánh răng làm bằng tay đến cuộc họp để thuyết phục phòng phát triển sản phẩm. Hơn hai năm sau, bút mới được bán.', who: 'Ông Nakayama (中山協), trưởng phòng ở Trung tâm Nghiên cứu Yokohama, Mitsubishi Pencil', d: 'President Online, 30/6/2010', u: 'https://president.jp/articles/-/2273' },
           kt: 'Ba câu hỏi khi nhìn một món đồ', k3: [['Món đồ này giúp người dùng bớt khó chịu ở chỗ nào?', 'Bút chì: nét chữ dày dần, ruột chì hay gãy.'], ['Chi tiết nào làm được việc đó?', 'Bút chì: ba bánh răng nhỏ làm ruột chì xoay.'], ['Muốn có chi tiết đó thì phải chịu điều gì?', 'Bút chì: đầu bút hơi lún khi viết.']],
           q3: { t: 'Bạn thử với con dao rọc giấy', ph: { f: '07-olfa.webp', w: 640, h: 289, by: 'Quercus acuta', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:L-1_and_180Black_-_OLFA.jpg', c: 'Dao rọc giấy OLFA. Ông Okada Yoshio nghĩ ra lưỡi dao bẻ được năm 1956, ở Osaka.', alt: 'Hai con dao rọc giấy, một cán vàng và một cán đen, trên lưỡi có các vạch chéo' },
@@ -38,7 +38,7 @@
           sg: ['Bút', 'Kéo', 'Máy tính cầm tay', 'Xe máy', 'Nồi cơm điện', 'Quạt', 'Dây kéo YKK', 'Đồng hồ'],
           f: [['v', 'Món đồ bạn chọn', 'Ví dụ: Kéo cắt giấy của hãng Plus'], ['a', 'Nó giúp bớt khó chịu ở chỗ nào?', 'Ví dụ: Cắt giấy dày mà không mỏi tay.'], ['b', 'Chi tiết nào làm được việc đó?', 'Ví dụ: Lưỡi kéo hơi cong, nên lực cắt đều từ đầu đến cuối.'], ['c', 'Muốn có chi tiết đó thì phải chịu điều gì? (chưa biết thì bạn để trống)', 'Ví dụ: Khó tự mài lại ở nhà.']],
           im: 'Chụp hoặc chọn ảnh chi tiết đó (không bắt buộc)',
-          after: 'Khi phỏng vấn, công ty hay hỏi vì sao bạn thích đồ Nhật hoặc kỹ thuật Nhật. Kể về một chi tiết mà bạn đã tự quan sát thì người nghe sẽ nhớ hơn là nói “vì hàng Nhật bền”.',
+          after: 'Công ty hay hỏi vì sao bạn thích kỹ thuật Nhật. Kể một chi tiết mà mình tự quan sát thì người nghe nhớ hơn là nói “vì hàng Nhật bền”.',
           src: [['Impress Watch: cách bút Kuru Toga hoạt động, 30/8/2010', 'https://kaden.watch.impress.co.jp/docs/column_review/yajreview/389808.html'], ['Impress Watch: các đời bút Kuru Toga, 24/4/2026', 'https://www.watch.impress.co.jp/docs/series/yoshimura/2102135.html'], ['President Online: chuyện làm ra bút Kuru Toga, 30/6/2010', 'https://president.jp/articles/-/2273'], ['O-BIC Osaka: dao rọc giấy OLFA', 'https://www.o-bic.net/j/attractive/pdf/bland2.pdf']] }
       ]
     },
@@ -52,7 +52,7 @@
           t: [['Thứ Ba', '15 giờ', 5, 'Bạn báo ngay khi vừa tính ra. Còn hai ngày, nên cách nào cũng làm được.'], ['Thứ Tư', '17 giờ', 3, 'Bạn đợi thêm một ngày vì mong là sẽ kịp. Người rảnh đã nhận việc khác, và xưởng đã chốt lịch máy cho thứ Sáu.'], ['Thứ Năm', '16 giờ 30', 1, 'Còn 30 phút là đến hạn. Chỉ còn cách gọi cho khách để xin lỗi và dời ngày.'], ['Thứ Sáu', 'khi bị hỏi', 0, 'Xưởng chờ cả buổi sáng, máy để không. Trưởng phòng biết chuyện từ người khác, và lần sau sẽ phải hỏi bạn từng việc.']],
           /* theo thứ tự mất dần từ dưới lên: cách cuối cùng còn lại đứng đầu */
           y: ['Xin khách dời ngày nhận hàng', 'Gửi trước phần đế để xưởng cắt trước', 'Bạn làm thêm giờ một buổi tối', 'Nhờ thêm một người vẽ phụ', 'Đổi thứ tự máy ở xưởng'],
-          why: 'Bản vẽ vẫn trễ đúng một ngày, nhưng báo càng sớm thì mọi người càng còn nhiều cách để xử lý. Ngay khi nghĩ “có lẽ không kịp” là bạn báo được rồi, không cần đợi đến khi chắc chắn.',
+          why: 'Bản vẽ vẫn trễ một ngày, nhưng báo càng sớm thì càng còn nhiều cách xử lý. Ngay khi nghĩ “có lẽ không kịp” là bạn báo được rồi.',
           v: { cap: 'Câu mà quản lý Nhật được khuyên nói với nhân viên báo trễ', ja: '次回から、締切に間に合わない可能性がある場合は、少なくとも1日前に知らせてください。', vi: 'Từ lần sau, nếu có khả năng không kịp hạn thì em báo cho tôi trước ít nhất một ngày nhé.', who: 'Ông Saito (齊藤大将), công ty tư vấn ONE-VALUE, viết cho người Nhật làm việc ở Việt Nam', d: 'CM Plus, 28/9/2026', u: 'https://og.cm-plus.co.jp/local-insight/260928_ov_1s/' },
           ct: 'Bạn nghe hai cuộc gọi', cp: 'Hai bạn cùng báo một chuyện, cùng một lúc.',
           c: [
@@ -60,7 +60,7 @@
             { n: 'Bạn Bình gọi', l: [['me', 'Anh ơi, bản vẽ đồ gá sẽ trễ một ngày ạ. Em xin lỗi anh.'], ['', 'Vì sao vậy em?'], ['me', 'Kích thước lỗ vừa đổi chiều nay, nên em phải tính lại 2 chi tiết. 17 giờ thứ Sáu em gửi được ạ.'], ['', 'Xưởng thì sao?'], ['me', 'Phần đế xong rồi, em gửi trước cho xưởng cắt được không ạ?']] }
           ],
           cq: 'Nghe cuộc gọi nào xong, Trưởng phòng làm được việc tiếp theo ngay?', ck: 1,
-          cw: ['Nghe An nói xong, Trưởng phòng vẫn chưa biết có trễ không, trễ bao lâu và phải báo cho ai. Xin lỗi là cần thiết, nhưng chỉ xin lỗi thì chưa đủ.', 'Bình nói đủ bốn điều: chuyện gì, vì sao, bao giờ xong, và đề nghị làm gì. Trưởng phòng chỉ cần trả lời “được” là xưởng có việc làm tiếp.'],
+          cw: ['Nghe An nói xong, Trưởng phòng vẫn chưa biết có trễ không và trễ bao lâu. Chỉ xin lỗi thì chưa đủ.', 'Bình nói đủ bốn điều: chuyện gì, vì sao, bao giờ xong, và đề nghị làm gì. Trưởng phòng chỉ cần trả lời “được” là xưởng có việc làm tiếp.'],
           ft: 'Bạn sửa giúp cuộc gọi của An', fp: 'Bạn chọn từng câu một. Trưởng phòng sẽ trả lời ngay.',
           /* [tên câu, [câu, đúng?, Trưởng phòng nghĩ gì]] */
           f: [
@@ -85,7 +85,7 @@
       steps: [
         { k: 'habit', key: 'hb10', note: 'Mỗi ngày một câu là đủ. Bạn nói bằng tiếng Việt trước, quen rồi thì nói bằng tiếng Nhật.', h: 'Cảm ơn và nói rõ vì điều gì', ic: 'heart', ga: 10, id: 'chao', hc: 'Chào hỏi và cảm ơn', up: 3,
           ut: 'Bây giờ bạn lên mức khó hơn: khi cảm ơn, bạn nói thêm một câu về việc người đó đã giúp mình.',
-          why: ['Ở ga này, bạn thấy công ty rất cần người phối hợp được với người khác. Người ta muốn giúp bạn lần nữa khi biết lần trước mình giúp có ích.', '“Cảm ơn anh” thì ai cũng nói được. “Cảm ơn anh đã chỉ em cách đo hôm qua, hôm nay em tự đo được rồi ạ” thì người nghe sẽ nhớ.'],
+          why: ['Khi biết lần trước mình giúp có ích, người ta sẽ muốn giúp bạn lần nữa.', '“Cảm ơn anh” thì ai cũng nói được. “Cảm ơn anh đã chỉ em cách đo hôm qua, hôm nay em tự đo được rồi ạ” thì người nghe sẽ nhớ.'],
           w: ['được ai đó chỉ bài hoặc chỉ việc', 'gặp lại người hôm trước đã giúp mình', 'kết thúc một buổi học'], a: ['cảm ơn và nói rõ người đó đã giúp mình việc gì', 'kể lại kết quả sau khi làm theo lời khuyên', 'nhắn một câu cảm ơn trong ngày hôm đó'] }
       ]
     },
@@ -101,7 +101,7 @@
             { s: 'Bạn hỏi senpai có cần mình in thêm một bản nữa không. Senpai xua tay và nói:', ja: 'あ、だいじょうぶです。', yomi: 'あ、だいじょうぶです。', vi: 'À, không sao đâu / được rồi.', q: 'Senpai có cần bản in không?', l: ['Không cần', 'Cần'], r: [0, 15], m: 'Senpai không cần. だいじょうぶです có thể là “được”, cũng có thể là “thôi, không cần”. Bạn phải nhìn tay, nét mặt và nhớ lại mình vừa hỏi câu gì.', d: { ja: 'では、印刷しません。', yomi: 'では、いんさつしません。', vi: 'Vậy em không in nữa ạ.' }, w: 'Nói lại một câu ngắn như vậy là hai bên chắc chắn hiểu giống nhau.' },
             { s: 'Chiều thứ Hai, leader đưa cho bạn một tập số liệu và nói:', ja: 'できるだけ 早く お願いします。', yomi: 'できるだけ はやく おねがいします。', vi: 'Làm càng sớm càng tốt giúp tôi nhé.', q: 'Việc này gấp đến mức nào?', l: ['Không gấp', 'Rất gấp'], u: 1, r: [78, 100], m: 'Rất gấp. Tài liệu của tỉnh Saga ghi rằng người Nhật nói câu này khi việc đang gấp, còn người Việt có thể nghĩ là chưa gấp nên làm việc có hạn trước. Tài liệu kể ví dụ một bạn người Việt bị nhắc vì chuyện này.', d: { ja: '今日の 5時までで いいですか。', yomi: 'きょうの ごじまでで いいですか。', vi: 'Trước 5 giờ hôm nay thì được không ạ?' }, w: 'Khi không ai nói hạn, bạn tự đưa ra một giờ cụ thể.' }
           ],
-          bt: 'Còn khi bạn nói thì sao?', bp: 'Ông Saito làm việc với nhiều công ty Nhật ở Việt Nam. Ông viết rằng quản lý Nhật hay hiểu nhầm mấy câu trả lời quen miệng của người Việt. Bạn sửa lại 2 câu nhé.',
+          bt: 'Còn khi bạn nói thì sao?', bp: 'Quản lý Nhật hay hiểu nhầm mấy câu trả lời quen miệng của người Việt. Bạn sửa lại 2 câu nhé.',
           b: [
             { q: { ja: '進み具合は どうですか。', yomi: 'すすみぐあいは どうですか。', vi: 'Công việc đến đâu rồi?' }, y: 'Bạn mới làm được 60%, phần kiểm tra đang chậm. Bạn trả lời: だいじょうぶです。', h: 'Leader hiểu là: “Mọi thứ đều ổn và sẽ xong đúng hạn.” Đến ngày hẹn mà chưa xong thì leader rất bất ngờ.', oq: 'Câu nào nói đúng tình hình hơn?',
               o: [['はい、だいじょうぶだと 思います。', 'Dạ, em nghĩ là ổn ạ.', 0, 'Vẫn chưa có con số nào. Leader nghe câu này cũng giống như câu trước.'], ['今、60％です。検査が 少し 遅れています。', 'Hiện giờ em làm được 60% ạ. Phần kiểm tra đang hơi chậm.', 1, 'Có con số và có chỗ đang chậm, nên leader biết cần giúp bạn ở đâu.'], ['すみません、がんばります。', 'Em xin lỗi, em sẽ cố gắng ạ.', 0, 'Leader không biết vì sao bạn xin lỗi, và vẫn chưa biết công việc đến đâu.']] },
@@ -113,7 +113,7 @@
           word: { ja: '確認ですが、', yomi: 'かくにんですが、', vi: 'Em xin xác nhận lại ạ, …', note: 'Bạn đặt câu này ở đầu, rồi nói lại điều mình hiểu. Ví dụ: 確認ですが、今日の 5時までですね。' },
           src: [['Tỉnh Saga: làm việc cùng nhân viên người nước ngoài, 26/6/2026', 'https://jsite.mhlw.go.jp/saga-roudoukyoku/content/contents/002701633.pdf'], ['CM Plus: vì sao chỉ dẫn hay bị hiểu nhầm ở Việt Nam, 5/10/2026', SAITO], ['Bộ Kinh tế Nhật (METI): hiểu nhầm trong giao tiếp ở chỗ làm, 2021', 'https://www.meti.go.jp/policy/economy/jinzai/gaikokujin/20210426003-1.pdf'], ['Nankai: ba công ty ở vùng Kansai và kỹ sư người Nepal, 18/12/2026', NANKAI]] },
         { k: 'habit', key: 'hb11', note: 'Một câu thôi, sai cũng được. Hôm nay nói sai thì ngày mai bạn nói lại cho đúng.', h: 'Mỗi ngày nói thử một câu tiếng Nhật', ic: 'jp', ga: 11, id: 'viecko', hc: 'Dám thử việc khó',
-          why: ['Biết câu 確認ですが là một chuyện, nói ra được lúc leader đang đứng trước mặt lại là chuyện khác. Miệng phải quen trước thì lúc cần mới nói được.', 'Nói sai với bạn cùng lớp thì cùng lắm là cười một chút. Vì vậy, bây giờ là lúc tập tốt nhất.'],
+          why: ['Biết câu 確認ですが là một chuyện, nói ra được lúc leader đang đứng trước mặt lại là chuyện khác. Miệng phải quen trước thì lúc cần mới nói được.', 'Nói sai với bạn cùng lớp thì không sao cả, nên bây giờ là lúc tập tốt nhất.'],
           w: ['thầy cô hỏi cả lớp', 'gặp bạn cùng lớp trước giờ học', 'muốn hỏi một điều mà định nói bằng tiếng Việt'], a: ['nói thử một câu tiếng Nhật, sai cũng được', 'hỏi lại một câu bằng tiếng Nhật', 'dùng một câu vừa học ở ga này'] }
       ]
     },
@@ -121,7 +121,7 @@
       part: ['Góp ý cho bài của bạn mình', 'Nghe thử lời góp ý, rồi xem bạn mình sửa bài thế nào', 5],
       steps: [
         { k: 'peer', key: 'sk13', ic: 'docpen', tg: 'Góp ý và nhận góp ý', h: 'Góp ý thế nào để người ta sửa được?', need: 'Bạn chọn lời góp ý có ích, thử 3 cách góp ý, rồi chọn 2 câu để dùng trên lớp nhé.',
-          p: 'Ở buổi tới, cả lớp sẽ nghe bài của nhau. Ở công ty Nhật, bản vẽ và báo cáo nào cũng được người khác xem và góp ý, nên đây là việc bạn sẽ làm hằng tuần.',
+          p: 'Ở buổi tới, cả lớp sẽ nghe và góp ý bài của nhau. Vào công ty Nhật, bạn cũng sẽ làm việc này hằng tuần.',
           rq: 'Giả sử bạn vừa giới thiệu bản thân xong và nhận được 3 lời này. Lời nào giúp bạn sửa bài ngay được?',
           r: [['“Hay lắm! Không có gì để góp ý luôn.”', 0, 'Nghe thì vui, nhưng bạn không biết chỗ nào hay để giữ, chỗ nào cần sửa.'], ['“Nghe hơi chán, giống bài của mấy bạn khác.”', 0, 'Bạn buồn, mà vẫn chưa biết phải sửa câu nào.'], ['“Mình hiểu đoạn làm máy phân loại. Nhưng máy đó giảm được bao nhiêu lỗi vậy bạn?”', 1, 'Bạn biết ngay đoạn nào đã rõ, và cần thêm con số nào.']],
           nm: 'Hạnh', st: 'Bây giờ bạn góp ý cho Hạnh', sp: 'Đây là bài của Hạnh, mới nói 25 giây. Bạn bấm vào câu mà mình muốn góp ý trước.',

@@ -168,7 +168,7 @@
       say: function (x) { return 'Khi ' + x.w + ', tôi sẽ ' + x.a + '.'; },
       hub: function (s, x) {
         if (!x.go) return '';
-        return this.ph() ? '<a class="btn btn--soft" href="' + esc(s.id ? W.PS.routineURL(s.id, 'cdks') : W.PS.url('routine/index.html')) + '">Đánh dấu mỗi ngày trong Shin-routine</a>' : '<p class="tip">Bạn đánh dấu thói quen này mỗi ngày trong Shin-routine trên Oden Hub. ' + (s.id ? 'Tên thẻ là “' + esc(s.hc || s.h) + '”.' : 'Bạn chọn mẫu “' + esc(s.h) + '”.') + '</p>';
+        return this.ph() ? '<a class="btn btn--soft" href="' + esc(s.id ? W.PS.routineURL(s.id, 'cdks') : W.PS.url('routine/index.html')) + '">Đánh dấu mỗi ngày trong Shin-routine</a>' : '<p class="tip">Bạn đánh dấu mỗi ngày trong Shin-routine trên Oden Hub. ' + (s.id ? 'Tên thẻ là “' + esc(s.hc || s.h) + '”.' : 'Bạn chọn mẫu “' + esc(s.h) + '”.') + '</p>';
       },
       h: function (s) {
         var x = get(s), full = x.w && x.a, me = this;

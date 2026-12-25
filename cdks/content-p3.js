@@ -69,7 +69,7 @@ CDKS_ACTS[10] = {
   steps: [
     { k: 'guess5', key: 'g10', h: 'Khi tuyển kỹ sư, công ty tìm điều gì?', p: 'Trong một khảo sát, mỗi công ty được chọn tối đa 3 điều. Bạn đoán rồi bấm lần lượt, từ điều được nhiều công ty chọn nhất đến ít nhất nhé.', need: 'Bạn xếp đủ 5 điều rồi bấm Xem kết quả nhé.', max: 60, ord: [3, 2, 4, 0, 1],
       items: [['jp', 'Tiếng Nhật', 51.5, '日本語力'], ['talk', 'Khả năng giao tiếp', 48.5, 'コミュニケーション能力'], ['team', 'Phối hợp với người khác', 35.9, '協調性'], ['blueprint', 'Kiến thức chuyên môn', 35, '専門知識'], ['cap', 'Kiến thức nền', 19.4, '基礎学力']],
-      after: 'Cả ba điều đứng đầu đều liên quan đến việc làm chung với người khác. Vì vậy, chỉ giỏi chuyên môn thôi thì chưa đủ.',
+      after: 'Cả ba điều đứng đầu đều là về làm chung với người khác, nên chỉ giỏi chuyên môn thôi thì chưa đủ.',
       cmp: { t: 'Còn du học sinh thì muốn công ty nhìn vào điểm nào của mình?', p: '37,8% chọn nhiệt huyết. Nhưng trong 6 điều mà công ty chọn nhiều nhất khi tuyển kỹ sư lại không có điều này.' },
       src: 'Số liệu lấy từ hai khảo sát của Career-tasu: khảo sát 487 công ty lớn ở Nhật, tháng 12/2025, phần tuyển người ngành kỹ thuật; và khảo sát 283 du học sinh, tháng 6–7/2025.' },
     { k: 'panel', key: 'pn10', h: 'Nghe từng công ty nói', p: 'Bạn đọc lời của 3 công ty, rồi chọn xem mỗi công ty để ý điều gì trước nhất.', need: 'Bạn đọc đủ 3 công ty, chọn công ty khó nhất với mình và viết 1 câu nhé.', min: 3,
@@ -103,7 +103,7 @@ CDKS_ACTS[10] = {
         ['Vy đậu N3 ngay trong năm đầu, đến năm 3 thì tự thiết kế được đồ gá.', 'Năm đầu, Vy hay để lâu mới hỏi nên có lỗi kéo dài. Đến năm 5, Vy vẫn chưa thích hướng dẫn người khác.'],
         ['Tuấn nói chuyện được với mọi phòng ban, và hướng dẫn người mới rất tốt.', 'Tuấn phải mất 2 năm để học lại tay nghề. Công ty lại hay nhờ đi dịch, nên lâu dần Tuấn sẽ chán.']
       ],
-      ph: 'Ví dụ: Mình chọn bạn này vì bạn ấy có lỗi là báo sớm. Còn tiếng Nhật thì công ty dạy thêm được.', after: 'Ai cũng có điểm yếu. Giám đốc thường chọn người có điểm yếu mà công ty giúp được. Vì vậy, khi phỏng vấn, bạn cứ nói thật điểm yếu của mình và cách mình đang khắc phục.' },
+      ph: 'Ví dụ: Mình chọn bạn này vì bạn ấy có lỗi là báo sớm. Còn tiếng Nhật thì công ty dạy thêm được.', after: 'Ai cũng có điểm yếu. Khi phỏng vấn, bạn cứ nói thật điểm yếu của mình và cách mình đang khắc phục.' },
     { k: 'later', key: 'lt10', h: 'Vào công ty rồi thì cần những gì?', p: 'Càng về sau, công ty càng cần ở bạn những điều khác. Bạn đi qua 4 mốc thời gian để xem nhé.', need: 'Bạn đi hết cả 4 mốc nhé.',
       st: [
         { y: 'Năm 1', t: 'Tiếng Nhật phải giỏi lên', k: 'num', q: 'Lúc tuyển kỹ sư, 33% công ty yêu cầu tiếng Nhật thương mại từ cao cấp trở lên. Vậy sau khi vào làm, có bao nhiêu phần trăm công ty yêu cầu mức đó?', a: 63.1, b: 33, n: [45, 63, 80], s: 'career', w: 'Gần gấp đôi. Nghĩa là đậu phỏng vấn rồi, công ty vẫn mong bạn học tiếng Nhật tiếp.',
@@ -114,7 +114,7 @@ CDKS_ACTS[10] = {
           p: ['Anh Trần Đình Quý (チャン・ディン・クイ), 30 tuổi, Gifu', 'Anh đậu cấp 1 ngay lần thi đầu tiên, và đang phụ trách một công trình của tỉnh với hàng chục người. Giám đốc nói: “Công việc này đến người Nhật còn thấy căng thẳng, vậy mà anh ấy làm rất tốt.”', 'hata'] },
         { y: 'Năm 7 trở đi', t: 'Lên quản lý, hoặc đi sâu vào chuyên môn', k: 'dir', q: 'Một khảo sát hỏi 6.116 công ty: khi nhân viên đã vững việc, công ty muốn họ đi tiếp hướng nào? Mỗi công ty được chọn nhiều hướng. Còn bạn, bạn muốn đi hướng nào?', o: [['Lên quản lý', 59.6, 'team'], ['Đi sâu vào chuyên môn', 54.3, 'cad']], s: 'jil', w: 'Công ty cần cả hai, nên bạn cứ chọn hướng hợp với mình.',
           p: ['Kỹ sư nước ngoài ở Samson, Kagawa', 'Công ty cho biết, một kỹ sư họ tuyển từ đợt đầu tiên nay đã có cấp dưới là người Nhật.', 'shi2'] }
-      ], after: 'Lúc phỏng vấn, công ty xem bạn có khả năng học tiếp hay không. Còn những năm sau, họ xem bạn có giúp được người khác hay không.' },
+      ], after: 'Lúc phỏng vấn, công ty xem bạn có học tiếp được không. Những năm sau, họ xem bạn có giúp được người khác không.' },
     { k: 'proof', key: 'ev10', h: 'Bạn có gì để công ty tin mình?', p: 'Kể một chuyện có thật thì công ty dễ tin hơn là nói “em chăm chỉ”. Bạn tự đánh giá xem với mỗi điều dưới đây, mình đã có chuyện để kể chưa.', need: 'Bạn đánh giá đủ 5 điều và viết 1 câu chuyện thật nhé.',
       items: [['jp', 'Tiếng Nhật', 'Điểm thi thử, số giờ học mỗi tuần'], ['talk', 'Giao tiếp', 'Một lần bạn giải thích cho người khác hiểu'], ['team', 'Phối hợp với người khác', 'Một việc cả nhóm cùng làm xong, và phần bạn đã làm'], ['blueprint', 'Chuyên môn', 'Bản vẽ, sản phẩm hoặc đồ án có con số cụ thể'], ['shield', 'Kiên trì đến cùng', 'Một việc khó mà bạn đã làm hơn 6 tháng']],
       lv: ['Chưa có', 'Có, nhưng chưa biết kể', 'Có chuyện thật để kể'], l: 'Bạn viết 1 câu chuyện thật, có con số', ph: 'Ví dụ: Nhóm em có 4 người, cùng làm một chiếc máy phân loại. Em phụ trách phần cảm biến. Trong 5 tuần, em giảm được tỷ lệ sai từ 12% xuống 3%.', after: 'Đến ga 13, bạn sẽ dùng câu chuyện này để giới thiệu bản thân.',
@@ -146,7 +146,7 @@ CDKS_ACTS[11] = {
         { t: 'Cấp trên giao thêm việc', ja: 'この 図面、今日中に お願い できますか。', yomi: 'この ずめん、きょうじゅうに おねがい できますか。', vi: 'Bản vẽ này, em làm xong giúp tôi trong hôm nay được không?', k: 'rep', q: 'Bạn đang làm dở một bản vẽ khác, đến tối mới xong. Bạn sẽ trả lời thế nào?', a: 2,
           o: [['はい、がんばります。', 'Dạ vâng, em sẽ cố gắng.', 'Nghe vậy, cấp trên sẽ hiểu là hôm nay bạn làm xong. Đến tối mà vẫn chưa xong thì đã muộn để nhờ người khác.'], ['すみません、今日は できません。', 'Em xin lỗi, hôm nay em không làm được ạ.', 'Câu này đúng và lịch sự. Nhưng cấp trên vẫn chưa biết vì sao bạn không làm được, và khi nào thì có bản vẽ.'], ['今 別の 図面を して います。明日の 朝でも いいですか。', 'Em đang làm bản vẽ khác. Sáng mai em làm có được không ạ?', 'Câu này có lý do và có thời gian cụ thể, nên cấp trên quyết định được ngay.']] }
       ], after: 'Bốn câu này chỉ khoảng trình độ N4 thôi. Cái khó là phải nghe một lần rồi làm đúng ngay.' },
-    { k: 'jarg', key: 'jg11', h: 'Từ quen mà nghĩa lạ', p: 'Ba từ này có thể bạn đã gặp trong sách rồi. Nhưng ở chỗ làm, chúng lại có nghĩa khác. Bạn đọc cả câu rồi đoán nghĩa nhé.', need: 'Bạn đoán đủ 3 từ nhé.', after: 'Cả ba từ này đều có nghĩa riêng trong ngành của bạn.',
+    { k: 'jarg', key: 'jg11', h: 'Từ quen mà nghĩa lạ', p: 'Ba từ này có trong sách, nhưng ở chỗ làm thì lại có nghĩa khác. Bạn đọc cả câu rồi đoán nghĩa nhé.', need: 'Bạn đoán đủ 3 từ nhé.', after: 'Cả ba từ này đều có nghĩa riêng trong ngành của bạn.',
       sub: { k: 'quiz', key: 'q112', h: 'Có N2 rồi mà vẫn hiểu nhầm', p: 'Hãng bánh Ichioka Seika ở tỉnh Tokushima kể về một nhân viên nước ngoài đã có N2. Câu クリームの 八分立て nghĩa là đánh kem đến khoảng 80%, nhưng rất dễ hiểu nhầm thành đánh kem trong 8 phút.', q: 'Vì sao đã có N2 mà vẫn hiểu nhầm?', need: 'Bạn chọn 1 câu nhé.',
       opts: [
         { t: 'Vì người Nhật ở xưởng nói nhanh quá.', w: 'Có nói chậm lại thì câu này vẫn dễ hiểu nhầm. Công ty cho biết ngay cả người Nhật với nhau cũng khó nói cho thật rõ.' },
@@ -199,7 +199,7 @@ CDKS_ACTS[12] = {
       a: ['Mình bỏ học 3 ngày liền', 'Điểm kiểm tra giảm 2 lần liền', 'Mình thấy ai cũng học nhanh hơn mình', 'Mình ngủ dưới 6 tiếng suốt 3 đêm liền', 'Mình bắt đầu thiếu tiền', 'Mình trượt một buổi phỏng vấn'],
       b: ['chỉ học đúng 10 phút, học xong thì được nghỉ', 'ôn lại bài dễ nhất của tuần trước', 'ngủ đủ một đêm đã, rồi mới tính tiếp', 'nói với giáo viên trong vòng 24 giờ', 'mở lại lời nhắn của mình ra đọc', 'viết ra 1 chỗ đang vướng, và chỉ sửa chỗ đó thôi'],
       bad: { 3: [0, 1, 5], 4: [0, 1, 2, 5] }, badt: { 3: 'Đang thiếu ngủ thì có học thêm cũng không vào. Bạn hãy chọn đi ngủ, hoặc nói với giáo viên.', 4: 'Đang thiếu tiền thì học thêm cũng không giải quyết được. Bạn cần nói sớm với một người nào đó.' },
-      l: 'Người mà bạn sẽ nhắn tin', ph: 'Tên một người', after: 'Bạn lưu ảnh này lại và gửi trước cho người đó xem. Như vậy, hôm nào bạn nhắn tin thì người đó biết ngay là cần làm gì.' }
+      l: 'Người mà bạn sẽ nhắn tin', ph: 'Tên một người', after: 'Bạn gửi trước ảnh này cho người đó. Hôm nào bạn nhắn tin, người đó sẽ biết ngay cần làm gì.' }
   ],
   saved: [['mail12', 'Câu viết thêm cho chính mình'], ['low12', 'Chuẩn bị cho ngày nản']],
   src: [CDKS_SRC.jlpt, CDKS_SRC.clip]
@@ -209,12 +209,12 @@ CDKS_ACTS[12] = {
 CDKS_ACTS[13] = {
   t: 'Giới thiệu bản thân 60 giây', sub: 'Bỏ câu thừa, ghép bài nói tiếng Nhật, rồi thu âm hai lần', min: 11, lv: 'Khó',
   steps: [
-    { k: 'tries', key: 'try13', h: 'Trượt hai lần rồi mới đậu', p: 'Có một bạn nữ người Myanmar học ngành đóng tàu, từng làm 4 năm ở chi nhánh của một công ty Nhật. Năm 2023, bạn ấy phỏng vấn 3 công ty. Bạn thử đoán xem mỗi lần đã xảy ra chuyện gì.', need: 'Bạn đoán đủ cả 3 lần nhé.', s: 'fast',
+    { k: 'tries', key: 'try13', h: 'Trượt hai lần rồi mới đậu', p: 'Một bạn nữ người Myanmar học ngành đóng tàu, đã đi làm 4 năm. Năm 2023, bạn ấy phỏng vấn 3 công ty. Bạn đoán xem mỗi lần đã xảy ra chuyện gì.', need: 'Bạn đoán đủ cả 3 lần nhé.', s: 'fast',
       st: [
         { y: 'Lần 1: công ty xây dựng', p: 'Có một người bạn đã đậu ở công ty này, nên bạn ấy cũng nộp hồ sơ theo.', q: 'Vì sao bạn ấy trượt?', o: ['Tiếng Nhật mới chỉ có N3', 'Ngành học không hợp với công việc', 'Chưa có nhiều năm đi làm'], a: 1, w: 'Công ty nói chuyên ngành của bạn ấy không hợp với việc đang cần tuyển. Cả tuần sau đó, bạn ấy buồn đến mức không làm được gì.' },
         { y: 'Lần 2: công việc phải gặp khách hàng', p: 'Công ty này cần người nói chuyện tốt với khách hàng.', q: 'Vì sao bạn ấy trượt?', o: ['Hồi hộp quá nên nói được rất ít', 'Chưa tìm hiểu về công ty', 'Chưa từng làm việc với khách hàng'], a: 0, w: 'Bạn ấy run quá, không nói được nhiều, nên công ty không thấy được khả năng thật của bạn ấy.' },
         { y: 'Lần 3: hãng làm cần cẩu, máy xúc', ok: 1, p: 'Lúc này bạn ấy đã mất tự tin. Hồ sơ nộp lần đầu cũng bị loại, vì ngành học hẹp quá.', q: 'Nhờ đâu mà bạn ấy qua được vòng hồ sơ?', o: ['Học tiếp lên N2', 'Nhờ người quen trong công ty giúp', 'Viết rõ mình đã học những gì'], a: 2, w: 'Bạn ấy viết rõ là mình học cả máy móc và điện, chứ không chỉ đóng tàu. Trước buổi phỏng vấn, bạn ấy còn tập nói với bạn bè và người hướng dẫn. Lần này thì đậu.' }
-      ], after: 'Trong cả ba lần, kiến thức của bạn ấy gần như không thay đổi. Lần cuối chỉ khác ở chỗ bạn ấy nói rõ được mình đã học gì, và đã tập nói từ trước.' },
+      ], after: 'Kiến thức của bạn ấy gần như không đổi. Lần cuối chỉ khác ở chỗ bạn ấy nói rõ được mình đã học gì, và đã tập nói từ trước.' },
     { k: 'trim', key: 'tr13', h: 'Bài giới thiệu này dài quá', p: 'Đây là bài giới thiệu của Minh, một kỹ sư cơ khí. Bạn giúp Minh bỏ bớt câu để bài còn tối đa 60 giây nhé.', need: 'Bạn bỏ bớt cho đến khi còn tối đa 60 giây, nhưng vẫn giữ đủ 4 ý nhé.', max: 60,
       keys: [['ten', 'Tên và ngành học'], ['lam', 'Đã làm được gì, có con số'], ['vi', 'Vì sao chọn công ty này'], ['sau', 'Sau này muốn làm gì']],
       items: [
@@ -253,7 +253,7 @@ CDKS_ACTS[13] = {
       ], warn: 'Chọn câu nào thì bạn phải kể thêm được chuyện thật của mình về câu đó. Công ty chắc chắn sẽ hỏi tiếp.' },
     { k: 'rec', key: 'rc13', h: 'Thu âm hai lần', p: 'Lần đầu bạn cứ nói thôi, sai cũng không sao. Nghe lại, chọn một điểm để sửa, rồi thu lần hai.', need: 'Bạn thu 2 lần và tự chấm điểm nhé.', max: 60, priv: 'Bản thu âm chỉ nằm trên máy của bạn, khóa học không gửi đi đâu cả. Khi bạn rời khỏi màn này, bản thu sẽ mất.',
       chk: ['Nói được từ đầu đến cuối', 'Chào tươi tắn, giọng vui ngay từ câu đầu', 'Đến câu cuối giọng vẫn rõ, không nhỏ dần', 'Nói bằng lời của mình, không đọc theo giấy'],
-      fix: ['Nói chậm lại, nghỉ một chút sau mỗi câu', 'Học thuộc câu đầu và câu cuối', 'Nói to hơn một chút', 'Bỏ bớt một câu'], after: 'Khi tuyển sinh viên mới tốt nghiệp, 62,8% công ty Nhật để ý xem bạn có tươi vui hay không. Đây là điều được chọn nhiều nhất trong khảo sát của Mynavi, tính chung mọi ngành. Trước khi đi phỏng vấn, mỗi ngày bạn hãy thu âm như thế này một lần.',
+      fix: ['Nói chậm lại, nghỉ một chút sau mỗi câu', 'Học thuộc câu đầu và câu cuối', 'Nói to hơn một chút', 'Bỏ bớt một câu'], after: 'Theo khảo sát của Mynavi, 62,8% công ty Nhật để ý xem người mới tốt nghiệp có tươi vui không. Trước khi phỏng vấn, mỗi ngày bạn thu âm một lần như thế này nhé.',
       sub: { k: 'askend', key: 'aq13', h: 'Khi công ty hỏi: “Em có muốn hỏi gì không?”', p: 'Cuối buổi phỏng vấn, công ty thường hỏi câu này. Bạn chọn sẵn 1 câu để hỏi lại nhé.', need: 'Bạn chọn 1 câu để hỏi công ty nhé.', lead: { ja: '何か 質問は ありますか。', yomi: 'なにか しつもんは ありますか。', vi: 'Em có muốn hỏi gì không?' },
         /* ba điều chọn ở ga 4, đổi thành câu hỏi tiếng Nhật; hai điều về phí và số điện thoại thì hỏi đơn vị phái cử nên không có ở đây */
         card: { 0: ['勤務地は どこですか。', 'きんむちは どこですか。', 'Em sẽ làm ở đâu ạ?'], 1: ['毎日 どんな 仕事を しますか。', 'まいにち どんな しごとを しますか。', 'Hằng ngày em sẽ làm những việc gì ạ?'], 2: ['現場の 仕事は 何年ぐらいですか。', 'げんばの しごとは なんねんぐらいですか。', 'Em sẽ làm ở hiện trường khoảng mấy năm ạ?'], 3: ['基本給は いくらですか。', 'きほんきゅうは いくらですか。', 'Lương cơ bản là bao nhiêu ạ?', 1], 4: ['手取りは いくらですか。', 'てどりは いくらですか。', 'Trừ hết các khoản rồi thì em nhận được bao nhiêu ạ?', 1], 6: ['契約に 期間は ありますか。', 'けいやくに きかんは ありますか。', 'Hợp đồng có thời hạn không ạ?'] },

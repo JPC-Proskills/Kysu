@@ -36,7 +36,7 @@
         { k: 'habit', key: 'hb14', h: 'Giúp đỡ một việc', ic: 'team', ga: 14, id: 'giup',
           why: ['Tuần nào cũng có người bận hơn bạn, và cũng có tuần bạn là người bận nhất. Người hay giúp người khác thì lúc cần cũng dễ nhờ hơn.', 'Giúp một việc nhỏ còn cho bạn biết người khác đang làm gì. Biết việc của nhau thì cả nhóm ít bị sót.'],
           w: ['làm xong phần của mình', 'thấy một bạn đang loay hoay', 'học nhóm xong'], a: ['hỏi “có việc gì mình giúp được không?”', 'nhận giúp một việc nhỏ', 'chỉ lại một điều mà mình vừa hiểu'],
-          note: 'Giúp một việc nhỏ thôi là đủ, đừng nhận nhiều đến mức mình không kịp học. À, ga này cũng nói về sức khỏe. Nếu bạn hay thức khuya thì trong Shin-routine có thẻ “Ngủ đủ giấc”, bạn thấy cần thì thêm nhé.' }
+          note: 'Giúp một việc nhỏ thôi là đủ, đừng nhận nhiều đến mức mình không kịp học. Nếu hay thức khuya, bạn thêm thẻ “Ngủ đủ giấc” trong Shin-routine nhé.' }
       ]
     },
     17: {
@@ -69,7 +69,7 @@
           word: { ja: '不良', yomi: 'ふりょう', vi: 'Hàng lỗi', note: 'Ở xưởng, bạn sẽ nghe từ này hằng ngày. 不良が 3個 あります là “có 3 cái bị lỗi”.' },
           src: [['Cục Kinh tế Kansai: phỏng vấn Daiko Seisakusho, 7/2021', DAIKO]] },
         { k: 'habit', key: 'hb17', note: 'Một câu ngắn là đủ: việc gì, đã xong chưa, còn vướng chỗ nào.', h: 'Báo cáo và xác nhận', ic: 'talk', ga: 17, id: 'horenso',
-          why: ['Gặp khó khăn mà nói sớm với một người thì chuyện nhỏ không thành chuyện lớn. Nhưng lúc đang rối thì khó mở miệng lắm. Ngày thường quen báo rồi thì lúc đó mới nói được.', 'Bạn tập ngay ở lớp được: thầy cô giao bài, bạn làm xong thì báo một câu. Đừng đợi thầy cô hỏi.'],
+          why: ['Gặp chuyện khó mà nói sớm thì chuyện nhỏ không thành chuyện lớn. Nhưng lúc rối thì khó mở lời lắm, nên ngày thường bạn phải tập báo cho quen.', 'Bạn tập ngay ở lớp được: thầy cô giao bài, bạn làm xong thì báo một câu. Đừng đợi thầy cô hỏi.'],
           w: ['làm xong một việc được giao', 'thấy mình sắp trễ hoặc làm sai', 'biết có người đang đợi việc của mình'], a: ['báo ngay trong ngày hôm đó', 'nhắn một câu có con số và có giờ', 'báo một câu, rồi hỏi người đó cần gì thêm không'] }
       ]
     },
@@ -77,7 +77,7 @@
       part: ['Kaizen 5 phút', 'Tìm chỗ mất công trong xưởng, rồi viết một phiếu đề xuất', 5],
       steps: [
         { k: 'kzn', key: 'sk18', ic: 'bulb', tg: 'Dám hỏi, dám cải tiến', h: 'Trong xưởng này, chỗ nào đang mất công?', need: 'Bạn tìm ít nhất 4 chỗ, chọn một đề xuất, rồi viết phiếu của mình nhé.',
-          p: 'Ở ga này, bạn vừa sửa kế hoạch của mình cho tốt hơn. Người Nhật gọi việc sửa từng chút một như vậy là kaizen (改善, cải tiến). Bạn thử nhìn một xưởng nhỏ như người làm kaizen nhé.',
+          p: 'Bạn vừa sửa kế hoạch của mình cho tốt hơn. Người Nhật gọi việc sửa từng chút một như vậy là kaizen (改善, cải tiến). Bạn thử làm kaizen cho một xưởng nhỏ nhé.',
           tp: 'Bạn bấm vào những chỗ làm người ta mất thời gian hoặc mất sức. Có 5 chỗ.', no: 'Chỗ này đang ổn. Bạn nhìn xem ai đang phải đi, tìm, đợi, cúi hoặc làm lại nhé.',
           s: [
             { k: 'di', n: 'Đi xa để lấy cờ lê', d: 'Tủ dụng cụ ở tận cuối xưởng. Mỗi lần cần cờ lê là phải đi 20 bước, rồi 20 bước quay về.' },
@@ -97,13 +97,13 @@
           mt: 'Phiếu đề xuất của bạn', mp: 'Bạn không cần đợi đến lúc vào công ty. Bạn chọn một việc mà ngày nào mình cũng làm và thấy mất công, ở nhà hoặc ở lớp đều được.',
           sg: ['Tìm chìa khóa hoặc thẻ', 'Tìm tài liệu trong điện thoại', 'Xếp hàng lấy cơm', 'Đợi máy tính mở lên', 'Tìm vở và bút trước giờ học'],
           f: { v: ['Việc đang mất công', 'Ví dụ: Tìm vở và bút trước giờ học'], w: ['Bạn đề xuất làm thế nào?', 'Ví dụ: Để hết đồ học tiếng Nhật vào một túi, treo ở cửa.'] }, mn: ['Bây giờ mất', 'Sau khi sửa còn', 'phút mỗi ngày'], sv: 'Mỗi năm bớt được khoảng {h} giờ', sv0: 'Bạn bấm dấu cộng, dấu trừ để tính', svn: 'Thời gian sau khi sửa phải ít hơn bây giờ nhé.',
-          v: { cap: 'Người Nhật cũng không cần viết phiếu cho hay', ja: '極端にいえば写真だけでも構いません。', vi: 'Nói thẳng ra thì chỉ nộp một tấm ảnh cũng được.', n: 'Công ty của ông nhận cả phiếu viết bằng tiếng nước ngoài hoặc chữ La-tinh, và cả ý tưởng học theo phòng khác. Trước đây mỗi năm có khoảng 100 phiếu, đến năm 2021 thì hơn 10.000 phiếu.', who: 'Ông Otsuka Keiichiro (大塚敬一郎), Chủ tịch công ty Otsuka Sangyo Material, tỉnh Shiga', d: 'Tạp chí Kojo Kanri, số tháng 1/2023', u: OTSUKA },
-          after: 'Vào công ty, bạn là người mới nên thấy được những chỗ mà người làm lâu năm đã quen mắt. Vài tháng đầu là lúc bạn nên ghi lại nhiều nhất.',
+          v: { cap: 'Người Nhật cũng không cần viết phiếu cho hay', ja: '極端にいえば写真だけでも構いません。', vi: 'Nói thẳng ra thì chỉ nộp một tấm ảnh cũng được.', n: 'Công ty của ông nhận cả phiếu viết bằng tiếng nước ngoài. Trước đây mỗi năm có khoảng 100 phiếu, đến năm 2021 thì hơn 10.000 phiếu.', who: 'Ông Otsuka Keiichiro (大塚敬一郎), Chủ tịch công ty Otsuka Sangyo Material, tỉnh Shiga', d: 'Tạp chí Kojo Kanri, số tháng 1/2023', u: OTSUKA },
+          after: 'Người mới thấy được những chỗ mà người làm lâu năm đã quen mắt. Vì vậy, vài tháng đầu là lúc bạn nên ghi lại nhiều nhất.',
           word: { ja: 'こう したら どうですか', yomi: 'こう したら どうですか', vi: 'Làm như thế này thì sao ạ?', note: 'Bạn dùng câu này khi đưa ra một ý, rồi chỉ vào hình hoặc ảnh. Trước đó, bạn nên hỏi vì sao đang làm theo cách cũ: どうして この やり方ですか。' },
           src: [['Tạp chí Kojo Kanri 1/2023: phong trào kaizen ở Otsuka Sangyo Material', OTSUKA], ['ITmedia: phỏng vấn ông Kawai Mitsuru, Toyota, 27/3/2018', KAWAI]] },
         { k: 'habit', key: 'hb18', note: 'Tuần nào chưa nghĩ ra, bạn hỏi một người bạn: “Việc nào làm bạn mất thời gian nhất?”', h: 'Mỗi tuần đề xuất một cải tiến', ic: 'bulb', ga: 18, id: 'viecko', hc: 'Dám thử việc khó', up: 11,
           ut: 'Bây giờ bạn lên mức khó hơn: ngoài việc dám nói, bạn đưa ra một ý để việc chung tốt hơn.',
-          why: ['Đưa ra một ý thì ai cũng ngại, vì sợ người khác chê. Tập với những chuyện nhỏ ở lớp trước thì vào công ty bạn sẽ bớt ngại.', 'Ý của bạn không cần lớn. Bớt được một phút mỗi ngày cho cả lớp 20 người thì một tháng cũng được mấy tiếng rồi.'],
+          why: ['Đưa ra một ý thì ai cũng ngại. Tập với chuyện nhỏ ở lớp trước thì vào công ty bạn sẽ bớt ngại.', 'Ý của bạn không cần lớn. Bớt được một phút mỗi ngày cho cả lớp 20 người thì một tháng cũng được mấy tiếng rồi.'],
           w: ['phải làm lại một việc lần thứ hai', 'mất thời gian đi tìm đồ hoặc tìm bài', 'học xong buổi cuối tuần'], a: ['viết một câu đề xuất vào sổ', 'nghĩ một cách nhanh hơn rồi thử luôn', 'kể với thầy cô hoặc cả nhóm một ý để làm tốt hơn'] }
       ]
     },
@@ -119,17 +119,17 @@
           g: ['Ngày giao', 'Chi phí thêm', 'Lỗi có thể lọt'],
           f: [['Khách hàng', 'plan'], ['Giám đốc', 'office'], ['Tổ trưởng ở xưởng', 'wrench']],
           say: { k0: '“Vẫn trễ hơn ngày tôi cần.”', k1: '“Kịp ngày, nhưng nếu có hàng lỗi thì tôi phải dừng cả dây chuyền.”', k2: '“100 cái đầu kịp ngày lắp thử. Cảm ơn nhé.”', k3: '“Kịp ngày rồi, cảm ơn nhé.”', k4: '“Khoan đã. Ngày thứ 7 tôi mới cần 100 cái, sớm hơn thì tôi không có chỗ để.”', g0: '“Lô này lãi khoảng 250.000 yên. Tốn thêm vậy thì gần như làm không công.”', g1: '“Chi phí như vậy thì được.”', x0: '“Làm thêm nhiều tối liền như vậy, anh em mệt thì dễ bị thương.”', x1: '“Được, xưởng làm được.”' },
-          win: 'Cả ba người đều đồng ý. Bạn không làm nhanh hơn bao nhiêu, bạn chỉ hỏi đúng một câu. Khách cần đúng ngày cho 100 cái, chứ không phải cho cả 300 cái.',
-          v: { cap: 'Một Giám đốc viết cho nhân viên của mình', ja: '物理的に無理なものは「できません」と言うべき。', vi: 'Việc gì thực sự không làm được thì nên nói là “không làm được”.', n: 'Ông viết thêm: “Đáp ứng yêu cầu của khách thì tất nhiên là quan trọng, nhưng điều gì họ nói cũng ‘vâng, vâng’ thì là tự làm khó mình.”', who: 'Ông Yatabe Tsuyoshi (谷田部剛), Giám đốc công ty làm bảng tên máy Yatabe Meiban', d: 'Blog của công ty, 28/8/2026', u: YATABE },
+          win: 'Cả ba người đều đồng ý, vì bạn đã hỏi đúng một câu. Khách chỉ cần đúng ngày cho 100 cái, chứ không phải cả 300 cái.',
+          v: { cap: 'Một Giám đốc viết cho nhân viên của mình', ja: '物理的に無理なものは「できません」と言うべき。', vi: 'Việc gì thực sự không làm được thì nên nói là “không làm được”.', n: 'Ông viết thêm rằng điều gì khách nói cũng “vâng, vâng” thì là tự làm khó mình.', who: 'Ông Yatabe Tsuyoshi (谷田部剛), Giám đốc công ty làm bảng tên máy Yatabe Meiban', d: 'Blog của công ty, 28/8/2026', u: YATABE },
           mq: 'Khi bị giục, bạn hay làm gì nhất?', mo: [['Mình hay nhận lời ngay', 'Lần sau, bạn nói: “Em kiểm tra rồi trả lời trước 15 giờ nhé.” Nhận lời chậm một chút thì giữ lời dễ hơn.'], ['Mình hay làm nhanh và bỏ bước kiểm tra', 'Bạn chọn trước một bước không bao giờ bỏ, ví dụ đọc lại con số một lần. Gấp đến đâu cũng giữ bước đó.'], ['Mình hay tự làm hết, không nhờ ai', 'Khi thấy không kịp, bạn chia việc ra và nhờ đúng một phần nhỏ. Người khác dễ nhận lời giúp hơn.']],
           j: [{ ja: '確認して、3時までに お返事します。', yomi: 'かくにんして、さんじまでに おへんじします。', vi: 'Tôi sẽ kiểm tra và trả lời trước 3 giờ ạ.' }, { ja: '100個だけ 先に 送っても いいですか。', yomi: 'ひゃっこだけ さきに おくっても いいですか。', vi: 'Chúng tôi gửi trước 100 cái có được không ạ?' }],
-          after: 'Kế hoạch 5 năm của bạn cũng có ba thứ này: làm cho tốt, tốn bao nhiêu tiền và sức, và xong khi nào. Khi phải đổi một thứ, bạn nhớ xem hai thứ còn lại.',
+          after: 'Kế hoạch 5 năm của bạn cũng có ba thứ này: chất lượng, chi phí và thời hạn. Khi đổi một thứ, bạn nhớ xem hai thứ còn lại.',
           word: { ja: '納期', yomi: 'のうき', vi: 'Hạn giao hàng', note: '納期を 守る là “giữ đúng hạn giao”. Công ty Nhật rất coi trọng điều này.' },
           src: [['Blog công ty Yatabe Meiban, 28/8/2026', YATABE]] },
         { k: 'habit', key: 'hb19', ph: 's5', h: '5S: gọn và sạch mỗi ngày', ic: 'board', ga: 19, id: '5s', hc: '5S',
           why: ['5S là bỏ bớt, sắp xếp, quét dọn, giữ sạch và tập thành nếp. Xưởng nào ở Nhật cũng có, và người mới được dạy việc này trước cả việc dùng máy.', 'Bàn gọn thì bạn tìm đồ nhanh, ít nhầm và ít hỏng. Khách Nhật đến xem xưởng cũng nhìn chỗ này đầu tiên.'],
           w: ['học xong, trước khi đứng lên', 'về đến phòng', 'chuẩn bị đi ngủ'], a: ['dọn bàn trong một phút', 'đặt ba món đồ về đúng chỗ', 'bỏ đi một thứ mình không dùng nữa'],
-          note: 'Đây là thói quen cuối của khóa này. Bạn không cần giữ tất cả các thói quen cùng lúc. Bạn chọn một hoặc hai cái hợp với mình nhất, và mang theo sang Nhật nhé.' }
+          note: 'Đây là thói quen cuối của khóa này. Bạn chọn một hoặc hai thói quen hợp với mình nhất, và mang theo sang Nhật nhé.' }
       ]
     }
   };
@@ -152,5 +152,5 @@
   W.CDKS_ACTS[19].saved.push(['sk19', 'Khi bị giục, bạn sẽ làm gì']);
   /* số bước (số lần bấm Tiếp) của từng màn, đo trên điện thoại cao 760 điểm. Thanh tiến độ cần số này để chia đoạn,
      vì có màn làm xong phần trên thì phần dưới mới hiện. Thêm hay bớt nội dung nhiều thì đo lại; lệch một hai bước cũng không sao. */
-  W.CDKS_GA.pg = { 1: [1, 2, 1, 2, 1, 1, 7, 3], 2: [2, 3, 3, 1, 3, 3], 3: [1, 2, 2, 2, 3, 3], 4: [2, 3, 2, 2, 2, 5, 3], 5: [2, 1, 3, 2, 1, 6, 3], 6: [1, 2, 3, 3, 3], 7: [4, 2, 1, 9], 8: [2, 2, 2, 9, 3], 9: [2, 2, 2], 10: [2, 2, 5, 4, 3, 3], 11: [2, 1, 3, 2, 10, 3], 12: [3, 2, 1, 2], 13: [3, 2, 3, 5, 6], 14: [3, 1, 4, 3, 6, 3], 15: [1, 2], 16: [1, 2, 2], 17: [1, 3, 7, 3], 18: [5, 2, 1, 3, 7, 3], 19: [1, 4, 1, 3, 5, 3] };
+  W.CDKS_GA.pg = { 1: [1, 2, 1, 2, 1, 1, 7, 3], 2: [2, 3, 3, 1, 3, 3], 3: [1, 2, 2, 2, 3, 3], 4: [2, 3, 2, 2, 2, 5, 3], 5: [2, 1, 3, 2, 1, 5, 3], 6: [1, 2, 3, 3, 3], 7: [4, 2, 1, 9], 8: [2, 2, 2, 9, 3], 9: [2, 2, 2], 10: [2, 2, 5, 4, 3, 3], 11: [2, 1, 3, 2, 10, 3], 12: [3, 2, 1, 2], 13: [3, 2, 3, 5, 6], 14: [3, 1, 4, 3, 6, 3], 15: [1, 2], 16: [1, 2, 2], 17: [1, 3, 7, 3], 18: [5, 2, 1, 3, 7, 3], 19: [1, 4, 1, 3, 5, 3] };
 })(window);

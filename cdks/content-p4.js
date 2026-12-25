@@ -47,7 +47,7 @@ CDKS_ACTS[14] = {
   steps: [
     { k: 'gnum', key: 'gn14', h: 'Họ học vào lúc nào?', p: 'Đây là ba con số có thật. Mỗi câu, bạn chọn con số mà mình nghĩ là gần đúng nhất.', need: 'Bạn đoán đủ 3 con số nhé.',
       items: [
-        { pic: 'factory', t: 'Số giờ làm thêm trung bình', q: 'Người làm toàn thời gian trong ngành {ng} ở Nhật làm thêm trung bình bao nhiêu giờ mỗi tháng?', max: 40, o: [5, 14, 30], u: 'giờ', a: 14.7, ax: 13.3, w: 'Tức là hơn 3 giờ mỗi tuần. Nhưng đây chỉ là số trung bình. Tháng nào gấp việc thì sẽ cao hơn nhiều, nên bạn phải xếp lịch học sao cho những tuần đó vẫn theo được.', s: 'maikin' },
+        { pic: 'factory', t: 'Số giờ làm thêm trung bình', q: 'Người làm toàn thời gian trong ngành {ng} ở Nhật làm thêm trung bình bao nhiêu giờ mỗi tháng?', max: 40, o: [5, 14, 30], u: 'giờ', a: 14.7, ax: 13.3, w: 'Tức là hơn 3 giờ mỗi tuần. Tháng nào gấp việc thì sẽ cao hơn nhiều, nên bạn xếp lịch học sao cho những tuần đó vẫn theo được.', s: 'maikin' },
         { pic: 'house', t: 'Một kỹ sư quê Nghệ An, thiết kế nhà gỗ ở Shizuoka', q: '17 giờ 30 là anh hết giờ làm. Mỗi ngày anh tự học bao nhiêu phút?', max: 150, o: [30, 60, 120], u: 'phút', a: 120, w: 'Hơn 2 giờ mỗi ngày, cộng thêm một buổi học online miễn phí mỗi tuần. Sau khoảng 1,5 năm ở Nhật, anh đậu N3.', s: 'kokoro' },
         { pic: 'wrench', t: 'Nigam và Umesh, hai kỹ sư điện người Nepal ở Tokyo', q: 'Công ty mở lớp tiếng Nhật cho hai bạn ấy. Mỗi tuần học mấy giờ?', max: 15, o: [2, 6, 12], u: 'giờ', a: 2, w: 'Chỉ 2 giờ thôi. Phần còn lại, ngày nào hai bạn cũng tự học ở nhà. Sau khoảng 1 năm ở Nhật, Nigam đã đậu bằng thợ điện hạng 2 (第二種電気工事士).', s: 'aki' }
       ], after: 'Giờ học trên lớp chỉ là một phần nhỏ. Phần lớn là bạn phải học sau giờ làm, nên bạn phải tự xếp lịch cho mình.' },
@@ -71,7 +71,7 @@ CDKS_ACTS[14] = {
         { t: 'Cấp trên dặn 例のやつ (cái hôm trước ấy) phải xong trước 15 giờ. Bạn không biết đó là cái nào.', a: 'now', w: 'Việc có giờ phải xong mà bạn chưa rõ là việc gì thì phải hỏi ngay. Làm nhầm là mất cả buổi.' },
         { t: 'Trong email có một chữ Hán mà bạn chưa đọc được.', a: 'self', w: 'Bạn dùng điện thoại tra 10 giây là ra. Tra xong mà vẫn không hiểu cả câu thì lúc đó mới hỏi.' },
         { t: 'Bản vẽ của bạn bị sửa 5 chỗ. Có 3 chỗ bạn chưa hiểu vì sao.', a: 'lat', w: 'Bạn đánh dấu 3 chỗ đó, viết sẵn ra mình đang hiểu thế nào, rồi mang bản vẽ đi hỏi một lần.' }
-      ], after: 'Hỏi nhiều thì không sao. Nhưng cùng một câu mà hỏi đi hỏi lại nhiều lần thì không nên. Vì vậy, hỏi xong là bạn ghi lại ngay nhé.' }
+      ], after: 'Hỏi nhiều thì không sao, nhưng đừng hỏi lại một câu nhiều lần. Hỏi xong, bạn ghi lại ngay nhé.' }
   ],
   saved: [['week14', 'Lịch một tuần'], ['low14', 'Hai điều vẫn giữ dù bận']],
   src: [CDKS_SRC4.maikin, CDKS_SRC4.kokoro, CDKS_SRC4.aki]
@@ -132,9 +132,9 @@ CDKS_ACTS[15] = {
 CDKS_ACTS[16] = {
   t: 'Kế hoạch A, B, C', sub: 'Tiền để dành, chứng chỉ, người quen: chuẩn bị bao nhiêu thì đủ?', min: 10, lv: 'Khó',
   steps: [
-    { k: 'abc', key: 'abc16', h: 'Ba kế hoạch, mỗi kế hoạch cần chuẩn bị gì?', p: 'Kế hoạch B là để dùng khi A không thực hiện được. Còn C là khi cả A và B đều không được. Ngoài giờ làm, mỗi tuần bạn có khoảng 10 giờ để chuẩn bị, trong vòng 3 năm.', need: 'Bạn chọn 3 hướng khác nhau, và dùng hết 10 giờ cho mỗi kế hoạch nhé.',
+    { k: 'abc', key: 'abc16', h: 'Ba kế hoạch, mỗi kế hoạch cần chuẩn bị gì?', p: 'Kế hoạch B dùng khi A không thực hiện được, C dùng khi cả A và B đều không được. Trong 3 năm, mỗi tuần bạn có khoảng 10 giờ để chuẩn bị.', need: 'Bạn chọn 3 hướng khác nhau, và dùng hết 10 giờ cho mỗi kế hoạch nhé.',
       /* [mã, tên, hình, giờ mỗi tuần cho một lần bấm +, số lượng một lần bấm +, đơn vị, câu giải thích] */
-      c: [['t', 'Tiền để dành', 'coins', 1, 1, 'tháng', '1 giờ thì để dành được tiền sống cho 1 tháng'], ['n', 'Chứng chỉ', 'docok', 2, 1, 'chứng chỉ', '2 giờ thì lấy được 1 chứng chỉ'], ['q', 'Người quen trong ngành', 'team', 1, 2, 'người', '1 giờ thì giữ liên lạc được với 2 người']], note: 'Số giờ này do khóa học đặt ra để bạn tập tính. Trên thực tế thì mỗi người mỗi khác.' },
+      c: [['t', 'Tiền để dành', 'coins', 1, 1, 'tháng', 'Mỗi tuần dành 1 giờ thì có thêm 1 tháng tiền sống'], ['n', 'Chứng chỉ', 'docok', 2, 1, 'chứng chỉ', 'Mỗi tuần dành 2 giờ thì lấy được 1 chứng chỉ'], ['q', 'Người quen trong ngành', 'team', 1, 2, 'người', 'Mỗi tuần dành 1 giờ thì giữ liên lạc được với 2 người']], note: 'Số giờ này do khóa học đặt ra để bạn tập tính. Trên thực tế thì mỗi người mỗi khác.' },
     { k: 'storm', key: 'st16', h: 'Năm chuyện không may', p: 'Cả ba kế hoạch đều gặp phải 5 chuyện này. Bạn đoán trước xem: kế hoạch nào vượt qua được nhiều chuyện nhất?', need: 'Bạn đoán, xem kết quả, rồi chọn chuyện mà mình sẽ chuẩn bị thêm nhé.', note: 'Mức cần có này cũng do khóa học đặt ra, không phải số liệu khảo sát.',
       ev: [
         { t: 'Bố mẹ ốm, bạn phải về nước 1 tháng', k: 't', m: { t: 3 }, l: 'đủ tiền sống 3 tháng' },
@@ -186,7 +186,7 @@ CDKS_ACTS[17] = {
         { t: 'Việc gì cũng làm, mà không giỏi hẳn việc nào', who: 'Một kỹ sư điều hòa, thông gió 28 tuổi, tốt nghiệp Bách khoa Hà Nội, hơn 4 năm ở Nhật', pic: 'aircon', p: 'Kỹ sư này có thu nhập khoảng 900 triệu đồng mỗi năm, làm quản lý thi công điều hòa và đường ống. Nhưng ngày nào cũng thấy mình “như một cái máy”, việc gì cũng biết một ít mà không sâu việc nào. Bố mẹ thì lại ở xa.',
           o: [['Xin công ty cho làm sâu vào một mảng', 'Vẫn giữ được thu nhập. Nhưng nếu công ty đang cần người lo chung nhiều việc thì có thể sẽ không đồng ý.'], ['Chuyển sang công ty chỉ chuyên một mảng', 'Học được sâu hơn, nhưng phải làm quen lại từ đầu.'], ['Về Việt Nam để ở gần bố mẹ', 'Được ở gần gia đình. Nhưng kỹ sư này lo là lương chỉ còn khoảng 20 triệu đồng mỗi tháng.']], a: -1,
           r: 'Kỹ sư này viết thư hỏi ý kiến độc giả báo VnExpress, và lúc viết thì vẫn chưa quyết định. Lương cao thôi thì chưa đủ để thấy vui với nghề. Mỗi năm, bạn nên tự hỏi xem mình đang giỏi lên ở việc nào.', k: 'Mỗi năm chọn một việc để làm thật sâu', s: 'vne' }
-      ], after: 'Không có cách nào đúng với tất cả mọi người. Nhưng phần lớn các chuyện sẽ nhẹ đi khi bạn nói ra với một người khác, thay vì giữ trong lòng một mình.' },
+      ], after: 'Không có cách nào đúng với tất cả mọi người. Nhưng phần lớn chuyện khó sẽ nhẹ đi khi bạn nói ra với một người khác.' },
     { k: 'phone', key: 'ph17', h: 'Gọi cho ai bây giờ?', p: 'Có những chuyện bạn không tự xử lý được. Bạn bấm vào một chuyện, rồi bấm vào nơi cần gọi.', need: 'Bạn ghép đủ cả 5 chuyện nhé.', ord: [2, 4, 0, 3, 1],
       items: [
         { t: 'Đã ba tháng nay công ty không trả tiền làm thêm giờ.', n: 'Tư vấn điều kiện lao động', num: '0120-531-406', h: 'Miễn phí. Tiếng Việt: thứ Ba, Tư, Sáu 17–22 giờ; thứ Bảy, Chủ Nhật 9–21 giờ.', pic: 'yen', no: 'Đây là chuyện về tiền lương và giờ làm.', s: 'rod' },

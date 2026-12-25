@@ -752,3 +752,7 @@ button.ach{width:100%;font:inherit;text-align:left;cursor:pointer}button.ach:act
 .dkm summary small{display:block;font-weight:400;font-size:14.5px;color:var(--ink2);line-height:1.4}.dkm h3{margin:16px 0 6px;font-size:16px}.dkm .kpe{box-shadow:none;border:1px solid var(--rule);margin:4px 0 12px}
 .lpc .qbox{margin:12px 0}
 .k-plan5 .try__c,.k-plan6 .try__c{gap:5px;padding:8px 10px;min-height:52px}.k-plan5 .yl,.k-plan6 .yl{min-height:50px}
+.ltr__d small{display:block}
+/* ================= 0.20.12: bớt chữ ================= */
+.abc__r .abc__n{grid-column:1/-1;margin-top:-2px;line-height:1.35}
+.sl b{grid-column:2/-1}.sl em{grid-row:2}

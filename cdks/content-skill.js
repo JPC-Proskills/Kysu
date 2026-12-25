@@ -10,7 +10,7 @@ var CDKS_SKILL = {
     part: ['Vì sao sếp Nhật nghiêm khắc?', 'Đoán rồi nghe chuyện ở Honda, sau đó chọn một thói quen', 4],
     steps: [
       { k: 'strict', key: 'sk1', ph: 'cvcc', ic: 'office', tg: 'Hiểu người hướng dẫn mình', h: 'Vì sao sếp Nhật nghiêm khắc?', need: 'Bạn đoán 2 câu, rồi xem đủ 6 tình huống nhé.',
-        p: 'Đây là chuyện có thật của ông Fukui Takeo. Hồi còn là kỹ sư trẻ ở Honda, ông làm động cơ CVCC, loại động cơ thải ra ít khí độc hơn. Hầu như ngày nào ông Honda Soichiro, người lập ra công ty, cũng xuống tận nơi và giao một bài toán khó.',
+        p: 'Hồi còn là kỹ sư trẻ ở Honda, ông Fukui Takeo làm động cơ CVCC, loại thải ra ít khí độc hơn. Hầu như ngày nào ông Honda Soichiro, người lập ra công ty, cũng xuống giao một bài toán khó.',
         g: [
           { q: 'Hôm sau, ông Honda quay lại mà bài toán vẫn chưa giải xong. Bạn đoán ông nói gì?', o: ['“Cứ làm tiếp đi, xong thì báo tôi.”', '“Vẫn còn loay hoay à, đồ ngốc!”', '“Để tôi gọi người khác làm thay.”'], ok: 1,
             ja: '次の日もやってきて解決できていないと、『まだやっているのか、バカ野郎』と怒鳴られる。', vi: 'Hôm sau ông lại đến, thấy chưa giải quyết được là quát: “Vẫn còn loay hoay à, đồ ngốc!”' },
@@ -32,9 +32,9 @@ var CDKS_SKILL = {
         src: ['Bộ Lao động Nhật, hướng dẫn về quấy rối ở chỗ làm', 'https://www.mhlw.go.jp/content/11900000/000605661.pdf'] },
       { k: 'habit', key: 'hb1', h: 'Chuẩn bị cho ngày mai', ic: 'plan', ga: 1,
         p: 'Từ ga này, mỗi ga sẽ mời bạn rèn một thói quen nhỏ mà kỹ sư cần đến. Đây là thói quen đầu tiên.',
-        why: ['Ở nhiều công ty Nhật, ngày làm việc bắt đầu bằng cuộc họp ngắn buổi sáng. Leader hay hỏi: “Hôm nay em làm gì?” Ai viết sẵn từ tối hôm trước thì trả lời được ngay.', 'Còn bây giờ, bạn vừa học tiếng Nhật vừa chuẩn bị phỏng vấn, có khi còn đi làm. Biết trước ngày mai cần làm gì thì bạn sẽ đỡ bỏ sót.'],
+        why: ['Nhiều công ty Nhật họp ngắn mỗi sáng. Leader hay hỏi: “Hôm nay em làm gì?” Ai viết sẵn từ tối hôm trước thì trả lời được ngay.', 'Còn bây giờ, bạn vừa học tiếng Nhật vừa chuẩn bị phỏng vấn, có khi còn đi làm. Biết trước ngày mai cần làm gì thì bạn sẽ đỡ bỏ sót.'],
         w: ['cắm sạc điện thoại buổi tối', 'ăn tối xong', 'dọn bàn học trước khi đi ngủ'], a: ['viết nhiều nhất 3 việc cho ngày mai', 'viết 1 việc quan trọng nhất của ngày mai', 'chuẩn bị sẵn sách vở và quần áo cho ngày mai'],
-        note: 'Mốc đầu tiên là 21 ngày. Có nghiên cứu cho thấy trung bình phải khoảng 66 ngày thì một việc mới thành nếp, người nhanh thì 18 ngày, người chậm thì hơn 250 ngày. Vì vậy, nếu 21 ngày mà chưa quen, bạn cứ làm tiếp nhé.', nsrc: ['Đại học Surrey', 'https://www.surrey.ac.uk/news/does-it-really-take-66-days-form-habit-we-asked-expert-dr-pippa-lally'] }
+        note: 'Mốc đầu tiên là 21 ngày. Theo một nghiên cứu, trung bình phải khoảng 66 ngày thì một việc mới thành nếp. Vì vậy, nếu 21 ngày mà chưa quen, bạn cứ làm tiếp nhé.', nsrc: ['Đại học Surrey', 'https://www.surrey.ac.uk/news/does-it-really-take-66-days-form-habit-we-asked-expert-dr-pippa-lally'] }
     ]
   },
   2: {
@@ -63,10 +63,10 @@ var CDKS_SKILL = {
             ['Ra máy số 3 ngay. Lúc nộp số liệu trễ thì mình xin lỗi và giải thích.', 0, 'Bạn chọn đúng việc cần làm trước, nhưng Trưởng phòng ngồi trong cuộc họp mới biết là không có số liệu. Báo trước thì chỉ mất một phút.'],
             ['Nói với leader: “10 giờ em phải nộp số liệu cho Trưởng phòng. Em nên làm việc nào trước ạ?”', 1, 'Người mới vào làm nên hỏi như vậy. Leader biết hết các việc nên sẽ quyết định nhanh hơn, và có thể gọi thêm người.']
           ] },
-        after: 'Có việc gấp thì đổi thứ tự là chuyện bình thường. Điều cần nhớ là báo cho người đang chờ việc bị lùi lại, và báo trước giờ hẹn.',
+        after: 'Có việc gấp thì đổi thứ tự là bình thường. Bạn nhớ báo cho người đang chờ, và báo trước giờ hẹn.',
         word: { ja: '段取り八分、仕事二分', yomi: 'だんどり はちぶ、しごと にぶ', vi: 'Chuẩn bị tám phần, làm hai phần', note: 'Câu này người Nhật hay nói ở xưởng và công trường: chuẩn bị và xếp thứ tự tốt thì coi như xong 80% công việc.' } },
       { k: 'habit', key: 'hb2', h: 'Quan sát, hỏi và ghi lại', ic: 'pen', ga: 2, id: 'memo',
-        why: ['Ở ga này, bạn tìm ra nguyên nhân gây lỗi vì xưởng đã ghi số liệu theo từng ca và từng lô thép. Không ai ghi thì chỉ còn cách đoán.', 'Khi mới vào làm, bạn sẽ được chỉ rất nhiều việc trong một ngày. Ghi lại thì bạn không phải hỏi lại cùng một câu, và người chỉ việc cũng thấy bạn đang nghiêm túc học.'],
+        why: ['Ở ga này, bạn tìm ra nguyên nhân gây lỗi vì xưởng đã ghi số liệu theo từng ca và từng lô thép. Không ai ghi thì chỉ còn cách đoán.', 'Khi mới vào làm, mỗi ngày bạn được chỉ rất nhiều việc. Ghi lại thì bạn không phải hỏi lại cùng một câu.'],
         w: ['thầy cô hoặc senpai hướng dẫn', 'thấy một cách làm hay', 'chưa hiểu một lời dặn'], a: ['ghi lại ít nhất một ý vào sổ tay', 'ghi: việc gì, khi nào, cần lưu ý gì', 'hỏi lại một câu rồi ghi câu trả lời'] }
     ]
   },
@@ -89,7 +89,7 @@ var CDKS_SKILL = {
         ot: 'Bây giờ bạn xếp lại 15 phút trước giờ phỏng vấn', op: 'Bấm lần lượt từ việc làm trước đến việc làm sau.',
         o: [['Đến trước tòa nhà, cởi áo khoác', '9:45'], ['Tắt điện thoại, chỉnh lại quần áo và giày', '9:50'], ['Báo với lễ tân: tên mình, hẹn 10 giờ', '9:55'], ['Ngồi chờ, đọc lại 3 câu hỏi', '9:57']],
         sh: [2, 0, 3, 1],
-        after: '15 phút này để bạn sửa những chỗ nhỏ và bình tĩnh lại, chứ không phải để học thêm. Khi phỏng vấn online cũng vậy: trước giờ hẹn 15 phút, bạn mở máy, thử mic và tắt thông báo.',
+        after: '15 phút này là để sửa những chỗ nhỏ và bình tĩnh lại. Phỏng vấn online cũng vậy: trước giờ hẹn 15 phút, bạn mở máy, thử mic và tắt thông báo.',
         word: { ja: '10時に面接のお約束をいただいている[Tên]です。', yomi: '10じに めんせつの おやくそくを いただいている [Tên]です。', vi: 'Tôi là [Tên], có hẹn phỏng vấn lúc 10 giờ ạ.', note: 'Đây là câu bạn nói ở quầy lễ tân.' },
         src: [['Mynavi Agent, giờ đến và quầy lễ tân, 7/10/2026', 'https://mynavi-agent.jp/knowledge/interview/1539.html'], ['Recruit Agent, cách ứng xử khi phỏng vấn, 13/8/2026', 'https://www.r-agent.com/guide/?p=2555']] },
       { k: 'habit', key: 'hb3', note: 'Ngày đầu có thể hơi ngại. Bạn bắt đầu với một người quen trước nhé.', ph: 'hop', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
@@ -130,7 +130,7 @@ var CDKS_SKILL = {
       { k: 'point', key: 'sk5', ic: 'magnify', tg: 'Làm việc cẩn thận', h: 'Kiểm tra từng điểm', need: 'Bạn kiểm tra đủ 6 điểm, rồi chọn một chỗ để dùng cách này nhé.',
         ph: { f: '45-chi-tay.webp', w: 640, h: 512, by: 'mrhayata', lic: 'CC BY-SA 2.0', u: 'https://commons.wikimedia.org/wiki/File:Keio_Inokashira_Line_train_conductor_pointing_finger_Shimo-Kitazawa_Station_2020-08-16_.jpg', c: 'Ga Shimo-Kitazawa, Tokyo, năm 2020.', alt: 'Nhân viên tàu điện mặc đồng phục, đeo găng trắng, đứng ở cửa tàu và chỉ tay về phía trước' },
         q: 'Theo bạn, nhân viên tàu điện này đang làm gì?', o: ['Chỉ đường cho một hành khách ở xa', 'Chỉ vào chỗ cần kiểm tra trước khi tàu chạy', 'Ra hiệu cho hành khách lùi lại'], ok: 1,
-        w: 'Trước khi tàu chạy, họ chỉ tay vào từng chỗ cần xem để chắc là mình có nhìn thật, chứ không chỉ liếc qua. Kỹ sư cũng dùng cách này trước khi gửi bản vẽ. Bạn thử nhé.',
+        w: 'Trước khi tàu chạy, họ chỉ tay vào từng chỗ cần xem để chắc là mình có nhìn thật. Kỹ sư cũng dùng cách này trước khi gửi bản vẽ. Bạn thử nhé.',
         t1: 'Lượt 1: bạn nhìn lướt lá thư', t2h: 'Lượt 2: bạn kiểm tra từng điểm', t3h: 'Kết quả kiểm tra', lt: 'Leader nhờ bạn', l: 'Em gửi bản vẽ giá đỡ động cơ MB-204, bản sửa lần C, cho anh Mori Kenji ở công ty Yamada nhé. Thép SS400, 20 cái, họ cần hàng ngày 19/1.',
         mt: 'Thư bạn sắp gửi', q1: 'Nhìn khoảng 5 giây, bạn thấy mấy chỗ chưa đúng lời leader?', a1: ['0 chỗ', '1 chỗ', '2 chỗ', '3 chỗ', '4 chỗ'],
         t2: 'Bây giờ bạn đi lần lượt từng điểm. Mỗi điểm, bạn nhìn lại lời leader rồi mới bấm.',
@@ -149,10 +149,10 @@ var CDKS_SKILL = {
         src: ['Bộ Lao động Nhật, trang An toàn ở chỗ làm', 'https://anzeninfo.mhlw.go.jp/yougo/yougo72_1.html'],
         ut: 'Tuần này bạn thử cách này ở đâu?', up: 'Bạn chọn một chỗ mà mình hay làm nhanh cho xong.',
         use: [['doc', 'Trước khi nộp bài hoặc gửi hồ sơ', 'Chạm vào tên, ngày sinh, số điện thoại, tệp đính kèm'], ['talk', 'Trước khi gửi một tin nhắn quan trọng', 'Chạm vào tên người nhận, giờ hẹn, địa điểm'], ['house', 'Trước khi ra khỏi nhà', 'Chỉ vào bếp, cửa sổ, ổ khóa, ví và điện thoại']],
-        after: 'Người mới hay nghĩ kiểm tra nhiều là chậm. Ở Nhật thì ngược lại: 30 giây kiểm tra rẻ hơn nhiều so với một ngày làm lại, và người ta giao việc khó cho người ít phải làm lại.',
+        after: 'Người mới hay nghĩ kiểm tra nhiều là chậm. Thật ra 30 giây kiểm tra đỡ mất công hơn nhiều so với một ngày làm lại.',
         word: { ja: '指差確認', yomi: 'ゆびさし かくにん', vi: 'Chỉ tay để kiểm tra', note: 'Vừa chỉ vừa nói to thì gọi là 指差呼称 (しさ こしょう).' } },
       { k: 'habit', key: 'hb5', note: 'Nếu biết mình sẽ trễ mà bạn báo sớm, hôm đó vẫn tính là làm được nhé.', h: 'Đúng giờ, đúng hẹn', ic: 'calendar', ga: 5, id: 'som',
-        why: ['Ở nhà máy, một người đến trễ thì máy sau phải chờ. Ở công trường, xe bê tông đến lúc 8 giờ thì mọi người phải sẵn sàng từ trước 8 giờ.', 'Đúng hẹn không chỉ là đến đúng giờ. Khi biết mình sẽ trễ, bạn báo sớm và nói rõ mấy giờ xong. Người khác nhờ vậy mới tin và giao việc khó hơn cho bạn.'],
+        why: ['Ở nhà máy, một người đến trễ thì máy sau phải chờ. Ở công trường, xe bê tông đến lúc 8 giờ thì mọi người phải sẵn sàng từ trước 8 giờ.', 'Khi biết mình sẽ trễ, bạn báo sớm và nói rõ mấy giờ xong. Nhờ vậy, người khác mới tin và giao việc khó hơn cho bạn.'],
         w: ['có giờ học hoặc giờ hẹn', 'nhận một việc có hạn nộp', 'biết là mình sẽ trễ'], a: ['đến nơi trước 5 phút', 'ghi ngay hạn nộp vào lịch, và đặt nhắc trước một ngày', 'nhắn ngay cho người đang chờ và nói rõ mấy giờ mình tới'] }
     ]
   }
