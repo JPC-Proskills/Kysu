@@ -68,7 +68,7 @@
           after: 'Gửi xong bốn tin thì vẫn còn một bước: xác nhận. Đến 16 giờ, bạn hỏi lại xem khách đã nhận hàng mới chưa, rồi báo cho Trưởng phòng một câu là đã xong.',
           word: { ja: '不良', yomi: 'ふりょう', vi: 'Hàng lỗi', note: 'Ở xưởng, bạn sẽ nghe từ này hằng ngày. 不良が 3個 あります là “có 3 cái bị lỗi”.' },
           src: [['Cục Kinh tế Kansai: phỏng vấn Daiko Seisakusho, 7/2021', DAIKO]] },
-        { k: 'habit', key: 'hb17', h: 'Báo cáo và xác nhận', ic: 'talk', ga: 17, id: 'horenso',
+        { k: 'habit', key: 'hb17', note: 'Một câu ngắn là đủ: việc gì, đã xong chưa, còn vướng chỗ nào.', h: 'Báo cáo và xác nhận', ic: 'talk', ga: 17, id: 'horenso',
           why: ['Gặp khó khăn mà nói sớm với một người thì chuyện nhỏ không thành chuyện lớn. Nhưng lúc đang rối thì khó mở miệng lắm. Ngày thường quen báo rồi thì lúc đó mới nói được.', 'Bạn tập ngay ở lớp được: thầy cô giao bài, bạn làm xong thì báo một câu. Đừng đợi thầy cô hỏi.'],
           w: ['làm xong một việc được giao', 'thấy mình sắp trễ hoặc làm sai', 'biết có người đang đợi việc của mình'], a: ['báo ngay trong ngày hôm đó', 'nhắn một câu có con số và có giờ', 'báo một câu, rồi hỏi người đó cần gì thêm không'] }
       ]
@@ -93,7 +93,7 @@
             { t: 'Tháo nắp che máy cho đỡ phải mở', q: ['0 yên', 'Bớt 30 giờ mỗi năm'], w: 'Không được. Nắp che là để tay không chạm vào dao đang quay. Cải tiến mà kém an toàn hơn thì không phải là cải tiến.' }
           ],
           cal: '24 giây × 30 lần mỗi ngày × 240 ngày = 48 giờ mỗi năm. Chuyện chỉ 24 giây mà cộng lại thành 6 ngày làm việc.',
-          v2: { cap: 'Trước khi bỏ một bước, hãy hỏi người làm lâu năm', ja: 'これは良いけど、これは止めろ', vi: '“Cái này thì tốt, còn cái này thì dừng lại.”', n: 'Ông kể rằng có những bước mà kỹ sư trẻ thấy thừa, nhưng thợ lâu năm biết vì sao phải có. Vì vậy, kỹ sư và thợ cùng bàn xem giữ cái gì, bỏ cái gì.', who: 'Ông Kawai Mitsuru (河合満), lúc đó là Phó Giám đốc Toyota, đi lên từ thợ ở xưởng', d: 'ITmedia, 27/3/2018', u: KAWAI },
+          v2: { cap: 'Trước khi bỏ một bước, hãy hỏi người làm lâu năm', ja: 'これは良いけど、これは止めろ', vi: 'Cái này thì tốt, còn cái này thì dừng lại.', n: 'Ông kể rằng có những bước mà kỹ sư trẻ thấy thừa, nhưng thợ lâu năm biết vì sao phải có. Vì vậy, kỹ sư và thợ cùng bàn xem giữ cái gì, bỏ cái gì.', who: 'Ông Kawai Mitsuru (河合満), lúc đó là Phó Giám đốc Toyota, đi lên từ thợ ở xưởng', d: 'ITmedia, 27/3/2018', u: KAWAI },
           mt: 'Phiếu đề xuất của bạn', mp: 'Bạn không cần đợi đến lúc vào công ty. Bạn chọn một việc mà ngày nào mình cũng làm và thấy mất công, ở nhà hoặc ở lớp đều được.',
           sg: ['Tìm chìa khóa hoặc thẻ', 'Tìm tài liệu trong điện thoại', 'Xếp hàng lấy cơm', 'Đợi máy tính mở lên', 'Tìm vở và bút trước giờ học'],
           f: { v: ['Việc đang mất công', 'Ví dụ: Tìm vở và bút trước giờ học'], w: ['Bạn đề xuất làm thế nào?', 'Ví dụ: Để hết đồ học tiếng Nhật vào một túi, treo ở cửa.'] }, mn: ['Bây giờ mất', 'Sau khi sửa còn', 'phút mỗi ngày'], sv: 'Mỗi năm bớt được khoảng {h} giờ', sv0: 'Bạn bấm dấu cộng, dấu trừ để tính', svn: 'Thời gian sau khi sửa phải ít hơn bây giờ nhé.',
@@ -101,7 +101,7 @@
           after: 'Vào công ty, bạn là người mới nên thấy được những chỗ mà người làm lâu năm đã quen mắt. Vài tháng đầu là lúc bạn nên ghi lại nhiều nhất.',
           word: { ja: 'こう したら どうですか', yomi: 'こう したら どうですか', vi: 'Làm như thế này thì sao ạ?', note: 'Bạn dùng câu này khi đưa ra một ý, rồi chỉ vào hình hoặc ảnh. Trước đó, bạn nên hỏi vì sao đang làm theo cách cũ: どうして この やり方ですか。' },
           src: [['Tạp chí Kojo Kanri 1/2023: phong trào kaizen ở Otsuka Sangyo Material', OTSUKA], ['ITmedia: phỏng vấn ông Kawai Mitsuru, Toyota, 27/3/2018', KAWAI]] },
-        { k: 'habit', key: 'hb18', h: 'Mỗi tuần đề xuất một cải tiến', ic: 'bulb', ga: 18, id: 'viecko', hc: 'Dám thử việc khó', up: 11,
+        { k: 'habit', key: 'hb18', note: 'Tuần nào chưa nghĩ ra, bạn hỏi một người bạn: “Việc nào làm bạn mất thời gian nhất?”', h: 'Mỗi tuần đề xuất một cải tiến', ic: 'bulb', ga: 18, id: 'viecko', hc: 'Dám thử việc khó', up: 11,
           ut: 'Bây giờ bạn lên mức khó hơn: ngoài việc dám nói, bạn đưa ra một ý để việc chung tốt hơn.',
           why: ['Đưa ra một ý thì ai cũng ngại, vì sợ người khác chê. Tập với những chuyện nhỏ ở lớp trước thì vào công ty bạn sẽ bớt ngại.', 'Ý của bạn không cần lớn. Bớt được một phút mỗi ngày cho cả lớp 20 người thì một tháng cũng được mấy tiếng rồi.'],
           w: ['phải làm lại một việc lần thứ hai', 'mất thời gian đi tìm đồ hoặc tìm bài', 'học xong buổi cuối tuần'], a: ['viết một câu đề xuất vào sổ', 'nghĩ một cách nhanh hơn rồi thử luôn', 'kể với thầy cô hoặc cả nhóm một ý để làm tốt hơn'] }
@@ -142,7 +142,7 @@
       q: 'Bạn nghĩ sẵn một sự cố có thể xảy ra với mình', ph: 'Ví dụ: Mình làm hỏng thước đo của xưởng.', oq: 'Bạn muốn tập báo cho ai?', o: ['Cấp trên', 'Đồng nghiệp', 'Khách hàng', 'Đối tác'], q2: 'Câu đầu tiên bạn sẽ nói', ph2: 'Ví dụ: Em xin lỗi, em vừa làm rơi thước đo, và nó bị lệch 0,1 mm ạ.' },
     18: { k: 'hai', ses: 'Học phần 3, buổi 3', t: 'Kế hoạch đã sửa và một đề xuất cải tiến', d: 'Chỗ bạn đã đổi trong kế hoạch, và phiếu đề xuất của bạn', at: 'Nhóm 3 trình bày trước. Sau đó, cả lớp thi đề xuất cải tiến cho chính lớp học này. Ý nào được chọn thì tuần sau lớp làm thử.',
       q: 'Ở lớp mình, bạn muốn cải tiến điều gì?', ph: 'Ví dụ: Để một hộp bút chung ở bàn đầu, ai quên thì mượn.' },
-    19: { k: 'mot', ses: 'Học phần 3, buổi 4', t: 'Kế hoạch 1 trang', d: 'Trang kế hoạch, mục tiêu đầu tiên và câu hỏi bạn thấy khó nhất', at: 'Nhóm 4 trình bày trước, rồi từng bạn nói kế hoạch của mình trong 90 giây. Thầy cô và cả lớp hỏi lại.',
+    19: { one: 1, k: 'mot', ses: 'Học phần 3, buổi 4', t: 'Kế hoạch 1 trang', d: 'Trang kế hoạch, mục tiêu đầu tiên và câu hỏi bạn thấy khó nhất', at: 'Nhóm 4 trình bày trước, rồi từng bạn nói kế hoạch của mình trong 90 giây. Thầy cô và cả lớp hỏi lại.',
       q: 'Nói xong 90 giây, bạn muốn người nghe nhớ điều gì nhất?', ph: 'Ví dụ: Mình đang học 2 tiếng mỗi ngày để thi N3 vào tháng 7.' }
   };
 
@@ -152,5 +152,5 @@
   W.CDKS_ACTS[19].saved.push(['sk19', 'Khi bị giục, bạn sẽ làm gì']);
   /* số bước (số lần bấm Tiếp) của từng màn, đo trên điện thoại cao 760 điểm. Thanh tiến độ cần số này để chia đoạn,
      vì có màn làm xong phần trên thì phần dưới mới hiện. Thêm hay bớt nội dung nhiều thì đo lại; lệch một hai bước cũng không sao. */
-  W.CDKS_GA.pg = { 1: [1, 2, 1, 2, 1, 1, 7, 3], 2: [2, 3, 3, 1, 3, 3], 3: [1, 2, 2, 2, 3, 3], 4: [2, 3, 2, 2, 2, 5, 3], 5: [2, 1, 3, 2, 1, 7, 3], 6: [1, 2, 3, 3, 3], 7: [4, 2, 1, 10], 8: [3, 3, 2, 9, 3], 9: [2, 2, 2], 10: [2, 2, 5, 5, 3, 3], 11: [2, 1, 3, 2, 9, 3], 12: [3, 2, 1, 2], 13: [3, 2, 3, 5, 6], 14: [3, 2, 4, 3, 6, 3], 15: [1, 2], 16: [1, 2, 2], 17: [2, 3, 7, 3], 18: [5, 2, 1, 3, 7, 3], 19: [2, 4, 1, 3, 5, 3] };
+  W.CDKS_GA.pg = { 1: [1, 2, 1, 2, 1, 1, 7, 3], 2: [2, 3, 3, 1, 3, 3], 3: [1, 2, 2, 2, 3, 3], 4: [2, 3, 2, 2, 2, 5, 3], 5: [2, 1, 3, 2, 1, 6, 3], 6: [1, 2, 3, 3, 3], 7: [4, 2, 1, 9], 8: [2, 2, 2, 9, 3], 9: [2, 2, 2], 10: [2, 2, 5, 4, 3, 3], 11: [2, 1, 3, 2, 10, 3], 12: [3, 2, 1, 2], 13: [3, 2, 3, 5, 6], 14: [3, 1, 4, 3, 6, 3], 15: [1, 2], 16: [1, 2, 2], 17: [1, 3, 7, 3], 18: [5, 2, 1, 3, 7, 3], 19: [1, 4, 1, 3, 5, 3] };
 })(window);

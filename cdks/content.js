@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.10';
+var CDKS_VER = '0.20.11';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -129,9 +129,9 @@ var CDKS_ACTS = {
   1: {
     t: 'Mục tiêu của bạn', sub: 'Vì sao bạn chọn Nhật, và từ giờ đến lúc bay còn bao nhiêu việc?', min: 8, lv: 'Làm quen',
     steps: [
-      { k: 'read', h: 'Chào [Tên]!', p: 'Học xong khóa này, bạn sẽ có trong tay 3 thứ:',
-        tiles: [['docok', 'Cách tự kiểm tra một lời mời làm việc có ổn không'], ['office', 'Hiểu công ty Nhật cần gì ở một kỹ sư'], ['plan', 'Kế hoạch 5 năm của riêng bạn, gọn trong 1 trang']],
-        note: 'Khóa có 19 ga, càng về sau càng khó. Những câu về quy định và số liệu thì có đáp án. Còn những câu hỏi về bạn thì không có đúng sai, bạn chỉ cần nói được lý do.' },
+      { k: 'read', h: 'Chào [Tên]!', p: 'Trước khi bắt đầu, bạn xem qua cách học khóa này nhé.',
+        rows: [['calendar', 'Mỗi lần một ga', 'Mỗi ga khoảng 15 đến 25 phút. Bạn có thể dừng giữa chừng, bài làm vẫn được lưu.'], ['bulb', 'Cuối ga, chọn một điều', 'Bạn chọn một điều để áp dụng ngay trong tuần.'], ['doc', 'Chuẩn bị trước khi đến lớp', 'Có 13 ga cho bạn điền sẵn một trang để mang lên lớp.']],
+        note: 'Những câu hỏi về bạn thì không có đúng sai, bạn chỉ cần nói được lý do. Đến ga 19, bạn sẽ có kế hoạch 5 năm gọn trong 1 trang.' },
       { k: 'profile', key: 'pf', h: 'Bạn đã đi làm bao lâu rồi?', p: 'Mình hỏi để chọn tình huống trong khóa cho hợp với bạn.', need: 'Bạn chọn kinh nghiệm và ngành của mình nhé.', fl: 'Ngành của bạn',
         opts: [
           { v: 'new', pic: 'cap', t: 'Mới tốt nghiệp', rep: 'Bạn chưa đi làm nên chưa có gì để so sánh. Vì vậy, bạn hãy đọc kỹ những câu chuyện của người thật trong khóa nhé.' },
@@ -377,7 +377,7 @@ var CDKS_ACTS = {
           'Anh nhận ra mọi người trong bộ phận ít nói chuyện với nhau, nên đề xuất công ty tổ chức hoạt động chung để mọi người gần gũi hơn. Công ty đã làm theo đề xuất này.',
           'Công ty cho biết, người được chọn làm trưởng dự án phải có kiến thức về thiết bị và có kinh nghiệm, còn là người nước nào thì không quan trọng.'],
           q: 'Trong 5 năm đó, bạn nghĩ giai đoạn nào quan trọng nhất? Để làm được như anh Hòa, bạn cần có thêm những gì?', s: ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'] }] },
-      { k: 'field', key: 'field', tik: ['Visa Kỹ sư', 'https://tikme.com/visa/ky-su', 'Có công việc từng năm của mỗi ngành.'], h: 'Trong 6 năm đầu, kỹ sư ngành bạn làm những việc gì?', p: 'Bạn chọn ngành, rồi bấm vào từng năm để xem.', need: 'Bạn chọn ngành và xem đến năm 6 nhé.', src: 'Theo Tikme. Mức lương là con số ước tính, 1 man là 10.000 yên.', la: '20–25 man/tháng', lb: '4,3–5,3 triệu yên/năm' },
+      { k: 'field', key: 'field', tik: ['Visa Kỹ sư', 'https://tikme.com/visa/ky-su', 'Có công việc từng năm của mỗi ngành.'], h: 'Trong 6 năm đầu, kỹ sư ngành bạn làm những việc gì?', p: 'Bạn chọn ngành, rồi bấm vào từng năm để xem.', need: 'Bạn chọn ngành và xem đến năm 6 nhé.', src: 'Theo Tikme. Mức lương là con số ước tính. 1 man là 10.000 yên, còn 1 triệu yên là 100 man.', la: '20–25 man/tháng', lb: '4,3–5,3 triệu yên/năm, chia đều ra là 36–44 man/tháng' },
       { k: 'two', key: 'feel', h: 'Qua ga này, bạn hiểu thêm điều gì?', p: 'Khi lên lớp, thầy cô sẽ hỏi thêm bạn về 2 câu này.', need: 'Bạn điền cả hai ô nhé.',
         f: [{ k: 'like', pic: 'heart', l: 'Phần việc mà mình thấy hợp với mình', ph: 'Ví dụ: tìm nguyên nhân gây lỗi bằng số liệu' }, { k: 'worry', pic: 'pulse', l: 'Điều mình lo nhất là gì, vì sao lo?', ph: 'Ví dụ: mình sợ không theo kịp cuộc họp sáng, vì mình nghe còn yếu' }] }
     ],

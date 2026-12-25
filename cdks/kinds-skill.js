@@ -236,7 +236,7 @@
     };
     /* ga 5: báo cáo thói quen cuối Học phần 1. x = { h: khóa thói quen, n: số ngày, c: thay đổi, y: lý do, f: cách sửa } */
     L.bao = {
-      hb: function () { return [1, 2, 3, 4, 5].map(function (n) { var k = 'hb' + n, v = d()[k]; return v && v.go ? { k: k, v: v, s: E.stepOf(n, k) } : null; }).filter(Boolean); },
+      hb: function () { return [1, 2, 3, 4, 5].map(function (n) { var k = 'hb' + n, v = d()[k]; return v && (v.go || ((d().hk || {})[5] || { l: [] }).l.indexOf(n) >= 0) ? { k: k, v: v, s: E.stepOf(n, k) } : null; }).filter(Boolean); },
       one: function (x) { return this.hb().filter(function (z) { return z.k === x.h; })[0]; },
       form: function (c, x) {
         var l = this.hb(), z, i, dots = '', y = E.find(c.h.map(function (o) { return { v: o[0], o: o[1] }; }), x.y); if (!l.length) return '<p class="tip">' + esc(c.none) + '</p>' + miss('Mở thói quen “Chuẩn bị cho ngày mai”', '#/1/8');

@@ -35,11 +35,11 @@
         h += '<section class="pgb" id="lq1">' + pick('a', s.q1, x.a) + '</section>'; if (x.a == null) return h;
         h += '<div class="pgt">' + said(s.q1, x.a) + '</div><section class="pgb" id="lq2">' + pick('b', s.q2, x.b) + '</section>'; if (x.b == null) return h;
         h += '<div class="pgt">' + said(s.q2, x.b) + '</div><div class="pgb">' + E.voiceH(s.v) + '</div>' +
-          '<section class="pgb"><h2>' + esc(s.kt) + '</h2><ol class="k3">' + s.k3.map(function (z, i) { return '<li><i>' + (i + 1) + '</i><div><b>' + esc(z[0]) + '</b><p>' + esc(z[1]) + '</p></div></li>'; }).join('') + '</ol></section>' +
+          '<section class="pgb"><h2>' + esc(s.kt) + '</h2><ol class="k3">' + s.k3.map(function (z, i) { return '<li><i>' + (i + 1) + '</i><div><b>' + esc(z[0]) + '</b><p>' + esc(z[1]) + '</p></div></li>'; }).join('') + '</ol>' + E.rest() + '</section>' +
           '<h2 class="pgb" id="lq3">' + esc(s.q3.t) + '</h2>' + (x.o == null ? E.photo(s.q3.ph) : '') + '<section class="pgt">' + pick('o', s.q3, x.o) + '</section>'; if (x.o == null) return h;
         return h + '<div class="pgt">' + said(s.q3, x.o) + '</div>' +
-          '<section class="pgb" id="lk4"><h2>' + esc(s.mt) + '</h2><p class="cap">' + esc(s.mp) + '</p><div class="hbc">' + s.sg.map(function (z) { return '<button type="button" class="cp" data-sg="' + esc(z) + '">' + esc(z) + '</button>'; }).join('') + '</div>' + this.fl(s.f[0], t) + '</section><section class="pgb">' + s.f.slice(1).map(function (z) { return me.fl(z, t); }).join('') + '</section>' +
-          '<div class="pgt" id="lim">' + this.im(s, x) + '</div>' + (this.ok(s) ? '<div id="lae">' + shinSay(s.after, 'proud') + '</div>' : '');
+          '<section class="pgb" id="lk4"><h2>' + esc(s.mt) + '</h2><p class="cap">' + esc(s.mp) + '</p><div class="hbc">' + s.sg.map(function (z) { return '<button type="button" class="cp" data-sg="' + esc(z) + '">' + esc(z) + '</button>'; }).join('') + '</div>' + this.fl(s.f[0], t) + '<div class="lkt">' + shinSay(s.after, 'proud') + '</div></section><section class="pgb">' + s.f.slice(1).map(function (z) { return me.fl(z, t); }).join('') + '</section>' +
+          '<div class="pgt" id="lim">' + this.im(s, x) + '</div>';
       },
       st: function (s, k, n) { var g = n * 9; return k ? (n ? esc(s.pt[1][1]).replace('{d}', '<b>' + g + '</b>') + (n >= 40 ? ', đủ một vòng' : '') : esc(s.pt[1][0])) : esc(s.pt[0][n >= 8 ? 1 : 0]); },
       fl: function (z, t) { return '<label class="fl"><span>' + esc(z[1]) + '</span>' + (z[0] === 'v' ? '<input type="text" maxlength="60" data-t="v" value="' + esc(t.v) + '" placeholder="' + esc(z[2]) + '">' : '<textarea rows="2" maxlength="180" data-t="' + z[0] + '" placeholder="' + esc(z[2]) + '">' + esc(t[z[0]]) + '</textarea>') + '</label>'; },
@@ -66,7 +66,6 @@
         [['a', '#lq1 ~ .pgt .shin'], ['b', ''], ['o', '']].forEach(function (z) { each('[data-' + z[0] + ']', 'click', function (b) { x[z[0]] = +b.getAttribute('data-' + z[0]); redo(); var e = q('#' + { a: 'lq1', b: 'lq2', o: 'lq3' }[z[0]]); while (e && !(e.classList.contains('pgt') && e.querySelector('.shin'))) e = e.nextElementSibling; if (e) E.into(e); }); });
         each('[data-sg]', 'click', function (b) { x.t.v = b.getAttribute('data-sg') + ' '; var i = q('[data-t=v]'); i.value = x.t.v; E.save(); E.nav(); i.focus(); });
         each('[data-t]', 'input', function (b) { x.t[b.getAttribute('data-t')] = b.value; E.save(); E.nav(); });
-        each('[data-t]', 'change', function () { if (me.ok(s) && !q('#lae')) redo(); });
         on(q('#imx'), 'click', function () { delete x.im; redo(); });
         on(q('#imf'), 'change', function () {
           var f = this.files && this.files[0], r, u; if (!f) return; r = new W.FileReader(); r.onload = function () { u = new W.Image(); u.onload = function () { var m = Math.min(1, 440 / Math.max(u.width, u.height)), c = D.createElement('canvas'); c.width = Math.round(u.width * m); c.height = Math.round(u.height * m); c.getContext('2d').drawImage(u, 0, 0, c.width, c.height); x.im = c.toDataURL('image/jpeg', .7); redo('.phi'); }; u.onerror = function () { E.say('Khóa học chưa mở được ảnh này. Bạn thử ảnh khác nhé.'); }; u.src = r.result; }; r.readAsDataURL(f);
@@ -89,7 +88,7 @@
           '<section class="pgt" id="lcq"><p class="lt">' + esc(s.cq) + '</p><div class="row">' + s.c.map(function (c, i) { return '<button type="button" class="opt' + (x.c == null ? '' : i === s.ck ? ' yes' : i === x.c ? ' non' : ' oth') + '" data-c="' + i + '"' + (x.c == null ? '' : ' disabled') + '>' + esc(c.n) + '</button>'; }).join('') + '</div></section>';
         if (x.c == null) return h;
         L = f < s.f.length ? s.f[f] : null;
-        h += '<div id="lcw">' + shinSay((x.c === s.ck ? 'Đúng rồi. ' : 'Bạn đọc lại hai cuộc gọi nhé. ') + s.cw[1], x.c === s.ck ? 'proud' : 'think') + '<p class="qbox qbox--n">' + esc(s.cw[0]) + '</p></div>' +
+        h += '<div id="lcw">' + shinSay((x.c === s.ck ? 'Đúng rồi. ' : 'Bạn đọc lại hai cuộc gọi nhé. ') + s.cw[1], x.c === s.ck ? 'proud' : 'think') + '<p class="qbox qbox--n">' + esc(s.cw[0]) + '</p>' + E.rest() + '</div>' +
           '<h2 class="pgb" id="lf1">' + esc(s.ft) + '</h2><p class="cap">' + esc(s.fp) + '</p><div class="cll" id="lfc"><small>' + A.ic('phone', 16) + 'Cuộc gọi của An, bản mới</small>' + s.f.slice(0, f).map(function (z) { var o = z[1].filter(function (y) { return y[1]; })[0]; return '<p class="me">' + esc(o[0].replace(/[“”]/g, '')) + '</p><p>' + esc(o[2].replace(/[“”]/g, '')) + '</p>'; }).join('') + (L ? '<p class="me go">' + esc(L[0]) + '…</p>' : '') + '</div>' +
           (L ? '<div class="opts opts--1 pgt" id="lfo">' + L[1].map(function (o, i) { var no = (u.no || {})[i]; return '<button type="button" class="opt' + (no ? ' non' : '') + '" data-f="' + i + '"' + (no ? ' disabled' : '') + '>' + esc(o[0]) + '</button>' + (no && u.la === i ? '<p class="fxr">' + esc(o[2]) + '</p>' : ''); }).join('') + '</div>' : '');
         if (L) return h;
@@ -114,7 +113,7 @@
           var v = g[k], o = v != null, hit = o && v >= z.r[0] - 8 && v <= z.r[1] + 8;
           return '<section class="pgb" id="hn' + k + '"><p class="gau__k">Câu ' + (k + 1) + '/' + s.t.length + '</p><div class="hnt"><small>' + esc(z.s) + '</small><div class="hnt__j"><button type="button" class="spk" data-say="' + esc(z.ja) + '" aria-label="Nghe câu này">' + A.ic('sound') + '</button><div><b lang="ja">' + esc(z.ja) + '</b><span lang="ja">' + esc(z.yomi) + '</span><em>' + esc(z.vi) + '</em></div></div></div><p class="lt">' + esc(z.q) + '</p>' +
             '<div class="gau' + (z.u ? ' gau--u' : '') + '"><div class="gau__t">' + (o ? '<u style="left:' + z.r[0] + '%;right:' + (100 - z.r[1]) + '%"></u><s style="left:' + v + '%"></s>' : '') + '</div>' + (o ? '<div style="height:12px"></div>' : '<input type="range" min="0" max="100" value="50" id="gr" aria-label="' + esc(z.q) + '">') + '<div class="gau__l"><span>' + esc(z.l[0]) + '</span><span>' + esc(z.l[1]) + '</span></div></div>' +
-            (o ? '<p class="cap">Vạch đậm là chỗ bạn đoán, khung là ý thật.</p>' : btn('gx', 'Xem ý thật', 'btn--soft')) + '</section>' + (o ? '<div class="pgt" id="hr' + k + '">' + shinSay((hit ? 'Bạn đoán khá sát. ' : '') + z.m, hit ? 'proud' : 'think') + '</div><div><p class="lt">Bạn nên hỏi hoặc nói tiếp</p>' + E.jpH(z.d) + '<p class="cap">' + esc(z.w) + '</p></div>' : '');
+            (o ? '<p class="cap">Vạch đậm là chỗ bạn đoán, khung là ý thật.</p>' : btn('gx', 'Xem ý thật', 'btn--soft')) + '</section>' + (o ? '<div class="pgt" id="hr' + k + '">' + shinSay((hit ? 'Bạn đoán khá sát. ' : '') + z.m, hit ? 'proud' : 'think') + '</div><div><p class="lt">Bạn nên hỏi hoặc nói tiếp</p>' + E.jpH(z.d) + '<p class="cap">' + esc(z.w) + '</p>' + (k === s.t.length - 1 ? E.rest() : '') + '</div>' : '');
         }).join('');
         if (g.length < s.t.length) return h;
         for (i = 0; i <= b.length && i < s.b.length; i++) h += (function (z, k) {

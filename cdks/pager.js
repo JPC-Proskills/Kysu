@@ -8,8 +8,7 @@
 (function (W, D) {
   'use strict';
   /* những cặp phải nằm cùng một trang: chỗ kéo, bấm và chỗ xem kết quả */
-  var KEEP = '.cap:not(.ctl+.cap):not(.wk+.cap),.pgt,.lab+.lt,.seg2+.ntw,.ntw+.ctl,.seg2+.pcb,.pcb+.ctl,#sb+.ctl,.wkp+.wk,.abt+.abp,#s9+.s9l,#s9p,.cvw+.cvt,.cvt+.cvb,.b3+.b3n,.b3n+.b3q,.rdr+.rdl,.g5+.btn,.g5p+.btn,.yb+#cm,.plc+.btn,.pgj,.paper+.opts,.cardimg+.btn,.cardimg+.pgc,.hbs+.tip,.hbf+.hbf,.seg2+.sl,.wp__h+.wp,.wp+.wp__i,.ino~.inr,.try+.tip1,.kit+.desk,.jg__s+.jg__s';
-  var PICK = '.try:has(.sel)~.yb'; /* đang cầm một mốc thì bảng các năm phải ở ngay bên dưới */
+  var KEEP = '.cap:not(.ctl+.cap):not(.wk+.cap),.pgt,.lab+.lt,.seg2+.ntw,.ntw+.ctl,.seg2+.pcb,.pcb+.ctl,#sb+.ctl,.wkp+.wkr,.wkr+.wk,.wk+.chk,.try+.yb,.try+.tip1,.tip1+.yb,.abt+.abp,#s9+.s9l,#s9p,.cvw+.cvt,.cvt+.cvb,.b3+.b3n,.b3n+.b3q,.rdr+.rdl,.g5+.btn,.g5p+.btn,.yb+#cm,.plc+.btn,.pgj,.paper+.opts,.cardimg+.btn,.cardimg+.pgc,.hbs+.tip,.hbf+.hbf,.seg2+.sl,.wp__h+.wp,.wp+.wp__i,.ino~.inr,.cap+.cll,.k-plan6 .yb+.chk,.k-plan6 .chk+.req,.k-plan6 .req+.btn,.kit+.desk,.jg__s+.jg__s';
   W.CDKS_PAGER = function (o) { /* o = { app, bar, on(): màn này có chia trang không, paint(): vẽ lại nút và tiến độ, turned(phần): vừa sang phần sau, rm } */
     var B = [], a = 0, end = 0, hist = [], sg = [], pa = -1, big = 0, vw = W.innerWidth, HT = [], fl = -1; /* fl: đang bấm Tiếp thì trang mới phải nằm sau khối này, để không bao giờ đứng yên một chỗ */
     function m(e, s) { try { return e.matches(s); } catch (x) { return false; } }
@@ -20,27 +19,28 @@
     function sig(e) { return e.tagName + '.' + (e.getAttribute('class') || '').split(' ')[0] + '#' + e.id; }
     function height(e) { var r = e.getBoundingClientRect().height, c; if (m(e, 'img.cardimg') && !e.naturalHeight && !e.hidden) return e.parentNode.clientWidth; if (!r) return 0; c = W.getComputedStyle(e); return (e.offsetHeight || r) + Math.max(parseFloat(c.marginTop) || 0, parseFloat(c.marginBottom) || 0); }
     function head(e) { return m(e, 'h1,h2,.lt,.gk,.gkb,.pgk'); }
+    function talk(e) { return m(e, '.shin,.cap,p,.btn--link') || (e.children.length > 0 && !m(e, '.cll,section') && [].every.call(e.children, function (c) { return m(c, '.shin,.cap,p,.btn--link'); })); } /* chỉ là lời Shin hay một dòng chú thích: không để đứng một mình một trang */
     function groupStart(i) { while (i > 0 && (head(B[i - 1]) || m(B[i], KEEP)) && !m(B[i], '.pgb')) i--; return i; }
     function room() { var h = o.app.querySelector('.ah'); return Math.max(380, Math.min(680, W.innerHeight - (h ? h.offsetHeight + 28 : 16) - 92)); }
     /* Chia từ khối a0 đến hết: thử mọi cách ngắt rồi lấy cách có tổng điểm trừ nhỏ nhất, để không còn trang chỉ có một dòng
        hay lời dẫn nằm riêng một trang, tách khỏi chỗ làm bài. Trả về [khối bắt đầu trang sau, số trang]. Chiều cao các khối nằm ở HT. */
     function split(a0) {
-      var n = B.length, R = room(), best = [], i, j, h, top, seen, lead, c, f, l, soft, brk = [], x, last;
+      var n = B.length, R = room(), best = [], i, j, h, top, seen, lead, only, c, f, l, soft, brk = [], x, last;
       for (i = a0, last = null; i <= n; i++) { /* brk[i]: điểm trừ khi sang trang mới ngay trước khối i; -1 là không được ngắt */
         x = B[i]; if (i === n) { brk[i] = 0; break; }
-        brk[i] = !HT[i] || (last && head(last)) || (m(x, KEEP) && !m(x, '.pgb,.pgt')) || m(x, PICK) ? -1 : m(x, '.pgb,h1,h2,.lt,.gk,section') ? 0 : m(x, '.pgt') ? 60 : m(x, '.btn,.shin,.tik,.read,.off') ? 50 : last && m(last, 'p,.shin') && !m(x, 'p') ? 40 : 15;
+        brk[i] = !HT[i] || (last && head(last)) || (m(x, KEEP) && !m(x, '.pgb,.pgt')) ? -1 : m(x, '.pgb,h1,h2,.lt,.gk,section') ? 0 : m(x, '.pgt') ? 60 : m(x, '.btn,.shin,.tik,.read,.off') ? 50 : last && m(last, 'p,.shin') && !m(x, 'p') ? 40 : 15;
         if (HT[i]) last = x;
       }
       best[n] = [0, n, 0];
       for (i = n - 1; i >= a0; i--) {
         if (i > a0 && brk[i] < 0) continue;
-        h = 0; top = R; soft = 0; seen = 0; lead = i === 0; best[i] = null;
+        h = 0; top = R; soft = 0; seen = 0; only = true; lead = i === 0; best[i] = null;
         for (j = i + 1; j <= n; j++) {
           x = HT[j - 1]; h += x; if (x > top) top = x;
           if (seen && x && m(B[j - 1], '.pgb')) soft += 70;
-          if (x) { seen = 1; if (!m(B[j - 1], 'h1,h2,p,.kpm,.qbox,.tip')) lead = false; }
+          if (x) { seen = 1; if (!m(B[j - 1], 'h1,h2,p,.kpm,.qbox,.tip')) lead = false; if (!talk(B[j - 1])) only = false; }
           if (j < n && (brk[j] < 0 || !best[j])) continue;
-          if (!seen) { c = 0; f = 0; } else { f = h / top; l = Math.max(0, h / R - 1.5); c = 45 + soft + (lead && j < n ? 500 : 0) + (f > 1 ? 2500 * (f - 1) * (f - 1) : 0) + 900 * l * l + (h < .45 * R ? 400 * (.45 - h / R) : 0); }
+          if (!seen) { c = 0; f = 0; } else { f = h / top; l = Math.max(0, h / R - 1.5); c = 45 + soft + (lead && j < n ? 500 : 0) + (only && i ? 420 : 0) + (f > 1 ? 2500 * (f - 1) * (f - 1) : 0) + 900 * l * l + (h < .45 * R ? 400 * (.45 - h / R) : 0); }
           c += best[j][0] + (j < n && best[j][2] ? brk[j] : 0);
           if (!best[i] || c < best[i][0]) best[i] = [c, j, best[j][2] + (seen ? 1 : 0)];
           if (h > 2.4 * top) break;

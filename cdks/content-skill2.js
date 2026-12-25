@@ -11,7 +11,7 @@
     6: {
       part: ['Mỗi ngày một câu hỏi về nghề', 'Thói quen ghi chép, lên mức khó hơn', 2, 2],
       steps: [
-        { k: 'habit', key: 'hb6', h: 'Mỗi ngày một câu hỏi về nghề', ic: 'bulb', ga: 6, id: 'memo', hc: 'Quan sát, hỏi và ghi lại', up: 2,
+        { k: 'habit', key: 'hb6', note: 'Câu hỏi ngắn cũng được. Hôm nào chưa tìm ra câu trả lời, bạn để đó, hôm sau tìm tiếp.', h: 'Mỗi ngày một câu hỏi về nghề', ic: 'bulb', ga: 6, id: 'memo', hc: 'Quan sát, hỏi và ghi lại', up: 2,
           ut: 'Bây giờ bạn lên mức khó hơn: ngoài việc ghi lại, bạn tự đặt một câu hỏi rồi đi tìm câu trả lời.',
           why: ['Ở ga này, bạn đã chọn 3 điều quan trọng nhất. Nếu “được học nghề” là một trong số đó, bạn không cần đợi đến lúc vào công ty mới bắt đầu.', 'Hai người cùng vào làm một ngày. Một người chỉ làm theo lời chỉ dẫn, một người mỗi ngày hỏi thêm một câu “vì sao”. Sau một năm, người thứ hai đã có hơn 200 câu trả lời về nghề của mình.'],
           w: ['nhìn thấy một chiếc máy hoặc một công trình', 'học xong một từ chuyên môn mới', 'ngồi vào bàn học buổi tối'], a: ['viết một câu hỏi “vì sao” vào sổ', 'viết câu hỏi hôm nay, hôm sau tự tìm câu trả lời', 'hỏi một người trong nghề, rồi ghi lại câu trả lời'] }
@@ -75,7 +75,7 @@
           after: 'Bạn nhớ bốn câu này theo thứ tự: chuyện gì, vì sao, bao giờ, đề nghị gì. Nói xong bốn câu chưa đến một phút.',
           word: { ja: '遅れそうです', yomi: 'おくれそうです', vi: 'Có vẻ sẽ bị trễ ạ', note: 'Bạn dùng câu này khi chưa chắc chắn, nhưng thấy là có thể không kịp.' },
           src: [['CM Plus: cách làm việc với nhân viên Việt Nam, 28/9/2026', 'https://og.cm-plus.co.jp/local-insight/260928_ov_1s/'], ['PREX: phỏng vấn công ty Sanei Kinzoku, 17/1/2024', 'https://www.prex-hrd.or.jp/column/prexisland_ja_8275/']] },
-        { k: 'habit', key: 'hb8', h: 'Lắng nghe và sửa sai', ic: 'swap', ga: 8, id: 'xinloi',
+        { k: 'habit', key: 'hb8', note: 'Bị nhắc thì ai cũng hơi buồn. Bạn nghe hết, sửa xong rồi báo lại là đủ.', h: 'Lắng nghe và sửa sai', ic: 'swap', ga: 8, id: 'xinloi',
           why: ['Kế hoạch 5 năm nào cũng có lúc trễ. Khi trễ, người giúp được bạn là người đã nghe bạn nói thật từ sớm.', 'Ở công ty Nhật, làm sai một lần thì ít ai trách. Điều người ta để ý là bạn có nghe hết lời góp ý không, và lần sau có sửa không.'],
           w: ['được thầy cô hoặc bạn bè nhắc', 'nhận ra mình làm sai hoặc trễ hẹn', 'thấy mình sắp giải thích để bào chữa'], a: ['nghe hết, nhắc lại ý chính rồi mới trả lời', 'sửa ngay, rồi báo lại là đã sửa xong', 'xin lỗi một câu, rồi nói mình sẽ sửa thế nào'] }
       ]
@@ -83,7 +83,7 @@
     10: {
       part: ['Cảm ơn và nói rõ vì điều gì', 'Thói quen chào hỏi, lên mức khó hơn', 2, 2],
       steps: [
-        { k: 'habit', key: 'hb10', h: 'Cảm ơn và nói rõ vì điều gì', ic: 'heart', ga: 10, id: 'chao', hc: 'Chào hỏi và cảm ơn', up: 3,
+        { k: 'habit', key: 'hb10', note: 'Mỗi ngày một câu là đủ. Bạn nói bằng tiếng Việt trước, quen rồi thì nói bằng tiếng Nhật.', h: 'Cảm ơn và nói rõ vì điều gì', ic: 'heart', ga: 10, id: 'chao', hc: 'Chào hỏi và cảm ơn', up: 3,
           ut: 'Bây giờ bạn lên mức khó hơn: khi cảm ơn, bạn nói thêm một câu về việc người đó đã giúp mình.',
           why: ['Ở ga này, bạn thấy công ty rất cần người phối hợp được với người khác. Người ta muốn giúp bạn lần nữa khi biết lần trước mình giúp có ích.', '“Cảm ơn anh” thì ai cũng nói được. “Cảm ơn anh đã chỉ em cách đo hôm qua, hôm nay em tự đo được rồi ạ” thì người nghe sẽ nhớ.'],
           w: ['được ai đó chỉ bài hoặc chỉ việc', 'gặp lại người hôm trước đã giúp mình', 'kết thúc một buổi học'], a: ['cảm ơn và nói rõ người đó đã giúp mình việc gì', 'kể lại kết quả sau khi làm theo lời khuyên', 'nhắn một câu cảm ơn trong ngày hôm đó'] }
@@ -112,7 +112,7 @@
           after: 'Khi chưa chắc, bạn hỏi thêm một câu có ngày, giờ hoặc con số. Người Nhật không thấy phiền khi bạn hỏi như vậy đâu. Họ phiền hơn khi bạn hiểu sai mà không hỏi.',
           word: { ja: '確認ですが、', yomi: 'かくにんですが、', vi: 'Em xin xác nhận lại ạ, …', note: 'Bạn đặt câu này ở đầu, rồi nói lại điều mình hiểu. Ví dụ: 確認ですが、今日の 5時までですね。' },
           src: [['Tỉnh Saga: làm việc cùng nhân viên người nước ngoài, 26/6/2026', 'https://jsite.mhlw.go.jp/saga-roudoukyoku/content/contents/002701633.pdf'], ['CM Plus: vì sao chỉ dẫn hay bị hiểu nhầm ở Việt Nam, 5/10/2026', SAITO], ['Bộ Kinh tế Nhật (METI): hiểu nhầm trong giao tiếp ở chỗ làm, 2021', 'https://www.meti.go.jp/policy/economy/jinzai/gaikokujin/20210426003-1.pdf'], ['Nankai: ba công ty ở vùng Kansai và kỹ sư người Nepal, 18/12/2026', NANKAI]] },
-        { k: 'habit', key: 'hb11', h: 'Mỗi ngày nói thử một câu tiếng Nhật', ic: 'jp', ga: 11, id: 'viecko', hc: 'Dám thử việc khó',
+        { k: 'habit', key: 'hb11', note: 'Một câu thôi, sai cũng được. Hôm nay nói sai thì ngày mai bạn nói lại cho đúng.', h: 'Mỗi ngày nói thử một câu tiếng Nhật', ic: 'jp', ga: 11, id: 'viecko', hc: 'Dám thử việc khó',
           why: ['Biết câu 確認ですが là một chuyện, nói ra được lúc leader đang đứng trước mặt lại là chuyện khác. Miệng phải quen trước thì lúc cần mới nói được.', 'Nói sai với bạn cùng lớp thì cùng lắm là cười một chút. Vì vậy, bây giờ là lúc tập tốt nhất.'],
           w: ['thầy cô hỏi cả lớp', 'gặp bạn cùng lớp trước giờ học', 'muốn hỏi một điều mà định nói bằng tiếng Việt'], a: ['nói thử một câu tiếng Nhật, sai cũng được', 'hỏi lại một câu bằng tiếng Nhật', 'dùng một câu vừa học ở ga này'] }
       ]
@@ -153,7 +153,7 @@
     11: { k: 'tin3', ses: 'Học phần 2, buổi 3', t: 'Ba điều chứng minh mình phù hợp', d: 'Ba điều công ty cần, mỗi điều kèm một chuyện thật của bạn', at: 'Mỗi nhóm có người đóng vai công ty và người đóng vai ứng viên. Nhóm công ty chọn một người và nói rõ lý do.',
       p: 'Bạn chọn 3 điều, rồi viết cho mỗi điều một chuyện có thật. Câu chuyện bạn viết ở ga 10 đã được điền sẵn.', o: ['Tiếng Nhật', 'Giao tiếp', 'Phối hợp với người khác', 'Chuyên môn', 'Kiên trì đến cùng', 'Cẩn thận'],
       ph: ['Ví dụ: Em học 3 tiếng mỗi ngày, đã được 8 tháng.', 'Ví dụ: Em chỉ cho 2 bạn cùng nhóm cách đọc bản vẽ mạch.', 'Ví dụ: Em làm lại mạch 5 lần thì máy mới chạy ổn định.'] },
-    13: { k: 'gt60', ses: 'Học phần 2, buổi 4', t: 'Bài giới thiệu 60 giây và mục tiêu đầu tiên', d: 'Bài giới thiệu bằng tiếng Nhật, mục tiêu đầu tiên và điều bạn muốn được góp ý', at: 'Bạn trình bày Career Design bản đầu, mở đầu bằng bài giới thiệu này. Lớp hỏi và góp ý.',
+    13: { one: 1, k: 'gt60', ses: 'Học phần 2, buổi 4', t: 'Bài giới thiệu 60 giây và mục tiêu đầu tiên', d: 'Bài giới thiệu bằng tiếng Nhật, mục tiêu đầu tiên và điều bạn muốn được góp ý', at: 'Bạn trình bày Career Design bản đầu, mở đầu bằng bài giới thiệu này. Lớp hỏi và góp ý.',
       q: 'Bạn muốn cả lớp góp ý cho mình về điều gì?', o: ['Mình nói có dễ nghe không', 'Câu chuyện của mình có rõ không', 'Mục tiêu của mình có làm được không', 'Có câu nào nên bỏ không'] }
   };
 

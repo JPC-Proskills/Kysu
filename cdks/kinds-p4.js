@@ -89,7 +89,7 @@
       h: function (s) {
         var x = wk(), u = E.U(), c = this.chk(x), on1 = u.p || (u.p = 'jp');
         return head(s) + '<div class="wkp" role="group" aria-label="Chọn việc">' + s.pal.map(function (z) { return '<button type="button" data-p="' + z[0] + '" aria-pressed="' + (on1 === z[0]) + '" style="--p:' + z[3] + '">' + A.pic(z[2], 28) + '<b>' + esc(z[1]) + '</b><i>' + c.t[z[0]] + ' giờ</i></button>'; }).join('') + '</div>' +
-          grid(s.pal, x, x.c) + '<p class="cap">Ngày thường, mỗi ô là 1 giờ. Thứ Bảy và Chủ Nhật, mỗi ô là 2 giờ. Bấm vào ô lần nữa để xóa.</p><div class="row">' + btn('cp', 'Chép lịch thứ Hai sang các ngày thường', 'btn--soft btn--s') + btn('sa', x.sat ? 'Thứ Bảy được nghỉ' : 'Thứ Bảy đi làm', 'btn--soft btn--s') + '</div><div class="chk">' + c.l.map(function (z) { return '<p class="' + z[0] + '">' + esc(z[1]) + '</p>'; }).join('') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '');
+          '<div class="row wkr"><button type="button" class="cp" id="cp">Chép thứ Hai đến thứ Sáu</button><button type="button" class="cp" id="sa" aria-pressed="' + !!x.sat + '">Thứ Bảy đi làm</button></div>' + grid(s.pal, x, x.c) + '<div class="chk">' + c.l.map(function (z) { return '<p class="' + z[0] + '">' + esc(z[1]) + '</p>'; }).join('') + '</div>' + (this.ok(s) ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) {
         var x = wk(), u = E.U();

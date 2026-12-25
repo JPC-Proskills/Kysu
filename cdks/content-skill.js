@@ -92,7 +92,7 @@ var CDKS_SKILL = {
         after: '15 phút này để bạn sửa những chỗ nhỏ và bình tĩnh lại, chứ không phải để học thêm. Khi phỏng vấn online cũng vậy: trước giờ hẹn 15 phút, bạn mở máy, thử mic và tắt thông báo.',
         word: { ja: '10時に面接のお約束をいただいている[Tên]です。', yomi: '10じに めんせつの おやくそくを いただいている [Tên]です。', vi: 'Tôi là [Tên], có hẹn phỏng vấn lúc 10 giờ ạ.', note: 'Đây là câu bạn nói ở quầy lễ tân.' },
         src: [['Mynavi Agent, giờ đến và quầy lễ tân, 7/10/2026', 'https://mynavi-agent.jp/knowledge/interview/1539.html'], ['Recruit Agent, cách ứng xử khi phỏng vấn, 13/8/2026', 'https://www.r-agent.com/guide/?p=2555']] },
-      { k: 'habit', key: 'hb3', ph: 'hop', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
+      { k: 'habit', key: 'hb3', note: 'Ngày đầu có thể hơi ngại. Bạn bắt đầu với một người quen trước nhé.', ph: 'hop', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
         why: ['Khi đi phỏng vấn, công ty bắt đầu nhìn bạn từ lúc bạn chào ở quầy lễ tân, chứ không đợi đến câu hỏi đầu tiên. Lúc hồi hộp, mình thường chỉ làm được những gì đã quen.', 'Ở nhà máy và công trường Nhật, mỗi sáng mọi người chào nhau “ご安全に” (go-anzen ni), nghĩa là chúc làm việc an toàn. Người mới chưa nói được nhiều tiếng Nhật thì lời chào là cách dễ nhất để mọi người nhớ mình.'],
         w: ['bước qua cổng trường hoặc cổng công ty', 'vào lớp và gặp thầy cô', 'được ai đó giúp'], a: ['nhìn vào mắt và chào trước bằng tiếng Nhật', 'dừng lại, cúi chào rồi mới đi tiếp', 'cảm ơn và nói rõ vì điều gì'] }
     ]
@@ -119,7 +119,7 @@ var CDKS_SKILL = {
           s: 'Không phải công ty nào cũng làm được như vậy. Nhưng khi quản lý hỏi “Dạo này em thế nào?”, bạn đừng chỉ trả lời “Dạ, em ổn ạ”. Đó là lúc hợp nhất để đưa ra câu hỏi mà bạn vừa viết.' },
         keep: 'Bạn mang câu nào lên lớp?', kp: 'Bạn chọn một câu, rồi sửa lại theo cách nói của mình nếu muốn.',
         after: 'Nỗi lo để trong đầu thì cứ lặp đi lặp lại. Viết thành câu hỏi rồi thì bạn biết mình cần hỏi ai, và hỏi xong là có việc để làm.' },
-      { k: 'habit', key: 'hb4', h: 'Nhận biết và điều chỉnh cảm xúc', ic: 'pulse', ga: 4, id: 'camxuc',
+      { k: 'habit', key: 'hb4', note: 'Bạn không cần hết lo mới là làm được. Gọi được tên cảm xúc của mình là đủ rồi.', h: 'Nhận biết và điều chỉnh cảm xúc', ic: 'pulse', ga: 4, id: 'camxuc',
         why: ['Lúc đang lo hoặc đang bực, mình dễ đọc sót một dòng trong hợp đồng, dễ gật đầu khi chưa hiểu, và dễ trả lời tin nhắn quá nhanh.', 'Kỹ sư còn phải quyết định khi có sự cố, lúc ai cũng đang vội. Gọi được tên cảm xúc của mình rồi dừng lại một chút thì đầu óc sẽ rõ hơn.'],
         w: ['nhận ra mình nghĩ đi nghĩ lại một chuyện', 'sắp trả lời một tin nhắn làm mình bực', 'thấy hồi hộp trước khi nói tiếng Nhật'], a: ['viết điều đang lo và một việc mình có thể làm', 'dừng lại, thở chậm 3 nhịp rồi mới làm tiếp', 'gọi tên cảm xúc: mình đang lo, đang bực hay đang mệt'] }
     ]
@@ -151,7 +151,7 @@ var CDKS_SKILL = {
         use: [['doc', 'Trước khi nộp bài hoặc gửi hồ sơ', 'Chạm vào tên, ngày sinh, số điện thoại, tệp đính kèm'], ['talk', 'Trước khi gửi một tin nhắn quan trọng', 'Chạm vào tên người nhận, giờ hẹn, địa điểm'], ['house', 'Trước khi ra khỏi nhà', 'Chỉ vào bếp, cửa sổ, ổ khóa, ví và điện thoại']],
         after: 'Người mới hay nghĩ kiểm tra nhiều là chậm. Ở Nhật thì ngược lại: 30 giây kiểm tra rẻ hơn nhiều so với một ngày làm lại, và người ta giao việc khó cho người ít phải làm lại.',
         word: { ja: '指差確認', yomi: 'ゆびさし かくにん', vi: 'Chỉ tay để kiểm tra', note: 'Vừa chỉ vừa nói to thì gọi là 指差呼称 (しさ こしょう).' } },
-      { k: 'habit', key: 'hb5', h: 'Đúng giờ, đúng hẹn', ic: 'calendar', ga: 5, id: 'som',
+      { k: 'habit', key: 'hb5', note: 'Nếu biết mình sẽ trễ mà bạn báo sớm, hôm đó vẫn tính là làm được nhé.', h: 'Đúng giờ, đúng hẹn', ic: 'calendar', ga: 5, id: 'som',
         why: ['Ở nhà máy, một người đến trễ thì máy sau phải chờ. Ở công trường, xe bê tông đến lúc 8 giờ thì mọi người phải sẵn sàng từ trước 8 giờ.', 'Đúng hẹn không chỉ là đến đúng giờ. Khi biết mình sẽ trễ, bạn báo sớm và nói rõ mấy giờ xong. Người khác nhờ vậy mới tin và giao việc khó hơn cho bạn.'],
         w: ['có giờ học hoặc giờ hẹn', 'nhận một việc có hạn nộp', 'biết là mình sẽ trễ'], a: ['đến nơi trước 5 phút', 'ghi ngay hạn nộp vào lịch, và đặt nhắc trước một ngày', 'nhắn ngay cho người đang chờ và nói rõ mấy giờ mình tới'] }
     ]
@@ -160,9 +160,9 @@ var CDKS_SKILL = {
 
 /* ---------- Trước khi đến lớp: mỗi buổi học một trang, lưu được thành ảnh. k = kiểu trang trong kinds-skill.js ---------- */
 var CDKS_CLASS = {
-  1: { k: 'loi', ses: 'Buổi khai giảng', t: 'Lý do và lời hứa của mình', d: 'Hai lý do, lời nhắn đã ký và một câu để kể trước lớp', at: 'Bạn đọc câu này cho nhóm nghe, rồi nghe lý do của các bạn khác.', q: 'Nếu chỉ được nói một câu về lý do đi Nhật, bạn sẽ nói gì?', ph: 'Ví dụ: Tôi muốn 5 năm nữa tự thiết kế được một dây chuyền nhỏ.' },
-  2: { k: 'so3', ses: 'Học phần 1, buổi 1', t: 'Số liệu 3 ngày', d: 'Một vấn đề của bạn và ba con số đã ghi', at: 'Bạn cho nhóm xem số liệu. Cả nhóm cùng hỏi “vì sao” để tìm nguyên nhân.', q: 'Bạn đếm hoặc đo cái gì?', ph: 'Ví dụ: số phút học tiếng Nhật mỗi tối', u: 'Ba con số', q2: 'Nhìn ba con số, bạn thấy điều gì?', ph2: 'Ví dụ: Ngày thứ hai chỉ còn 10 phút, vì tôi về muộn.' },
-  3: { k: 'hoi3', ses: 'Học phần 1, buổi 2', t: 'Ba câu hỏi công ty bằng tiếng Nhật', d: 'Đọc to từng câu, rồi mang lên lớp để tập phỏng vấn', at: 'Hai bạn thay nhau làm người phỏng vấn. Bạn chào, giới thiệu tên, rồi hỏi ba câu này.', q: 'Bạn đọc to từng câu 3 lần. Đọc trôi chảy câu nào thì đánh dấu câu đó.' },
+  1: { one: 1, k: 'loi', ses: 'Buổi khai giảng', t: 'Lý do và lời hứa của mình', d: 'Hai lý do, lời nhắn đã ký và một câu để kể trước lớp', at: 'Bạn đọc câu này cho nhóm nghe, rồi nghe lý do của các bạn khác.', q: 'Nếu chỉ được nói một câu về lý do đi Nhật, bạn sẽ nói gì?', ph: 'Ví dụ: Tôi muốn 5 năm nữa tự thiết kế được một dây chuyền nhỏ.' },
+  2: { one: 1, k: 'so3', ses: 'Học phần 1, buổi 1', t: 'Số liệu 3 ngày', d: 'Một vấn đề của bạn và ba con số đã ghi', at: 'Bạn cho nhóm xem số liệu. Cả nhóm cùng hỏi “vì sao” để tìm nguyên nhân.', q: 'Bạn đếm hoặc đo cái gì?', ph: 'Ví dụ: số phút học tiếng Nhật mỗi tối', u: 'Ba con số', q2: 'Nhìn ba con số, bạn thấy điều gì?', ph2: 'Ví dụ: Ngày thứ hai chỉ còn 10 phút, vì tôi về muộn.' },
+  3: { one: 1, k: 'hoi3', ses: 'Học phần 1, buổi 2', t: 'Ba câu hỏi công ty bằng tiếng Nhật', d: 'Đọc to từng câu, rồi mang lên lớp để tập phỏng vấn', at: 'Hai bạn thay nhau làm người phỏng vấn. Bạn chào, giới thiệu tên, rồi hỏi ba câu này.', q: 'Bạn đọc to từng câu 3 lần. Đọc trôi chảy câu nào thì đánh dấu câu đó.' },
   4: { k: 'lo1', ses: 'Học phần 1, buổi 3', t: 'Một nỗi lo đã đổi thành câu hỏi', d: 'Câu hỏi của bạn và người bạn sẽ hỏi', at: 'Bạn hỏi câu này với thầy cô hoặc senpai được mời đến, rồi ghi lại câu trả lời.', q: 'Nếu đã hỏi được rồi, bạn ghi câu trả lời ở đây', ph: 'Chưa hỏi thì để trống cũng được nhé.' },
   5: { k: 'bao', ses: 'Học phần 1, buổi 4', t: 'Báo cáo thói quen', d: 'Một trang để nói trong 1 phút ở cuối Học phần 1', at: 'Mỗi bạn nói 1 phút theo trang này. Nói đúng những gì mình đã làm, kể cả những ngày không làm được.',
     pick: 'Bạn báo cáo về thói quen nào?', none: 'Bạn chưa chọn thói quen nào để rèn. Bạn mở phần thói quen của một ga, chọn một thói quen, rồi quay lại đây sau vài ngày nhé.',
