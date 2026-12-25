@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.16';
+var CDKS_VER = '0.20.17';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -201,7 +201,7 @@ var CDKS_ACTS = {
         ],
         done: { ja: '了解です。17時に待っています。', yomi: 'りょうかいです。じゅうしちじに まっています。', vi: 'Tôi hiểu rồi. 17 giờ tôi chờ kết quả của em.' },
         after: 'Tin nhắn này có đủ 3 phần: số liệu đã tách riêng theo từng lô, điều bạn mới chỉ đoán, và giờ sẽ báo lại.',
-        word: { ja: '不良率', yomi: 'ふりょうりつ', vi: 'tỷ lệ lỗi', note: 'Muốn nói lô B lỗi 3,5%, bạn nói: Bロットの不良率は3.5％です。' },
+        word: { ja: '不良率', yomi: 'ふりょうりつ', vi: 'tỷ lệ lỗi', note: 'Muốn nói lô B lỗi 3,5%, bạn nói: Bロットの不良率は3.5％です。(ビーロットの ふりょうりつは さんてんごパーセントです)' },
         voice: { cap: 'Người Nhật giao việc nghĩ gì?', ja: 'ミスは誰にでも起こります。それを隠して後々大きな問題になるよりは正直に報告をしてどのような対応をすべきなのか相談をしましょう。', vi: 'Ai cũng có lúc làm sai. Thay vì giấu đi rồi sau này thành chuyện lớn, hãy cứ nói thật và cùng nhau bàn cách xử lý.', who: 'Suzuki Takamasa (鈴木孝政), công ty thiết kế OGN, viết về việc làm chung với kỹ sư người Việt', d: '3/11/2025', u: 'https://www.ogncorp.com/no17/' },
         reads: [{ t: 'なぜなぜ分析: hỏi “vì sao” 5 lần', i: 'naze', ia: 'Năm bậc thang hỏi vì sao, từ sản phẩm bị nứt xuống đến phiếu kiểm tra có thêm mục độ cứng', m: 3, p: [
           'Nhiều công ty sản xuất ở Nhật dùng cách này, nổi tiếng nhất là Toyota. Khi có lỗi, bạn cứ hỏi “vì sao” liên tục, cho đến khi tìm ra một nguyên nhân mà mình sửa được.',
@@ -344,7 +344,7 @@ var CDKS_ACTS = {
   5: {
     t: 'Năm đầu làm kỹ sư ở Nhật', sub: 'Trong một ngày có 6 lần phải quyết định, và bạn không thể giữ được hết mọi thứ', min: 11, lv: 'Khó',
     steps: [
-      { k: 'day', key: 'day', h: 'Ngày thứ 30 của bạn ở Nhật', p: 'Hôm nay bạn có 6 lần phải quyết định. Lần nào cũng vậy, tăng được chỉ số này thì chỉ số kia lại giảm. Bạn muốn giữ chỉ số nào nhất?', need: 'Bạn đi hết cả 6 mốc giờ nhé.', drag: 'Kéo kim đồng hồ đến', where: 'Bạn làm việc ở đâu?', go: 'Bắt đầu ngày làm việc', note: '“Tin cậy” là mức độ công ty yên tâm giao việc cho bạn.',
+      { k: 'day', key: 'day', h: 'Ngày thứ 30 của bạn ở Nhật', p: 'Hôm nay bạn có 6 lần phải quyết định. Thường thì chỉ số này tăng, chỉ số kia lại giảm. Bạn muốn giữ chỉ số nào nhất?', need: 'Bạn đi hết cả 6 mốc giờ nhé.', drag: 'Kéo kim đồng hồ đến', where: 'Bạn làm việc ở đâu?', go: 'Bắt đầu ngày làm việc', note: '“Tin cậy” là mức độ công ty yên tâm giao việc cho bạn.',
         bars: [['t', 'Tay nghề', 'wrench'], ['n', 'Tiếng Nhật', 'jp'], ['s', 'Sức khỏe', 'pulse'], ['c', 'Tin cậy', 'shield']], start: { t: 2, n: 2, s: 6, c: 3 }, from: 7, vers: CDKS_DAY,
         after: 'Nếu ngày nào bạn cũng làm như hôm nay thì 3 tháng sau sẽ thế nào?',
         reads: [{ t: 'Hết giờ làm, ba kỹ sư ở SOLIZE làm gì?', i: 'ngoaigio', ia: 'Ba người ngoài giờ làm: tập yoga, câu cá, leo núi', m: 1, p: [

@@ -165,7 +165,9 @@
       ph: function () { return W.PS && W.PS.routineOn && W.PS.routineOn(); },
       /* thói quen lên mức khó hơn: nhắc lại câu đã viết ở ga trước (s.up) */
       old: function (s) { var o = E.S().d['hb' + s.up]; return '<p class="tip">' + (o && o.w && o.a ? 'Ở ga ' + s.up + ', bạn đã viết: “' + esc(this.say(o)) + '” ' : '') + esc(s.ut) + '</p>'; },
-      say: function (x) { return 'Khi ' + x.w + ', tôi sẽ ' + x.a + '.'; },
+      /* câu tự viết: bỏ chữ “Khi”, “Tôi sẽ” học viên gõ lại, và chữ hoa mà bàn phím điện thoại tự thêm */
+      low: function (t, r) { var z = String(t || '').replace(r, ''), a = z.split(' ')[0]; return !a || a.slice(1) !== a.slice(1).toLowerCase() || /\d/.test(a) || /^(Thầy|Cô|Shin|Oden|Nhật|Việt|Tết|Esuhai|Chủ nhật|Thứ (Hai|Ba|Tư|Năm|Sáu|Bảy))( |$)/.test(z) ? z : z.charAt(0).toLowerCase() + z.slice(1); },
+      say: function (x) { return 'Khi ' + this.low(x.w, /^khi\s+/i) + ', tôi sẽ ' + this.low(x.a, /^(tôi|mình|em)\s+sẽ\s+|^sẽ\s+/i) + '.'; },
       hub: function (s, x) {
         if (!x.go) return '';
         return this.ph() ? '<a class="btn btn--soft" href="' + esc(s.id ? W.PS.routineURL(s.id, 'cdks') : W.PS.url('routine/index.html')) + '">Đánh dấu mỗi ngày trong Shin-routine</a>' : '<p class="tip">Bạn đánh dấu mỗi ngày trong Shin-routine trên Oden Hub. ' + (s.id ? 'Tên thẻ là “' + esc(s.hc || s.h) + '”.' : 'Bạn chọn mẫu “' + esc(s.h) + '”.') + '</p>';

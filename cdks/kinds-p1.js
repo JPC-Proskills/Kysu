@@ -21,7 +21,7 @@
           (o ? '<div class="rdm" id="rdm"><b>' + o.m[0] + ' đến ' + o.m[1] + ' tháng</b><span>Nếu bắt đầu học từ hôm nay, bạn sẽ học xong vào khoảng tháng ' + me.mon(o.m[0]) + ' đến tháng ' + me.mon(o.m[1]) + '.</span></div>' +
             '<ol class="rds">' + s.stops.map(function (z, i) {
               var on1 = op === i; return '<li class="' + (i < o.at ? 'dn' : i === o.at ? 'at' : '') + (on1 ? ' on' : '') + '"><button type="button" data-i="' + i + '" aria-expanded="' + on1 + '"><i>' + A.pic(z[0], 40) + '</i><span><b>' + esc(z[1]) + '</b>' + (i === o.at ? '<em>Bạn đang ở đây</em>' : i < o.at ? '<em class="k">Đã xong</em>' : '') + (x.b === i ? '<em class="b">Mình cần cố nhiều nhất</em>' : '') + '</span></button>' +
-                (on1 ? '<div class="rds__b"><p>' + esc(z[2]) + '</p>' + (x.b === i ? '' : btn('hd', 'Đây là bước mình cần cố nhiều nhất', 'btn--soft btn--s')) + '</div>' : '') + '</li>';
+                (on1 ? '<div class="rds__b"><p>' + esc(z[2]) + '</p>' + (x.b === i ? '' : i < o.at ? '<p class="cap">Bước này bạn đã xong rồi, bạn chọn một bước khác nhé.</p>' : btn('hd', 'Đây là bước mình cần cố nhiều nhất', 'btn--soft btn--s')) + '</div>' : '') + '</li>';
             }).join('') + '</ol>' + (x.b == null ? '<p class="lt">' + esc(s.ask) + '</p>' : shinSay(s.stops[x.b][3], 'proud')) + '<p class="cap">' + esc(s.cap) + src(s.src) + '</p>' : '');
       },
       w: function (s) {

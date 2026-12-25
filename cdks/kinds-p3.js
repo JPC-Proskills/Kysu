@@ -113,7 +113,7 @@
       h: function (s) {
         var x = get(s), r = x.r || (x.r = {}), all = s.items.every(function (z) { return r[z[0]] != null; }), low = all && s.items.filter(function (z) { return !r[z[0]]; })[0];
         return head(s) + '<div class="prf pgs">' + s.items.map(function (z) { var v = r[z[0]]; return '<div>' + A.pic(z[0], 38) + '<p><b>' + esc(z[1]) + '</b><small>' + esc(z[2]) + '</small></p><span>' + s.lv.map(function (t, i) { return '<button type="button" data-k="' + z[0] + '" data-i="' + i + '" aria-pressed="' + (v === i) + '">' + esc(t) + '</button>'; }).join('') + '</span></div>'; }).join('') + '</div>' +
-          (all ? '<div id="pfw">' + area(s.l, x.w, s.ph, 'w') + '<ul class="req req--v" id="rq">' + this.chk(x) + '</ul>' + (low ? '<p class="cap">Điều bạn cần chuẩn bị trước: ' + esc(low[1]) + '. ' + esc(low[2]) + '.</p>' : '') + shinSay(s.after) + '</div>' : '');
+          (all ? '<div id="pfw">' + area(s.l, x.w, s.ph, 'w') + '<ul class="req req--v" id="rq">' + this.chk(x) + '</ul>' + (low ? '<p class="cap">Bạn chưa có chuyện để kể về phần “' + esc(low[1]) + '”. Bạn chuẩn bị phần này trước nhé, ví dụ: ' + esc(low[2].charAt(0).toLowerCase() + low[2].slice(1)) + '.</p>' : '') + shinSay(s.after) + '</div>' : '');
       },
       chk: function (x) { var t = x.w || ''; return [[/\d/.test(t), 'Có con số'], [t.trim().length >= 40, 'Có đủ 3 ý: việc gì, bạn làm phần nào, kết quả ra sao'], [has(t) && !/chăm chỉ|hòa đồng|hoà đồng|nhiệt tình|cầu tiến|cố gắng/i.test(t), 'Không dùng những từ chung chung như chăm chỉ, hòa đồng']].map(function (z) { return '<li class="' + (z[0] ? 'on' : '') + '">' + z[1] + '</li>'; }).join(''); },
       w: function (s) { var x = get(s), me = this; each('.prf button', 'click', function (b) { var n = !q('#pfw'); x.r[at(b, 'data-k')] = +at(b, 'data-i'); redo(); if (n && q('#pfw')) E.show('#pfw'); }); each('textarea', 'input', function (t) { x.w = t.value; q('#rq').innerHTML = me.chk(x); E.save(); E.nav(); }); },
@@ -185,8 +185,8 @@
         var x = get(s), u = E.U(), z = s.items[x.n || 0]; if (!z) return;
         each('.ech__p button', 'click', function (b) { u.c[+at(b, 'data-k')] = +at(b, 'data-m'); u.no = null; E.draw(1); });
         on(q('#ec'), 'click', function () {
-          var bad = z.p.filter(function (o, k) { return u.c[k] !== z.a[k]; }), part = ['bản vẽ nào', 'số lượng', 'giờ']; if (z.p.some(function (o, k) { return u.c[k] == null; })) { E.say('Bạn chọn đủ các phần nhé.'); return; }
-          if (bad.length) u.no = z.no || 'Cấp trên nói: いいえ、違います。Bạn nghe lại phần ' + z.p.map(function (o, k) { return u.c[k] !== z.a[k] ? part[k] : ''; }).filter(Boolean).join(' và ') + ' nhé.'; else { x.n = (x.n || 0) + 1; u.c = []; u.no = null; E.speak(z.ok); }
+          var bad = z.p.filter(function (o, k) { return u.c[k] !== z.a[k]; }), part = ['bản vẽ', 'số lượng', 'giờ']; if (z.p.some(function (o, k) { return u.c[k] == null; })) { E.say('Bạn chọn đủ các phần nhé.'); return; }
+          if (bad.length) u.no = z.no || 'Cấp trên nói: いいえ、違います。(Không phải đâu.) Bạn nghe lại ' + (bad.length === z.p.length ? 'cả câu' : z.p.map(function (o, k) { return u.c[k] !== z.a[k] ? 'phần “' + part[k] + '”' : ''; }).filter(Boolean).join(' và ')) + ' nhé.'; else { x.n = (x.n || 0) + 1; u.c = []; u.no = null; E.speak(z.ok); }
           redo(); E.show(bad.length ? '#ecn' : '.ech:last-of-type');
         });
       },
@@ -277,9 +277,14 @@
     var YR = { 1: ['1年', 'いちねん', '1 năm'], 2: ['2年', 'にねん', '2 năm'], 3: ['3年', 'さんねん', '3 năm'], 4: ['4年', 'よねん', '4 năm'], 5: ['5年', 'ごねん', '5 năm'] };
     function yopt() { var e = (d().pf || {}).e; return e === 'new' ? [] : e === 'y2' ? [1, 2] : [3, 4, 5]; }
     function yrs() { var l = yopt(), y = (d().pr13 || {}).y; return l.length ? YR[l.indexOf(y) >= 0 ? y : l[0]] : null; }
+    /* kỳ thi đã chọn ở ga 9; chưa chọn thì là N3 tháng 7 */
+    function exam(t) {
+      var z = (d().pace || {}).set || {}, q = String(z.t || '').split('/'), m = +q[1] === 12, n2 = z.g === 'n2';
+      return t.replace('{m}', m ? '12月' : '7月').replace('{mk}', m ? 'じゅうにがつ' : 'しちがつ').replace('{mv}', 'Tháng ' + (m ? 12 : 7) + (q[2] ? '/' + q[2] : ' này')).replace('{gk}', n2 ? 'エヌに' : 'エヌさん').replace('{g}', n2 ? 'N2' : 'N3');
+    }
     function introLines(s) {
       var x = d()[s.key] || {}, f = s.field[fld()], y = yrs() || ['1年', 'いちねん', '1 năm'], n = E.S().name || 'ミン', l = [{ ja: 'はじめまして。' + n + 'と 申します。', yomi: 'はじめまして。' + n + 'と もうします。', vi: 'Rất vui được gặp anh chị. Em tên là ' + n + '.' }, { ja: '専門は ' + f[0] + 'です。', yomi: 'せんもんは ' + f[1] + 'です。', vi: 'Chuyên ngành của em là ' + f[2] + '.' }];
-      s.parts.forEach(function (p, i) { var o = p.o[(x.p || {})[i]]; if (o) l.push({ ja: o[0].replace('{y}', y[0]), yomi: o[1].replace('{yk}', y[1]), vi: o[2].replace('{yv}', y[2]) }); });
+      s.parts.forEach(function (p, i) { var o = p.o[(x.p || {})[i]]; if (o) l.push({ ja: exam(o[0].replace('{y}', y[0])), yomi: exam(o[1].replace('{yk}', y[1])), vi: exam(o[2].replace('{yv}', y[2])) }); });
       l.push({ ja: 'どうぞ よろしく お願いします。', yomi: 'どうぞ よろしく おねがいします。', vi: 'Rất mong được anh chị giúp đỡ.' }); return l;
     }
     function secs(l) { return Math.round(l.reduce(function (n, z) { return n + z.yomi.replace(/[\s、。]/g, '').length / 4.2 + .8; }, 0)); }
@@ -288,8 +293,8 @@
       h: function (s) {
         var x = get(s), p = x.p || (x.p = {}), u = E.U(), y = yrs(), l = introLines(s), me = this, ev = (d().ev10 || {}).w, a = u.a; if (a == null) { for (a = 0; a < s.parts.length && p[a] != null; a++); u.a = a; }
         return head(s) + (has(ev) ? '<div class="qbox"><small>Chuyện thật bạn đã viết ở ga 10</small><p>' + esc(ev) + '</p></div>' : '') + (yopt().length ? '<div class="yrs"><span>Bạn đã đi làm mấy năm?</span>' + yopt().map(function (k) { return '<button type="button" class="cp" data-y="' + k + '" aria-pressed="' + (y === YR[k]) + '">' + k + (k === 5 ? '+' : '') + '</button>'; }).join('') + '</div>' : '') + s.parts.map(function (z, i) {
-          var o = z.o[p[i]]; if (i !== a) return '<button type="button" class="inr' + (o ? ' dn' : '') + '" data-a="' + i + '"><i>' + (o ? A.ic('check', 16) : i + 1) + '</i><span><b>' + esc(z.t) + '</b>' + (o ? '<small lang="ja">' + esc(o[0].replace('{y}', y ? y[0] : '1年')) + '</small>' : '') + '</span></button>';
-          return '<section class="ino" id="ino"><h2>' + (i + 1) + '. ' + esc(z.t) + '</h2>' + z.o.map(function (o, k) { if (/\{y\}/.test(o[0]) && !y) return ''; return '<button type="button" data-i="' + i + '" data-k="' + k + '" aria-pressed="' + (p[i] === k) + '"><b lang="ja">' + esc(o[0].replace('{y}', y ? y[0] : '')) + '</b><small>' + esc(o[2].replace('{yv}', y ? y[2] : '')) + '</small></button>'; }).join('') + '</section>';
+          var o = z.o[p[i]]; if (i !== a) return '<button type="button" class="inr' + (o ? ' dn' : '') + '" data-a="' + i + '"><i>' + (o ? A.ic('check', 16) : i + 1) + '</i><span><b>' + esc(z.t) + '</b>' + (o ? '<small lang="ja">' + esc(exam(o[0].replace('{y}', y ? y[0] : '1年'))) + '</small>' : '') + '</span></button>';
+          return '<section class="ino" id="ino"><h2>' + (i + 1) + '. ' + esc(z.t) + '</h2>' + z.o.map(function (o, k) { if (/\{y\}/.test(o[0]) && !y) return ''; return '<button type="button" data-i="' + i + '" data-k="' + k + '" aria-pressed="' + (p[i] === k) + '"><b lang="ja">' + esc(exam(o[0].replace('{y}', y ? y[0] : ''))) + '</b><small>' + esc(exam(o[2].replace('{yv}', y ? y[2] : ''))) + '</small></button>'; }).join('') + '</section>';
         }).join('') + (me.ok(s) ? '<div class="ins13" id="scr13"><header><b>Bài của bạn</b><em>khoảng ' + secs(l) + ' giây</em></header>' + l.map(function (z) { return E.jpH(z); }).join('') + '</div>' + btn('all', A.ic('sound', 18) + 'Nghe cả bài', 'btn--soft') + shinSay(s.warn, 'curious') : '');
       },
       w: function (s) {

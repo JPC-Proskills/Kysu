@@ -221,7 +221,7 @@ CDKS_ACTS[13] = {
         { t: 'Em là Minh, 25 tuổi, kỹ sư cơ khí ạ.', s: 6, k: 'ten' },
         { t: 'Nhà em có 5 người, em là con thứ hai.', s: 7, w: 'Câu này để khi nào được hỏi thì nói. Trong một phút đầu thì chưa cần.' },
         { t: 'Đồ án của em là một chiếc máy phân loại cà phê, tỷ lệ sai dưới 3%.', s: 11, k: 'lam' },
-        { t: 'Em chăm chỉ, hòa đồng và chịu được áp lực.', s: 8, w: 'Câu này không sai, nhưng Minh chưa kể chuyện gì để chứng minh. Hai câu có con số trong bài đã đủ cho công ty thấy điều đó rồi.' },
+        { t: 'Em chăm chỉ, hòa đồng và chịu được áp lực.', s: 8, w: 'Câu này không sai, nhưng Minh chưa kể chuyện gì để chứng minh. Câu có con số trong bài đã cho công ty thấy điều đó rồi.' },
         { t: 'Em đã làm 2 năm ở xưởng khuôn. Nhóm em giảm được hàng lỗi từ 4% xuống 2,5%.', s: 13, k: 'lam' },
         { t: 'Em rất thích văn hóa Nhật và phim hoạt hình.', s: 8, w: 'Nói với công ty Nhật nào thì câu này cũng đúng, nên công ty không hiểu vì sao bạn lại chọn họ.' },
         { t: 'Công ty mình đang làm khuôn cho xe điện. Em rất muốn học đúng phần này.', s: 11, k: 'vi' },
@@ -236,7 +236,7 @@ CDKS_ACTS[13] = {
           ['大学で 機械を 作りました。3か月 かかりました。', 'だいがくで きかいを つくりました。さんかげつ かかりました。', 'Ở đại học, em đã làm một chiếc máy trong 3 tháng.'],
           ['ベトナムの 会社で {y} 働きました。毎日 図面を かきました。', 'ベトナムの かいしゃで {yk} はたらきました。まいにち ずめんを かきました。', 'Em đã làm {yv} ở một công ty Việt Nam. Ngày nào em cũng vẽ bản vẽ.'],
           ['現場で {y} 働きました。安全を 一番 大切に しました。', 'げんばで {yk} はたらきました。あんぜんを いちばん たいせつに しました。', 'Em đã làm {yv} ở hiện trường. Lúc nào em cũng đặt an toàn lên trước.'],
-          ['毎日 日本語を 3時間 勉強して います。7月に N3を 受けます。', 'まいにち にほんごを さんじかん べんきょうして います。しちがつに エヌさんを うけます。', 'Mỗi ngày em học tiếng Nhật 3 tiếng. Tháng 7 này em sẽ thi N3.']] },
+          ['毎日 日本語を 3時間 勉強して います。{m}に {g}を 受けます。', 'まいにち にほんごを さんじかん べんきょうして います。{mk}に {gk}を うけます。', 'Mỗi ngày em học tiếng Nhật 3 tiếng. {mv} em sẽ thi {g}.']] },
         { t: 'Bạn làm việc thế nào', o: [
           ['わからない ことは、すぐ 聞いて、メモします。', 'わからない ことは、すぐ きいて、メモします。', 'Có gì chưa hiểu, em hỏi ngay và ghi lại.'],
           ['間違えた とき、すぐ 報告します。', 'まちがえた とき、すぐ ほうこくします。', 'Khi làm sai, em báo ngay.'],
