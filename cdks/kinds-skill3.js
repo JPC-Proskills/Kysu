@@ -174,7 +174,7 @@
         if (!x.w) return h;
         return h + '<div class="pgb" id="qcw">' + shinSay(s.win, 'proud') + '</div>' + E.voiceH(s.v) +
           '<section class="pgb" id="qcm"><p class="lt">' + esc(s.mq) + '</p><div class="opts opts--1">' + s.mo.map(function (o, i) { return '<button type="button" class="opt" data-m="' + i + '" aria-pressed="' + (x.m === i) + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>' + (x.m == null ? '' : '<div id="qmr">' + shinSay(s.mo[x.m][1], 'hi') + '</div>') + '</section>' +
-          (x.m == null ? '' : '<h2 class="pgb">Hai câu để dùng khi bị giục</h2>' + s.j.map(E.jpH).join('') + E.word(s.word) + '<div class="pgb">' + shinSay(s.after, 'proud') + '</div>') ;
+          (x.m == null ? '' : '<h2 class="pgb">Hai câu để dùng khi bị giục</h2>' + s.j.map(function (z) { return E.jpH(z); }).join('') + E.word(s.word) + '<div class="pgb">' + shinSay(s.after, 'proud') + '</div>') ;
       },
       w: function (s) {
         var x = get(s), l = x.l, me = this; askW(x, function () { return s.ro; });
@@ -182,7 +182,7 @@
         each('[data-st]', 'click', function (b) { l.ot = Math.max(0, Math.min(4, l.ot + +b.getAttribute('data-st'))); go(); });
         each('[data-l]', 'click', function (b) { var k = b.getAttribute('data-l'), v = +b.getAttribute('data-v'); if (l[k] === v) return; l[k] = v; go(); });
         on(q('#qas'), 'click', function () { x.a = 1; redo('#qad'); });
-        each('[data-m]', 'click', function (b) { x.m = +b.getAttribute('data-m'); redo('#qmr'); });
+        each('.opt[data-m]', 'click', function (b) { x.m = +b.getAttribute('data-m'); redo('#qmr'); });
       },
       ok: function (s) { var x = get(s); return !!x.w && x.m != null; },
       val: function (s, x) { return x.m == null ? '' : s.mo[x.m][0] + '.\n' + s.mo[x.m][1]; }
