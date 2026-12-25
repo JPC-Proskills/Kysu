@@ -103,7 +103,7 @@ CDKS_ACTS[10] = {
         ['Vy đậu N3 ngay trong năm đầu, đến năm 3 thì tự thiết kế được đồ gá.', 'Năm đầu, Vy hay để lâu mới hỏi nên có lỗi kéo dài. Đến năm 5, Vy vẫn chưa thích hướng dẫn người khác.'],
         ['Tuấn nói chuyện được với mọi phòng ban, và hướng dẫn người mới rất tốt.', 'Tuấn phải mất 2 năm để học lại tay nghề. Công ty lại hay nhờ Tuấn đi dịch, nên lâu dần Tuấn sẽ chán.']
       ],
-      ph: 'Ví dụ: Mình chọn bạn này vì bạn ấy có lỗi là báo sớm. Còn tiếng Nhật thì công ty dạy thêm được.', after: 'Ai cũng có điểm yếu. Khi phỏng vấn, bạn cứ nói thật điểm yếu của mình và cách mình đang khắc phục.' },
+      ph: 'Ví dụ: Mình chọn bạn này vì khi có lỗi, bạn ấy báo sớm. Còn tiếng Nhật thì công ty dạy thêm được.', after: 'Ai cũng có điểm yếu. Khi phỏng vấn, bạn cứ nói thật điểm yếu của mình và cách mình đang khắc phục.' },
     { k: 'later', key: 'lt10', h: 'Vào công ty rồi thì cần những gì?', p: 'Càng về sau, công ty càng cần ở bạn những điều khác. Bạn đi qua 4 mốc thời gian để xem nhé.', need: 'Bạn đi hết cả 4 mốc nhé.',
       st: [
         { y: 'Năm 1', t: 'Tiếng Nhật phải giỏi lên', k: 'num', q: 'Lúc tuyển kỹ sư, 33% công ty yêu cầu tiếng Nhật thương mại từ cao cấp trở lên. Vậy sau khi vào làm, có bao nhiêu phần trăm công ty yêu cầu mức đó?', a: 63.1, b: 33, n: [45, 63, 80], s: 'career', w: 'Gần gấp đôi. Nghĩa là sau khi bạn đậu phỏng vấn, công ty vẫn mong bạn học tiếng Nhật tiếp.',
@@ -197,8 +197,8 @@ CDKS_ACTS[12] = {
     { k: 'mail', key: 'mail12', h: 'Mở lại lời nhắn ở ga 1', p: 'Đây là lời nhắn bạn đã viết cho chính mình, để đọc lúc nản.', need: 'Bạn mở lời nhắn ra và viết thêm 1 câu nhé.', l: 'Hôm nay, bạn viết thêm 1 câu cho mình', ph: 'Ví dụ: Mình đã đi được 12 ga rồi. Nghỉ một ngày thì được, nhưng bỏ hẳn thì không.' },
     { k: 'ifthen', key: 'low12', h: 'Chuẩn bị trước cho ngày nản', p: 'Đang nản thì khó mà nghĩ ra cách. Vì vậy, bạn hãy chọn sẵn từ bây giờ.', need: 'Bạn chọn một dấu hiệu, một việc nhỏ, rồi ghi tên một người nhé.',
       a: ['Mình bỏ học 3 ngày liền', 'Điểm kiểm tra giảm 2 lần liền', 'Mình thấy ai cũng học nhanh hơn mình', 'Mình ngủ dưới 6 tiếng suốt 3 đêm liền', 'Mình bắt đầu thiếu tiền', 'Mình trượt một buổi phỏng vấn'],
-      b: ['chỉ học đúng 10 phút, học xong thì được nghỉ', 'ôn lại bài dễ nhất của tuần trước', 'ngủ đủ một đêm đã, rồi mới tính tiếp', 'nói với giáo viên trong vòng 24 giờ', 'mở lại lời nhắn của mình ra đọc', 'viết ra 1 chỗ đang vướng, và chỉ sửa chỗ đó thôi'],
-      bad: { 3: [0, 1, 5], 4: [0, 1, 2, 5] }, badt: { 3: 'Đang thiếu ngủ thì có học thêm cũng không vào. Bạn hãy chọn đi ngủ, hoặc nói với giáo viên.', 4: 'Đang thiếu tiền thì học thêm cũng không giải quyết được. Bạn cần nói sớm với một người nào đó.' },
+      b: ['chỉ học đúng 10 phút, học xong thì được nghỉ', 'ôn lại bài dễ nhất của tuần trước', 'ngủ đủ một đêm đã, rồi mới tính tiếp', 'nói với Thầy Cô trong vòng 24 giờ', 'mở lại lời nhắn của mình ra đọc', 'viết ra 1 chỗ đang vướng, và chỉ sửa chỗ đó thôi'],
+      bad: { 3: [0, 1, 5], 4: [0, 1, 2, 5] }, badt: { 3: 'Đang thiếu ngủ thì có học thêm cũng không vào. Bạn hãy chọn đi ngủ, hoặc nói với Thầy Cô.', 4: 'Đang thiếu tiền thì học thêm cũng không giải quyết được. Bạn cần nói sớm với một người nào đó.' },
       l: 'Người mà bạn sẽ nhắn tin', ph: 'Tên một người', after: 'Bạn gửi trước ảnh này cho người đó. Hôm nào bạn nhắn tin, người đó sẽ biết ngay cần làm gì.' }
   ],
   saved: [['mail12', 'Câu viết thêm cho chính mình'], ['low12', 'Chuẩn bị cho ngày nản']],
@@ -221,7 +221,7 @@ CDKS_ACTS[13] = {
         { t: 'Em là Minh, 25 tuổi, kỹ sư cơ khí ạ.', s: 6, k: 'ten' },
         { t: 'Nhà em có 5 người, em là con thứ hai.', s: 7, w: 'Câu này để khi nào được hỏi thì nói. Trong một phút đầu thì chưa cần.' },
         { t: 'Đồ án của em là một chiếc máy phân loại cà phê, tỷ lệ sai dưới 3%.', s: 11, k: 'lam' },
-        { t: 'Em chăm chỉ, hòa đồng và chịu được áp lực.', s: 8, w: 'Câu này không sai, nhưng Minh chưa kể chuyện gì để chứng minh. Hai câu có con số ở trên đã đủ cho công ty thấy điều đó rồi.' },
+        { t: 'Em chăm chỉ, hòa đồng và chịu được áp lực.', s: 8, w: 'Câu này không sai, nhưng Minh chưa kể chuyện gì để chứng minh. Hai câu có con số trong bài đã đủ cho công ty thấy điều đó rồi.' },
         { t: 'Em đã làm 2 năm ở xưởng khuôn. Nhóm em giảm được hàng lỗi từ 4% xuống 2,5%.', s: 13, k: 'lam' },
         { t: 'Em rất thích văn hóa Nhật và phim hoạt hình.', s: 8, w: 'Nói với công ty Nhật nào thì câu này cũng đúng, nên công ty không hiểu vì sao bạn lại chọn họ.' },
         { t: 'Công ty mình đang làm khuôn cho xe điện. Em rất muốn học đúng phần này.', s: 11, k: 'vi' },

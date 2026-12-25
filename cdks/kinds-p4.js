@@ -151,7 +151,7 @@
         e = Math.max(0, s.max - o.length);
         return head(s) + '<p class="tkt" aria-label="Còn ' + e + ' vé">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < e ? '' : 'u') + '">Vé ' + (i + 1) + '</i>'; }).join('') + '</p><div class="frl">' + DIR.map(function (m) {
           var op = o.indexOf(m.v) >= 0, dn = r[m.v] != null, w = s.d[m.v], lk = !op && !e && !all;
-          return '<button type="button" data-v="' + m.v + '" style="--p:' + m.c + '" class="' + (dn ? 'dn' : '') + '"' + (lk ? ' disabled' : '') + '>' + A.pic(m.pic, 44) + '<span><b>' + esc(m.t) + '</b><small>' + (dn || op ? esc(w.n) : all ? 'Đọc thêm, không mất vé' : esc(w.r.split(',')[0]) + ' kể chuyện') + '</small></span>' + (dn ? A.ic('check', 22) : A.ic('next', 22)) + '</button>';
+          return '<button type="button" data-v="' + m.v + '" style="--p:' + m.c + '" class="' + (dn ? 'dn' : '') + '"' + (lk ? ' disabled' : '') + '>' + A.pic(m.pic, 44) + '<span><b>' + esc(m.t) + '</b><small>' + (dn || op ? esc(w.n) : all ? 'Đọc thêm, không mất vé' : 'Chuyện của một ' + esc(w.r.charAt(0).toLowerCase() + w.r.slice(1).split(',')[0])) + '</small></span>' + (dn ? A.ic('check', 22) : A.ic('next', 22)) + '</button>';
         }).join('') + '</div>' + (all ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) {

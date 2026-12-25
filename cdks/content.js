@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.14';
+var CDKS_VER = '0.20.15';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -91,7 +91,7 @@ var CDKS_DAY = {
       { h: 15, bg: 'shop', sc: [['micro', 96, 8, 1.9], ['stop', 22, 60, .9], ['phone', 244, 54, 1]], t: 'Có một chi tiết lệch 0,02 mm, đúng bằng mức tối đa cho phép. Leader đang họp, 30 phút nữa mới xong.', o: [
         { t: 'Cho qua và ghi lại số đo', e: { t: 1, c: -1 }, r: 'Theo bản vẽ thì bạn làm đúng. Nhưng số đo sát mức cho phép có thể là dấu hiệu máy đang lệch dần.' },
         { t: 'Dừng máy, chờ leader ra', e: { c: 1, t: -1 }, r: 'Xưởng không làm ra thêm hàng lỗi. Nhưng cả dây chuyền phải dừng 30 phút, và bạn cũng chưa nêu được ý kiến của mình.' },
-        { t: 'Chạy tiếp, cứ 5 cái đo 1 cái, và nhắn cho leader', e: { t: 1, c: 1, s: -1 }, r: 'Vừa kịp tiến độ, vừa có số liệu để báo cáo. Nhưng nếu máy lệch nhanh hơn bạn nghĩ thì sẽ có vài cái bị lỗi, và bạn phải chịu trách nhiệm.' } ] },
+        { t: 'Chạy tiếp, cứ 5 cái đo 1 cái, và nhắn cho leader', e: { t: 1, c: 1, s: -1 }, r: 'Bạn vừa kịp tiến độ, vừa có số liệu để báo cáo. Nhưng nếu máy lệch nhanh hơn bạn nghĩ thì sẽ có vài cái bị lỗi, và bạn phải chịu trách nhiệm.' } ] },
       { h: 17, bg: 'dusk', sc: [['jig', 96, 24, 1.8], ['jp', 14, 26, 1], ['exit', 240, 48, 1.05]], t: 'Hết giờ làm, nhưng nhóm lắp đồ gá đang thiếu một người. 18 giờ 30 bạn có lớp tiếng Nhật.', o: [
         { t: 'Về nghỉ', e: { s: 2, c: -1 }, r: 'Bạn giữ được sức cho cả tuần. Nhưng nếu về nghỉ luôn thì bạn mất cả buổi học lẫn dịp học thêm việc.' },
         { t: 'Ở lại phụ lắp đồ gá', e: { t: 2, c: 1, s: -2, n: -1 }, r: 'Bạn học được một việc mà trong giờ làm không ai có thời gian dạy. Nhưng bạn lỡ mất buổi học tiếng Nhật. Bạn cũng nhớ hỏi rõ công ty xem ở lại như vậy có được tính giờ làm thêm không.' },
@@ -158,14 +158,14 @@ var CDKS_ACTS = {
           ['blueprint', 'Học tiếng Nhật và kỹ thuật chuyên ngành', 'Bạn học từ chuyên ngành, cách đọc bản vẽ theo chuẩn JIS, CAD, 5S và Kaizen.', 'Đến ga 11, bạn sẽ được tập nghe những câu người Nhật hay nói ở chỗ làm.'],
           ['talk', 'Làm CV và đi phỏng vấn', 'Công ty sẽ hỏi về những việc bạn đã làm, và để ý xem bạn trả lời thế nào.', 'Đến ga 13, bạn sẽ tập tự giới thiệu và thu âm lại để nghe thử.'],
           ['docpen', 'Nhận lời mời làm việc và xin visa', 'Bạn đọc kỹ hợp đồng rồi mới ký. Sau đó công ty nộp hồ sơ xin visa ở Nhật, còn bạn chuẩn bị giấy tờ của mình.', 'Ga 3 và ga 4 sẽ giúp bạn chuẩn bị cho bước này.'],
-          ['plane', 'Bay sang Nhật', 'Ngày đầu tiên đi làm. Kế hoạch 5 năm của bạn bắt đầu từ đây.', 'Đến ga 5, bạn sẽ được thử một ngày đi làm ở Nhật.']
+          ['plane', 'Bay sang Nhật', 'Đây là lúc bạn bắt đầu đi làm, và kế hoạch 5 năm của bạn cũng bắt đầu từ đây.', 'Đến ga 5, bạn sẽ được thử một ngày đi làm ở Nhật.']
         ],
-        ask: 'Bạn thấy bước nào sẽ khó nhất với mình?', cap: 'Đây là thời gian đào tạo theo Tikme, chưa tính lúc chờ phỏng vấn và chờ visa. Bạn hỏi thêm thầy cô nhé.', tik: ['Chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su', 'Nói kỹ hơn về chương trình và thời gian đào tạo.'] },
+        ask: 'Bạn thấy bước nào sẽ khó nhất với mình?', cap: 'Đây là thời gian đào tạo theo Tikme, chưa tính lúc chờ phỏng vấn và chờ visa. Bạn hỏi thêm Thầy Cô nhé.', tik: ['Chương trình Kỹ sư', 'https://tikme.com/chuong-trinh/ky-su', 'Nói kỹ hơn về chương trình và thời gian đào tạo.'] },
       { k: 'level', key: 'clear0', art: 'years', h: 'Bạn đã có kế hoạch 5 năm chưa?', p: 'Bạn bấm vào mức đúng với mình lúc này. Đến cuối khóa, mình sẽ hỏi lại.', need: 'Bạn chọn một mức nhé.',
         lv: ['Chưa nghĩ đến bao giờ', 'Có nghĩ rồi nhưng chưa viết ra', 'Biết sẽ làm ngành gì, nhưng chưa biết cụ thể là việc gì', 'Đã có mục tiêu cho 1 đến 2 năm đầu', 'Đã có mục tiêu cho cả 5 năm và biết cách tự kiểm tra'],
         rep: ['Không sao cả. Phần 1 sẽ cho bạn thông tin cần biết, sang Phần 2 bạn sẽ viết ra kế hoạch của mình.', 'Khi viết ra, bạn sẽ thấy ngay mình còn thiếu chỗ nào. Đến ga 8 bạn sẽ viết nhé.', 'Đến ga 5, bạn sẽ được xem từng năm kỹ sư ngành mình làm những việc gì.', 'Bạn đã đi trước nhiều người rồi. Hãy dùng khóa này để kiểm tra xem các mục tiêu đó có hợp lý không.', 'Tốt quá. Trong Phần 1, bạn thử tìm xem có thông tin nào khiến kế hoạch của mình phải thay đổi không nhé.'] },
       { k: 'sign', key: 'sign', h: 'Viết cho chính mình lúc nản', p: 'Nếu có lúc bạn muốn bỏ cuộc, bạn cần nhớ lại điều gì? Bạn viết 1 đến 3 câu rồi ký tên. Đến ga 12, bạn sẽ đọc lại lời nhắn này.', need: 'Bạn viết lời nhắn và ký tên nhé.',
-        let: 'letter', nx: 'Cất lời nhắn', ph: 'Ví dụ: Mình đã nghỉ việc ở công ty cũ để theo con đường này. Trước khi bỏ cuộc, hãy nói chuyện với thầy cô một lần đã.', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
+        let: 'letter', nx: 'Cất lời nhắn', ph: 'Ví dụ: Mình đã nghỉ việc ở công ty cũ để theo con đường này. Trước khi bỏ cuộc, hãy nói chuyện với Thầy Cô một lần đã.', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
         reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', i: 'lan20', ia: 'Bảng 20 tờ kết quả phỏng vấn: 19 tờ trượt, một người vừa dán tờ thứ 20, đậu', m: 2, p: [
           'Anh Hà Ngọc Bách học Bách khoa Đà Nẵng, sau đó vào học lớp KS5. Lúc đầu anh nghĩ mình đã có bằng đại học thì chuyện học tiếng Nhật và phỏng vấn chắc sẽ không khó.',
           'Nhưng thực tế, anh phải phỏng vấn đến 20 lần mới đậu và mất hơn 15 tháng học. Anh nói: “Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.”',
@@ -214,8 +214,8 @@ var CDKS_ACTS = {
         reads: [{ t: 'Anh Nguyễn Ngọc Dũng: từ màn hình LCD đến máy trao đổi nhiệt', i: 'doi', ia: 'Một kỹ sư ôm bản vẽ đi từ màn hình LCD và máy giặt sang máy trao đổi nhiệt', m: 3, p: [
           'Anh Dũng học lớp KS1 và sang Nhật tháng 9/2009. Ba năm đầu, anh làm ở bộ phận nghiên cứu, phát triển của Panasonic: 2 năm thiết kế màn hình LCD, 1 năm thiết kế máy giặt.',
           'Sau đó anh chuyển sang thiết kế máy trao đổi nhiệt dạng tấm, loại dùng cho nhà máy điện, nhà máy lọc dầu và tàu lớn. Sản phẩm này khác hẳn những gì anh từng làm. Nhưng cách thiết kế và tiếng Nhật thì anh vẫn dùng được.',
-          'Lúc viết thư này, anh đang đi công tác ở Hàn Quốc để bàn về kỹ thuật cho một dự án lọc dầu lớn ở Việt Nam.',
-          'Tháng 12/2013, anh đậu N1. Cách học của anh là: gặp từ mới thì tra từng chữ kanji, rồi viết lại 10 đến 15 lần cho đến khi không cần mở sách. Mỗi mẫu ngữ pháp, anh đặt một câu mà mình thích. Còn những chủ đề hay gặp, anh viết sẵn vài đoạn ngắn rồi mới đi nói chuyện.'],
+          'Lúc viết thư kể lại những chuyện này, anh đang đi công tác ở Hàn Quốc để bàn về kỹ thuật cho một dự án lọc dầu lớn ở Việt Nam.',
+          'Tháng 12/2013, anh đậu N1. Cách học của anh là: gặp từ mới thì tra từng chữ Hán, rồi viết lại 10 đến 15 lần cho đến khi không cần mở sách. Mỗi mẫu ngữ pháp, anh đặt một câu mà mình thích. Còn những chủ đề hay gặp, anh viết sẵn vài đoạn ngắn rồi mới đi nói chuyện.'],
           q: 'Nếu phải chuyển sang làm một sản phẩm hoàn toàn khác, kỹ năng nào của bạn vẫn dùng được?', s: ['Esuhai: thư của anh Nguyễn Ngọc Dũng', 'https://esuhai.vn/news/3DBA0/ky-su-nguyen-ngoc-dung-khong-ngung-no-luc-de-thanh-cong.html'] }] }
     ],
     saved: [['msg2', 'Báo cáo của bạn'], ['prob', 'Một vấn đề bạn muốn giải quyết']],
@@ -242,7 +242,7 @@ var CDKS_ACTS = {
         l: { t: 'Thời gian ở hiện trường', n: 'Dự kiến làm việc ở Nhật', jp: 'Nhân viên Nhật mới vào cũng làm như vậy', pl: 'Có kế hoạch đào tạo bằng văn bản' },
         r: { jp: 'Nếu chỉ người nước ngoài phải làm thì khó được chấp nhận.', big: 'Nếu thời gian đào tạo chiếm phần lớn thời gian làm việc ở Nhật thì khó được chấp nhận.', pl: 'Đào tạo quá 1 năm thì công ty phải nộp kế hoạch đào tạo.', ok: 'Đã đủ các điều kiện chính.' },
         after: 'Khi công ty nói “em ra hiện trường trước nhé”, bạn hãy hỏi đúng 4 điều này. Đây là cách tính đơn giản để dễ học, còn thực tế thì từng hồ sơ được xét riêng.',
-        voice: { ja: '日本人の補助ではなく、メインの業務を担当させるべきです。', vi: 'Nên giao cho các bạn ấy công việc chính, chứ không phải chỉ để phụ việc cho người Nhật.', who: 'Ông Shimada Hideki, Giám đốc công ty gia công kim loại Shinei Seiki, Osaka. 13 trong 28 người ở đây có visa Kỹ sư', d: 'Phỏng vấn tháng 8/2021', u: 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/shinneiseiki.pdf' },
+        voice: { ja: '日本人の補助ではなく、メインの業務を担当させるべきです。', vi: 'Nên giao cho các bạn ấy công việc chính, chứ không phải những việc phụ giúp người Nhật.', who: 'Ông Shimada Hideki, Giám đốc công ty gia công kim loại Shinei Seiki, Osaka. 13 trong 28 người ở đây có visa Kỹ sư', d: 'Phỏng vấn tháng 8/2021', u: 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/shinneiseiki.pdf' },
         reads: [{ t: 'Quy định về đào tạo ở hiện trường, bản rút gọn', i: 'xuong', ia: 'Hai nhân viên mới cùng được chỉ việc ở xưởng. Bên dưới là thanh thời gian: đoạn đào tạo ngắn, đoạn làm công việc chuyên môn dài', m: 3, p: [
           'Cục Xuất nhập cảnh gọi thời gian này là 実務研修 (じつむけんしゅう), nghĩa là đào tạo qua công việc thực tế. Bình thường, người có visa Kỹ sư không được làm công nhân nhà máy, công nhân công trường, phục vụ hay dọn dẹp. Nhưng trong thời gian đào tạo này thì được, nếu có đủ các điều kiện dưới đây.',
           'Điều kiện thứ nhất: nhân viên Nhật tốt nghiệp đại học khi mới vào cũng được đào tạo như vậy. Nếu chỉ người nước ngoài phải làm mà công ty không có lý do hợp lý thì hồ sơ không được chấp nhận. Học tiếng Nhật được xem là một lý do hợp lý.',
@@ -293,7 +293,7 @@ var CDKS_ACTS = {
             q: 'Nếu bạn muốn làm thiết kế thì 2 năm làm ở xưởng giúp được gì cho bạn, và khiến bạn chậm lại ở chỗ nào?' },
           { t: 'Chị Thanh: kỹ sư thiết kế cầu ở Tokyo', i: 'cau', ia: 'Một nữ kỹ sư cầm bản vẽ đứng trước cây cầu', m: 2, p: [
             'Chị Nguyễn Thị Yến Thanh học kỹ thuật xây dựng và tiếng Nhật ở một trường cao đẳng tại Việt Nam. Ra trường, chị làm khoảng 1 năm ở một công ty xây dựng có làm việc với Nhật.',
-            'Lúc mới vào công ty I.S.S. ở Tokyo, chị chưa nói được nhiều tiếng Nhật. Khoảng 5 tháng đầu, chị làm thử từ Việt Nam và có phiên dịch hỗ trợ. Khi mới sang Nhật, chị vẫn phải dùng thêm máy phiên dịch.',
+            'Lúc mới vào công ty I.S.S. ở Tokyo, chị chưa nói được nhiều tiếng Nhật. Khoảng 5 tháng đầu, chị ở Việt Nam làm thử việc từ xa, và có phiên dịch hỗ trợ. Khi mới sang Nhật, chị vẫn phải dùng thêm máy phiên dịch.',
             'Công việc đầu tiên của chị là thiết kế thiết bị hạ tầng: tính tải trọng và bố trí giá đỡ trên bản vẽ. Công ty còn đưa chị đến công trường và nhà máy để chị hiểu công việc hơn. Tháng 2/2025, chị chuyển sang nhóm thiết kế cầu.',
             'Trước đây, công ty khó giao những bản vẽ hạ tầng phức tạp cho công ty đối tác ở Việt Nam. Từ khi có chị, hai bên trao đổi được từng chi tiết bằng tiếng Việt, nên công ty mới giao được những bản vẽ đó.'],
             q: 'Ngoài chuyên môn, bạn có điều gì mà một kỹ sư Nhật không có?', s: ['JETRO, 19/3/2025: công ty I.S.S.', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/d025a91175252425.html'] }
@@ -313,7 +313,7 @@ var CDKS_ACTS = {
         reads: [{ t: 'Vào làm rồi, công ty đánh giá tiếng Nhật của bạn thế nào?', i: 'lop', ia: 'Lớp tiếng Nhật trong giờ làm việc, một nhân viên đang tập nghe điện thoại', m: 3, p: [
           'Fujikoso là công ty làm thiết bị tự động hóa ở tỉnh Ehime. Công ty có 73 nhân viên, khoảng một phần mười là người nước ngoài. Khi tuyển, công ty nhận người có tiếng Nhật khoảng N3.',
           'Sau khi vào làm, nhân viên nước ngoài được học tiếng Nhật 2 buổi mỗi tuần, mỗi buổi khoảng 4 giờ, ngay trong giờ làm việc. Lớp học này không phải để luyện thi. Mọi người tập nghe điện thoại của khách hàng và tập những tình huống có thật ở công ty.',
-          'Công ty cũng nói rõ với nhân viên: học tiếng Nhật là một phần của công việc, và kết quả học được tính vào đánh giá.',
+          'Công ty cũng nói rõ với nhân viên: học tiếng Nhật là một phần của công việc, và công ty cũng xét kết quả học tập khi đánh giá nhân viên.',
           'Ngành xây dựng cũng cần tiếng Nhật. Báo cáo ngày 31/3/2026 của Bộ Đất đai, Hạ tầng Nhật giới thiệu 15 công ty xây dựng muốn tuyển kỹ sư nước ngoài, trong đó 13 công ty yêu cầu từ N3 trở lên.',
           'Còn một khó khăn mà ít ai nói trước cho bạn: tiếng địa phương. Ở công ty xây dựng Uematsu, tỉnh Saga, một nhân viên người Việt kể rằng điều khó đầu tiên của mình là nghe tiếng địa phương Saga.'],
           q: 'Trong 6 tháng tới, bạn sẽ luyện phần nào trước: nghe, nói hay từ chuyên ngành? Vì sao?', s: ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'] }] },
@@ -325,7 +325,7 @@ var CDKS_ACTS = {
           { l: 'Lương tháng', v: '230.000 yên, đã gồm 40 giờ làm thêm', hot: 1, w: 'Ở Nhật có cách trả lương này. Nhưng như vậy nghĩa là lương cơ bản thấp hơn con số 230.000 yên khá nhiều. Bạn hãy hỏi lương cơ bản là bao nhiêu, và nếu làm thêm quá 40 giờ thì tính thế nào.' },
           { l: 'Loại hợp đồng', v: '1 năm, có xét gia hạn', hot: 1, w: 'Hợp đồng có thời hạn thì bạn nên hỏi thêm: cần những gì để được gia hạn, và khi nào thì được làm nhân viên chính thức (正社員)? Đến ga 9, chị Huyền Trân sẽ kể chị đã được chuyển thành nhân viên chính thức như thế nào.' },
           { l: 'Các khoản bị trừ', v: 'Thuế, bảo hiểm, tiền nhà 35.000 yên', hot: 0, w: 'Đây là những khoản thường gặp. Nhưng bạn vẫn nên hỏi xem mỗi tháng mình còn nhận được bao nhiêu.' },
-          { l: 'Khoản khác', v: 'Đặt cọc 3.000 USD, trả lại sau 2 năm', hot: 1, w: 'Đã đóng tiền cọc thì khi có chuyện, bạn rất khó nghỉ việc. Bạn đừng đóng khi chưa biết khoản này dựa trên quy định nào. Hãy hỏi thầy cô trước đã.' },
+          { l: 'Khoản khác', v: 'Đặt cọc 3.000 USD, trả lại sau 2 năm', hot: 1, w: 'Đã đóng tiền cọc thì khi có chuyện, bạn rất khó nghỉ việc. Bạn đừng đóng khi chưa biết khoản này dựa trên quy định nào. Hãy hỏi Thầy Cô trước đã.' },
           { l: 'Đào tạo', v: '6 tháng ở xưởng cùng nhân viên mới người Nhật', hot: 0, w: 'Có thời hạn rõ ràng, và người Nhật cũng làm như vậy. Đúng với điều kiện bạn đã học ở ga 3.' }
         ], after: 'Một lời mời có vài chỗ chưa rõ thì chưa chắc đã là xấu. Quan trọng là khi bạn hỏi, công ty trả lời thế nào.' },
       { k: 'net', key: 'net4', h: 'Mỗi tháng bạn còn lại bao nhiêu tiền?', p: 'Bạn kéo 4 thanh theo cách mà mình định sống ở Nhật. Số tiền còn lại là để dành, và để phòng lúc ốm đau.', need: 'Bạn bấm xem cả năm thứ hai nữa, rồi kéo sao cho số tiền còn lại không bị âm nhé.',
@@ -378,7 +378,7 @@ var CDKS_ACTS = {
           'Công ty cho biết, người được chọn làm trưởng dự án phải có kiến thức về thiết bị và có kinh nghiệm, còn là người nước nào thì không quan trọng.'],
           q: 'Trong 5 năm đó, bạn nghĩ giai đoạn nào quan trọng nhất? Để làm được như anh Hòa, bạn cần có thêm những gì?', s: ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html'] }] },
       { k: 'field', key: 'field', tik: ['Visa Kỹ sư', 'https://tikme.com/visa/ky-su', 'Có công việc từng năm của mỗi ngành.'], h: 'Trong 6 năm đầu, kỹ sư ngành bạn làm những việc gì?', p: 'Bạn chọn ngành, rồi bấm vào từng năm để xem.', need: 'Bạn chọn ngành và xem đến năm 6 nhé.', src: 'Theo Tikme. Mức lương là con số ước tính. 1 man là 10.000 yên, còn 1 triệu yên là 100 man.', la: '20–25 man/tháng', lb: '4,3–5,3 triệu yên/năm, chia đều ra là 36–44 man/tháng' },
-      { k: 'two', key: 'feel', h: 'Qua ga này, bạn hiểu thêm điều gì?', p: 'Khi lên lớp, thầy cô sẽ hỏi thêm bạn về 2 câu này.', need: 'Bạn điền cả hai ô nhé.',
+      { k: 'two', key: 'feel', h: 'Qua ga này, bạn hiểu thêm điều gì?', p: 'Khi lên lớp, Thầy Cô sẽ hỏi thêm bạn về 2 câu này.', need: 'Bạn điền cả hai ô nhé.',
         f: [{ k: 'like', pic: 'heart', l: 'Phần việc mà mình thấy hợp với mình', ph: 'Ví dụ: tìm nguyên nhân gây lỗi bằng số liệu' }, { k: 'worry', pic: 'pulse', l: 'Điều mình lo nhất là gì, vì sao lo?', ph: 'Ví dụ: mình sợ không theo kịp cuộc họp sáng, vì mình nghe còn yếu' }] }
     ],
     saved: [['day', 'Sáu quyết định trong một ngày'], ['senior', 'Cách bạn xử lý khi chỉ được giao việc đo'], ['field', 'Ngành bạn đã xem'], ['feel', 'Điều bạn hiểu thêm']],

@@ -28,7 +28,7 @@
           p0: '40', p1: '50',
           dq: 'Bạn nói gì với Hoa?', dl: [['“Chuyện quan trọng vậy mà sao giờ bạn mới nói?”', 0, 'Hoa xin lỗi. Nhưng lần sau, Hoa sẽ ngại nói ra những điều mình không chắc.'], ['“Thôi được rồi, để mình tự sửa.”', 0, 'Bản vẽ sửa xong, nhưng chuyện này sẽ xảy ra lần nữa, vì nhóm chưa có chỗ chung để báo thay đổi.'], ['“May quá, vẫn chưa cắt. Lần sau khách đổi gì thì mình nhắn ngay vào nhóm chung nhé.”', 1, 'Hoa thấy nhẹ người, và cả nhóm có một cách làm mới. Sau này ai nghe được gì cũng nhắn vào đó.']],
           why: 'Trong nhóm, ai cũng hay nghĩ “chắc mọi người biết rồi”. Vì vậy, trước khi chốt một việc, bạn hỏi thêm một câu: còn ai biết điều gì mà cả nhóm chưa biết không?',
-          v: { cap: 'Một trưởng phòng kỹ thuật nói về ba kỹ sư người Việt', ja: '疑問に思った部分は納得するまで聞いてくるし、他部署とも積極的にやりとりしています。', vi: 'Chỗ nào thắc mắc thì các bạn hỏi đến khi hiểu mới thôi, và cũng chủ động trao đổi với các phòng khác.', who: 'Ông Motomura (本村), trưởng phòng kỹ thuật một công ty làm xe công trình có khoảng 200 nhân viên', d: 'Trang của Persol Excel HR Partners, trang không ghi ngày', u: PERSOL },
+          v: { cap: 'Một trưởng phòng kỹ thuật nói về ba kỹ sư người Việt', ja: '疑問に思った部分は納得するまで聞いてくるし、他部署とも積極的にやりとりしています。', vi: 'Chỗ nào thắc mắc thì các bạn hỏi đến khi hiểu mới thôi, và cũng chủ động trao đổi với các phòng khác.', who: 'Ông Motomura (本村), trưởng phòng kỹ thuật một công ty làm xe công trình có khoảng 200 nhân viên', d: 'Đăng trên trang của Persol Excel HR Partners, không ghi ngày', u: PERSOL },
           jt: 'Hai câu dùng được ngay trong nhóm', j: [{ ja: 'ほかに 変わった ことは ありますか。', yomi: 'ほかに かわった ことは ありますか。', vi: 'Còn gì thay đổi nữa không ạ?' }, { ja: '終わりました。何か 手伝う ことは ありますか。', yomi: 'おわりました。なにか てつだう ことは ありますか。', vi: 'Em làm xong rồi ạ. Có việc gì em giúp được không?' }],
           after: 'Ở công ty Nhật, phần của bạn xong thì vẫn chưa gọi là xong. Cả nhóm xong thì mới là xong.',
           word: { ja: '共有します', yomi: 'きょうゆうします', vi: 'Em xin chia sẻ để cả nhóm cùng biết', note: 'Bạn dùng khi gửi một thông tin vào nhóm chung. Ví dụ: 変更を 共有します。' },
@@ -53,7 +53,7 @@
             { n: 'Trưởng phòng', w: 'cấp trên', s: 'Nghe xong, Trưởng phòng phải quyết định.', pic: 'office', o: ['a', 'x', 'b', 't', 'e'], y: ['a', 'b', 'e'],
               m: { a: '“Lỗi gì, bao nhiêu cái?”', b: '“Hàng đang ở đâu? Khách đã nhận chưa?”', e: '“Vậy em định xử lý thế nào?”' }, z: { x: '“Ai làm thì để sau. Bây giờ cần lo cho khách trước.”', t: '“Phần sửa máy thì em nói với tổ máy nhé.”' }, ok: '“Được. Em chuẩn bị 12 cái mới, tôi gọi cho khách trước để xin lỗi.”',
               j: { ja: 'すみません、不良が 12個 ありました。もう お客様に 送りました。', yomi: 'すみません、ふりょうが じゅうにこ ありました。もう おきゃくさまに おくりました。', vi: 'Em xin lỗi, có 12 cái bị lỗi ạ. Hàng đã gửi cho khách rồi ạ.' } },
-            { n: 'Bạn làm ca chiều', w: 'đồng nghiệp', s: 'Nghe xong, bạn ấy phải làm tiếp ở máy.', pic: 'gear', o: ['h', 'd', 'n', 'x', 'o'], y: ['d', 'n', 'o'],
+            { n: 'Đồng nghiệp làm ca chiều', w: 'đồng nghiệp', s: 'Nghe xong, bạn ấy phải làm tiếp ở máy.', pic: 'gear', o: ['h', 'd', 'n', 'x', 'o'], y: ['d', 'n', 'o'],
               m: { d: '“Ủa, máy số 3 đang chạy hay đang dừng vậy?”', n: '“Vì sao dừng? Mình bật lại có được không?”', o: '“Vậy chiều nay mình làm ở máy nào?”' }, z: { h: '“Mình không gặp khách nên chưa cần biết phần này.”', x: '“Nói tên vậy bạn ấy ngại lắm. Mình chỉ cần biết máy bị gì.”' }, ok: '“Mình hiểu rồi. Mình chạy máy số 2, không đụng đến máy số 3.”',
               j: { ja: '3番の 機械は 止めて います。使わないで ください。', yomi: 'さんばんの きかいは とめて います。つかわないで ください。', vi: 'Máy số 3 đang dừng. Bạn đừng dùng nhé.' } },
             { n: 'Công ty khách', w: 'khách hàng', s: 'Trưởng phòng đã gọi xin lỗi, và nhờ bạn viết thư gửi theo.', pic: 'plan', o: ['a', 'n', 'k', 'd', 'h'], y: ['a', 'k', 'h'],
@@ -69,7 +69,7 @@
           word: { ja: '不良', yomi: 'ふりょう', vi: 'Hàng lỗi', note: 'Ở xưởng, bạn sẽ nghe từ này hằng ngày. 不良が 3個 あります là “có 3 cái bị lỗi”.' },
           src: [['Cục Kinh tế Kansai: phỏng vấn Daiko Seisakusho, 7/2021', DAIKO]] },
         { k: 'habit', key: 'hb17', note: 'Một câu ngắn là đủ: việc gì, đã xong chưa, còn vướng chỗ nào.', h: 'Báo cáo và xác nhận', ic: 'talk', ga: 17, id: 'horenso',
-          why: ['Gặp chuyện khó mà nói sớm thì chuyện nhỏ không thành chuyện lớn. Nhưng lúc rối thì khó mở lời lắm, nên ngày thường bạn phải tập báo cho quen.', 'Bạn có thể tập ngay ở lớp: làm xong bài thầy cô giao thì bạn báo một câu. Đừng đợi thầy cô hỏi.'],
+          why: ['Gặp chuyện khó mà nói sớm thì chuyện nhỏ không thành chuyện lớn. Nhưng lúc rối thì khó mở lời lắm, nên ngày thường bạn phải tập báo cho quen.', 'Bạn có thể tập ngay ở lớp: làm xong bài Thầy Cô giao thì bạn báo một câu. Đừng đợi Thầy Cô hỏi.'],
           w: ['làm xong một việc được giao', 'thấy mình sắp trễ hoặc làm sai', 'biết có người đang đợi việc của mình'], a: ['báo ngay trong ngày hôm đó', 'nhắn một câu có con số và có giờ', 'báo một câu, rồi hỏi người đó cần gì thêm không'] }
       ]
     },
@@ -104,7 +104,7 @@
         { k: 'habit', key: 'hb18', note: 'Tuần nào chưa nghĩ ra, bạn hỏi một người bạn: “Việc nào làm bạn mất thời gian nhất?”', h: 'Mỗi tuần đề xuất một cải tiến', ic: 'bulb', ga: 18, id: 'viecko', hc: 'Dám thử việc khó', up: 11,
           ut: 'Bây giờ bạn lên mức khó hơn: ngoài việc dám nói, bạn đưa ra một ý để việc chung tốt hơn.',
           why: ['Đưa ra một ý thì ai cũng ngại. Bạn tập trước với chuyện nhỏ ở lớp, thì khi vào công ty sẽ bớt ngại.', 'Ý của bạn không cần lớn. Bớt được một phút mỗi ngày cho cả lớp 20 người thì một tháng cũng được mấy tiếng rồi.'],
-          w: ['phải làm lại một việc lần thứ hai', 'mất thời gian đi tìm đồ hoặc tìm bài', 'học xong buổi cuối tuần'], a: ['viết một câu đề xuất vào sổ', 'nghĩ một cách nhanh hơn rồi thử luôn', 'kể với thầy cô hoặc cả nhóm một ý để làm tốt hơn'] }
+          w: ['phải làm lại một việc lần thứ hai', 'mất thời gian đi tìm đồ hoặc tìm bài', 'học xong buổi cuối tuần'], a: ['viết một câu đề xuất vào sổ', 'nghĩ một cách nhanh hơn rồi thử luôn', 'kể với Thầy Cô hoặc cả nhóm một ý để làm tốt hơn'] }
       ]
     },
     19: {
@@ -120,7 +120,7 @@
           f: [['Khách hàng', 'plan'], ['Giám đốc', 'office'], ['Tổ trưởng ở xưởng', 'wrench']],
           say: { k0: '“Vẫn trễ hơn ngày tôi cần.”', k1: '“Kịp ngày, nhưng nếu có hàng lỗi thì tôi phải dừng cả dây chuyền.”', k2: '“100 cái đầu kịp ngày lắp thử. Cảm ơn nhé.”', k3: '“Kịp ngày rồi, cảm ơn nhé.”', k4: '“Khoan đã. Ngày thứ 7 tôi mới cần 100 cái, sớm hơn thì tôi không có chỗ để.”', g0: '“Lô này lãi khoảng 250.000 yên. Tốn thêm vậy thì gần như làm không công.”', g1: '“Chi phí như vậy thì được.”', x0: '“Làm thêm nhiều tối liền như vậy, anh em mệt thì dễ bị thương.”', x1: '“Được, xưởng làm được.”' },
           win: 'Cả ba người đều đồng ý, vì bạn đã hỏi đúng một câu. Khách chỉ cần đúng ngày cho 100 cái, chứ không phải cả 300 cái.',
-          v: { cap: 'Một Giám đốc viết cho nhân viên của mình', ja: '物理的に無理なものは「できません」と言うべき。', vi: 'Việc gì thực sự không làm được thì nên nói là “không làm được”.', n: 'Ông viết thêm rằng điều gì khách nói cũng “vâng, vâng” thì là tự làm khó mình.', who: 'Ông Yatabe Tsuyoshi (谷田部剛), Giám đốc công ty làm bảng tên máy Yatabe Meiban', d: 'Blog của công ty, 28/8/2026', u: YATABE },
+          v: { cap: 'Một Giám đốc viết cho nhân viên của mình', ja: '物理的に無理なものは「できません」と言うべき。', vi: 'Việc gì thực sự không làm được thì nên nói là ‘không làm được’.', n: 'Ông viết thêm rằng điều gì khách nói cũng “vâng, vâng” thì là tự làm khó mình.', who: 'Ông Yatabe Tsuyoshi (谷田部剛), Giám đốc công ty làm bảng tên máy Yatabe Meiban', d: 'Blog của công ty, 28/8/2026', u: YATABE },
           mq: 'Khi bị giục, bạn hay làm gì nhất?', mo: [['Mình hay nhận lời ngay', 'Lần sau, bạn nói: “Em kiểm tra rồi trả lời trước 15 giờ nhé.” Nhận lời chậm một chút thì giữ lời dễ hơn.'], ['Mình hay làm nhanh và bỏ bước kiểm tra', 'Bạn chọn trước một bước không bao giờ bỏ, ví dụ đọc lại con số một lần. Gấp đến đâu cũng giữ bước đó.'], ['Mình hay tự làm hết, không nhờ ai', 'Khi thấy không kịp, bạn chia việc ra và nhờ đúng một phần nhỏ. Người khác dễ nhận lời giúp hơn.']],
           j: [{ ja: '確認して、3時までに お返事します。', yomi: 'かくにんして、さんじまでに おへんじします。', vi: 'Tôi sẽ kiểm tra và trả lời trước 3 giờ ạ.' }, { ja: '100個だけ 先に 送っても いいですか。', yomi: 'ひゃっこだけ さきに おくっても いいですか。', vi: 'Chúng tôi gửi trước 100 cái có được không ạ?' }],
           after: 'Kế hoạch 5 năm của bạn cũng có ba thứ này: chất lượng, chi phí và thời hạn. Khi đổi một thứ, bạn nhớ xem hai thứ còn lại.',
@@ -142,7 +142,7 @@
       q: 'Bạn nghĩ sẵn một sự cố có thể xảy ra với mình', ph: 'Ví dụ: Mình làm hỏng thước đo của xưởng.', oq: 'Bạn muốn tập báo cho ai?', o: ['Cấp trên', 'Đồng nghiệp', 'Khách hàng', 'Đối tác'], q2: 'Câu đầu tiên bạn sẽ nói', ph2: 'Ví dụ: Em xin lỗi, em vừa làm rơi thước đo, và nó bị lệch 0,1 mm ạ.' },
     18: { k: 'hai', ses: 'Học phần 3, buổi 3', t: 'Kế hoạch đã sửa và một đề xuất cải tiến', d: 'Chỗ bạn đã đổi trong kế hoạch, và phiếu đề xuất của bạn', at: 'Nhóm 3 trình bày trước. Sau đó, cả lớp thi đề xuất cải tiến cho chính lớp học này. Ý nào được chọn thì tuần sau lớp làm thử.',
       q: 'Ở lớp mình, bạn muốn cải tiến điều gì?', ph: 'Ví dụ: Để một hộp bút chung ở bàn đầu, ai quên thì mượn.' },
-    19: { one: 1, k: 'mot', ses: 'Học phần 3, buổi 4', t: 'Kế hoạch 1 trang', d: 'Trang kế hoạch, mục tiêu đầu tiên và câu hỏi bạn thấy khó nhất', at: 'Nhóm 4 trình bày trước, rồi từng bạn nói kế hoạch của mình trong 90 giây. Thầy cô và cả lớp hỏi lại.',
+    19: { one: 1, k: 'mot', ses: 'Học phần 3, buổi 4', t: 'Kế hoạch 1 trang', d: 'Trang kế hoạch, mục tiêu đầu tiên và câu hỏi bạn thấy khó nhất', at: 'Nhóm 4 trình bày trước, rồi từng bạn nói kế hoạch của mình trong 90 giây. Thầy Cô và cả lớp hỏi lại.',
       q: 'Nói xong 90 giây, bạn muốn người nghe nhớ điều gì nhất?', ph: 'Ví dụ: Mình đang học 2 tiếng mỗi ngày để thi N3 vào tháng 7.' }
   };
 

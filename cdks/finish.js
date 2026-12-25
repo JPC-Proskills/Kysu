@@ -80,10 +80,10 @@
     /* ---------- báo cáo: các mục giống nhau ở chữ và ở ảnh ---------- */
     function rep() {
       var x = sum(), p = x.p;
-      return [{ l: 'Kết quả', t: 'Đã qua 19/19 ga, từ ' + dmy(x.t0) + ' đến ' + dmy(x.t1) + '.\nTrước khi đến lớp: đã chuẩn bị ' + x.lop[0] + '/' + x.lop[1] + ' buổi.' }, { l: 'Mục tiêu đầu tiên', t: x.goalFull || x.goal }, { l: 'Hướng đi trong 5 năm tới', t: p.dir + (p.why ? '\nVì sao: ' + p.why : '') }, { l: 'Các mốc chính', t: p.ms.join('\n') }, { l: 'Việc đang làm mỗi tuần', t: p.now }, { l: 'Thói quen đang rèn', t: x.hb.slice(-3).join('\n') }, { l: 'Điều em cần được giúp', t: p.help }, { l: 'Lời nhắn cho thầy cô', t: x.ask }].filter(function (b) { return has(b.t); });
+      return [{ l: 'Kết quả', t: 'Đã qua 19/19 ga, từ ' + dmy(x.t0) + ' đến ' + dmy(x.t1) + '.\nTrước khi đến lớp: đã chuẩn bị ' + x.lop[0] + '/' + x.lop[1] + ' buổi.' }, { l: 'Mục tiêu đầu tiên', t: x.goalFull || x.goal }, { l: 'Hướng đi trong 5 năm tới', t: p.dir + (p.why ? '\nVì sao: ' + p.why : '') }, { l: 'Các mốc chính', t: p.ms.join('\n') }, { l: 'Việc đang làm mỗi tuần', t: p.now }, { l: 'Thói quen đang rèn', t: x.hb.slice(-3).join('\n') }, { l: 'Điều em cần được giúp', t: p.help }, { l: 'Lời nhắn cho Thầy Cô', t: x.ask }].filter(function (b) { return has(b.t); });
     }
     function txt() { return 'BÁO CÁO HOÀN THÀNH KHÓA CAREER DESIGN CHO KỸ SƯ\nHọc viên: ' + (S().name || '') + '\n\n' + rep().map(function (b) { return b.l + ':\n' + b.t; }).join('\n\n'); }
-    function repPNG(cb) { E.lopCard({ ses: 'Báo cáo gửi thầy cô', t: 'Hoàn thành khóa Career Design' }, rep(), cb); }
+    function repPNG(cb) { E.lopCard({ ses: 'Báo cáo gửi Thầy Cô', t: 'Hoàn thành khóa Career Design' }, rep(), cb); }
 
     function h() {
       var x = sum(), hub = !!(W.PS && W.PS.evidence), r = d().rp || {};
@@ -91,8 +91,8 @@
       return '<img class="cardimg vei" id="vei" alt="Vé hoàn thành hành trình của ' + esc(S().name) + '"><a class="btn btn--soft pgt" id="ved" download="ve-hoan-thanh.png">Lưu vé vào máy</a>' +
         '<h2 class="pgb">Mục tiêu bạn sẽ mang theo</h2><p class="cap">Đây là những điều quan trọng nhất bạn đã viết trong khóa. Bấm vào nếu bạn muốn sửa.</p>' + row('plan', 'Mục tiêu đầu tiên' + (x.dl ? ', hạn ' + dmy(x.dl) : ''), x.goal, '#/9/3') + row('plane', 'Hướng đi trong 5 năm tới', x.p.dir, '#/15/2') + row('calendar', 'Việc đang làm mỗi tuần', x.p.now, '#/19/2') + row('heart', 'Thói quen gần đây nhất', x.hb[x.hb.length - 1], '#/so') +
         '<div class="slg slg--l pgt"><small>Câu slogan của bạn</small><div id="slg">' + slgH() + '</div></div>' +
-        '<h2 class="pgb" id="rpt">Gửi báo cáo cho thầy cô</h2><p class="cap">' + (hub ? 'Báo cáo được gửi qua Oden Hub. Bạn xem lại trước khi gửi nhé.' : 'Khóa học không tự gửi gì cả. Bạn xem lại, rồi tự gửi cho thầy cô qua ứng dụng nhắn tin.') + '</p>' +
-        '<label class="fl"><span>Lời nhắn cho thầy cô <small>(không bắt buộc)</small></span><textarea id="rpm" rows="3" maxlength="400" placeholder="Ví dụ: Em chưa chắc về mốc N2 ở năm 3, em muốn được thầy cô góp ý.">' + esc(r.m) + '</textarea></label>' +
+        '<h2 class="pgb" id="rpt">Gửi báo cáo cho Thầy Cô</h2><p class="cap">' + (hub ? 'Báo cáo được gửi qua Oden Hub. Bạn xem lại trước khi gửi nhé.' : 'Khóa học không tự gửi gì cả. Bạn xem lại, rồi tự gửi cho Thầy Cô qua ứng dụng nhắn tin.') + '</p>' +
+        '<label class="fl"><span>Lời nhắn cho Thầy Cô <small>(không bắt buộc)</small></span><textarea id="rpm" rows="3" maxlength="400" placeholder="Ví dụ: Em chưa chắc về mốc N2 ở năm 3, em muốn được Thầy Cô góp ý.">' + esc(r.m) + '</textarea></label>' +
         '<details class="more"><summary>Xem nội dung báo cáo</summary><div id="rpv">' + repH() + '</div></details>' +
         '<button type="button" class="btn btn--go" id="rps">' + (hub ? 'Gửi trên Oden Hub' : 'Gửi báo cáo') + '</button><div class="row rp2 pgt"><button type="button" class="btn btn--soft" id="rpc">Chép chữ</button><a class="btn btn--soft" id="rpd" download="bao-cao-career-design.png">Lưu ảnh</a></div><p class="cap" id="rpo" role="status">' + (r.t ? 'Lần gửi gần nhất: ' + dmy(r.t) + '.' : '') + '</p>';
     }
@@ -108,7 +108,7 @@
       on(q('#rpc'), 'click', function () { copy(function () { E.say('Đã chép. Bạn mở ứng dụng nhắn tin và dán vào nhé.'); }); });
       on(q('#rps'), 'click', function () {
         if (W.PS && W.PS.evidence) { E.save(); W.PS.evidence('cdks', ev()); sent(); if (W.PSCourseReports) W.PS.sendReport(); else if (W.PS.url) W.location.href = W.PS.url(''); return; }
-        function text() { if (navigator.share) navigator.share({ title: 'Báo cáo Career Design cho Kỹ sư', text: txt() }).then(sent, function () {}); else copy(function () { sent(); E.say('Đã chép báo cáo. Bạn dán vào tin nhắn gửi thầy cô nhé.'); }); }
+        function text() { if (navigator.share) navigator.share({ title: 'Báo cáo Career Design cho Kỹ sư', text: txt() }).then(sent, function () {}); else copy(function () { sent(); E.say('Đã chép báo cáo. Bạn dán vào tin nhắn gửi Thầy Cô nhé.'); }); }
         try { var b = W.atob(png.split(',')[1]), u = new Uint8Array(b.length), i, f; for (i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); f = new File([u], 'bao-cao-career-design.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: txt() }).then(sent, function () {}); return; } } catch (e) {}
         text();
       });
@@ -123,7 +123,7 @@
         (W.CDKS_ACTS[n].saved || []).forEach(function (s) { own(ks[s[0]] || id(0), s[1], E.val(n, s[0])); }); if (d()['hb' + n] && d()['hb' + n].w) own(ks['hb' + n] || id(P.length - 1), 'Thói quen của ga', E.K.habit.say(d()['hb' + n]));
         own(id(P.length - 1), 'Ghi chú của bạn', (d().nt || {})[n]);
       })(n);
-      return { v: 1, ver: W.CDKS_VER, units: U, acts: ac, items: it, facts: [['goal', 'Mục tiêu đầu tiên', x.goal], ['dir', 'Hướng đi trong 5 năm tới', x.p.dir], ['why', 'Vì sao chọn hướng này', x.p.why], ['ms', 'Các mốc chính', x.p.ms.join(' | ')], ['now', 'Việc đang làm mỗi tuần', x.p.now], ['help', 'Điều cần được giúp', x.p.help], ['habit', 'Thói quen đang rèn', x.hb.join(' | ')], ['motto', 'Slogan', x.slg], ['ask', 'Lời nhắn cho thầy cô', x.ask]].filter(function (r) { return has(r[2]); }) };
+      return { v: 1, ver: W.CDKS_VER, units: U, acts: ac, items: it, facts: [['goal', 'Mục tiêu đầu tiên', x.goal], ['dir', 'Hướng đi trong 5 năm tới', x.p.dir], ['why', 'Vì sao chọn hướng này', x.p.why], ['ms', 'Các mốc chính', x.p.ms.join(' | ')], ['now', 'Việc đang làm mỗi tuần', x.p.now], ['help', 'Điều cần được giúp', x.p.help], ['habit', 'Thói quen đang rèn', x.hb.join(' | ')], ['motto', 'Slogan', x.slg], ['ask', 'Lời nhắn cho Thầy Cô', x.ask]].filter(function (r) { return has(r[2]); }) };
     }
     return { back: back, flipW: flipW, h: h, w: w, ev: ev, slgH: slgH, slgW: slgW, sum: sum, rep: rep, txt: txt };
   };

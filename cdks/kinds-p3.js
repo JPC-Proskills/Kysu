@@ -217,7 +217,7 @@
         return head(s) + s.items.map(function (z, i) {
           if (i > n) return ''; var t = z.p[0] + z.p[1] + z.p[2], ok = t >= me.sum && z.p.every(function (v) { return v >= me.min; }), v = r[i];
           return '<article class="mk3' + (v == null ? '' : ' dn') + '" id="mk' + i + '"><header><small>日本語能力試験 N3</small><b>' + esc(z.n) + '</b>' + (v == null ? '' : '<em class="' + (ok ? 'y' : 'n') + '">' + (ok ? 'ĐẬU' : 'TRƯỢT') + '</em>') + '</header><div class="mk3__p">' + z.p.map(function (p, k) { return '<div><small>' + esc(me.cols[k]) + '</small><i><u style="width:' + p / 60 * 100 + '%"' + (v != null && p < me.min ? ' class="lo"' : '') + '></u></i><b>' + p + '<small>/60</small></b></div>'; }).join('') + '</div>' +
-            (v == null ? '<div class="mk3__b"><button type="button" data-i="' + i + '" data-v="1">Đậu</button><button type="button" data-i="' + i + '" data-v="0">Trượt</button></div>' : '<p>' + (!!v === ok ? 'Bạn chấm đúng rồi. ' : 'Kết quả thật khác với bạn chấm. ') + esc(z.w || 'Tổng điểm đúng 95, và phần nào cũng trên 19 điểm.') + '</p>') + '</article>';
+            (v == null ? '<div class="mk3__b"><button type="button" data-i="' + i + '" data-v="1">Đậu</button><button type="button" data-i="' + i + '" data-v="0">Trượt</button></div>' : '<p>' + (!!v === ok ? 'Bạn chấm đúng rồi. ' : 'Bạn chấm chưa đúng. ') + esc(z.w || 'Tổng vừa đúng 95 điểm, và phần nào cũng từ 19 điểm trở lên. Vậy là đủ điều kiện đậu.') + '</p>') + '</article>';
         }).join('') + (n >= s.items.length ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) { var x = get(s); each('.mk3__b button', 'click', function (b) { var i = +at(b, 'data-i'); x.r[i] = +at(b, 'data-v'); redo(); E.show(q('#mk' + (i + 1)) ? '#mk' + (i + 1) : '.shin'); }); },

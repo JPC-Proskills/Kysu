@@ -156,7 +156,7 @@
       src: [['Văn phòng Nội các Nhật Bản: robot Yaskawa', 'https://www.gov-online.go.jp/eng/publicity/book/hlj/html/201310/201310_09_jp.html'], ['MONOist: 500.000 robot', 'https://monoist.itmedia.co.jp/mn/articles/2104/15/news031.html'], ['Thành phố Kitakyushu: vịnh Dokai', 'https://www.city.kitakyushu.lg.jp/contents/924_10801.html'], ['nippon.com: lễ hội Hakata Gion Yamakasa', 'https://www.nippon.com/ja/views/b01303/']] },
     6: { ga: 'Miyajima', at: 'Đảo Miyajima, Hiroshima', jp: '宮島', kana: 'みやじま', ll: [132.32, 34.3], via: [[130.85, 33.88], [131, 34.05], [131.45, 34.14], [132, 34.05]], lb: 't', bg: 'sea',
       hot: [['L', 160, 96, 1.6, '大鳥居', 'おおとりい', 'Cổng torii lớn', 'Cổng cao khoảng 16 m, nặng khoảng 60 tấn. Chiếc cổng đang đứng ở đây được dựng năm 1875.'],
-        ['momiji', 42, 150, 1, 'もみじ饅頭', 'もみじまんじゅう', 'Bánh lá phong', 'Loại bánh có hình lá phong. Nhân quen thuộc nhất là đậu đỏ.'],
+        ['momiji', 42, 150, 1, 'もみじ饅頭', 'もみじまんじゅう', 'Bánh lá phong', 'Đây là loại bánh có hình lá phong, nhân bên trong hay gặp nhất là đậu đỏ.'],
         ['T', 274, 150, 0]],
       tech: [{ v: 'rotary', y: 1967, t: 'Động cơ quay của Mazda', jp: 'ロータリーエンジン', kana: '', at: 'Mazda, Hiroshima', f: ['ck', 'rd'],
         st: [['Bài toán', 'Khi chạy thử, thành trong của động cơ bị mòn thành những vết lượn sóng. Nhiều hãng trên thế giới đã bỏ cuộc vì lỗi này.'],

@@ -72,12 +72,12 @@
           jt: 'Bốn câu này nói bằng tiếng Nhật', jp: 'Bạn bấm loa để nghe. Khi cần, bạn chỉ thay tên việc và ngày giờ.',
           j: [{ ja: 'すみません、図面が 1日 遅れます。', yomi: 'すみません、ずめんが いちにち おくれます。', vi: 'Em xin lỗi, bản vẽ sẽ trễ một ngày ạ.' }, { ja: '今日、穴の サイズが 変わりました。', yomi: 'きょう、あなの サイズが かわりました。', vi: 'Hôm nay, kích thước lỗ bị đổi ạ.' }, { ja: '金曜日の 17時までに 送ります。', yomi: 'きんようびの じゅうしちじまでに おくります。', vi: 'Em sẽ gửi trước 17 giờ thứ Sáu.' }, { ja: '台の 図面は できました。先に 送っても いいですか。', yomi: 'だいの ずめんは できました。さきに おくっても いいですか。', vi: 'Bản vẽ phần đế xong rồi. Em gửi trước được không ạ?' }],
           v2: { cap: 'Lời một quản đốc người Việt ở Osaka', ja: '共に働く皆さんや会社にとって一番大切なことは、仕事に対する報連相だと学びました。', vi: 'Tôi học được rằng, điều quan trọng nhất với những người cùng làm và với công ty là báo cáo, liên lạc và bàn bạc trong công việc.', who: 'Quản đốc Tun (トゥン), công ty Sanei Kinzoku, nơi một nửa trong khoảng 100 nhân viên là người Việt', d: 'PREX, 17/1/2024', u: 'https://www.prex-hrd.or.jp/column/prexisland_ja_8275/' },
-          after: 'Bạn nhớ bốn câu này theo thứ tự: chuyện gì, vì sao, bao giờ, đề nghị gì. Nói xong bốn câu chưa đến một phút.',
+          after: 'Bạn nhớ bốn câu này theo thứ tự: chuyện gì, vì sao, bao giờ, đề nghị gì. Nói đủ bốn câu cũng chưa mất đến một phút.',
           word: { ja: '遅れそうです', yomi: 'おくれそうです', vi: 'Có vẻ sẽ bị trễ ạ', note: 'Bạn dùng câu này khi chưa chắc chắn, nhưng thấy là có thể không kịp.' },
           src: [['CM Plus: cách làm việc với nhân viên Việt Nam, 28/9/2026', 'https://og.cm-plus.co.jp/local-insight/260928_ov_1s/'], ['PREX: phỏng vấn công ty Sanei Kinzoku, 17/1/2024', 'https://www.prex-hrd.or.jp/column/prexisland_ja_8275/']] },
         { k: 'habit', key: 'hb8', note: 'Bị nhắc thì ai cũng hơi buồn. Bạn nghe hết, sửa xong rồi báo lại là đủ.', h: 'Lắng nghe và sửa sai', ic: 'swap', ga: 8, id: 'xinloi',
           why: ['Kế hoạch 5 năm nào cũng có lúc trễ. Khi trễ, người giúp được bạn là người đã nghe bạn nói thật từ sớm.', 'Ở công ty Nhật, làm sai một lần thì ít ai trách. Điều người ta để ý là bạn có nghe hết lời góp ý không, và lần sau có sửa không.'],
-          w: ['được thầy cô hoặc bạn bè nhắc', 'nhận ra mình làm sai hoặc trễ hẹn', 'thấy mình sắp giải thích để bào chữa'], a: ['nghe hết, nhắc lại ý chính rồi mới trả lời', 'sửa ngay, rồi báo lại là đã sửa xong', 'xin lỗi một câu, rồi nói mình sẽ sửa thế nào'] }
+          w: ['được Thầy Cô hoặc bạn bè nhắc', 'nhận ra mình làm sai hoặc trễ hẹn', 'thấy mình sắp giải thích để bào chữa'], a: ['nghe hết, nhắc lại ý chính rồi mới trả lời', 'sửa ngay, rồi báo lại là đã sửa xong', 'xin lỗi một câu, rồi nói mình sẽ sửa thế nào'] }
       ]
     },
     10: {
@@ -108,13 +108,13 @@
             { q: { ja: 'この プログラム、一人で できますか。', yomi: 'この プログラム、ひとりで できますか。', vi: 'Chương trình này, em làm một mình được không?' }, y: 'Bạn chưa làm bao giờ, nhưng ngại nói “không”. Bạn trả lời: やってみます。', h: 'Leader hiểu là: “Em nhận việc này.” Còn bạn thì đang nghĩ: “Em không chắc, có gì anh giúp em nhé.”', oq: 'Câu nào nói đúng ý của bạn hơn?',
               o: [['初めてです。最初だけ 教えて いただけますか。', 'Đây là lần đầu em làm. Anh chỉ em lúc đầu được không ạ?', 1, 'Bạn vẫn nhận việc, và leader biết bạn cần giúp ở bước đầu.'], ['できません。', 'Em không làm được ạ.', 0, 'Câu này rõ, nhưng leader sẽ giao cho người khác, và bạn mất một cơ hội học.'], ['たぶん、できます。', 'Chắc là được ạ.', 0, 'Leader chỉ nghe được chữ できます. Đến lúc bạn gặp khó thì đã muộn.']] }
           ],
-          v: { cap: 'Người Nhật cũng phải học cách nói', ja: '入社してくる彼らに『日本語を勉強しろ』と言うだけではダメだと思ったんです。', vi: 'Tôi nghĩ, chỉ bảo các bạn mới vào làm “hãy học tiếng Nhật đi” thì không được.', n: 'Công ty có kỹ sư người Nepal. Ông đã đi học một khóa dạy tiếng Nhật trong 2 tháng để hiểu người nước ngoài hay vướng ở đâu.', who: 'Ông Marui (圓井), Giám đốc công ty Marui, làm máy thử độ bền vật liệu ở Osaka', d: 'Nankai, 18/12/2026', u: NANKAI },
+          v: { cap: 'Người Nhật cũng phải học cách nói', ja: '入社してくる彼らに『日本語を勉強しろ』と言うだけではダメだと思ったんです。', vi: 'Tôi nghĩ, chỉ bảo các bạn mới vào làm ‘hãy học tiếng Nhật đi’ thì không được.', n: 'Công ty có kỹ sư người Nepal. Ông đã đi học một khóa dạy tiếng Nhật trong 2 tháng để hiểu người nước ngoài hay vướng ở đâu.', who: 'Ông Marui (圓井), Giám đốc công ty Marui, làm máy thử độ bền vật liệu ở Osaka', d: 'Nankai, 18/12/2026', u: NANKAI },
           after: 'Khi chưa chắc, bạn hỏi thêm một câu có ngày, giờ hoặc con số. Người Nhật không thấy phiền khi bạn hỏi như vậy đâu. Họ phiền hơn khi bạn hiểu sai mà không hỏi.',
           word: { ja: '確認ですが、', yomi: 'かくにんですが、', vi: 'Em xin xác nhận lại ạ, …', note: 'Bạn đặt câu này ở đầu, rồi nói lại điều mình hiểu. Ví dụ: 確認ですが、今日の 5時までですね。' },
           src: [['Tỉnh Saga: làm việc cùng nhân viên người nước ngoài, 26/6/2026', 'https://jsite.mhlw.go.jp/saga-roudoukyoku/content/contents/002701633.pdf'], ['CM Plus: vì sao chỉ dẫn hay bị hiểu nhầm ở Việt Nam, 5/10/2026', SAITO], ['Bộ Kinh tế Nhật (METI): hiểu nhầm trong giao tiếp ở chỗ làm, 2021', 'https://www.meti.go.jp/policy/economy/jinzai/gaikokujin/20210426003-1.pdf'], ['Nankai: ba công ty ở vùng Kansai và kỹ sư người Nepal, 18/12/2026', NANKAI]] },
         { k: 'habit', key: 'hb11', note: 'Một câu thôi, sai cũng được. Hôm nay nói sai thì ngày mai bạn nói lại cho đúng.', h: 'Mỗi ngày nói thử một câu tiếng Nhật', ic: 'jp', ga: 11, id: 'viecko', hc: 'Dám thử việc khó',
           why: ['Biết câu 確認ですが là một chuyện, nói ra được lúc leader đang đứng trước mặt lại là chuyện khác. Miệng phải quen trước thì lúc cần mới nói được.', 'Nói sai với bạn cùng lớp thì không sao cả, nên bây giờ là lúc tập tốt nhất.'],
-          w: ['thầy cô hỏi cả lớp', 'gặp bạn cùng lớp trước giờ học', 'muốn hỏi một điều mà định nói bằng tiếng Việt'], a: ['nói thử một câu tiếng Nhật, sai cũng được', 'hỏi lại một câu bằng tiếng Nhật', 'dùng một câu vừa học ở ga này'] }
+          w: ['Thầy Cô hỏi cả lớp', 'gặp bạn cùng lớp trước giờ học', 'muốn hỏi một điều mà định nói bằng tiếng Việt'], a: ['nói thử một câu tiếng Nhật, sai cũng được', 'hỏi lại một câu bằng tiếng Nhật', 'dùng một câu vừa học ở ga này'] }
       ]
     },
     13: {
@@ -135,7 +135,7 @@
           ],
           xq: 'Bạn sẽ nói thế nào? Bạn thử cả 3 cách để so sánh nhé.', xl: ['Hạnh nghĩ', 'Hạnh sửa lại thành'],
           why: 'Cách thứ ba có hai phần: nói mình muốn hiểu thêm điều gì, rồi hỏi một câu. Người nghe tự nhớ ra câu trả lời, nên bài vẫn là của họ và họ thấy vui khi sửa.',
-          v: { cap: 'Kiểu góp ý mà giám đốc Nhật thích nghe', ja: '指示を待つのではなく、『こうすればもっと良くなります』と自発的に提案してくれる。', vi: 'Bạn ấy không đợi chỉ dẫn mà tự đề xuất: “Làm thế này thì sẽ tốt hơn nữa ạ”.', n: 'Ông đang kể về một kỹ sư người Nepal trong công ty mình.', who: 'Ông Sakaguchi (坂口), Giám đốc công ty Texa Japan, tỉnh Hyogo', d: 'Nankai, 18/12/2026', u: NANKAI },
+          v: { cap: 'Kiểu góp ý mà giám đốc Nhật thích nghe', ja: '指示を待つのではなく、『こうすればもっと良くなります』と自発的に提案してくれる。', vi: 'Bạn ấy không đợi chỉ dẫn mà tự đề xuất: ‘Làm thế này thì sẽ tốt hơn nữa ạ’.', n: 'Ông đang kể về một kỹ sư người Nepal trong công ty mình.', who: 'Ông Sakaguchi (坂口), Giám đốc công ty Texa Japan, tỉnh Hyogo', d: 'Nankai, 18/12/2026', u: NANKAI },
           gt: 'Hai câu bạn mang lên lớp', gp: 'Bạn chọn một câu để góp ý cho bạn mình, và một câu để nói khi được góp ý.',
           g: [['Khi góp ý', ['Mình nhớ nhất đoạn … Bạn kể thêm một con số được không?', 'Mình chưa hình dung được đoạn … Lúc đó bạn đã làm gì?', 'Nếu thêm … vào đầu bài thì mình nghĩ sẽ dễ nhớ hơn. Bạn thấy sao?']], ['Khi được góp ý', ['Cảm ơn bạn. Bạn nghe đoạn nào thấy chưa rõ nhất?', 'Cảm ơn bạn. Mình sẽ sửa câu đó, rồi nói lại cho bạn nghe nhé.', 'Mình ghi lại rồi. Theo bạn, mình nên bỏ bớt câu nào?']]],
           after: 'Khi được góp ý, bạn đừng giải thích ngay. Bạn ghi lại, cảm ơn, rồi chọn điều mình thấy đúng để sửa.',
@@ -147,7 +147,7 @@
 
   var CL = {
     7: { k: 'bia', ses: 'Học phần 2, buổi 1', t: 'Trang bìa và món đồ Nhật', d: 'Trang bìa tạp chí, món đồ bạn đã quan sát và một câu để giới thiệu', at: 'Lớp bày một buổi triển lãm nhỏ. Bạn đứng cạnh trang bìa của mình, nói về món đồ và điều bạn muốn làm ra.',
-      q: 'Bạn viết tiếp câu này: 10 năm nữa, tôi muốn làm ra…', ph: 'Ví dụ: một chiếc máy nhỏ giúp người nông dân ở quê đỡ phải khom lưng.', ap: '10 năm nữa, mình muốn làm ra' },
+      q: 'Bạn viết tiếp câu này: 10 năm nữa, mình muốn làm ra…', ph: 'Ví dụ: một chiếc máy nhỏ giúp người nông dân ở quê đỡ phải khom lưng.', ap: '10 năm nữa, mình muốn làm ra' },
     9: { k: 'kh5', ses: 'Học phần 2, buổi 2', t: 'Kế hoạch 5 năm, bản đầu', d: 'Các mốc từng năm, mục tiêu đầu tiên và chỗ bạn thấy khó nhất', at: 'Hai bạn đổi kế hoạch cho nhau, cùng tìm chỗ khó làm được và nghĩ cách sửa.',
       q: 'Trong kế hoạch này, bạn thấy mốc nào khó làm được nhất?', q2: 'Bạn muốn hỏi người xem kế hoạch của mình điều gì?', ph2: 'Ví dụ: Theo bạn, vừa đi làm vừa học để đậu N2 trong năm 3 thì có kịp không?' },
     11: { k: 'tin3', ses: 'Học phần 2, buổi 3', t: 'Ba điều chứng minh mình phù hợp', d: 'Ba điều công ty cần, mỗi điều kèm một chuyện thật của bạn', at: 'Mỗi nhóm có người đóng vai công ty và người đóng vai ứng viên. Nhóm công ty chọn một người và nói rõ lý do.',
