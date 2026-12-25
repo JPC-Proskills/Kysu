@@ -210,7 +210,7 @@
     /* kế hoạch của mình */
     var MS = P2.stones;
     function fld() { return (d().pf || {}).f || d().field || 'ck'; }
-    function stone(k) { var m = MS[k], f = P2.field[fld()], p = d().plan || {}; if (/^own/.test(k)) return { t: ((p.own || {})[k] || ((d().fin18 || {}).own || {})[k] || '').trim() || 'Mốc tự viết', pic: 'pen', c: 'ts' }; return { t: k === 'a' ? f[0] : k === 'b' ? f[1] : k === 'cc1' ? f[2] : k === 'cc2' ? f[3] : k === 'ht' && fld() === 'it' ? 'Học việc trong nhóm làm phần mềm' : m.t, pic: k === 'a' || k === 'b' ? E.find(W.CDKS_FIELDS, fld()).pic : m.pic, c: m.c }; }
+    function stone(k) { var m = MS[k], f = P2.field[fld()], p = d().plan || {}; if (/^own/.test(k)) return { t: ((p.own || {})[k] || ((d().fin18 || {}).own || {})[k] || '').trim() || 'Mốc tự viết', pic: 'pen', c: 'ts' }; return { t: k === 'a' ? f[0] : k === 'b' ? f[1] : k === 'cc1' ? f[2] : k === 'cc2' ? f[3] : k === 'ht' ? (m.byf || {})[fld()] || m.t : m.t, pic: k === 'a' || k === 'b' ? E.find(W.CDKS_FIELDS, fld()).pic : m.pic, c: m.c }; }
     function kset() { return Object.keys(MS).filter(function (k) { return k !== 'cc2' || P2.field[fld()][3]; }); }
     function scan(p) { /* no = phải sửa, wa = nên xem lại */
       var no = [], wa = [], y, n, k; Object.keys(p).forEach(function (k) {

@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.19';
+var CDKS_VER = '0.20.20';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -53,6 +53,24 @@ var CDKS_DAY21 = { h: 21, bg: 'night', sc: [['phone', 118, 14, 1.75], ['heart', 
         { t: 'Hẹn mai gọi lại, rồi ghi 3 dòng về việc hôm nay', e: { t: 1, s: 1 }, r: 'Nhờ ghi lại, ngày mai bạn biết mình cần hỏi leader điều gì. Nhưng gia đình phải đợi thêm một ngày mới được nói chuyện với bạn.' } ] };
 var CDKS_DAY = {
   by: { xd: 'ct', cd: 'ct', nh: 'ct', ck: 'xg', dt: 'xg', mt: 'xg', rd: 'xg', it: 'vp' },
+  /* ngành có việc khác với tình huống chung thì đổi từ, chỉ ở đúng nơi làm việc của ngành đó */
+  byf: {
+    nh: { ct: [
+      ['chụp ảnh cốt thép trước khi đổ bê tông', 'chụp ảnh đường ống trước khi thợ đóng trần'], ['Nhưng đổ bê tông xong rồi thì chỗ đó không sửa được nữa.', 'Nhưng đóng trần xong rồi thì muốn sửa phải tháo trần ra.'],
+      ['đội làm thép', 'đội lắp ống'], ['một phần ba khối bê tông chưa đổ xong', 'một phần ba số máy trên mái chưa lắp xong'], ['xe bê tông', 'xe cẩu'], ['"digger"', '"aircon"']] },
+    mt: { xg: [
+      ['đo 50 chi tiết', 'đo 50 mẫu nước'], ['Đo thử 10 cái', 'Đo thử 10 mẫu'], ['"caliper"', '"flask"'], ['"jig"', '"water"'], ['"micro"', '"water"'],
+      ['Có một chi tiết lệch 0,02 mm, đúng bằng mức tối đa cho phép.', 'Nước sau xử lý có một chỉ số đúng bằng mức tối đa cho phép.'], ['Theo bản vẽ thì bạn làm đúng.', 'Theo quy định thì bạn làm đúng.'], ['dấu hiệu máy đang lệch dần', 'dấu hiệu trạm đang xử lý kém dần'],
+      ['Dừng máy, chờ leader ra', 'Ngừng xả nước, chờ leader ra'], ['Xưởng không làm ra thêm hàng lỗi. Nhưng cả dây chuyền phải dừng 30 phút', 'Nước chưa chắc đạt thì không bị xả ra ngoài. Nhưng cả trạm phải chờ 30 phút'],
+      ['Chạy tiếp, cứ 5 cái đo 1 cái', 'Chạy tiếp, cứ 5 phút đo 1 lần'], ['nếu máy lệch nhanh hơn bạn nghĩ thì sẽ có vài cái bị lỗi', 'nếu chỉ số tăng nhanh hơn bạn nghĩ thì nước vượt mức sẽ chảy ra ngoài'],
+      ['nhóm lắp đồ gá', 'nhóm rửa bể lọc'], ['phụ lắp đồ gá', 'phụ rửa bể lọc']] },
+    rd: { xg: [
+      ['đo 50 chi tiết', 'đo 50 mẫu thử'], ['Đo thử 10 cái', 'Đo thử 10 mẫu'], ['"caliper"', '"flask"'], ['"jig"', '"flask"'],
+      ['Có một chi tiết lệch 0,02 mm, đúng bằng mức tối đa cho phép.', 'Có một mẫu thử lệch 0,02 mm, đúng bằng mức tối đa cho phép.'], ['Theo bản vẽ thì bạn làm đúng.', 'Theo quy định thì bạn làm đúng.'], ['dấu hiệu máy đang lệch dần', 'dấu hiệu máy đo đang lệch dần'],
+      ['Dừng máy, chờ leader ra', 'Dừng thử nghiệm, chờ leader ra'], ['Xưởng không làm ra thêm hàng lỗi. Nhưng cả dây chuyền phải dừng 30 phút', 'Bạn không ghi thêm số liệu sai. Nhưng cả buổi thử phải dừng 30 phút'],
+      ['Chạy tiếp, cứ 5 cái đo 1 cái', 'Thử tiếp, cứ 5 mẫu đo lại 1 mẫu'], ['thì sẽ có vài cái bị lỗi', 'thì sẽ có vài mẫu phải làm lại'],
+      ['nhóm lắp đồ gá', 'nhóm chuẩn bị mẫu cho ngày mai'], ['phụ lắp đồ gá', 'phụ chuẩn bị mẫu']] }
+  },
   ct: { t: 'Công trường', pic: 'crane', slots: [
     { h: 8, bg: 'day', sc: [['board', 92, 8, 1.75], ['team', 10, 62, 1.1], ['crane', 226, 30, 1.5]], t: 'Trong buổi họp sáng, chỉ huy công trường nói nhanh 4 điểm về an toàn. Bạn chỉ nghe rõ 2 điểm.', o: [
       { t: 'Hỏi lại ngay trước mặt cả đội', e: { n: 1, t: 1, s: -1 }, r: 'Bạn nắm đủ 4 điểm, mấy người khác cũng được nghe lại lần nữa. Nhưng cả đội bắt đầu làm việc muộn hơn một chút.' },
@@ -361,8 +379,11 @@ var CDKS_ACTS = {
             gist: ['Lúc đầu, bạn ấy nghĩ làm IT ở Nhật chắc là khó lắm.', 'Nếu có kiến thức nền từ đại học thì về cơ bản là làm được, rồi vừa làm vừa học thêm.', 'Tiếng Nhật phải đủ tốt để trao đổi công việc với mọi người.'] }
         } },
       { k: 'trade', key: 'senior', h: 'Đã ba tháng mà bạn vẫn chỉ được giao việc đo', need: 'Bạn chọn 1 cách và viết lý do nhé.', ph: 'Bạn sẽ mở lời với leader thế nào?', ql: 'Trưởng phòng có thể sẽ hỏi lại',
-        /* học viên IT: đổi từ cho đúng nghề */
-        byf: { it: [['việc đo', 'việc kiểm thử'], ['cách đo tốt hơn', 'cách kiểm thử nhanh hơn'], ['muốn làm thiết kế', 'muốn lập trình'], ['học thêm CAD, rồi xin vẽ thử', 'học thêm lập trình, rồi xin viết thử một chức năng'], ['có bản vẽ thật', 'có chương trình thật'], ['Em vẽ được', 'Em viết được']] },
+        /* đổi từ cho đúng nghề */
+        byf: {
+          mt: [['việc đo', 'việc lấy mẫu'], ['cách đo tốt hơn', 'cách lấy mẫu nhanh hơn'], ['muốn làm thiết kế', 'muốn vận hành trạm'], ['học thêm CAD, rồi xin vẽ thử', 'học thêm về vận hành trạm, rồi xin làm thử một ca'], ['có bản vẽ thật', 'có nhật ký vận hành thật'], ['Em vẽ được', 'Em vận hành được']],
+          rd: [['việc đo', 'việc chuẩn bị mẫu'], ['cách đo tốt hơn', 'cách chuẩn bị mẫu nhanh hơn'], ['muốn làm thiết kế', 'muốn làm nghiên cứu'], ['học thêm CAD, rồi xin vẽ thử', 'học thêm thống kê, rồi xin phân tích thử một bộ số liệu'], ['có bản vẽ thật', 'có bản phân tích thật'], ['Em vẽ được', 'Em phân tích được']],
+          it: [['việc đo', 'việc kiểm thử'], ['cách đo tốt hơn', 'cách kiểm thử nhanh hơn'], ['muốn làm thiết kế', 'muốn lập trình'], ['học thêm CAD, rồi xin vẽ thử', 'học thêm lập trình, rồi xin viết thử một chức năng'], ['có bản vẽ thật', 'có chương trình thật'], ['Em vẽ được', 'Em viết được']] },
         p: 'Bạn thấy mình làm được nhiều hơn thế. Nhưng nhân viên Nhật vào cùng đợt với bạn cũng đang chỉ làm việc đo. Bạn bấm vào từng hình để xem các cách xử lý.', ms: ['Sớm được giao việc mới', 'Giữ được quan hệ tốt', 'Đỡ mệt'],
         pBy: { y2: 'Ở Việt Nam, bạn đã tự phụ trách một phần việc. Còn ở đây, bạn vẫn chỉ được giao việc đo. Bạn bấm vào từng hình để xem các cách xử lý.', y4: 'Ở Việt Nam, bạn từng tự làm trọn một dự án. Còn ở đây, bạn và nhân viên Nhật vào cùng đợt vẫn chỉ được giao việc đo. Bạn bấm vào từng hình để xem các cách xử lý.', lead: 'Ở Việt Nam, bạn từng dẫn dắt một nhóm 5 người. Còn ở đây, bạn chỉ được giao việc đo, và người hướng dẫn lại nhỏ hơn bạn 3 tuổi. Bạn bấm vào từng hình để xem các cách xử lý.' },
         opts: [

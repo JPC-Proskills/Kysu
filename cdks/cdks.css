@@ -706,7 +706,7 @@ h1,h2,h3,.lt,summary,.ah b,.banner__lab,.scr header b,.scr a b,.home a b,.trip a
 button.ach{width:100%;font:inherit;text-align:left;cursor:pointer}button.ach:active{transform:scale(.985)}.achd .ach--s{grid-template-columns:36px 1fr 20px;margin-bottom:0}.achd{margin-bottom:9px}.ach__v{color:var(--ink2);line-height:0;transition:transform .2s}.achd.on .ach__v{transform:rotate(180deg)}
 .achd__b{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 2px 4px}.achd__b[hidden]{display:none}.achd__b .btn{margin:0;padding:8px 6px;gap:6px}.achd__b .btn:only-child{grid-column:1/3}
 /* ---------- 0.20.6: ga 1 chặng 3, tờ thư có dòng kẻ và cảnh cất thư trên bàn gỗ ---------- */
-.yrs{display:block;width:100%;max-width:292px;margin:0 auto 6px;border-radius:14px}.k-level .lvl,.k-level2 .lvl{margin:10px 0;padding:12px 14px}
+svg.yrs{display:block;width:100%;max-width:292px;margin:0 auto 6px;border-radius:14px}.k-level .lvl,.k-level2 .lvl{margin:10px 0;padding:12px 14px}
 .ltp{position:relative;margin:12px 0;padding:12px 16px 10px;border-radius:6px;background:#FFFDF4;border:1px solid #E6DABB;box-shadow:0 1px 0 #fff,0 10px 22px -14px rgba(70,50,10,.55),4px 5px 0 -1px #F6EFD9,4px 5px 0 0 #E6DABB}
 .ltp__h{margin:0;font-weight:700;color:#1A3A85;line-height:30px}.ltp #ta{margin:0;padding:0;border:0;border-radius:0;height:120px;min-height:120px;line-height:30px;color:#26305A;background:repeating-linear-gradient(transparent 0 28.500px,#D9DFF0 28.500px 30px) local;resize:none}.ltp:focus-within{border-color:var(--c)}.ltp #ta::placeholder{color:#7B80A0}
 .ltp__v{margin:8px 0 2px;font-weight:600;font-size:14.5px;line-height:1.45;color:#1A3A85}.ltp .signbox{margin:4px 0 0;border:0;border-bottom:2px solid #A9B8DA;border-radius:0;background:none}.ltp .signbox span{place-items:end center;padding-bottom:8px;font-size:14px}
@@ -716,7 +716,7 @@ button.ach{width:100%;font:inherit;text-align:left;cursor:pointer}button.ach:act
 .lmg__pen{position:absolute;right:-34px;top:92px;width:30px;transform:rotate(14deg);filter:drop-shadow(5px 8px 5px rgba(0,0,0,.45))}.lmg--end .lmg__pen{display:none}.lmg:not(.lmg--end) .lmg__pen{animation:lpn 3.6s both}@keyframes lpn{0%{opacity:0}16%,78%{opacity:1;transform:rotate(14deg)}100%{opacity:0;transform:translateX(70px) rotate(26deg)}}
 .lmg__flap{transform-style:preserve-3d}.lmg__flap svg{-webkit-backface-visibility:hidden;backface-visibility:hidden}.lmg__flap .lmg__li{position:absolute;inset:0;transform:rotateX(180deg)}
 .lmg__ad{position:absolute;left:0;right:0;bottom:12px;margin:0;font:600 14px/1.3 var(--h);color:#6B4A17;opacity:0;transition:opacity 1s .3s;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 16px}.lmg--end .lmg__ad{opacity:1}
-@media(max-height:700px){.yrs{max-width:188px}.k-level .lvl,.k-level2 .lvl{padding:10px 14px}.ltp{padding:8px 14px 8px}.ltp #ta{height:90px;min-height:90px}.ltp .signbox canvas{width:76%;margin:0 auto}.ltp__v{margin:4px 0 0}}
+@media(max-height:700px){svg.yrs{max-width:188px}.k-level .lvl,.k-level2 .lvl{padding:10px 14px}.ltp{padding:8px 14px 8px}.ltp #ta{height:90px;min-height:90px}.ltp .signbox canvas{width:76%;margin:0 auto}.ltp__v{margin:4px 0 0}}
 .ltp .row{margin:6px 0 0}.ltp .row .btn{font-size:14px;white-space:nowrap;min-height:40px;padding:6px 10px;box-shadow:none}.achd__b .cap{grid-column:1/3;margin:2px 4px;scroll-margin-bottom:100px}.achd__b .cap[hidden]{display:none}.achd__b{scroll-margin-bottom:100px}
 
 /* ---------- 0.20.7: bấm chọn thay cho thanh trượt ---------- */

@@ -282,10 +282,13 @@
       var z = (d().pace || {}).set || {}, q = String(z.t || '').split('/'), m = +q[1] === 12, n2 = z.g === 'n2';
       return t.replace('{m}', m ? '12月' : '7月').replace('{mk}', m ? 'じゅうにがつ' : 'しちがつ').replace('{mv}', 'Tháng ' + (m ? 12 : 7) + (q[2] ? '/' + q[2] : ' này')).replace('{gk}', n2 ? 'エヌに' : 'エヌさん').replace('{g}', n2 ? 'N2' : 'N3');
     }
-    function mine(o) { return o && o[3] && o[3][fld()] || o; } /* câu riêng cho ngành của học viên */
+    /* chuyên ngành đã chọn ở bài giới thiệu; phần tử thứ tư là ngành để lấy câu mẫu */
+    function major(s) { var f = s.field[fld()], x = d()[s.key] || {}; return f[3] ? f[3][x.m] || f[3][0] : f; }
+    /* câu riêng cho học viên từng là Teamleader, rồi đến câu riêng cho ngành; giá trị là chuỗi thì dùng chung câu với ngành đó */
+    function mine(o, s) { var m = o && o[3], v; if (!m) return o; v = (d().pf || {}).e === 'lead' && m.lead || m[major(s)[3] || fld()]; return (typeof v === 'string' ? m[v] : v) || o; }
     function introLines(s) {
-      var x = d()[s.key] || {}, f = s.field[fld()], y = yrs() || ['1年', 'いちねん', '1 năm'], n = E.S().name || 'ミン', l = [{ ja: 'はじめまして。' + n + 'と 申します。', yomi: 'はじめまして。' + n + 'と もうします。', vi: 'Rất vui được gặp anh chị. Em tên là ' + n + '.' }, { ja: '専門は ' + f[0] + 'です。', yomi: 'せんもんは ' + f[1] + 'です。', vi: 'Chuyên ngành của em là ' + f[2] + '.' }];
-      s.parts.forEach(function (p, i) { var o = mine(p.o[(x.p || {})[i]]); if (o) l.push({ ja: exam(o[0].replace('{y}', y[0])), yomi: exam(o[1].replace('{yk}', y[1])), vi: exam(o[2].replace('{yv}', y[2])) }); });
+      var x = d()[s.key] || {}, f = major(s), y = yrs() || ['1年', 'いちねん', '1 năm'], n = E.S().name || 'ミン', l = [{ ja: 'はじめまして。' + n + 'と 申します。', yomi: 'はじめまして。' + n + 'と もうします。', vi: 'Rất vui được gặp anh chị. Em tên là ' + n + '.' }, { ja: '専門は ' + f[0] + 'です。', yomi: 'せんもんは ' + f[1] + 'です。', vi: 'Chuyên ngành của em là ' + f[2] + '.' }];
+      s.parts.forEach(function (p, i) { var o = mine(p.o[(x.p || {})[i]], s); if (o) l.push({ ja: exam(o[0].replace('{y}', y[0])), yomi: exam(o[1].replace('{yk}', y[1])), vi: exam(o[2].replace('{yv}', y[2])) }); });
       l.push({ ja: 'どうぞ よろしく お願いします。', yomi: 'どうぞ よろしく おねがいします。', vi: 'Rất mong được anh chị giúp đỡ.' }); return l;
     }
     function secs(l) { return Math.round(l.reduce(function (n, z) { return n + z.yomi.replace(/[\s、。]/g, '').length / 4.2 + .8; }, 0)); }
@@ -293,14 +296,14 @@
       ok: function (s) { var p = get(s).p || {}; return s.parts.every(function (z, i) { return p[i] != null; }); },
       h: function (s) {
         var x = get(s), p = x.p || (x.p = {}), u = E.U(), y = yrs(), l = introLines(s), me = this, ev = (d().ev10 || {}).w, a = u.a; if (a == null) { for (a = 0; a < s.parts.length && p[a] != null; a++); u.a = a; }
-        return head(s) + (has(ev) ? '<div class="qbox"><small>Chuyện thật bạn đã viết ở ga 10</small><p>' + esc(ev) + '</p></div>' : '') + (yopt().length ? '<div class="yrs"><span>Bạn đã đi làm mấy năm?</span>' + yopt().map(function (k) { return '<button type="button" class="cp" data-y="' + k + '" aria-pressed="' + (y === YR[k]) + '">' + k + (k === 5 ? '+' : '') + '</button>'; }).join('') + '</div>' : '') + s.parts.map(function (z, i) {
-          var o = mine(z.o[p[i]]); if (i !== a) return '<button type="button" class="inr' + (o ? ' dn' : '') + '" data-a="' + i + '"><i>' + (o ? A.ic('check', 16) : i + 1) + '</i><span><b>' + esc(z.t) + '</b>' + (o ? '<small lang="ja">' + esc(exam(o[0].replace('{y}', y ? y[0] : '1年'))) + '</small>' : '') + '</span></button>';
-          return '<section class="ino" id="ino"><h2>' + (i + 1) + '. ' + esc(z.t) + '</h2>' + z.o.map(function (o, k) { o = mine(o); if (/\{y\}/.test(o[0]) && !y) return ''; return '<button type="button" data-i="' + i + '" data-k="' + k + '" aria-pressed="' + (p[i] === k) + '"><b lang="ja">' + esc(exam(o[0].replace('{y}', y ? y[0] : ''))) + '</b><small>' + esc(exam(o[2].replace('{yv}', y ? y[2] : ''))) + '</small></button>'; }).join('') + '</section>';
+        return head(s) + (has(ev) ? '<div class="qbox"><small>Chuyện thật bạn đã viết ở ga 10</small><p>' + esc(ev) + '</p></div>' : '') + (s.field[fld()][3] ? '<div class="yrs"><span>Chuyên ngành</span>' + s.field[fld()][3].map(function (z, i) { return '<button type="button" class="cp" style="width:auto;padding:0 14px" data-mj="' + i + '" aria-pressed="' + (z === major(s)) + '">' + esc(z[2].charAt(0).toUpperCase() + z[2].slice(1)) + '</button>'; }).join('') + '</div>' : '') + (yopt().length ? '<div class="yrs"><span>Bạn đã đi làm mấy năm?</span>' + yopt().map(function (k) { return '<button type="button" class="cp" data-y="' + k + '" aria-pressed="' + (y === YR[k]) + '">' + k + (k === 5 ? '+' : '') + '</button>'; }).join('') + '</div>' : '') + s.parts.map(function (z, i) {
+          var o = mine(z.o[p[i]], s); if (i !== a) return '<button type="button" class="inr' + (o ? ' dn' : '') + '" data-a="' + i + '"><i>' + (o ? A.ic('check', 16) : i + 1) + '</i><span><b>' + esc(z.t) + '</b>' + (o ? '<small lang="ja">' + esc(exam(o[0].replace('{y}', y ? y[0] : '1年'))) + '</small>' : '') + '</span></button>';
+          return '<section class="ino" id="ino"><h2>' + (i + 1) + '. ' + esc(z.t) + '</h2>' + z.o.map(function (o, k) { o = mine(o, s); if (/\{y\}/.test(o[0]) && !y) return ''; return '<button type="button" data-i="' + i + '" data-k="' + k + '" aria-pressed="' + (p[i] === k) + '"><b lang="ja">' + esc(exam(o[0].replace('{y}', y ? y[0] : ''))) + '</b><small>' + esc(exam(o[2].replace('{yv}', y ? y[2] : ''))) + '</small></button>'; }).join('') + '</section>';
         }).join('') + (me.ok(s) ? '<div class="ins13" id="scr13"><header><b>Bài của bạn</b><em>khoảng ' + secs(l) + ' giây</em></header>' + l.map(function (z) { return E.jpH(z); }).join('') + '</div>' + btn('all', A.ic('sound', 18) + 'Nghe cả bài', 'btn--soft') + shinSay(s.warn, 'curious') : '');
       },
       w: function (s) {
         var x = get(s), u = E.U(), me = this;
-        each('[data-a]', 'click', function (b) { u.a = +at(b, 'data-a'); E.draw(1); }); each('[data-y]', 'click', function (b) { x.y = +at(b, 'data-y'); redo(); });
+        each('[data-a]', 'click', function (b) { u.a = +at(b, 'data-a'); E.draw(1); }); each('[data-y]', 'click', function (b) { x.y = +at(b, 'data-y'); redo(); }); each('[data-mj]', 'click', function (b) { x.m = +at(b, 'data-mj'); redo(); });
         each('[data-k]', 'click', function (b) { var i = +at(b, 'data-i'); x.p[i] = +at(b, 'data-k'); for (u.a = 0; u.a < s.parts.length && x.p[u.a] != null; u.a++); redo(); E.show(me.ok(s) ? '#scr13' : '#ino'); });
         on(q('#all'), 'click', function () { E.speak(introLines(s).map(function (z) { return z.yomi; }).join(' ')); });
       },

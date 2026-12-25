@@ -34,7 +34,7 @@ var CDKS_P2 = {
   /* lý do ở ga 1 gần với điều nào ở ga 6 */
   why: { nganh: ['nghe'], kythuat: ['moi', 'nghe'], tien: ['tien'], dai: ['dai'], ve: ['tien', 'nghe', 'dan'], nha: ['nha', 'tien'], doi: ['nguoi', 'khoe'] },
   stones: {
-    ht: { c: 'ng', pic: 'wrench', t: 'Học việc ở công trường hoặc ở xưởng', r: [['max', 2, 'Nếu học việc kéo dài sang tận năm thứ 3 thì khi gia hạn visa, công ty phải giải thích rõ lý do. Bạn hãy hỏi công ty về kế hoạch đào tạo.']] },
+    ht: { c: 'ng', pic: 'wrench', t: 'Học việc ở công trường hoặc ở xưởng', byf: { it: 'Học việc trong nhóm làm phần mềm', rd: 'Học việc ở phòng thí nghiệm hoặc ở xưởng', mt: 'Học việc ở trạm xử lý hoặc ở nhà máy' }, r: [['max', 2, 'Nếu học việc kéo dài sang tận năm thứ 3 thì khi gia hạn visa, công ty phải giải thích rõ lý do. Bạn hãy hỏi công ty về kế hoạch đào tạo.']] },
     a: { c: 'ng', r: [['ht', 0, 'Bạn cần học việc trước, hoặc học việc trong cùng năm đó.']] },
     b: { c: 'ng', r: [['a', 1, 'Bạn cần làm được việc ở bước trước ít nhất 1 năm đã.'], ['min', 4, 'Theo Tikme, thường từ năm thứ 4 mới làm việc này. Nếu muốn sớm hơn, bạn cần nói được mình sẽ học nhanh bằng cách nào.']] },
     kem: { c: 'ng', pic: 'team', t: 'Hướng dẫn một người mới vào', r: [['ht', 1, 'Bạn cần làm chắc việc đó ít nhất 1 năm rồi mới hướng dẫn người khác được.']] },

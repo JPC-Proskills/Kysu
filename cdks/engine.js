@@ -106,7 +106,9 @@
   };
 
   /* 4 cách, mỗi cách một hình; bấm để xem chỉ số, được và mất; chọn rồi viết lý do */
-  function mySub(s) { var l = (s.byf || {})[myField()], t; if (!l) return s; t = JSON.stringify({ k: s.k, key: s.key, h: s.h, p: s.p, pBy: s.pBy, opts: s.opts, ms: s.ms, ph: s.ph, ql: s.ql, need: s.need }); l.forEach(function (z) { t = t.split(z[0]).join(z[1]); }); return JSON.parse(t); }
+  /* đổi từ cho đúng nghề của học viên: l là danh sách [từ cũ, từ mới] */
+  function swap(o, l) { var t = JSON.stringify(o); l.forEach(function (z) { t = t.split(z[0]).join(z[1]); }); return JSON.parse(t); }
+  function mySub(s) { var l = (s.byf || {})[myField()]; return l ? swap({ k: s.k, key: s.key, h: s.h, p: s.p, pBy: s.pBy, opts: s.opts, ms: s.ms, ph: s.ph, ql: s.ql, need: s.need }, l) : s; }
   K.trade = {
     h: function (s) {
       s = mySub(s);
@@ -361,7 +363,7 @@
 
   K.day = {
     ver: function (s) { return S.d.dayV || s.vers.by[(S.d.pf || {}).f] || 'xg'; },
-    slots: function (s) { return s.vers[this.ver(s)].slots; },
+    slots: function (s) { var v = this.ver(s), l = ((s.vers.byf || {})[myField()] || {})[v]; return l ? swap(s.vers[v].slots, l) : s.vers[v].slots; },
     val: function (s, v) { return this.slots(s).map(function (x, i) { return v[i] == null ? '' : x.h + ' giờ: ' + x.o[v[i]].t; }).filter(Boolean).join('\n'); },
     intro: function (s) {
       var g = S.d.guard, v = this.ver(s); return head(s) + '<div class="pick">' + s.bars.map(function (x) { return '<button type="button" class="pk" data-g="' + x[0] + '" aria-pressed="' + (g === x[0]) + '">' + A.pic(x[2]) + '<b>' + esc(x[1]) + '</b></button>'; }).join('') + '</div><p class="cap">' + esc(s.note) + '</p><p class="lt">' + esc(s.where) + '</p><div class="plc plc--p">' + ['ct', 'xg', 'vp'].map(function (k) { var x = s.vers[k]; return '<button type="button" class="cp" data-w="' + k + '" aria-pressed="' + (v === k) + '">' + PH.thumb(k) + '<b>' + esc(x.t) + '</b></button>'; }).join('') + '</div>' + PH.by(['ct', 'xg', 'vp']) + btn('go', s.go, 'btn--soft');

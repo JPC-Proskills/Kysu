@@ -15,6 +15,7 @@
     function has(t) { return !!(t || '').trim(); }
     function num(n) { return String(n).replace('.', ','); }
     function fld() { return (d().pf || {}).f || d().field || 'ck'; }
+    function site() { return ['xd', 'cd', 'nh'].indexOf(fld()) >= 0; } /* ngành hay làm ở công trường */
     function dir(v) { return E.find(DIR, v); }
     function area(l, v, ph, k) { return '<label class="fl">' + esc(l) + '<textarea rows="2" maxlength="260" data-k="' + k + '" placeholder="' + esc(ph || '') + '">' + esc(v) + '</textarea></label>'; }
     function typing(o) { each('textarea', 'input', function (t) { o[at(t, 'data-k')] = t.value; E.save(); E.nav(); }); }
@@ -37,12 +38,12 @@
     /* ================= ga 14 ================= */
     /* đoán ba con số, mỗi lần một số */
     K.gnum = {
-      a: function (z) { return fld() === 'xd' && z.ax ? z.ax : z.a; },
+      a: function (z) { return site() && z.ax ? z.ax : z.a; },
       h: function (s) {
         var x = get(s), r = x.r || (x.r = {}), n = 0, me = this; while (n < s.items.length && r[n] != null) n++;
         return head(s) + s.items.map(function (z, i) {
           var v = r[i], a = me.a(z); if (i > n) return '';
-          return '<section class="gnm" id="gn' + i + '"><header>' + A.pic(z.pic, 42) + '<b>' + esc(z.t) + '</b></header><p>' + esc(z.q.replace('{ng}', fld() === 'xd' ? 'xây dựng' : 'sản xuất')) + '</p>' +
+          return '<section class="gnm" id="gn' + i + '"><header>' + A.pic(z.pic, 42) + '<b>' + esc(z.t) + '</b></header><p>' + esc(z.q.replace('{ng}', site() ? 'xây dựng' : 'sản xuất')) + '</p>' +
             (v == null ? '<div class="pn4 pn4--3" role="group" aria-label="' + esc(z.t) + '">' + z.o.map(function (g) { return '<button type="button" data-g="' + g + '">' + g + ' ' + z.u + '</button>'; }).join('') + '</div>' :
               '<div class="gnm__b"><span>Bạn đoán</span><i><u class="me" style="width:' + v / z.max * 100 + '%"></u></i><b>' + v + '</b><span>Thực tế</span><i><u style="width:' + a / z.max * 100 + '%"></u></i><b>' + num(a) + '</b></div><p class="gnm__w">' + esc(z.w) + '</p>' + src(z.s)) + '</section>';
         }).join('') + (n >= s.items.length ? shinSay(s.after, 'proud') : '');
@@ -55,7 +56,7 @@
     };
 
     /* xếp tuần: 7 ngày, ngày thường 4 ô 1 giờ, ngày nghỉ 4 ô 2 giờ */
-    function wk() { var x = d().week14 || (d().week14 = {}), i; if (!x.c) { x.c = []; for (i = 0; i < 7; i++) x.c.push([0, 0, 0, 0]); x.sat = fld() === 'xd' ? 1 : 0; } return x; }
+    function wk() { var x = d().week14 || (d().week14 = {}), i; if (!x.c) { x.c = []; for (i = 0; i < 7; i++) x.c.push([0, 0, 0, 0]); x.sat = site() ? 1 : 0; } return x; }
     function hr(i) { return i < 5 ? 1 : 2; }
     function off(x, i, k) { return i === 5 && x.sat && k < 3; }
     function sum(c) { var t = { jp: 0, ng: 0, nha: 0, ngh: 0, goi: 0, n: 0 }; c.forEach(function (r, i) { r.forEach(function (v) { if (v) { t[v] += hr(i); t.n++; } }); }); return t; }
