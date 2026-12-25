@@ -201,7 +201,7 @@
   /* ================= trang Trước khi đến lớp =================
      Mỗi kiểu trang có form (phần học viên điền), blocks (nội dung đưa vào ảnh), ok (đã đủ để mang đi chưa). Bài lưu ở S.d.lop[ga]. */
   W.CDKS_LOP = function (E) {
-    var A = E.A, esc = E.esc, q = E.q, qa = E.qa, on = E.on, each = E.each, C = W.CDKS_CLASS, L = {};
+    var A = E.A, esc = E.esc, q = E.q, qa = E.qa, on = E.on, each = E.each, C = W.CDKS_CLASS, L = {}, NB = 'Mình không bỏ ngày nào';
     function d() { return E.S().d; }
     function box(n) { var l = d().lop || (d().lop = {}); return l[n] || (l[n] = {}); }
     function ta(k, l, v, ph, rows) { return '<label class="fl"><span>' + esc(l) + '</span><textarea data-f="' + k + '" rows="' + (rows || 2) + '" maxlength="180" placeholder="' + esc(ph || '') + '">' + esc(v) + '</textarea></label>'; }
@@ -244,18 +244,19 @@
       form: function (c, x) {
         var l = this.hb(), z, i, dots = '', y = E.find(c.h.map(function (o) { return { v: o[0], o: o[1] }; }), x.y); if (!l.length) return '<p class="tip">' + esc(c.none) + '</p>' + miss('Mở thói quen “Chuẩn bị cho ngày mai”', '#/1/8');
         if (!this.one(x)) x.h = l.length === 1 ? l[0].k : null; z = this.one(x);
+        if (x.n === 21) x.y = NB; else if (x.n === 0 && x.y === NB) x.y = x.f = null; y = E.find(c.h.map(function (o) { return { v: o[0], o: o[1] }; }), x.y); if (y && y.o.indexOf(x.f) < 0) x.f = null; /* đủ 21 ngày thì không hỏi lý do nghỉ */
         for (i = 1; i <= 21; i++) dots += '<button type="button" data-dd="' + i + '" class="' + (x.n >= i ? 'on' : '') + '" aria-label="' + i + ' ngày">' + i + '</button>';
         return '<p class="lt">' + esc(c.pick) + '</p><div class="opts opts--1">' + l.map(function (o) { return '<button type="button" class="opt opt--i" data-s="h" data-v="' + o.k + '" aria-pressed="' + (x.h === o.k) + '">' + A.pic(o.s.ic, 38) + '<span>' + esc(o.s.h) + '<small>' + esc(E.K.habit.say(o.v)) + '</small></span></button>'; }).join('') + '</div>' +
           (z ? '<p class="lt">' + esc(c.days) + '</p><div class="dy"><b id="dyn">' + (x.n == null ? 'Bạn bấm vào số ngày' : x.n + '/21 ngày') + '</b><div class="dy__d" id="dyd" role="group" aria-label="Số ngày làm được">' + dots + '</div><button type="button" class="dy__0" data-dd="0" aria-pressed="' + (x.n === 0) + '">Mình chưa làm được ngày nào</button></div><p class="cap">' + esc(c.dn) + '</p>' + ta('c', c.ch, x.c, c.cp) +
-            '<p class="lt">' + esc(c.hd) + '</p><div class="hbc">' + c.h.map(function (o) { return '<button type="button" class="cp" data-s="y" data-v="' + esc(o[0]) + '" aria-pressed="' + (x.y === o[0]) + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>' +
-            (y ? '<p class="lt">' + esc(c.fx) + '</p><div class="opts opts--1" id="fx">' + y.o.map(function (t) { return '<button type="button" class="opt" data-s="f" data-v="' + esc(t) + '" aria-pressed="' + (x.f === t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') : '');
+            (x.n === 21 ? '' : '<p class="lt">' + esc(c.hd) + '</p><div class="hbc">' + c.h.filter(function (o) { return x.n !== 0 || o[0] !== NB; }).map(function (o) { return '<button type="button" class="cp" data-s="y" data-v="' + esc(o[0]) + '" aria-pressed="' + (x.y === o[0]) + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>') +
+            (y ? '<p class="lt">' + esc(x.y === NB ? 'Từ tuần sau, bạn sẽ làm thế nào?' : c.fx) + '</p><div class="opts opts--1" id="fx">' + y.o.map(function (t) { return '<button type="button" class="opt" data-s="f" data-v="' + esc(t) + '" aria-pressed="' + (x.f === t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') : '');
       },
       blocks: function (c, x) { var z = this.one(x); return z ? [{ l: 'Thói quen mình đang rèn', t: z.s.h, big: 1 }, { t: E.K.habit.say(z.v) }, { l: 'Số ngày làm được', dots: x.n || 0 }, { l: 'Điều đã thay đổi', t: x.c }, { l: 'Chỗ khó', t: x.y }, { l: 'Từ tuần sau, mình sẽ', t: x.f }] : []; },
       ok: function (x) { return !!this.one(x) && x.n != null && has(x.c) && has(x.y) && has(x.f); }, need: 'Bạn điền đủ 5 phần của báo cáo nhé.',
       low: function (t) { return t.charAt(0).toLowerCase() + t.slice(1); },
       say: function (c, x) {
-        var z = this.one(x), f = this.low(x.f), h = x.y === 'Mình không bỏ ngày nào' ? 'Trong thời gian đó, mình không bỏ ngày nào.' : 'Những ngày không làm được thường là vì: ' + this.low(x.y) + '.'; if (!this.ok(x)) return '';
-        return '<section class="spk1 pgb"><h2>' + esc(c.sp) + '</h2><p class="cap">' + esc(c.sh) + '</p><ol class="ls">' + ['Xin chào mọi người, mình là ' + E.S().name + '.', 'Thói quen mình đang rèn là ' + this.low(z.s.h) + '. ' + E.K.habit.say(z.v), 'Trong 21 ngày gần đây, mình làm được ' + x.n + ' ngày. Điều mình thấy thay đổi: ' + x.c, h, 'Từ tuần sau, mình sẽ sửa như sau: ' + f + '. Cảm ơn mọi người đã nghe.'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol><button type="button" class="btn btn--soft" id="tm"><span id="tmt">Bấm giờ 1 phút</span></button></section>';
+        var z = this.one(x), f = this.low(x.f), h = x.y === NB ? '' : 'Những ngày không làm được thường là vì: ' + this.low(x.y) + '.'; if (!this.ok(x)) return '';
+        return '<section class="spk1 pgb"><h2>' + esc(c.sp) + '</h2><p class="cap">' + esc(c.sh) + '</p><ol class="ls">' + ['Xin chào mọi người, mình là ' + E.S().name + '.', 'Thói quen mình đang rèn là ' + this.low(z.s.h) + '. ' + E.K.habit.say(z.v), (x.n === 21 ? 'Trong 21 ngày gần đây, ngày nào mình cũng làm.' : x.y === NB ? 'Mình mới bắt đầu được ' + x.n + ' ngày, và chưa bỏ ngày nào.' : 'Trong 21 ngày gần đây, mình làm được ' + x.n + ' ngày.') + ' Điều mình thấy thay đổi: ' + String(x.c).trim().replace(/[.\s]+$/, '') + '.', h, 'Từ tuần sau, mình sẽ ' + (x.y === NB ? '' : 'sửa như sau: ') + f + '. Cảm ơn mọi người đã nghe.'].filter(Boolean).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol><button type="button" class="btn btn--soft" id="tm"><span id="tmt">Bấm giờ 1 phút</span></button></section>';
       }
     };
 
@@ -315,7 +316,7 @@
         each('[data-f]', 'input', function (b) { x[b.getAttribute('data-f')] = b.value; up(); });
         each('[data-c]', 'change', function (b) { x[b.getAttribute('data-c')] = +b.checked; up(); });
         each('[data-s]', 'click', function (b) { var k = b.getAttribute('data-s'); if (k === 'y' && x.y !== b.getAttribute('data-v')) x.f = null; x[k] = b.getAttribute('data-v'); E.save(); E.draw(1); if (k === 'y') E.show('#fx'); });
-        each('[data-dd]', 'click', function (b) { x.n = +b.getAttribute('data-dd'); q('#dyn').textContent = x.n + '/21 ngày'; qa('#dyd button').forEach(function (e, i) { e.classList.toggle('on', i < x.n); }); q('.dy__0').setAttribute('aria-pressed', x.n === 0); up(); });
+        each('[data-dd]', 'click', function (b) { var o = x.n; x.n = +b.getAttribute('data-dd'); if (o == null || (o === 21) !== (x.n === 21) || (o === 0) !== (x.n === 0)) { if (o === 21) x.y = x.f = null; E.save(); E.draw(1); return; } q('#dyn').textContent = x.n + '/21 ngày'; qa('#dyd button').forEach(function (e, i) { e.classList.toggle('on', i < x.n); }); q('.dy__0').setAttribute('aria-pressed', x.n === 0); up(); });
         if (l.w) l.w(x, function () { E.save(); E.draw(1); });
         shot(); tm();
       }

@@ -170,7 +170,7 @@
     function pdir() { return abcDir('a') || (((d().fair15 || {}).o || [])[0]) || 'cg'; }
     function wrapT(g, t, w, mx) { var l = [], c = ''; String(t).trim().split(/\s+/).forEach(function (k) { if (c && g.measureText(c + ' ' + k).width > w) { l.push(c); c = k; } else c = c ? c + ' ' + k : k; }); if (c) l.push(c); if (l.length > mx) { l = l.slice(0, mx); l[mx - 1] = l[mx - 1].replace(/\s*\S*$/, '…'); } return l; }
     function pagePNG(s) {
-      var x = page(), p = hasPlan() ? fin().p : {}, c = document.createElement('canvas'), g = c.getContext('2d'), y, f = E.find(W.CDKS_FIELDS, d().field || (d().pf || {}).f), b = abcDir('b'), j = s.ja[pdir()][x.j || 0], ms, dt = new Date();
+      var x = page(), p = hasPlan() ? fin().p : {}, c = document.createElement('canvas'), g = c.getContext('2d'), y, f = E.find(W.CDKS_FIELDS, (d().pf || {}).f || d().field), b = abcDir('b'), j = s.ja[pdir()][x.j || 0], ms, dt = new Date();
       c.width = 1000; c.height = 1414; g.fillStyle = '#fff'; g.fillRect(0, 0, 1000, 1414); g.fillStyle = x.c; g.fillRect(0, 0, 1000, 250);
       function T(t, X, Y, z, w, k) { g.fillStyle = k || '#18203F'; g.font = w + ' ' + z + 'px ' + (w >= 700 ? F : I); g.fillText(t, X, Y); }
       T('5年後の わたし', 70, 84, 28, 600, 'rgba(255,255,255,.88)'); g.font = '800 56px ' + F; T(wrapT(g, E.S().name || 'Kế hoạch của mình', 860, 1)[0], 70, 156, 56, 800, '#fff'); T((f ? f.t + '. ' : '') + 'Hướng chính: ' + dir(pdir()).t, 70, 208, 26, 600, '#fff');

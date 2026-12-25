@@ -106,8 +106,10 @@
   };
 
   /* 4 cách, mỗi cách một hình; bấm để xem chỉ số, được và mất; chọn rồi viết lý do */
+  function mySub(s) { var l = (s.byf || {})[myField()], t; if (!l) return s; t = JSON.stringify({ k: s.k, key: s.key, h: s.h, p: s.p, pBy: s.pBy, opts: s.opts, ms: s.ms, ph: s.ph, ql: s.ql, need: s.need }); l.forEach(function (z) { t = t.split(z[0]).join(z[1]); }); return JSON.parse(t); }
   K.trade = {
     h: function (s) {
+      s = mySub(s);
       var d = S.d[s.key] || {}, k = U.k || d.v, o = find(s.opts, k), c = find(s.opts, d.v);
       return head({ h: s.h, p: (s.pBy && s.pBy[exp()]) || s.p }) + '<div class="pick">' + s.opts.map(function (x) { return '<button type="button" class="pk' + (d.v === x.v ? ' sel' : '') + '" data-v="' + x.v + '" aria-pressed="' + (k === x.v) + '">' + A.pic(x.pic) + '<b>' + esc(x.t) + '</b></button>'; }).join('') + '</div>' +
         (o ? '<div class="det" id="det"><b class="det__t">' + esc(o.t) + '</b>' + meters(s.ms, o.m) + gl(o) + (d.v === k ? '<p class="picked">' + A.ic('check', 20) + 'Bạn đã chọn cách này</p>' : btn('pk', 'Mình chọn cách này', 'btn--soft')) + '</div>' : '') + (c ? whyBox(s, c, d.w) : '');
@@ -521,7 +523,7 @@
     if (key === 'why') return v.map(function (x) { return x === 'khac' ? (S.d.whyOwn || 'Lý do khác') : find(s.opts, x).t; }).join('; ');
     if (key === 'clear0') return 'Mức ' + (v + 1) + '/5: ' + s.lv[v];
     if (key === 'pf') return [(find(s.opts, v.e) || {}).t, (find(W.CDKS_FIELDS, v.f) || {}).t].filter(Boolean).join('\n');
-    if (s.k === 'trade') return v.v ? find(s.opts, v.v).t + (v.w ? '\nVì: ' + v.w : '') : '';
+    if (s.k === 'trade') return v.v ? find(mySub(s).opts, v.v).t + (v.w ? '\nVì: ' + v.w : '') : '';
     if (s.k === 'talk') return v.done ? s.goals.map(function (g) { return g[1] + ' ' + (v.i[g[0]] ? v.i[g[0]][0] : 'Chưa biết'); }).join('\n') : '';
     if (s.k === 'msg') return v.ok ? v.c.map(function (i, k) { return s.parts[k].o[i][0]; }).join(' ') : '';
     if (s.k === 'offer') return v.map(function (i) { return s.rows[i].l + ': ' + s.rows[i].v; }).join('\n');
@@ -702,8 +704,8 @@
     return '<section class="hck pgb"><h2>' + esc(T.h) + '</h2><div class="hbs"><figcaption>' + esc(s.h) + '</figcaption><p>' + esc(K.habit.say(v)) + '</p></div><div class="opts opts--1">' + T.o.map(function (x, k) { return '<button type="button" class="opt" data-hc="' + k + '" aria-pressed="' + (r === k) + '">' + esc(x[0]) + '</button>'; }).join('') + '</div></section>' + (r == null ? '' : '<div id="hcr" class="pgt">' + shinSay(T.o[r][1], r ? 'hi' : 'proud') + '</div>') + (T.x[n] ? '<p class="tip">' + esc(T.x[n]) + '</p>' : '');
   }
   function hbBook() {
-    var h = '', i, v, s; for (i = 1; i <= TOTAL; i++) if ((v = hbOf(i))) { s = stepOf(i, 'hb' + i); h += '<a class="lnk lnk--h' + (v.go ? '' : ' off') + '" href="#/' + i + '/' + (ACTS[i].steps.indexOf(s) + 1) + '"><i>' + A.pic(s.ic, 40) + '</i><span class="lnk__t"><b>' + esc(s.h) + '</b><small>' + esc(K.habit.say(v)) + (v.go ? '' : ' Để sau.') + '</small></span>' + A.ic('next', 20) + '</a>'; }
-    return h ? '<h2>Thói quen đang rèn</h2><p class="cap">' + (K.habit.ph() ? 'Bạn đánh dấu mỗi ngày trong Shin-routine.' : 'Bạn đánh dấu mỗi ngày trong Shin-routine trên Oden Hub.') + '</p>' + h : '';
+    var h = '', z = '', t, i, v, s; for (i = 1; i <= TOTAL; i++) if ((v = hbOf(i))) { s = stepOf(i, 'hb' + i); t = '<a class="lnk lnk--h' + (v.go ? '' : ' off') + '" href="#/' + i + '/' + (ACTS[i].steps.indexOf(s) + 1) + '"><i>' + A.pic(s.ic, 40) + '</i><span class="lnk__t"><b>' + esc(s.h) + '</b><small>' + esc(K.habit.say(v)) + '</small></span>' + A.ic('next', 20) + '</a>'; if (v.go) h += t; else z += t; }
+    return (h ? '<h2>Thói quen đang rèn</h2><p class="cap">' + (K.habit.ph() ? 'Bạn đánh dấu mỗi ngày trong Shin-routine.' : 'Bạn đánh dấu mỗi ngày trong Shin-routine trên Oden Hub.') + '</p>' + h : '') + (z ? '<h2>Thói quen để sau</h2><p class="cap">Khi nào sẵn sàng, bạn bấm vào một thói quen để bắt đầu rèn.</p>' + z : '');
   }
   function lopBook() { var h = '', i; for (i = 1; i <= TOTAL; i++) if (LP.has(i) && canKeep(i)) h += '<a class="lnk lnk--h" href="#/ga/' + i + '/lop"><i>' + A.pic('doc', 40) + '</i><span class="lnk__t"><b>' + esc(W.CDKS_CLASS[i].t) + '</b><small>' + esc(W.CDKS_CLASS[i].ses) + (LP.ok(i) ? '. Đã sẵn sàng' : '. Chưa điền xong') + '</small></span>' + A.ic('next', 20) + '</a>'; return h; }
   /* dòng thời gian: mọi thành tựu theo năm, lọc theo ngành */

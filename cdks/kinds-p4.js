@@ -14,7 +14,7 @@
     function at(b, k) { return b.getAttribute(k); }
     function has(t) { return !!(t || '').trim(); }
     function num(n) { return String(n).replace('.', ','); }
-    function fld() { return d().field || (d().pf || {}).f || 'ck'; }
+    function fld() { return (d().pf || {}).f || d().field || 'ck'; }
     function dir(v) { return E.find(DIR, v); }
     function area(l, v, ph, k) { return '<label class="fl">' + esc(l) + '<textarea rows="2" maxlength="260" data-k="' + k + '" placeholder="' + esc(ph || '') + '">' + esc(v) + '</textarea></label>'; }
     function typing(o) { each('textarea', 'input', function (t) { o[at(t, 'data-k')] = t.value; E.save(); E.nav(); }); }

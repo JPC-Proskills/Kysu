@@ -110,7 +110,7 @@ CDKS_ACTS[10] = {
           p: ['Hai kỹ sư người Việt ở Takarada Densan, Shikoku', 'Hai bạn vào làm khi mới có N4. Đến nay, công ty vẫn phải dùng ứng dụng dịch để giải thích bản vẽ cho hai bạn.', 'shi1'] },
         { y: 'Năm 3', t: 'Phối hợp được với người khác', k: 'two', q: 'Theo các công ty đang có nhân viên nước ngoài, vấn đề nào hay gặp hơn?', o: [['Nói chuyện bằng tiếng Nhật trong công ty', 58.4], ['Nói chuyện bằng tiếng Nhật với khách hàng', 35.3]], a: 0, s: 'career', w: 'Khó nhất lại là chuyện trong công ty: nhận việc, báo cáo công việc và hỏi lại.',
           p: ['Anh Nguyễn Hữu Trọng (グェン・ヒュー・チョン), vẽ CAD ở Takano Tekko từ năm 2023', 'Anh từng là thực tập sinh, sau đó quay lại Nhật làm kỹ sư. Anh sắp thi N2 để có thể họp với người phụ trách công trường và với thợ.', 'toh'] },
-        { y: 'Năm 5', t: 'Có chứng chỉ và tự phụ trách công việc', k: 'two', q: 'Muốn phụ trách công trình lớn, kỹ sư phải có chứng chỉ 施工管理 cấp 1. Ngoài kiến thức chuyên môn, bạn còn cần gì để thi đậu?', o: [['Tiếng Nhật, vì phải viết bài thi bằng tiếng Nhật', 0], ['Thêm một bằng đại học ở Nhật', 0]], a: 0, s: 'shim', w: 'Công ty điện Shimane Denko cũng nói: muốn có chứng chỉ cấp 1 thì bắt buộc phải giỏi tiếng Nhật.',
+        { y: 'Năm 5', t: 'Có chứng chỉ và tự phụ trách công việc', k: 'two', q: 'Muốn phụ trách công trình lớn, kỹ sư phải có chứng chỉ quản lý thi công cấp 1 (施工管理, せこうかんり). Ngoài kiến thức chuyên môn, bạn còn cần gì để thi đậu?', o: [['Tiếng Nhật, vì phải viết bài thi bằng tiếng Nhật', 0], ['Thêm một bằng đại học ở Nhật', 0]], a: 0, s: 'shim', w: 'Công ty điện Shimane Denko cũng nói: muốn có chứng chỉ cấp 1 thì bắt buộc phải giỏi tiếng Nhật.',
           p: ['Anh Trần Đình Quý (チャン・ディン・クイ), 30 tuổi, Gifu', 'Anh đậu cấp 1 ngay lần thi đầu tiên, và đang phụ trách một công trình của tỉnh với hàng chục người. Giám đốc nói: “Công việc này đến người Nhật còn thấy căng thẳng, vậy mà anh ấy làm rất tốt.”', 'hata'] },
         { y: 'Năm 7 trở đi', t: 'Lên quản lý, hoặc đi sâu vào chuyên môn', k: 'dir', q: 'Một khảo sát hỏi 6.116 công ty: khi nhân viên đã vững việc, công ty muốn họ đi tiếp hướng nào? Mỗi công ty được chọn nhiều hướng. Còn bạn, bạn muốn đi hướng nào?', o: [['Lên quản lý', 59.6, 'team'], ['Đi sâu vào chuyên môn', 54.3, 'cad']], s: 'jil', w: 'Công ty cần cả hai, nên bạn cứ chọn hướng hợp với mình.',
           p: ['Kỹ sư nước ngoài ở Samson, Kagawa', 'Công ty cho biết, một kỹ sư họ tuyển từ đợt đầu tiên nay đã có cấp dưới là người Nhật.', 'shi2'] }
@@ -233,22 +233,29 @@ CDKS_ACTS[13] = {
       field: { xd: ['建築', 'けんちく', 'xây dựng'], cd: ['土木', 'どぼく', 'cầu đường'], ck: ['機械', 'きかい', 'cơ khí'], dt: ['電気電子', 'でんきでんし', 'điện, điện tử'], nh: ['熱工学', 'ねつこうがく', 'kỹ thuật nhiệt'], mt: ['環境', 'かんきょう', 'môi trường'], rd: ['材料', 'ざいりょう', 'vật liệu'], it: ['情報', 'じょうほう', 'công nghệ thông tin'] },
       parts: [
         { t: 'Bạn đã làm được gì', o: [
-          ['大学で 機械を 作りました。3か月 かかりました。', 'だいがくで きかいを つくりました。さんかげつ かかりました。', 'Ở đại học, em đã làm một chiếc máy trong 3 tháng.'],
-          ['ベトナムの 会社で {y} 働きました。毎日 図面を かきました。', 'ベトナムの かいしゃで {yk} はたらきました。まいにち ずめんを かきました。', 'Em đã làm {yv} ở một công ty Việt Nam. Ngày nào em cũng vẽ bản vẽ.'],
-          ['現場で {y} 働きました。安全を 一番 大切に しました。', 'げんばで {yk} はたらきました。あんぜんを いちばん たいせつに しました。', 'Em đã làm {yv} ở hiện trường. Lúc nào em cũng đặt an toàn lên trước.'],
+          ['大学で 機械を 作りました。3か月 かかりました。', 'だいがくで きかいを つくりました。さんかげつ かかりました。', 'Ở đại học, em đã làm một chiếc máy trong 3 tháng.', {
+            xd: ['大学で 建物の 模型を 作りました。3か月 かかりました。', 'だいがくで たてものの もけいを つくりました。さんかげつ かかりました。', 'Ở đại học, em đã làm mô hình một tòa nhà trong 3 tháng.'],
+            cd: ['大学で 橋の 模型を 作りました。3か月 かかりました。', 'だいがくで はしの もけいを つくりました。さんかげつ かかりました。', 'Ở đại học, em đã làm mô hình một cây cầu trong 3 tháng.'],
+            dt: ['大学で 電子回路を 作りました。3か月 かかりました。', 'だいがくで でんしかいろを つくりました。さんかげつ かかりました。', 'Ở đại học, em đã làm một mạch điện tử trong 3 tháng.'],
+            nh: ['大学で 冷房の 設計を しました。3か月 かかりました。', 'だいがくで れいぼうの せっけいを しました。さんかげつ かかりました。', 'Ở đại học, em đã thiết kế một hệ thống làm mát trong 3 tháng.'],
+            mt: ['大学で 水を きれいに する 装置を 作りました。3か月 かかりました。', 'だいがくで みずを きれいに する そうちを つくりました。さんかげつ かかりました。', 'Ở đại học, em đã làm một thiết bị lọc nước trong 3 tháng.'],
+            rd: ['大学で 新しい 材料の 実験を しました。3か月 かかりました。', 'だいがくで あたらしい ざいりょうの じっけんを しました。さんかげつ かかりました。', 'Ở đại học, em đã làm thí nghiệm với một vật liệu mới trong 3 tháng.'],
+            it: ['大学で アプリを 作りました。3か月 かかりました。', 'だいがくで アプリを つくりました。さんかげつ かかりました。', 'Ở đại học, em đã làm một ứng dụng trong 3 tháng.'] }],
+          ['ベトナムの 会社で {y} 働きました。毎日 図面を かきました。', 'ベトナムの かいしゃで {yk} はたらきました。まいにち ずめんを かきました。', 'Em đã làm {yv} ở một công ty Việt Nam. Ngày nào em cũng vẽ bản vẽ.', { it: ['ベトナムの 会社で {y} 働きました。毎日 プログラムを 書きました。', 'ベトナムの かいしゃで {yk} はたらきました。まいにち プログラムを かきました。', 'Em đã làm {yv} ở một công ty Việt Nam. Ngày nào em cũng viết chương trình.'] }],
+          ['現場で {y} 働きました。安全を 一番 大切に しました。', 'げんばで {yk} はたらきました。あんぜんを いちばん たいせつに しました。', 'Em đã làm {yv} ở hiện trường. Lúc nào em cũng đặt an toàn lên trước.', { it: ['ソフトの テストを {y} しました。毎日 バグを 探しました。', 'ソフトの テストを {yk} しました。まいにち バグを さがしました。', 'Em đã làm kiểm thử phần mềm {yv}. Ngày nào em cũng tìm lỗi.'] }],
           ['毎日 日本語を 3時間 勉強して います。{m}に {g}を 受けます。', 'まいにち にほんごを さんじかん べんきょうして います。{mk}に {gk}を うけます。', 'Mỗi ngày em học tiếng Nhật 3 tiếng. {mv} em sẽ thi {g}.']] },
         { t: 'Bạn làm việc thế nào', o: [
           ['わからない ことは、すぐ 聞いて、メモします。', 'わからない ことは、すぐ きいて、メモします。', 'Có gì chưa hiểu, em hỏi ngay và ghi lại.'],
           ['間違えた とき、すぐ 報告します。', 'まちがえた とき、すぐ ほうこくします。', 'Khi làm sai, em báo ngay.'],
-          ['作る 前に、図面を 2回 確認します。', 'つくる まえに、ずめんを にかい かくにんします。', 'Trước khi làm, em kiểm tra bản vẽ 2 lần.'],
+          ['作る 前に、図面を 2回 確認します。', 'つくる まえに、ずめんを にかい かくにんします。', 'Trước khi làm, em kiểm tra bản vẽ 2 lần.', { it: ['出す 前に、プログラムを 2回 確認します。', 'だす まえに、プログラムを にかい かくにんします。', 'Trước khi nộp, em kiểm tra chương trình 2 lần.'] }],
           ['ほかの 人に 教えるのも 好きです。', 'ほかの ひとに おしえるのも すきです。', 'Em cũng thích hướng dẫn người khác làm việc.']] },
         { t: 'Vì sao bạn chọn công ty này', o: [
           ['御社の 製品を 見て、作り方を 学びたいと 思いました。', 'おんしゃの せいひんを みて、つくりかたを まなびたいと おもいました。', 'Em đã xem sản phẩm của công ty, và em muốn học cách làm ra nó.'],
-          ['御社は 現場で 教えて くれると 聞きました。', 'おんしゃは げんばで おしえて くれると ききました。', 'Em nghe nói công ty dạy việc ngay tại hiện trường.'],
-          ['御社は ベトナムにも 工場が あります。将来 役に 立ちたいです。', 'おんしゃは ベトナムにも こうじょうが あります。しょうらい やくに たちたいです。', 'Công ty có nhà máy ở Việt Nam. Sau này em muốn giúp được gì đó cho nhà máy ấy.']] },
+          ['御社は 現場で 教えて くれると 聞きました。', 'おんしゃは げんばで おしえて くれると ききました。', 'Em nghe nói công ty dạy việc ngay tại hiện trường.', { it: ['御社は 新しい 人に ていねいに 教えて くれると 聞きました。', 'おんしゃは あたらしい ひとに ていねいに おしえて くれると ききました。', 'Em nghe nói công ty chỉ dạy người mới rất kỹ.'] }],
+          ['御社は ベトナムにも 工場が あります。将来 役に 立ちたいです。', 'おんしゃは ベトナムにも こうじょうが あります。しょうらい やくに たちたいです。', 'Công ty có nhà máy ở Việt Nam. Sau này em muốn giúp được gì đó cho nhà máy ấy.', { it: ['御社は ベトナムにも 会社が あります。将来 役に 立ちたいです。', 'おんしゃは ベトナムにも かいしゃが あります。しょうらい やくに たちたいです。', 'Công ty có chi nhánh ở Việt Nam. Sau này em muốn giúp được gì đó cho chi nhánh ấy.'] }]] },
         { t: 'Sau này bạn muốn làm gì', o: [
           ['三年後、一人で 設計したいです。', 'さんねんご、ひとりで せっけいしたいです。', 'Ba năm nữa, em muốn tự mình thiết kế.'],
-          ['五年後、現場を 任される 人に なりたいです。', 'ごねんご、げんばを まかされる ひとに なりたいです。', 'Năm năm nữa, em muốn trở thành người được giao phụ trách hiện trường.'],
+          ['五年後、現場を 任される 人に なりたいです。', 'ごねんご、げんばを まかされる ひとに なりたいです。', 'Năm năm nữa, em muốn trở thành người được giao phụ trách hiện trường.', { it: ['五年後、チームを 任される 人に なりたいです。', 'ごねんご、チームを まかされる ひとに なりたいです。', 'Năm năm nữa, em muốn trở thành người được giao phụ trách một nhóm.'] }],
           ['五年後、新しい 人に 教えたいです。', 'ごねんご、あたらしい ひとに おしえたいです。', 'Năm năm nữa, em muốn hướng dẫn được người mới.']] }
       ], warn: 'Chọn câu nào thì bạn phải kể thêm được chuyện thật của mình về câu đó. Công ty chắc chắn sẽ hỏi tiếp.' },
     { k: 'rec', key: 'rc13', h: 'Thu âm hai lần', p: 'Lần đầu bạn cứ nói thôi, sai cũng không sao. Nghe lại, chọn một điểm để sửa, rồi thu lần hai.', need: 'Bạn thu 2 lần và tự chấm điểm nhé.', max: 60, priv: 'Bản thu âm chỉ nằm trên máy của bạn, khóa học không gửi đi đâu cả. Khi bạn chuyển sang phần khác, bản thu sẽ mất.',

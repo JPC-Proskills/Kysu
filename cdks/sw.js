@@ -1,7 +1,7 @@
 /* CDKS · chạy được khi mất mạng. Trang và tệp không có ?v= lấy từ mạng trước, tệp có ?v= và ảnh trong img lấy từ máy trước.
    Ảnh trong img và font nằm ở kho riêng M, ra bản mới vẫn giữ nên học viên không phải tải lại. Ảnh nào được mở trước (photos.js) thì vào kho ảnh đó.
    Đổi C theo CDKS_VER mỗi lần ra bản mới để xóa tệp cũ. */
-var C = 'cdks-0.20.17', M = 'cdkm-1', V = '?v=0.20.17';
+var C = 'cdks-0.20.18', M = 'cdkm-1', V = '?v=0.20.18';
 var F = ['./', 'manifest.webmanifest', 'icons/app-192.png', 'cdks.css' + V].concat(['store', 'shin', 'art', 'pics', 'stories', 'trip', 'app', 'news', 'content', 'content-p2', 'content-p3', 'content-p4', 'content-p5', 'content-skill', 'content-skill2', 'content-skill3', 'kinds-p1', 'kinds-p2', 'kinds-p3', 'kinds-p4', 'kinds-p5', 'kinds-skill', 'kinds-skill2', 'kinds-skill3', 'letter', 'puzzle', 'photos', 'pager', 'finish', 'engine'].map(function (n) { return n + '.js' + V; }));
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(F); }).then(function () { return self.skipWaiting(); })); });
 /* kho của bản trước: chuyển ảnh và font sang M rồi mới xóa */

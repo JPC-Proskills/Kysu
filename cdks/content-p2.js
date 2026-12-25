@@ -34,8 +34,8 @@ var CDKS_P2 = {
   /* lý do ở ga 1 gần với điều nào ở ga 6 */
   why: { nganh: ['nghe'], kythuat: ['moi', 'nghe'], tien: ['tien'], dai: ['dai'], ve: ['tien', 'nghe', 'dan'], nha: ['nha', 'tien'], doi: ['nguoi', 'khoe'] },
   stones: {
-    ht: { c: 'ng', pic: 'wrench', t: 'Học việc ở công trường hoặc ở xưởng', r: [['max', 2, 'Nếu học việc ở hiện trường kéo dài sang tận năm thứ 3 thì khi gia hạn visa, công ty phải giải thích rõ lý do. Bạn hãy hỏi công ty về kế hoạch đào tạo.']] },
-    a: { c: 'ng', r: [['ht', 0, 'Bạn cần học việc ở hiện trường trước, hoặc trong cùng năm đó.']] },
+    ht: { c: 'ng', pic: 'wrench', t: 'Học việc ở công trường hoặc ở xưởng', r: [['max', 2, 'Nếu học việc kéo dài sang tận năm thứ 3 thì khi gia hạn visa, công ty phải giải thích rõ lý do. Bạn hãy hỏi công ty về kế hoạch đào tạo.']] },
+    a: { c: 'ng', r: [['ht', 0, 'Bạn cần học việc trước, hoặc học việc trong cùng năm đó.']] },
     b: { c: 'ng', r: [['a', 1, 'Bạn cần làm được việc ở bước trước ít nhất 1 năm đã.'], ['min', 4, 'Theo Tikme, thường từ năm thứ 4 mới làm việc này. Nếu muốn sớm hơn, bạn cần nói được mình sẽ học nhanh bằng cách nào.']] },
     kem: { c: 'ng', pic: 'team', t: 'Hướng dẫn một người mới vào', r: [['ht', 1, 'Bạn cần làm chắc việc đó ít nhất 1 năm rồi mới hướng dẫn người khác được.']] },
     khach: { c: 'ng', pic: 'talk', t: 'Tự mình làm việc với khách hàng', r: [['n2', 0, 'Muốn làm việc với khách hàng, thường phải có tiếng Nhật khoảng N2. Bạn hãy xếp mốc N2 trước, hoặc trong cùng năm đó.', 1]] },
@@ -53,12 +53,18 @@ var CDKS_P2 = {
   /* hiện khi đặt mốc chứng chỉ */
   cert: {
     xd: '施工管理 (せこうかんり) là chứng chỉ quốc gia về quản lý thi công. Kỳ 1 thì chỉ cần đủ 17 tuổi là thi được. Kỳ 2 thì cần có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.',
-    cd: '施工管理 (せこうかんり) là chứng chỉ quốc gia về quản lý thi công. Kỳ 1 thì chỉ cần đủ 17 tuổi là thi được. Kỳ 2 thì cần có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.'
+    cd: '施工管理 (せこうかんり) là chứng chỉ quốc gia về quản lý thi công. Kỳ 1 thì chỉ cần đủ 17 tuổi là thi được. Kỳ 2 thì cần có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.',
+    ck: 'CAD利用技術者 (キャドりようぎじゅつしゃ) là kỳ thi vẽ CAD của Nhật.',
+    dt: 'QC検定 (キューシーけんてい) là kỳ thi về quản lý chất lượng của Nhật.',
+    nh: '冷凍機械責任者 (れいとうきかいせきにんしゃ) là chứng chỉ dành cho người phụ trách máy lạnh cỡ lớn.',
+    mt: '公害防止管理者 (こうがいぼうしかんりしゃ) là chứng chỉ quốc gia dành cho người quản lý ô nhiễm ở nhà máy.',
+    rd: '統計検定 (とうけいけんてい) là kỳ thi về thống kê của Nhật.',
+    it: '基本情報技術者 (きほんじょうほうぎじゅつしゃ) là chứng chỉ quốc gia về kiến thức IT cơ bản.'
   },
   /* [việc 1–3 năm đầu, việc từ năm 4, chứng chỉ, chứng chỉ bước 2 nếu có] */
   field: {
-    xd: ['Tự lập tiến độ, đọc chắc bản vẽ', 'Phụ trách một công trình nhỏ', '施工管理 cấp 2, đậu kỳ 1', '施工管理 cấp 2, đậu kỳ 2'],
-    cd: ['Tự đo đạc và làm hồ sơ chất lượng', 'Phụ trách một hạng mục', '施工管理 cấp 2, đậu kỳ 1', '施工管理 cấp 2, đậu kỳ 2'],
+    xd: ['Tự lập tiến độ, đọc chắc bản vẽ', 'Phụ trách một công trình nhỏ', 'Quản lý thi công cấp 2 (施工管理), đậu kỳ 1', 'Quản lý thi công cấp 2 (施工管理), đậu kỳ 2'],
+    cd: ['Tự đo đạc và làm hồ sơ chất lượng', 'Phụ trách một hạng mục', 'Quản lý thi công cấp 2 (施工管理), đậu kỳ 1', 'Quản lý thi công cấp 2 (施工管理), đậu kỳ 2'],
     ck: ['Tự làm bản vẽ gia công', 'Tự thiết kế bằng CAD/CAM', 'Chứng chỉ CAD (CAD利用技術者)'],
     dt: ['Tự phân tích lỗi của linh kiện', 'Thiết kế mạch cơ bản', 'Chứng chỉ quản lý chất lượng (QC検定)'],
     nh: ['Tự tính công suất và chọn máy', 'Phụ trách phần điều hòa của một công trình', 'Chứng chỉ máy lạnh (冷凍機械責任者)'],
@@ -162,7 +168,7 @@ CDKS_ACTS[8] = {
       lanes: [[1, 'Năm 1'], [2, 'Năm 2'], [3, 'Năm 3'], [4, 'Năm 4'], [5, 'Năm 5'], [6, 'Sau năm 5']],
       items: [
         { id: 'ht', pic: 'wrench', at: 1, t: 'Làm ở công trường, có kế hoạch đào tạo', why: 'Công ty có kế hoạch đào tạo, và nhân viên Nhật mới vào cũng làm như vậy, nên visa cho phép.' },
-        { id: 'k1', pic: 'docok', at: 2, t: 'Đậu 施工管理 cấp 2, kỳ 1', why: 'Kỳ 1 chỉ cần đủ 17 tuổi là thi được, chưa cần kinh nghiệm. Thi sớm như vậy là tốt.' },
+        { id: 'k1', pic: 'docok', at: 2, t: 'Đậu kỳ 1 chứng chỉ quản lý thi công cấp 2 (施工管理)', why: 'Kỳ 1 chỉ cần đủ 17 tuổi là thi được, chưa cần kinh nghiệm. Thi sớm như vậy là tốt.' },
         { id: 'kh', pic: 'talk', at: 2, t: 'Tự mình họp với khách hàng', fix: [3, 4, 5, 6], why: 'Đúng rồi. Phải đợi đến năm 3 có N2 thì Minh mới tự họp với khách hàng được.', hint: 'Bạn xem đến năm nào thì tiếng Nhật của Minh đủ để họp.' },
         { id: 'gui', pic: 'coins', at: 2, t: 'Gửi về nhà thêm 2 man mỗi tháng', fix: [3, 4, 5, 6], why: 'Đúng rồi. Từ tháng 6 của năm 2, lương của Minh bị trừ thêm thuế cư trú, nên tiền nhận được ít đi. Đến năm 3, Minh mới được tăng lương.', hint: 'Bạn xem đến năm nào thì tiền Minh nhận được tăng lên.' },
         { id: 'n2', pic: 'jp', at: 3, t: 'Đậu N2', why: 'Lúc bay, Minh đã có N3. Học hai năm để lên N2 là hợp lý.' },

@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.17';
+var CDKS_VER = '0.20.18';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -361,6 +361,8 @@ var CDKS_ACTS = {
             gist: ['Lúc đầu, bạn ấy nghĩ làm IT ở Nhật chắc là khó lắm.', 'Nếu có kiến thức nền từ đại học thì về cơ bản là làm được, rồi vừa làm vừa học thêm.', 'Tiếng Nhật phải đủ tốt để trao đổi công việc với mọi người.'] }
         } },
       { k: 'trade', key: 'senior', h: 'Đã ba tháng mà bạn vẫn chỉ được giao việc đo', need: 'Bạn chọn 1 cách và viết lý do nhé.', ph: 'Bạn sẽ mở lời với leader thế nào?', ql: 'Trưởng phòng có thể sẽ hỏi lại',
+        /* học viên IT: đổi từ cho đúng nghề */
+        byf: { it: [['việc đo', 'việc kiểm thử'], ['cách đo tốt hơn', 'cách kiểm thử nhanh hơn'], ['muốn làm thiết kế', 'muốn lập trình'], ['học thêm CAD, rồi xin vẽ thử', 'học thêm lập trình, rồi xin viết thử một chức năng'], ['có bản vẽ thật', 'có chương trình thật'], ['Em vẽ được', 'Em viết được']] },
         p: 'Bạn thấy mình làm được nhiều hơn thế. Nhưng nhân viên Nhật vào cùng đợt với bạn cũng đang chỉ làm việc đo. Bạn bấm vào từng hình để xem các cách xử lý.', ms: ['Sớm được giao việc mới', 'Giữ được quan hệ tốt', 'Đỡ mệt'],
         pBy: { y2: 'Ở Việt Nam, bạn đã tự phụ trách một phần việc. Còn ở đây, bạn vẫn chỉ được giao việc đo. Bạn bấm vào từng hình để xem các cách xử lý.', y4: 'Ở Việt Nam, bạn từng tự làm trọn một dự án. Còn ở đây, bạn và nhân viên Nhật vào cùng đợt vẫn chỉ được giao việc đo. Bạn bấm vào từng hình để xem các cách xử lý.', lead: 'Ở Việt Nam, bạn từng dẫn dắt một nhóm 5 người. Còn ở đây, bạn chỉ được giao việc đo, và người hướng dẫn lại nhỏ hơn bạn 3 tuổi. Bạn bấm vào từng hình để xem các cách xử lý.' },
         opts: [
@@ -381,7 +383,7 @@ var CDKS_ACTS = {
       { k: 'two', key: 'feel', h: 'Qua ga này, bạn hiểu thêm điều gì?', p: 'Khi lên lớp, Thầy Cô sẽ hỏi thêm bạn về 2 câu này.', need: 'Bạn điền cả hai ô nhé.',
         f: [{ k: 'like', pic: 'heart', l: 'Phần việc mà mình thấy hợp với mình', ph: 'Ví dụ: tìm nguyên nhân gây lỗi bằng số liệu' }, { k: 'worry', pic: 'pulse', l: 'Điều mình lo nhất là gì, vì sao lo?', ph: 'Ví dụ: mình sợ không theo kịp cuộc họp sáng, vì mình nghe còn yếu' }] }
     ],
-    saved: [['day', 'Sáu quyết định trong một ngày'], ['senior', 'Cách bạn xử lý khi chỉ được giao việc đo'], ['field', 'Ngành bạn đã xem'], ['feel', 'Điều bạn hiểu thêm']],
+    saved: [['day', 'Sáu quyết định trong một ngày'], ['senior', 'Cách bạn xử lý khi mãi chưa được giao việc mới'], ['field', 'Ngành bạn đã xem'], ['feel', 'Điều bạn hiểu thêm']],
     src: [['Esutech: phỏng vấn kỹ sư tại Nhật Bản', 'https://www.youtube.com/watch?v=HHQaCJMbbCQ'], ['Esutech: gặp gỡ anh Lê Xuân Long', 'https://www.youtube.com/watch?v=a1K8plvezAY'], ['Esutech: phỏng vấn kỹ sư ở công ty Technohama', 'https://www.youtube.com/watch?v=m_Vu5Z2Gnjg'], ['Tikme: visa Kỹ sư', 'https://tikme.com/visa/ky-su'], ['Cục Kinh tế Kansai: phỏng vấn công ty Nakano Seisakusho, 9/2020', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/nakano.pdf'], ['JETRO, 15/7/2025: công ty Fujikoso', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/1c58fe7d5c93877b.html']]
   },
 
