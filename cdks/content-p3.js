@@ -106,7 +106,7 @@ CDKS_ACTS[10] = {
       ph: 'Ví dụ: Mình chọn bạn này vì bạn ấy có lỗi là báo sớm. Còn tiếng Nhật thì công ty dạy thêm được.', after: 'Ai cũng có điểm yếu. Khi phỏng vấn, bạn cứ nói thật điểm yếu của mình và cách mình đang khắc phục.' },
     { k: 'later', key: 'lt10', h: 'Vào công ty rồi thì cần những gì?', p: 'Càng về sau, công ty càng cần ở bạn những điều khác. Bạn đi qua 4 mốc thời gian để xem nhé.', need: 'Bạn đi hết cả 4 mốc nhé.',
       st: [
-        { y: 'Năm 1', t: 'Tiếng Nhật phải giỏi lên', k: 'num', q: 'Lúc tuyển kỹ sư, 33% công ty yêu cầu tiếng Nhật thương mại từ cao cấp trở lên. Vậy sau khi vào làm, có bao nhiêu phần trăm công ty yêu cầu mức đó?', a: 63.1, b: 33, n: [45, 63, 80], s: 'career', w: 'Gần gấp đôi. Nghĩa là đậu phỏng vấn rồi, công ty vẫn mong bạn học tiếng Nhật tiếp.',
+        { y: 'Năm 1', t: 'Tiếng Nhật phải giỏi lên', k: 'num', q: 'Lúc tuyển kỹ sư, 33% công ty yêu cầu tiếng Nhật thương mại từ cao cấp trở lên. Vậy sau khi vào làm, có bao nhiêu phần trăm công ty yêu cầu mức đó?', a: 63.1, b: 33, n: [45, 63, 80], s: 'career', w: 'Gần gấp đôi. Nghĩa là sau khi bạn đậu phỏng vấn, công ty vẫn mong bạn học tiếng Nhật tiếp.',
           p: ['Hai kỹ sư người Việt ở Takarada Densan, Shikoku', 'Hai bạn vào làm khi mới có N4. Đến nay, công ty vẫn phải dùng ứng dụng dịch để giải thích bản vẽ cho hai bạn.', 'shi1'] },
         { y: 'Năm 3', t: 'Phối hợp được với người khác', k: 'two', q: 'Theo các công ty đang có nhân viên nước ngoài, vấn đề nào hay gặp hơn?', o: [['Nói chuyện bằng tiếng Nhật trong công ty', 58.4], ['Nói chuyện bằng tiếng Nhật với khách hàng', 35.3]], a: 0, s: 'career', w: 'Khó nhất lại là chuyện trong công ty: nhận việc, báo cáo công việc và hỏi lại.',
           p: ['Anh Nguyễn Hữu Trọng (グェン・ヒュー・チョン), vẽ CAD ở Takano Tekko từ năm 2023', 'Anh từng là thực tập sinh, sau đó quay lại Nhật làm kỹ sư. Anh sắp thi N2 để có thể họp với người phụ trách công trường và với thợ.', 'toh'] },
@@ -226,7 +226,7 @@ CDKS_ACTS[13] = {
         { t: 'Em rất thích văn hóa Nhật và phim hoạt hình.', s: 8, w: 'Nói với công ty Nhật nào thì câu này cũng đúng, nên công ty không hiểu vì sao bạn lại chọn họ.' },
         { t: 'Công ty mình đang làm khuôn cho xe điện. Em rất muốn học đúng phần này.', s: 11, k: 'vi' },
         { t: 'Năm đầu em sẽ cố gắng làm chắc việc ở xưởng, và 3 năm sau em muốn tự thiết kế khuôn.', s: 13, k: 'sau' },
-        { t: 'Có chuyện gì em cũng sẽ cố gắng hết sức.', s: 7, w: 'Bạn còn nhớ lời ông Takano ở ga 10 không? Ai đi phỏng vấn cũng nói câu này.' }
+        { t: 'Có chuyện gì em cũng sẽ cố gắng hết sức.', s: 7, w: 'Bạn còn nhớ lời ông Takano, chủ tịch xưởng kết cấu thép ở ga 10 không? Ai đi phỏng vấn cũng nói câu này.' }
       ], miss: { ten: 'Người nghe chưa biết bạn là ai, học ngành gì.', lam: 'Người nghe chưa biết bạn đã làm được gì.', vi: 'Người nghe chưa biết vì sao bạn chọn công ty này.', sau: 'Người nghe chưa biết sau này bạn muốn làm gì.' },
       after: 'Những câu còn lại đều là chuyện của riêng Minh, người khác không nói giống được. Ở màn sau, bạn sẽ làm bài của mình, cũng theo 4 ý này.' },
     { k: 'intro', key: 'pr13', h: 'Bài giới thiệu bằng tiếng Nhật của bạn', p: 'Bạn chọn từng câu một. Câu nào cũng ngắn để bạn dễ nhớ.', need: 'Bạn chọn đủ cả 4 phần nhé.',

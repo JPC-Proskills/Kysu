@@ -37,7 +37,7 @@ CDKS_ACTS[18] = {
       sub: { k: 'vow', key: 'vow18', h: 'Lời hứa của bạn ở ga 1', p: 'Bạn đã ký tên dưới câu này. Và bây giờ, kế hoạch 5 năm của bạn đã viết xong rồi.', need: 'Bạn đóng dấu, rồi điền đủ cả 3 phần nhé.', txt: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.', st: 'Đã làm',
       h2: 'Theo tiếp kế hoạch sau khóa học', p2: 'Trong một nghiên cứu ở Mỹ, nhóm đạt kết quả cao nhất là nhóm viết mục tiêu ra giấy và mỗi tuần báo tiến độ cho một người bạn.', s: 'goal',
       l1: 'Mỗi tuần, mình sẽ báo tiến độ cho', ph1: 'Tên một người bạn tin tưởng', l2: 'Vào', l3: 'Mình sẽ mở lại toàn bộ kế hoạch này khi',
-      re: ['Có kết quả phỏng vấn', 'Còn 1 tháng nữa là bay', 'Đủ 1 năm ở Nhật'], after: 'Đây là bản cuối của khóa học, nhưng chưa phải là bản cuối của đời bạn. Sau này có thông tin mới thì bạn cứ sửa tiếp nhé.' } }
+      re: ['Có kết quả phỏng vấn', 'Còn 1 tháng nữa là bay', 'Đủ 1 năm ở Nhật'], after: 'Đây là bản cuối của khóa học. Sau này, khi có thông tin mới, bạn cứ sửa tiếp nhé.' } }
   ],
   saved: [['fin18', 'Kế hoạch 5 năm, bản cuối'], ['wip18', 'Thay đổi quan trọng nhất'], ['clear18', 'Mức độ rõ ràng, so với ga 1'], ['vow18', 'Cách mình theo tiếp kế hoạch']],
   src: [CDKS_SRC5.jica, CDKS_SRC5.chuo, CDKS_SRC5.goal]

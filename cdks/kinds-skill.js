@@ -112,7 +112,7 @@
         each('[data-w]', 'click', function (b) { var v = b.getAttribute('data-w'); u.a = null; u.c = u.c === v ? null : v; E.draw(1); if (u.c) E.open('#wq'); });
         each('[data-a]', 'click', function (b) { u.a = +b.getAttribute('data-a'); E.draw(1); E.show(E.find(s.c, u.c).o[u.a][1] ? '.pick--w' : '.urg__r'); });
         each('[data-p]', 'click', function (b) {
-          var k = b.getAttribute('data-p'), z = E.find(s.c, u.c); if (z.w.indexOf(k) < 0) { E.say('Người này khó trả lời câu này cho rõ. Bạn chọn người biết việc này hơn nhé.'); b.disabled = true; return; }
+          var k = b.getAttribute('data-p'), z = E.find(s.c, u.c); if (z.w.indexOf(k) < 0) { E.say('Người này khó trả lời rõ câu hỏi này. Bạn chọn người biết việc này hơn nhé.'); b.disabled = true; return; }
           (x.q = x.q || {})[u.c] = k; u.c = u.a = null; redo(); E.open(Object.keys(x.q).length >= 2 ? '#wm' : '.wrs');
         });
         each('[data-mg]', 'click', function (b) { x.mg = +b.getAttribute('data-mg'); redo('#wv'); });

@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.20.12';
+var CDKS_VER = '0.20.13';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -144,7 +144,7 @@ var CDKS_ACTS = {
           { v: 'nganh', pic: 'gear', t: 'Được làm đúng ngành', rep: 'Vậy bạn cần biết việc như thế nào thì được tính là đúng ngành. Ga 3 sẽ nói kỹ phần này.' },
           { v: 'kythuat', pic: 'robot', t: 'Học công nghệ Nhật', rep: 'Vậy khi chọn công ty, bạn hãy để ý xem ai sẽ dạy việc cho mình. Điều này quan trọng hơn tên tuổi công ty.' },
           { v: 'tien', pic: 'coins', t: 'Thu nhập cao hơn', rep: 'Lương kỹ sư mới vào nghề ở các công ty không chênh nhau nhiều. Từ năm thứ 4 trở đi mới khác nhau rõ, tùy vào việc bạn làm được.' },
-          { v: 'dai', pic: 'house', t: 'Sống lâu dài ở Nhật', rep: 'Muốn gia hạn visa hay xin vĩnh trú, người ta sẽ xét công việc, thu nhập và cả tiếng Nhật của bạn.' },
+          { v: 'dai', pic: 'house', t: 'Sống lâu dài ở Nhật', rep: 'Khi bạn gia hạn visa, công việc và thu nhập của bạn sẽ được xem xét. Khi xin vĩnh trú thì còn xét thêm tiếng Nhật.' },
           { v: 've', pic: 'plane', t: 'Tích lũy vốn và tay nghề rồi về nước', rep: 'Anh Hoàng Văn Thiệu cũng đi theo hướng này. Bạn sẽ gặp anh ở ga 12.' },
           { v: 'nha', pic: 'heart', t: 'Lo cho gia đình', rep: 'Bạn nên tính trước mỗi tháng gửi về nhà bao nhiêu và giữ lại bao nhiêu để đi học.' },
           { v: 'doi', pic: 'swap', t: 'Muốn thay đổi môi trường', rep: 'Bạn nên viết rõ ra mình muốn tránh điều gì ở chỗ cũ. Vì sang nước khác chưa chắc đã hết điều đó.' },
@@ -342,7 +342,7 @@ var CDKS_ACTS = {
 
   /* ===================== 5 · Khó ===================== */
   5: {
-    t: 'Năm đầu làm kỹ sư ở Nhật', sub: 'Trong một ngày có 6 lần phải quyết định, và bạn không thể được hết mọi thứ', min: 11, lv: 'Khó',
+    t: 'Năm đầu làm kỹ sư ở Nhật', sub: 'Trong một ngày có 6 lần phải quyết định, và bạn không thể giữ được hết mọi thứ', min: 11, lv: 'Khó',
     steps: [
       { k: 'day', key: 'day', h: 'Ngày thứ 30 của bạn ở Nhật', p: 'Hôm nay bạn có 6 lần phải quyết định. Lần nào cũng vậy, tăng được chỉ số này thì chỉ số kia lại giảm. Bạn muốn giữ chỉ số nào nhất?', need: 'Bạn đi hết cả 6 mốc giờ nhé.', drag: 'Kéo kim đồng hồ đến', where: 'Bạn làm việc ở đâu?', go: 'Bắt đầu ngày làm việc', note: '“Tin cậy” là mức độ công ty yên tâm giao việc cho bạn.',
         bars: [['t', 'Tay nghề', 'wrench'], ['n', 'Tiếng Nhật', 'jp'], ['s', 'Sức khỏe', 'pulse'], ['c', 'Tin cậy', 'shield']], start: { t: 2, n: 2, s: 6, c: 3 }, from: 7, vers: CDKS_DAY,

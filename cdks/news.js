@@ -13,5 +13,5 @@ var CDKS_NEWS = [
     w: 'Có 63% công ty chọn lý do này, và chỉ 25% chọn lý do thiếu người.', me: 'Bạn hiểu Việt Nam, và sau này sẽ hiểu cả cách làm việc của Nhật. Đây là một điểm mạnh, nên bạn hãy chuẩn bị sẵn một câu để nói khi phỏng vấn.' },
   { d: '3/4/2026', s: 'Kyodo, đăng trên Akita Sakigake', u: 'https://www.sakigake.jp/news/article/20260403CO0174/', pic: 'jp',
     a: 'Từ ngày 15/4/2026, khi xin visa này,', b: 'phải chứng minh tiếng Nhật ở mức B2, ví dụ N2.', o: ['mọi kỹ sư', 'người làm việc chủ yếu bằng ngôn ngữ', 'người đổi công ty'], ok: 1, full: 'người làm việc chủ yếu bằng ngôn ngữ',
-    w: 'Đó là những người như phiên dịch hay nhân viên tiếp khách. Kỹ sư làm công việc kỹ thuật là chính thì không nằm trong nhóm được nêu tên.', me: 'Hiện nay, bạn chưa bắt buộc phải có N2 mới xin được visa. Nhưng phần lớn công ty vẫn muốn bạn có từ N3 trở lên.' }
+    w: 'Đó là những người như phiên dịch hay nhân viên tiếp khách. Kỹ sư làm công việc kỹ thuật là chính thì không nằm trong nhóm được nêu tên.', me: 'Hiện nay, kỹ sư chưa bắt buộc phải có N2 khi xin visa. Nhưng phần lớn công ty vẫn muốn bạn có từ N3 trở lên.' }
 ];

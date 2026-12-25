@@ -11,7 +11,7 @@
       part: ['Một bản vẽ, bốn người', 'Mỗi người biết một phần, cả nhóm mới làm xong', 5],
       steps: [
         { k: 'quad', key: 'sk14', ic: 'team', tg: 'Làm việc nhóm: hỏi đúng người', h: 'Bản vẽ còn thiếu 4 chỗ. Bạn hỏi ai?', need: 'Bạn điền đủ 4 chỗ, chọn bu lông, rồi trả lời 2 câu cuối nhé.',
-          p: 'Nhóm bạn làm một giá đỡ để gắn máy ảnh lên bệ máy của khách. Bạn giữ bản vẽ lắp. Ba người còn lại, mỗi người biết một phần mà bạn không biết.',
+          p: 'Nhóm bạn làm một giá đỡ để gắn máy ảnh lên bệ máy của khách. Bạn giữ bản vẽ lắp. Trong ba người còn lại, mỗi người biết một phần mà bạn không biết.',
           tp: 'Bạn bấm vào một chỗ có dấu hỏi, rồi chọn người để hỏi.',
           who: [['Minh', 'Lo vật liệu, biết trong kho có gì', '#2C5BC4'], ['Hoa', 'Nói chuyện với khách qua điện thoại', '#B4477A'], ['Anh Tanaka', 'Thợ ở xưởng, sẽ cắt, khoan và đi lắp', '#1B7F4B']],
           /* n: tên chỗ trống, v: chữ điền vào hình, r: số thứ tự người biết, a: câu trả lời của ba người */
@@ -23,7 +23,7 @@
           ],
           bt: 'Bây giờ bạn chọn được bu lông', bp: 'Bu lông phải đi qua tấm thép, bệ máy, vòng đệm và đai ốc, rồi dư ra khoảng 2 đến 3 vòng ren.', sum: [['Tấm thép (Minh)', 6], ['Bệ máy (anh Tanaka)', 12], ['Vòng đệm', 1.6], ['Đai ốc M8', 6.5]], tot: 'Cộng lại',
           bq: 'Trong kho có 4 loại bu lông M8. Bạn chọn loại dài bao nhiêu?', bo: [['20 mm', 0, 'Ngắn quá, chưa chạm tới đai ốc.'], ['25 mm', 0, 'Thiếu một chút nên đai ốc không siết hết ren, dễ tuột ra.'], ['30 mm', 1, 'Dư gần 4 mm, tức là khoảng 3 vòng ren. Vừa đẹp.'], ['40 mm', 0, 'Siết được, nhưng dư ra gần 14 mm, dễ vướng dây điện của máy ảnh.']],
-          bw: 'Con số này phải ghép từ hai người. Minh không biết bệ máy dày bao nhiêu, còn anh Tanaka không biết trong kho còn tấm nào. Không ai trong nhóm tự tính ra được.',
+          bw: 'Muốn có con số này, bạn phải hỏi cả hai người. Minh không biết bệ máy dày bao nhiêu, còn anh Tanaka không biết trong kho còn tấm nào. Không ai trong nhóm tự tính ra được.',
           cq: 'Bản vẽ đủ số rồi, xưởng đang chờ. Bạn làm gì tiếp?', co: [['Gửi ngay cho xưởng để kịp giờ', 0, 'Xưởng cắt xong 20 cái. Hôm sau Hoa mới nhắc là khách đã đổi khoảng cách hai lỗ. Cả 20 cái phải làm lại.'], ['Tự đọc lại bản vẽ thêm một lần', 0, 'Đọc lại thì tốt, nhưng bạn chỉ thấy được những gì mình đã biết. Chỗ sai lại nằm ở điều bạn chưa biết.'], ['Hỏi cả nhóm: “Còn điều gì mà mình chưa biết không?”', 1, 'Hoa giật mình: “À, hôm qua khách đổi máy ảnh. Hai lỗ phải cách nhau 50 mm, không phải 40. Mình tưởng mọi người biết rồi.”']],
           p0: '40', p1: '50',
           dq: 'Bạn nói gì với Hoa?', dl: [['“Chuyện quan trọng vậy mà sao giờ bạn mới nói?”', 0, 'Hoa xin lỗi. Nhưng lần sau, Hoa sẽ ngại nói ra những điều mình không chắc.'], ['“Thôi được rồi, để mình tự sửa.”', 0, 'Bản vẽ sửa xong, nhưng chuyện này sẽ xảy ra lần nữa, vì nhóm chưa có chỗ chung để báo thay đổi.'], ['“May quá, vẫn chưa cắt. Lần sau khách đổi gì thì mình nhắn ngay vào nhóm chung nhé.”', 1, 'Hoa thấy nhẹ người, và cả nhóm có một cách làm mới. Sau này ai nghe được gì cũng nhắn vào đó.']],
@@ -97,13 +97,13 @@
           mt: 'Phiếu đề xuất của bạn', mp: 'Bạn không cần đợi đến lúc vào công ty. Bạn chọn một việc mà ngày nào mình cũng làm và thấy mất công, ở nhà hoặc ở lớp đều được.',
           sg: ['Tìm chìa khóa hoặc thẻ', 'Tìm tài liệu trong điện thoại', 'Xếp hàng lấy cơm', 'Đợi máy tính mở lên', 'Tìm vở và bút trước giờ học'],
           f: { v: ['Việc đang mất công', 'Ví dụ: Tìm vở và bút trước giờ học'], w: ['Bạn đề xuất làm thế nào?', 'Ví dụ: Để hết đồ học tiếng Nhật vào một túi, treo ở cửa.'] }, mn: ['Bây giờ mất', 'Sau khi sửa còn', 'phút mỗi ngày'], sv: 'Mỗi năm bớt được khoảng {h} giờ', sv0: 'Bạn bấm dấu cộng, dấu trừ để tính', svn: 'Thời gian sau khi sửa phải ít hơn bây giờ nhé.',
-          v: { cap: 'Người Nhật cũng không cần viết phiếu cho hay', ja: '極端にいえば写真だけでも構いません。', vi: 'Nói thẳng ra thì chỉ nộp một tấm ảnh cũng được.', n: 'Công ty của ông nhận cả phiếu viết bằng tiếng nước ngoài. Trước đây mỗi năm có khoảng 100 phiếu, đến năm 2021 thì hơn 10.000 phiếu.', who: 'Ông Otsuka Keiichiro (大塚敬一郎), Chủ tịch công ty Otsuka Sangyo Material, tỉnh Shiga', d: 'Tạp chí Kojo Kanri, số tháng 1/2023', u: OTSUKA },
+          v: { cap: 'Phiếu đề xuất không cần viết cho hay', ja: '極端にいえば写真だけでも構いません。', vi: 'Nói thẳng ra thì chỉ nộp một tấm ảnh cũng được.', n: 'Công ty của ông nhận cả phiếu viết bằng tiếng nước ngoài. Trước đây mỗi năm có khoảng 100 phiếu, đến năm 2021 thì hơn 10.000 phiếu.', who: 'Ông Otsuka Keiichiro (大塚敬一郎), Chủ tịch công ty Otsuka Sangyo Material, tỉnh Shiga', d: 'Tạp chí Kojo Kanri, số tháng 1/2023', u: OTSUKA },
           after: 'Người mới thấy được những chỗ mà người làm lâu năm đã quen mắt. Vì vậy, vài tháng đầu là lúc bạn nên ghi lại nhiều nhất.',
           word: { ja: 'こう したら どうですか', yomi: 'こう したら どうですか', vi: 'Làm như thế này thì sao ạ?', note: 'Bạn dùng câu này khi đưa ra một ý, rồi chỉ vào hình hoặc ảnh. Trước đó, bạn nên hỏi vì sao đang làm theo cách cũ: どうして この やり方ですか。' },
           src: [['Tạp chí Kojo Kanri 1/2023: phong trào kaizen ở Otsuka Sangyo Material', OTSUKA], ['ITmedia: phỏng vấn ông Kawai Mitsuru, Toyota, 27/3/2018', KAWAI]] },
         { k: 'habit', key: 'hb18', note: 'Tuần nào chưa nghĩ ra, bạn hỏi một người bạn: “Việc nào làm bạn mất thời gian nhất?”', h: 'Mỗi tuần đề xuất một cải tiến', ic: 'bulb', ga: 18, id: 'viecko', hc: 'Dám thử việc khó', up: 11,
           ut: 'Bây giờ bạn lên mức khó hơn: ngoài việc dám nói, bạn đưa ra một ý để việc chung tốt hơn.',
-          why: ['Đưa ra một ý thì ai cũng ngại. Tập với chuyện nhỏ ở lớp trước thì vào công ty bạn sẽ bớt ngại.', 'Ý của bạn không cần lớn. Bớt được một phút mỗi ngày cho cả lớp 20 người thì một tháng cũng được mấy tiếng rồi.'],
+          why: ['Đưa ra một ý thì ai cũng ngại. Bạn tập trước với chuyện nhỏ ở lớp, thì khi vào công ty sẽ bớt ngại.', 'Ý của bạn không cần lớn. Bớt được một phút mỗi ngày cho cả lớp 20 người thì một tháng cũng được mấy tiếng rồi.'],
           w: ['phải làm lại một việc lần thứ hai', 'mất thời gian đi tìm đồ hoặc tìm bài', 'học xong buổi cuối tuần'], a: ['viết một câu đề xuất vào sổ', 'nghĩ một cách nhanh hơn rồi thử luôn', 'kể với thầy cô hoặc cả nhóm một ý để làm tốt hơn'] }
       ]
     },

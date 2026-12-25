@@ -7,7 +7,7 @@
   'use strict';
   W.CDKS_MORE4 = function (E) {
     var A = E.A, K = {}, esc = E.esc, q = E.q, on = E.on, each = E.each, head = E.head, btn = E.btn, shinSay = E.shinSay, SRC = W.CDKS_SRC4, DIR = W.CDKS_DIRS;
-    var DAY = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'], DS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+    var DAY = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'], DS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
     function d() { return E.S().d; }
     function get(s) { return d()[s.key] || (d()[s.key] = {}); }
     function redo() { E.save(); E.draw(1); }
