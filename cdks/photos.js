@@ -73,7 +73,10 @@
     },
     /* ảnh người thật trong bài Đọc thêm, theo khóa hình (trường i của bài). Có ảnh thì thay hình vẽ ở đầu bài, chưa có thì giữ hình vẽ.
        Chỉ thêm khi người trong ảnh đã đồng ý. Mẫu: doi: { f: 'r-doi.webp', w: 640, h: 427, by: 'nhân vật cung cấp', c: 'Anh Dũng ở nơi làm việc.', alt: '…' } */
-    r: {},
+    r: {
+      doi: { f: 'r-dung.webp', w: 640, h: 450, by: 'nhân vật cung cấp, đăng trên esuhai.vn', u: 'https://esuhai.vn/news/3DBA0/ky-su-nguyen-ngoc-dung-khong-ngung-no-luc-de-thanh-cong.html',
+        c: 'Anh Dũng trong công viên thành Osaka.', alt: 'Anh Nguyễn Ngọc Dũng đeo kính, cười và giơ hai ngón tay, phía sau là thành Osaka' }
+    },
     p: {
       1: { f: '01-thanh-shuri.webp', w: 640, h: 427, by: '663highland', lic: 'CC BY 2.5', u: 'https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle51s3s4200.jpg',
         c: 'Chính điện thành Shuri trước khi bị cháy.', alt: 'Tòa chính điện màu đỏ của thành Shuri' },
@@ -129,6 +132,7 @@
 
   /* bản mờ rộng 20 px của từng ảnh, tệp mới chưa có ở đây thì khung chỉ hiện màu nền */
   var Q = {
+    'r-dung.webp': 'UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JQBOkERhOgG11EpNevqSAAPkkJHlwLLz6sgw7Rz/ID2UFfKedyx371ON8Fn8oUQbsxMYIQM9CSSjG9ZS+cJOZqF2EJYUkTSFnYAf5PRK18TfIvVi0g8M6cIC8juD93QxlIsD2MMZbKZbKXDLwAA==',
     '05-vinh-dokai.webp': 'UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoUAA0APzmOvlOvKqcisAgB4CcJQBOmUABqQn19IoTSNBVOAAD+rvmfW/cpo3RLdcWAUGC25EjIhnruZCGWWpvnB4ttM1uTIuK1kNDyTgA=',
     '09-dieu-hoa-ga.webp': 'UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoUAA0APxFysVCsJqSisAgBgCIJaAC7AA7+E/LEHsrUAADK9YHi3rO1/7thLCP/NYQIlFwrUpC3t4EZt9pG/ZvI3kAUk44TNOebOsJUmMOCTXE3cmlr4bSHSc4uV7C6e8BDM5OIcMBck7wAAAA=',
     '13-ma-qr.webp': 'UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAA0APzmEuVOvKKWisAgB4CcJZgCdMoAB5SylKpo0yYAA/nDbmZ1W1TcASC3Y2LPKk+pmFmVou2L//+lg3LjANNK6IhYyuDES+rVZt6gAAA==',

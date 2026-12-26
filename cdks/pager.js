@@ -65,7 +65,7 @@
       [].forEach.call(o.app.querySelectorAll('.sub,.pgs'), function (e) { if (![].some.call(e.children, function (c) { return !c.classList.contains('pgh'); })) e.classList.add('pgh'); });
       o.paint();
     }
-    function turn(to, back) { var s, n = o.bar.querySelector('#nxt'); if (n) n.classList.remove('pulse'); if (!back) { hist.push(a); if (to > a) fl = a; } a = to; layout('turn'); if (!back && o.turned) o.turned({ h: hist.slice(), a: a }); W.scrollTo(0, 0); s = o.app.querySelector('.scr'); if (s && !o.rm) { s.classList.remove('pgin', 'pgin--b'); void s.offsetWidth; s.classList.add(back ? 'pgin--b' : 'pgin'); } }
+    function turn(to, back) { var s, n = o.bar.querySelector('#nxt'); if (n) n.classList.remove('pulse'); if (!back) { if (to > a) { hist.push(a); fl = a; } else while (hist.length && hist[hist.length - 1] >= to) hist.pop(); /* mở lại trang trước đó thì thanh tiến độ không dài thêm */ } a = to; layout('turn'); if (!back && o.turned) o.turned({ h: hist.slice(), a: a }); W.scrollTo(0, 0); s = o.app.querySelector('.scr'); if (s && !o.rm) { s.classList.remove('pgin', 'pgin--b'); void s.offsetWidth; s.classList.add(back ? 'pgin--b' : 'pgin'); } }
     function at(e) { for (var i = 0; i < B.length; i++) if (B[i].contains(e)) return i; return -1; }
     function more() { return o.on() && end < B.length && B.slice(end).some(function (e) { return e.childNodes.length && !e.hidden; }); }
     /* cho thấy một phần tử; nếu nó ở trang khác thì mở trang đó hoặc nhắc bấm Tiếp */

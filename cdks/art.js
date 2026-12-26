@@ -23,6 +23,15 @@
       '<path class="env__flap" d="M22 44h256L150 126z" fill="#DDB46A"/>' +
       '<g class="env__seal"><circle cx="150" cy="112" r="20" fill="#C8442F"/><path d="M141 112l6 7 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
   };
+  /* mặt cô Masako Wakamiya, hình vẽ vui cho bài phỏng vấn ở ga 2 */
+  A.waka = function () {
+    var ln = function (d, c, w) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+    return '<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#FFE3EC"/><path d="M12 80c1-13 11-18 28-18s27 5 28 18z" fill="#C94F7C"/><path d="M31 56h18v7q-9 8-18 0z" fill="#F1C7A5"/>' +
+      '<path d="M15 41C11 20 24 8 41 8s29 13 24 34q-1 8-7 9H22q-6-2-7-10z" fill="#C9CDD8"/><ellipse cx="18.500" cy="42" rx="4" ry="5" fill="#F7D3B5"/><ellipse cx="61.500" cy="42" rx="4" ry="5" fill="#F7D3B5"/>' +
+      '<path d="M19 36q0-17 21-17t21 17q1 13-6 19-7 6-15 6t-15-6q-7-6-6-19z" fill="#FCE0C6"/><path d="M17 38c-1-14 8-24 24-24s23 10 22 23q-4-3-6-10-6 5-17 4-9-1-14-4-3 8-9 11z" fill="#E3E6EE"/>' + ln('M27 20q6-5 14-5M46 16q8 2 12 9', '#C9CDD8', 1.8) +
+      '<circle cx="26" cy="49" r="4" fill="#F6A9A0" opacity=".65"/><circle cx="54" cy="49" r="4" fill="#F6A9A0" opacity=".65"/><g class="wk__e">' + ln('M27.500 42.500q3-4 6 0M46.500 42.500q3-4 6 0', '#2B2F45', 2.6) + '</g>' +
+      '<g fill="rgba(255,255,255,.35)" stroke="#8A3B5C" stroke-width="2"><circle cx="30.500" cy="41.500" r="7"/><circle cx="49.500" cy="41.500" r="7"/></g>' + ln('M37.500 41q2.500-2 5 0', '#8A3B5C', 2) + ln('M39.500 47q1 1.500 2.500.5', '#D79B78', 1.6) + '<path d="M33 52.500q7 7 14 0-1.500 7-7 7t-7-7z" fill="#C8442F"/><path d="M35 53.500q5 3 10 0l-.6 1.800q-4.400 1.600-8.800 0z" fill="#fff"/></svg>';
+  };
   A.game = function () {
     var doll = function (x, y, c, h) { return '<path d="M' + (x - 13) + ' ' + (y + 24) + 'q0-20 13-20t13 20z" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="8" fill="#FCE8D2"/><path d="M' + (x - 8) + ' ' + y + 'a8 8 0 0116 0q-8-6-16 0z" fill="#2A2118"/>' + (h ? '<path d="M' + (x - 5) + ' ' + (y - 9) + 'h10l-5-6z" fill="#E5A50A"/>' : ''); };
     return '<svg viewBox="0 0 300 180" class="art" aria-hidden="true"><rect x="40" y="8" width="220" height="164" rx="18" fill="#18203F"/><rect x="54" y="20" width="192" height="140" rx="6" fill="#FFF6E6"/>' +

@@ -81,12 +81,12 @@
 
   /* ga 2 · hỏi vì sao 5 lần, bậc cuối là phiếu kiểm tra có thêm một mục */
   ST.naze = function () {
-    var t = re(0, 0, 320, 190, 0, '#E9F0FC'), i, x, y;
-    for (i = 0; i < 5; i++) { x = 14 + i * 43; y = 66 + i * 22; t += re(x, y, i === 4 ? 134 : 43.500, 190 - y, 0, ['#BFD1F2', '#A3BCEB', '#84A5E2', '#5F88D8', BL][i]) + re(x, y, i === 4 ? 134 : 43.500, 4, 0, 'rgba(255,255,255,.5)') + (i < 4 ? tt(x + 21, y + 22, 13, 'なぜ', i < 2 ? BD : '#fff') : ''); }
-    t += tt(208, 176, 13, 'なぜ', '#fff');
+    var t = re(0, 0, 320, 190, 0, '#E9F0FC'), i, x, y, w, c;
+    function hoi(x, y) { return ci(x, y, 11, OR) + tt(x, y + 6, 17, '?', '#fff'); }
+    for (i = 0; i < 5; i++) { x = 6 + i * 49; y = 62 + i * 22; w = i === 4 ? 114 : 49.500; c = i < 2 ? BD : '#fff'; t += re(x, y, w, 190 - y, 0, ['#BFD1F2', '#A3BCEB', '#7598DC', '#4F7AD0', BL][i]) + re(x, y, w, 4, 0, 'rgba(255,255,255,.5)') + (i < 4 ? tt(x + 24.500, y + 21, 13, 'なぜ', c) + tt(x + 24.500, y + 35, 11.500, 'Vì sao', c) : tt(x + 50, y + 22, 13, 'なぜ', c) + tt(x + 50, y + 35, 11.500, 'Vì sao', c)); }
     t += re(16, 38, 40, 28, 3, '#8E9BBD') + re(16, 38, 40, 8, 3, '#B9C4DE') + ln('M34 38l5 9-6 6 6 13', RD, 3) + ci(26, 57, 3, '#E9F0FC') + ci(48, 57, 3, '#E9F0FC');
-    t += '<path d="M66 50q22 0 24 24M112 74q20 0 22 20M155 96q20 0 22 20" fill="none" stroke="' + OR + '" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>';
-    t += fig({ x: 214, y: 155, s: .98, c: '#5C7FC9', q: 'work', hair: 'bob', d: 1, a: [[-20, -68, 2, -62], [24, -72, 36, -82]] });
+    for (i = 0; i < 4; i++) t += hoi(79.500 + i * 49, 66 + i * 22);
+    t += fig({ x: 228, y: 151, s: .98, c: '#5C7FC9', q: 'work', hair: 'bob', d: 1, a: [[-20, -68, 2, -62], [24, -72, 36, -82]] });
     t += re(248, 44, 58, 78, 4, '#fff') + '<rect x="248" y="44" width="58" height="78" rx="4" fill="none" stroke="' + LINE + '" stroke-width="2"/>' + re(266, 39, 22, 9, 3, GR);
     [58, 71, 84].forEach(function (v) { t += re(254, v, 8, 8, 2, GN) + ln('M256 ' + (v + 4) + 'l1.500 2 3-4', '#fff', 1.500) + ln('M268 ' + (v + 4) + 'h30', LINE, 3); });
     return t + re(251, 97, 52, 18, 4, '#FFE9A8') + box(254, 102, 8, 8, 2, '#fff', OR) + tt(283, 109.500, 8.500, 'Độ cứng', '#7A4300');

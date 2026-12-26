@@ -17,7 +17,7 @@ var CDKS_SKILL = {
           { q: 'Bị quát như vậy, các kỹ sư trẻ làm gì tiếp theo?', o: ['Hỏi ông Honda cách giải', 'Xin chuyển sang nhóm khác', 'Tự lao vào học để tìm cách giải'], ok: 2,
             ja: '現場で仕事に取り組むと壁にぶつかり、突破しようと貪欲に勉強する。誰も教えてくれない。', vi: 'Làm việc ở hiện trường thì sẽ gặp chỗ bế tắc, và để vượt qua, chúng tôi học ngấu nghiến. Không có ai chỉ cho cả.' }
         ],
-        end: { cap: 'Nhiều năm sau, ông Fukui kể lại', ja: 'こうした修羅場体験を経て、ひと皮も、ふた皮もむけて力をつける。', vi: 'Trải qua những lúc khốc liệt như vậy, người ta trưởng thành hẳn lên và có được năng lực.', who: 'Ông Fukui Takeo, Chủ tịch Honda từ 2003 đến 2009', d: 'President Online, 13/2/2014', u: 'https://president.jp/articles/-/11863' },
+        end: { ja: 'こうした修羅場体験を経て、ひと皮も、ふた皮もむけて力をつける。', vi: 'Trải qua những lúc khốc liệt như vậy, người ta trưởng thành hẳn lên và có được năng lực.', who: 'Ông Fukui Takeo, Chủ tịch Honda từ 2003 đến 2009', d: 'President Online, 13/2/2014', u: 'https://president.jp/articles/-/11863' },
         why: 'Một con số sai trên bản vẽ có thể thành hàng nghìn sản phẩm lỗi, hoặc thành tai nạn. Vì vậy sếp hay hỏi tới cùng và bắt làm lại. Nhưng đây là chuyện hơn 50 năm trước. Ngày nay, quát “đồ ngốc” ở chỗ làm là không được.',
         st: 'Nghiêm khắc trong công việc, hay không chấp nhận được?', sp: 'Bạn kéo thẻ sang trái hoặc sang phải, hoặc bấm nút ở dưới.', l: ['Nghiêm khắc', 'Không chấp nhận được'],
         c: [
@@ -114,8 +114,8 @@ var CDKS_SKILL = {
         ],
         mg: { h: 'Người quản lý Nhật nghĩ gì khi bạn nói ra nỗi lo?', p: 'Nhiều bạn ngại nói vì sợ bị đánh giá là yếu. Theo bạn, giám đốc của một công ty Nhật có nhân viên nước ngoài sẽ nghĩ thế nào?',
           o: ['Người mới nào cũng lo, cứ để vài tháng là quen', 'Hay lo như vậy thì chưa nên giao việc quan trọng', 'Phải hỏi han thường xuyên, đừng để họ tự xoay xở'], ok: 2,
-          v: [{ cap: 'Giám đốc một công ty máy móc ở Nagasaki', ja: '外国人材は日本での業務や仕事に様々な不安を抱えています。そこで、活躍のためには、とにかく放ったらかしにしないことが大切です。', vi: 'Nhân viên nước ngoài có nhiều nỗi lo về công việc ở Nhật. Vì vậy, muốn họ làm tốt thì quan trọng nhất là đừng bỏ mặc họ.', who: 'Ông 元山二九郎, giám đốc điều hành công ty Daichi Trade', d: 'Cục Kinh tế Kyushu, 3/2021', u: 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html' },
-            { cap: 'Chủ tịch một công ty điện', ja: '1か月に1回のヒアリングを行って、こまめにフォローする体制をつくっています。', vi: 'Mỗi tháng chúng tôi hỏi chuyện nhân viên một lần, để theo sát và giúp kịp thời.', who: 'Ông 北口功幸, chủ tịch công ty 亀山電機', d: 'Cục Kinh tế Kyushu, 3/2021', u: 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html' }],
+          v: [{ ja: '外国人材は日本での業務や仕事に様々な不安を抱えています。そこで、活躍のためには、とにかく放ったらかしにしないことが大切です。', vi: 'Nhân viên nước ngoài có nhiều nỗi lo về công việc ở Nhật. Vì vậy, muốn họ làm tốt thì quan trọng nhất là đừng bỏ mặc họ.', who: 'Ông 元山二九郎, giám đốc điều hành công ty máy móc Daichi Trade ở Nagasaki', d: 'Cục Kinh tế Kyushu, 3/2021', u: 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html' },
+            { ja: '1か月に1回のヒアリングを行って、こまめにフォローする体制をつくっています。', vi: 'Mỗi tháng chúng tôi hỏi chuyện nhân viên một lần, để theo sát và giúp kịp thời.', who: 'Ông 北口功幸, chủ tịch công ty điện 亀山電機', d: 'Cục Kinh tế Kyushu, 3/2021', u: 'https://www.kyushu.meti.go.jp/seisaku/kokusai/ryugakusei.html' }],
           s: 'Không phải công ty nào cũng làm được như vậy. Nhưng khi quản lý hỏi “Dạo này em thế nào?”, bạn đừng chỉ trả lời “Dạ, em ổn ạ”. Đó là lúc hợp nhất để đưa ra câu hỏi mà bạn vừa viết.' },
         keep: 'Bạn mang câu nào lên lớp?', kp: 'Bạn chọn một câu, rồi sửa lại theo cách nói của mình nếu muốn.',
         after: 'Nỗi lo để trong đầu thì cứ lặp đi lặp lại. Viết thành câu hỏi rồi thì bạn biết mình cần hỏi ai, và hỏi xong là có việc để làm.' },

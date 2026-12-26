@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.21.3';
+var CDKS_VER = '0.21.4';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -205,8 +205,20 @@ var CDKS_ACTS = {
   2: {
     t: 'Kỹ sư giải quyết vấn đề thế nào?', sub: 'Đọc số liệu, tìm nguyên nhân, rồi báo cáo bằng một tin nhắn', min: 9, lv: 'Vừa',
     steps: [
-      { k: 'video', key: 'age', h: 'Đoán xem người làm ra trò chơi này bao nhiêu tuổi?', p: 'Trước khi làm trò chơi này, người đó chưa từng học lập trình.', need: 'Bạn chọn một số tuổi nhé.', o: [19, 34, 56, 81], ans: 81, after: 'Đáp án: 81 tuổi. Đó là cô Masako Wakamiya, người Nhật.', p2: 'Clip dài khoảng 3 phút. Trong lúc xem, bạn thử tìm câu trả lời cho 3 câu hỏi này:', tiles: [['magnify', 'Vấn đề ở đây là gì?'], ['team', 'Ai đang gặp vấn đề đó?'], ['bulb', 'Để giải quyết, cô còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
-        gist: ['Vấn đề: có rất ít trò chơi trên điện thoại phù hợp với người lớn tuổi.', 'Người gặp vấn đề: chính cô và những người bạn cùng tuổi.', 'Còn thiếu: cô chưa biết lập trình, nên cô mua sách về tự học và hỏi thầy qua mạng.'] },
+      { k: 'video', key: 'st2', h: 'Muốn làm ra một sản phẩm, kỹ sư nên bắt đầu từ đâu?', p: 'Câu này không có đáp án sai, bạn chọn theo suy nghĩ của mình nhé.', need: 'Bạn chọn một câu nhé.',
+        o: [['cap', 'Học thật giỏi kỹ thuật trước đã'], ['magnify', 'Tìm hiểu xem người dùng đang gặp khó ở đâu'], ['gear', 'Làm thử một bản, sai chỗ nào thì sửa chỗ đó'], ['team', 'Tìm một người giỏi để học theo']],
+        after: 'Cô Masako Wakamiya, người Nhật, làm ra trò chơi điện thoại đầu tiên của mình năm 81 tuổi. Trước đó cô chưa từng học lập trình. Bạn xem cô bắt đầu từ đâu nhé.', p2: 'Clip dài khoảng 3 phút. Bạn vừa xem vừa tìm câu trả lời cho 3 câu hỏi này nhé:', tiles: [['magnify', 'Vấn đề ở đây là gì?'], ['team', 'Ai đang gặp vấn đề đó?'], ['bulb', 'Để giải quyết, cô còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
+        /* phỏng vấn cô Wakamiya: lời cô lấy từ hai bài phỏng vấn thật, ja là nguyên văn; phần chú thích là lời kể lại */
+        itv: { i: 'waka', h: 'Phỏng vấn cô Wakamiya', p: 'Xem clip xong, bạn thử hỏi cô 4 câu nhé.',
+          chat: { n: 'Cô Masako Wakamiya', r: 'Làm trò chơi điện thoại đầu tiên năm 81 tuổi', l: [
+            ['Sao cô lại tự làm một trò chơi ạ?', 'Nếu chưa có trò chơi nào dễ dùng cho người lớn tuổi, thì cô làm luôn một trò hợp với cách người lớn tuổi dùng điện thoại.', 'Trước đó cô đã kể ý tưởng này với nhiều người, nhưng không bạn trẻ nào muốn làm.'],
+            ['Người lớn tuổi thấy khó ở chỗ nào ạ?', ['Có tuổi rồi thì khó vuốt màn hình lắm, vì phải cử động đầu ngón tay thật khéo.', 'Với lại, đầu ngón tay cũng khô nữa.'], 'Vì vậy, trong trò chơi của cô, người chơi chỉ cần chạm, không phải vuốt.'],
+            ['Cô chưa biết lập trình thì cô học thế nào ạ?', ['Cô đọc sách, hết cuốn này đến cuốn khác.', 'Chỗ nào không hiểu thì cô hỏi thầy Koizumi qua Skype, còn lại là cô tự học hết.'], 'Thầy Koizumi là người hướng dẫn cô lập trình. Cô nói nhờ có thầy nên 6 tháng là làm xong.'],
+            ['Lúc trò chơi bị lỗi thì cô làm sao ạ?', 'Chuyện gì cô cũng coi là một dịp để học.', 'Cô tự tìm lỗi rồi tự sửa. Cô kể rằng nếu không có lỗi thì cô đã không biết cách sửa.']
+          ] },
+          q: 'Còn ở nơi bạn học hoặc làm việc, ai đang gặp một chuyện bất tiện mà chưa có ai sửa?',
+          ja: ['シニア世代に使いやすいゲームがないなら、シニア世代のスマホ操作に配慮したゲームをつくっちゃおうと。', '高齢になると、手先の敏感な動きが要求される「スワイプ」はうまくできないんですよ。指先が乾燥しているしね。', 'とにかく本を読み漁って。／わからないところがあれば小泉さんにSkypeで聞いたけれど、すべて独学です。', '私はすべて学習する機会と捉えます。'],
+          s: [['Business Insider Japan, 1/2/2018', 'https://www.businessinsider.jp/article/161128/'], ['Nikkei BOOK PLUS, 31/8/2022', 'https://bookplus.nikkei.com/atcl/column/041500053/082400040/']] } },
       { k: 'lab', key: 'q21', ph: ['thep', 'dap'], h: 'Hàng lỗi tăng lên. Tại ca đêm hay tại thép?', p: 'Leader nói: “Ca đêm làm ẩu.” Xưởng này dùng thép từ hai lô, A và B. Bạn kiểm tra xem leader nói có đúng không nhé.', how: 'Bấm cửa sổ để đổi ca, bấm cuộn thép để đổi lô nhé.', need: 'Bạn xem số liệu rồi chọn 1 kết luận nhé.', views: 4,
         data: { dA: [2000, 24], dB: [800, 28], nA: [500, 6], nB: [1500, 53] },
         q: 'Dựa vào số liệu, kết luận nào đúng nhất?',
@@ -216,18 +228,19 @@ var CDKS_ACTS = {
           { t: 'Dùng lô B thì lỗi nhiều. Ca đêm lỗi nhiều hơn là vì ca đêm dùng nhiều lô B hơn.', ok: 1, w: 'Chính xác. Lọc số liệu theo cách nào thì câu này cũng đúng, và nó không khẳng định điều mà số liệu chưa chứng minh được.' },
           { t: 'Số liệu còn ít quá, chưa kết luận được gì.', w: 'Cẩn thận như vậy là tốt. Nhưng ở đây có gần 5.000 sản phẩm, và tỷ lệ lỗi chênh nhau gần 3 lần. Vậy là đủ để biết nên kiểm tra chỗ nào trước.' }
         ], after: 'Ở đây, ca đêm dùng nhiều thép lô B hơn ca ngày. Khi hai nhóm khác nhau như vậy, nếu chỉ so tỷ lệ gộp thì rất dễ kết luận sai. Bạn nên tách số liệu ra trước rồi mới so sánh.' },
-      { k: 'msg', key: 'msg2', h: 'Nhắn tin báo cáo cho Trưởng phòng', p: 'Trưởng phòng hỏi vì sao lỗi tăng. Bạn chọn 3 câu để ghép thành một tin nhắn, rồi gửi đi.', need: 'Bạn sửa tin nhắn cho đến khi Trưởng phòng đồng ý nhé.', who: 'Trưởng phòng',
+      { k: 'msg', key: 'msg2', h: 'Nhắn tin báo cáo cho Trưởng phòng', p: 'Trưởng phòng hỏi vì sao lỗi tăng. Bạn chọn 3 câu để ghép thành một tin nhắn, rồi gửi đi.', need: 'Bạn chọn 3 câu rồi bấm Gửi nhé.', who: 'Trưởng phòng',
         parts: [
           { t: 'Số liệu', o: [['Ca đêm lỗi 3,0%, còn ca ngày lỗi 1,9%.', 'Hai ca có dùng cùng một lô thép không em?'], ['Lô B lỗi 3,5%, lô A lỗi 1,2%, ca nào cũng như vậy.', ''], ['Tỷ lệ lỗi tăng mạnh so với trước ạ.', 'Tăng bao nhiêu? Lô nào, ca nào?']] },
           { t: 'Nguyên nhân', o: [['Nguyên nhân là do thép lô B ạ.', 'Em có chắc không? Còn khuôn và máy thì sao?'], ['Em chưa rõ nguyên nhân ạ.', 'Vậy em nghĩ nên kiểm tra chỗ nào trước?'], ['Em nghi là do thép, nhưng chưa loại trừ khuôn và máy.', '']] },
           { t: 'Việc tiếp theo', o: [['Chiều nay em sẽ chạy thử hai lô trên cùng một máy, và 17 giờ em báo kết quả.', ''], ['Em sẽ kiểm tra thêm rồi báo lại ạ.', 'Kiểm tra cái gì? Mấy giờ báo?'], ['Em xin ý kiến của Trưởng phòng ạ.', 'Trước hết, em đề xuất nên làm gì?']] }
         ],
+        ask: 'Trưởng phòng còn hỏi lại, nghĩa là báo cáo của bạn chưa đủ ý. Bạn có muốn báo cáo lại không?', skip: 'Lần sau báo cáo, bạn nhớ nói đủ 3 phần nhé: số liệu tách riêng theo từng lô, điều bạn mới chỉ đoán, và giờ sẽ báo lại.',
         done: { ja: '了解です。17時に待っています。', yomi: 'りょうかいです。じゅうしちじに まっています。', vi: 'Tôi hiểu rồi. 17 giờ tôi chờ kết quả của em.' },
         after: 'Tin nhắn này có đủ 3 phần: số liệu đã tách riêng theo từng lô, điều bạn mới chỉ đoán, và giờ sẽ báo lại.',
         word: { ja: '不良率', yomi: 'ふりょうりつ', vi: 'tỷ lệ lỗi', note: 'Muốn nói lô B lỗi 3,5%, bạn nói: Bロットの不良率は3.5％です。(ビーロットの ふりょうりつは さんてんごパーセントです)' },
-        voice: { cap: 'Người Nhật giao việc nghĩ gì?', ja: 'ミスは誰にでも起こります。それを隠して後々大きな問題になるよりは正直に報告をしてどのような対応をすべきなのか相談をしましょう。', vi: 'Ai cũng có lúc làm sai. Thay vì giấu đi rồi sau này thành chuyện lớn, hãy cứ nói thật và cùng nhau bàn cách xử lý.', who: 'Suzuki Takamasa (鈴木孝政), công ty thiết kế OGN, viết về việc làm chung với kỹ sư người Việt', d: '3/11/2025', u: 'https://www.ogncorp.com/no17/' },
-        reads: [{ t: 'なぜなぜ分析: hỏi “vì sao” 5 lần', i: 'naze', ia: 'Năm bậc thang hỏi vì sao, từ sản phẩm bị nứt xuống đến phiếu kiểm tra có thêm mục độ cứng', m: 3, p: [
-          'Nhiều công ty sản xuất ở Nhật dùng cách này, nổi tiếng nhất là Toyota. Khi có lỗi, bạn cứ hỏi “vì sao” liên tục, cho đến khi tìm ra một nguyên nhân mà mình sửa được.',
+        voice: { ja: 'ミスは誰にでも起こります。それを隠して後々大きな問題になるよりは正直に報告をしてどのような対応をすべきなのか相談をしましょう。', vi: 'Ai cũng có lúc làm sai. Thay vì giấu đi rồi sau này thành chuyện lớn, hãy cứ nói thật và cùng nhau bàn cách xử lý.', who: 'Suzuki Takamasa (鈴木孝政), công ty thiết kế OGN, viết về việc làm chung với kỹ sư người Việt', d: '3/11/2025', u: 'https://www.ogncorp.com/no17/' },
+        reads: [{ t: 'Hỏi “vì sao” 5 lần để tìm ra nguyên nhân', i: 'naze', ia: 'Năm bậc thang, bậc nào cũng có chữ なぜ, nghĩa là vì sao, và dấu hỏi, đi từ sản phẩm bị nứt xuống đến phiếu kiểm tra có thêm mục độ cứng', m: 3, p: [
+          'Người Nhật gọi cách này là なぜなぜ分析 (なぜなぜぶんせき). なぜ nghĩa là “vì sao”. Nhiều công ty sản xuất ở Nhật dùng cách này, nổi tiếng nhất là Toyota. Khi có lỗi, bạn cứ hỏi “vì sao” liên tục, cho đến khi tìm ra một nguyên nhân mà mình sửa được.',
           'Ví dụ: Vì sao sản phẩm bị nứt? Vì thép cứng hơn bình thường. Vì sao dùng thép cứng hơn? Vì lô B có độ cứng khác lô A. Vì sao không ai phát hiện? Vì khi nhập kho chỉ đo độ dày. Vì sao chỉ đo độ dày? Vì phiếu kiểm tra không có mục độ cứng.',
           'Câu trả lời cuối cùng cho bạn biết cần làm gì: thêm mục độ cứng vào phiếu kiểm tra khi nhập kho. Nếu dừng ở câu đầu tiên thì bạn chỉ đổi được một cuộn thép, và lần sau vẫn có thể bị lại.',
           'Khi hỏi “vì sao”, người mới hay mắc hai lỗi. Lỗi thứ nhất là đổ cho con người, ví dụ “vì bạn ấy bất cẩn”. Trả lời như vậy thì bạn vẫn không biết phải sửa cái gì. Lỗi thứ hai là đoán. Mỗi câu trả lời đều phải kiểm tra lại được, bằng số liệu hoặc bằng cách ra tận hiện trường xem.'],
@@ -242,7 +255,7 @@ var CDKS_ACTS = {
           q: 'Nếu phải chuyển sang làm một sản phẩm hoàn toàn khác, kỹ năng nào của bạn vẫn dùng được?', s: ['Esuhai: thư của anh Nguyễn Ngọc Dũng', 'https://esuhai.vn/news/3DBA0/ky-su-nguyen-ngoc-dung-khong-ngung-no-luc-de-thanh-cong.html'] }] }
     ],
     saved: [['msg2', 'Báo cáo của bạn'], ['prob', 'Một vấn đề bạn muốn giải quyết']],
-    src: [['Clip về cô Wakamiya', 'https://www.youtube.com/watch?v=UFYJ2DE9wlM'], ['Công ty OGN: Suzuki Takamasa viết về việc làm chung với kỹ sư người Việt, 3/11/2025', 'https://www.ogncorp.com/no17/'], ['Esuhai: thư của anh Nguyễn Ngọc Dũng', 'https://esuhai.vn/news/3DBA0/ky-su-nguyen-ngoc-dung-khong-ngung-no-luc-de-thanh-cong.html'], ['Số liệu của xưởng dập là do khóa học đặt ra để luyện tập', '']]
+    src: [['Clip về cô Wakamiya', 'https://www.youtube.com/watch?v=UFYJ2DE9wlM'], ['Business Insider Japan: phỏng vấn cô Wakamiya, 1/2/2018', 'https://www.businessinsider.jp/article/161128/'], ['Nikkei BOOK PLUS: phỏng vấn cô Wakamiya, 31/8/2022', 'https://bookplus.nikkei.com/atcl/column/041500053/082400040/'], ['Công ty OGN: Suzuki Takamasa viết về việc làm chung với kỹ sư người Việt, 3/11/2025', 'https://www.ogncorp.com/no17/'], ['Esuhai: thư của anh Nguyễn Ngọc Dũng', 'https://esuhai.vn/news/3DBA0/ky-su-nguyen-ngoc-dung-khong-ngung-no-luc-de-thanh-cong.html'], ['Số liệu của xưởng dập là do khóa học đặt ra để luyện tập', '']]
   },
 
   /* ===================== 3 · Khó ===================== */
@@ -431,7 +444,7 @@ var CDKS_GA = {
   },
   parts: {
     1: [['Vì sao bạn chọn Nhật', 'Kinh nghiệm, ngành và hai lý do lớn nhất của bạn', 1, 3, 3], ['Đường đến ngày bay', 'Có năm bước, xem bạn đang ở bước nào', 4, 4, 2], ['Năm năm tới', 'Xem kế hoạch rõ đến đâu, viết lời nhắn và ký tên', 5, 6, 3]],
-    2: [['Người lập trình 81 tuổi', 'Đoán tuổi trước, rồi xem clip', 1, 1, 3], ['Tìm nguyên nhân gây lỗi', 'Tự lọc số liệu của xưởng để kiểm tra', 2, 2, 3], ['Báo cáo cho Trưởng phòng', 'Ghép tin nhắn, rồi viết về một vấn đề của bạn', 3, 4, 3]],
+    2: [['Người lập trình 81 tuổi', 'Xem clip, rồi phỏng vấn cô Wakamiya', 1, 1, 3], ['Tìm nguyên nhân gây lỗi', 'Tự lọc số liệu của xưởng để kiểm tra', 2, 2, 3], ['Báo cáo cho Trưởng phòng', 'Ghép tin nhắn, rồi viết về một vấn đề của bạn', 3, 4, 3]],
     3: [['Xét hồ sơ visa', 'Đóng dấu cho phép hồ sơ đạt yêu cầu', 1, 3, 5], ['Hỏi công ty bằng tiếng Nhật', 'Đọc to 3 câu hỏi, rồi phỏng vấn thử', 4, 4, 4]],
     4: [['Hai kỹ sư, cùng một loại visa', 'Phóng sự NHK, dài khoảng 3 phút', 1, 1, 4], ['Ba tin trên báo Nhật', 'Đoán chỗ bị che, rồi mở ra xem', 2, 2, 3], ['Lời mời làm việc và tiền lương', 'Tìm dòng cần hỏi lại, tính số tiền còn lại', 3, 4, 4], ['Ba điều cần hỏi trước khi ký', 'Lưu thành ảnh để mang theo', 5, 5, 2]],
     5: [['Một ngày làm việc', 'Sáu lần phải quyết định, theo đúng ngành của bạn', 1, 1, 4], ['Chuyện thật ở chỗ làm', 'Kỹ sư của Esuhai kể, rồi đến một tình huống khó', 2, 3, 4], ['Sáu năm đầu của ngành bạn', 'Xem từng năm, rồi viết điều bạn hiểu thêm', 4, 5, 3]]

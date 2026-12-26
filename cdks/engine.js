@@ -61,16 +61,18 @@
   function btn(id, t, c) { return '<button type="button" class="btn ' + (c || '') + '" id="' + id + '">' + t + '</button>'; }
   /* cuộn cho thấy phần vừa hiện ra nếu nó nằm khuất */
   function show(sel) { var l = qa(sel, APP), e = l[l.length - 1], r; if (!e) return; r = e.getBoundingClientRect(); if (!e.offsetParent || r.bottom > W.innerHeight - 96) PG.into(e, { block: r.height > W.innerHeight - 170 ? 'start' : 'end', behavior: 'smooth' }); }
-  function voiceH(v) { return v ? '<figure class="voice"><figcaption>' + esc(v.cap || 'Góc nhìn từ công ty') + '</figcaption><p lang="ja">「' + esc(v.ja) + '」</p><p>“' + esc(v.vi) + '”</p>' + (v.n ? '<p class="voice__n">' + esc(v.n) + '</p>' : '') + '<small>' + esc(v.who) + '. ' + esc(v.d) + '. <a target="_blank" rel="noopener" href="' + v.u + '">Bài gốc</a></small></figure>' : ''; }
+  function voiceH(v) { return v ? '<figure class="voice"><figcaption>' + 'Bài học' + '</figcaption><p lang="ja">「' + esc(v.ja) + '」</p><p>“' + esc(v.vi) + '”</p>' + (v.n ? '<p class="voice__n">' + esc(v.n) + '</p>' : '') + '<small>' + esc(v.who) + '. ' + esc(v.d) + '. <a target="_blank" rel="noopener" href="' + v.u + '">Bài gốc</a></small></figure>' : ''; }
   /* bài đọc dạng trò chuyện (0.21.0): học viên bấm câu hỏi, câu trả lời hiện ra. S.d.tc[bài] = số câu đã hỏi */
-  function tcOf(i) { var r, n; for (n in ACTS) (ACTS[n].steps || []).forEach(function (s) { (s.reads || []).forEach(function (x) { if (x.i === i && x.chat) r = x; }); }); return r; }
-  function tcA(r) { return '<i class="tc__a">' + (PH.r[r.i] ? photo(PH.r[r.i]) : A.story(r.i, '').replace('0 0 320 190', r.chat.av).replace(' role="img" aria-label=""', ' aria-hidden="true"')) + '</i>'; }
+  function tcOf(i) { var r, n; for (n in ACTS) (ACTS[n].steps || []).forEach(function (s) { (s.reads || []).concat(s.itv || []).forEach(function (x) { if (x.i === i && x.chat) r = x; }); }); return r; }
+  function tcA(r) { return '<i class="tc__a">' + (r.i === 'waka' ? A.waka() : PH.r[r.i] ? photo(PH.r[r.i]) : A.story(r.i, '').replace('0 0 320 190', r.chat.av).replace(' role="img" aria-label=""', ' aria-hidden="true"')) + '</i>'; }
   function tcM(t) { return '<p class="tc__m">' + esc(t) + '</p>'; }
   function tcL(x) { return [].concat(x[1]); } /* một câu trả lời có thể là nhiều tin nhắn; hình chỉ nằm cạnh tin cuối */
   function tcB(r, x, k) { var l = tcL(x), z = k === l.length - 1; return '<div class="tc__r' + (z ? '' : ' tc__r--m') + '">' + (z ? tcA(r) : '') + '<p>“' + esc(l[k]) + '”</p></div>' + (z && x[2] ? '<p class="tc__n">' + esc(x[2]) + '</p>' : ''); }
   function tcR(r, x) { return tcL(x).map(function (y, k) { return tcB(r, x, k); }).join(''); }
   function tcN(r, n) { var x = r.chat.l[n]; return x ? '<div class="tc__q"><small>' + (n ? 'Bạn hỏi tiếp nhé' : 'Bạn bấm vào câu hỏi để bắt đầu nhé') + '</small><button type="button" data-tcq="' + n + '"><span>' + esc(x[0]) + '</span>' + A.ic('next', 18) + '</button></div>' : r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : ''; }
   function tcH(r) { var n = (S.d.tc || {})[r.i] || 0; return '<header>' + tcA(r) + '<p><b>' + esc(r.chat.n) + '</b><small>' + esc(r.chat.r) + '</small></p></header><div class="tc__l" role="log">' + r.chat.l.slice(0, n).map(function (x) { return tcM(x[0]) + tcR(r, x); }).join('') + '</div>' + tcN(r, n); }
+  /* phỏng vấn nằm ngay trong chặng (0.21.4), cùng kiểu trò chuyện; nguyên văn và nguồn nằm trong mục gập */
+  function itvH(r) { return r ? '<section class="itv pgb"><h2>' + esc(r.h) + '</h2><p>' + esc(r.p) + '</p><div class="tc" data-tc="' + r.i + '">' + tcH(r) + '</div></section><details class="more"><summary>Nguyên văn tiếng Nhật và nguồn</summary><p>Lời của cô được dịch từ hai bài phỏng vấn. Hình cô là hình vẽ.</p><ul class="ls" lang="ja">' + r.ja.map(function (x) { return '<li>「' + esc(x) + '」</li>'; }).join('') + '</ul><p class="cap">Nguồn: ' + r.s.map(function (x) { return '<a target="_blank" rel="noopener" href="' + x[1] + '">' + esc(x[0]) + '</a>'; }).join('; ') + '</p></details>' : ''; }
   on(D, 'click', function (e) {
     var b = e.target.closest && e.target.closest('[data-tcq]'), w, r, n, x, g; if (!b) return; w = b.closest('[data-tc]'); r = tcOf(w.getAttribute('data-tc')); n = +b.getAttribute('data-tcq'); x = r.chat.l[n];
     (S.d.tc = S.d.tc || {})[r.i] = n + 1; save(); b = b.parentNode; b.parentNode.removeChild(b); g = q('.tc__l', w); g.insertAdjacentHTML('beforeend', tcM(x[0]));
@@ -187,13 +189,13 @@
     }, rev: function (s) { return S.d[s.key] != null; }, ok: function (s) { return S.d[s.key] != null; }
   };
 
-  /* ghép tin nhắn từ 3 mảnh, gửi, người nhận hỏi lại đến khi đủ ý */
+  /* ghép tin nhắn từ 3 mảnh rồi gửi. Chưa đủ ý thì người nhận hỏi lại, Shin hỏi có muốn báo cáo lại không; không muốn thì vẫn đi tiếp được (0.21.4). d.re = đang báo cáo lại */
   K.msg = {
     h: function (s) {
-      var d = S.d[s.key] || { c: [], log: [] }, me = '';
-      d.log.slice(-3).forEach(function (x) { me += '<div class="bb bb--me">' + x.c.map(function (i, k) { return esc(s.parts[k].o[i][0]); }).join(' ') + '</div>' + (x.r ? '<div class="bb">' + esc(x.r) + '</div>' : ''); });
+      var d = S.d[s.key] || { c: [], log: [] }, me = '', ask = !d.ok && d.log.length && !d.re;
+      d.log.slice(-1).forEach(function (x) { me += '<div class="bb bb--me">' + x.c.map(function (i, k) { return esc(s.parts[k].o[i][0]); }).join(' ') + '</div>' + (x.r ? '<div class="bb">' + esc(x.r) + '</div>' : ''); });
       return head(s) + '<div class="chat"><div class="chat__h">' + A.pic('talk', 26) + '<b>' + esc(s.who) + '</b></div><div class="chat__b">' + (me || '<p class="cap c">Trưởng phòng đang chờ tin của bạn.</p>') + (d.ok ? '<div class="bb">' + jpH(s.done) + '</div>' : '') + '</div>' +
-        (d.ok ? '' : '<div class="chat__w">' + s.parts.map(function (p, k) { var at = U.mk == null ? s.parts.reduce(function (z, y, j) { return z < 0 && d.c[j] == null ? j : z; }, -1) : U.mk; if (k !== at) return d.c[k] == null ? '<p class="pc0">' + (k + 1) + '. ' + esc(p.t) + '</p>' : '<button type="button" class="pcx" data-mk="' + k + '"><small>' + (k + 1) + '. ' + esc(p.t) + '</small>' + esc(p.o[d.c[k]][0]) + '<i>Đổi</i></button>'; return '<fieldset><legend>' + (k + 1) + '. ' + esc(p.t) + '</legend>' + p.o.map(function (x, i) { return '<button type="button" class="pc" data-k="' + k + '" data-i="' + i + '" aria-pressed="' + (d.c[k] === i) + '">' + esc(x[0]) + '</button>'; }).join('') + '</fieldset>'; }).join('') + btn('sd', 'Gửi') + '</div>') + '</div>' + (d.ok ? shinSay(s.after, 'proud') + word(s.word) + btn('re', 'Viết lại', 'btn--link') : '');
+        (d.ok || ask ? '' : '<div class="chat__w">' + s.parts.map(function (p, k) { var at = U.mk == null ? s.parts.reduce(function (z, y, j) { return z < 0 && d.c[j] == null ? j : z; }, -1) : U.mk; if (k !== at) return d.c[k] == null ? '<p class="pc0">' + (k + 1) + '. ' + esc(p.t) + '</p>' : '<button type="button" class="pcx" data-mk="' + k + '"><small>' + (k + 1) + '. ' + esc(p.t) + '</small>' + esc(p.o[d.c[k]][0]) + '<i>Đổi</i></button>'; return '<fieldset><legend>' + (k + 1) + '. ' + esc(p.t) + '</legend>' + p.o.map(function (x, i) { return '<button type="button" class="pc" data-k="' + k + '" data-i="' + i + '" aria-pressed="' + (d.c[k] === i) + '">' + esc(x[0]) + '</button>'; }).join('') + '</fieldset>'; }).join('') + btn('sd', 'Gửi') + '</div>') + '</div>' + (ask ? '<div class="ask2 pgj">' + shinSay(s.ask, 'think') + '<div class="ask2__b">' + btn('ag', 'Báo cáo lại', 'btn--soft') + btn('gn', 'Không, đi tiếp', 'btn--soft') + '</div></div>' : '') + (d.ok || ask ? '<div class="pgb lat">' + (d.ok ? shinSay(s.after, 'proud') : shinSay(s.skip)) + '</div>' : '') + (d.log.length && !d.re ? word(s.word) : '') + (d.ok ? btn('re', 'Viết lại', 'btn--link') : '');
     },
     w: function (s) {
       var d = S.d[s.key] || (S.d[s.key] = { c: [], log: [] });
@@ -202,10 +204,15 @@
       on(q('#sd'), 'click', function () {
         var i, r = ''; for (i = 0; i < s.parts.length; i++) if (d.c[i] == null) { say('Bạn chọn đủ cả 3 mảnh nhé.'); return; }
         for (i = 0; i < s.parts.length && !r; i++) r = s.parts[i].o[d.c[i]][1];
-        d.log.push({ c: d.c.slice(), r: r }); if (!r) d.ok = 1; U.mk = null; save(); draw(1); var c = q('.chat'); PG.into(c, { block: 'start', behavior: 'smooth' });
+        d.log.push({ c: d.c.slice(), r: r }); d.re = 0; if (!r) d.ok = 1; U.mk = null; save(); draw(1); var c = q('.chat'); PG.into(c, { block: 'start', behavior: 'smooth' });
       });
+      on(q('#ag'), 'click', function () { /* mở sẵn phần mà Trưởng phòng vừa hỏi */
+        for (var i = 0; i < s.parts.length; i++) if (s.parts[i].o[d.c[i]][1]) { U.mk = i; break; }
+        d.re = 1; save(); draw(1); PG.into(q('.chat__w'), { block: 'end', behavior: 'smooth' });
+      });
+      on(q('#gn'), 'click', function () { q('#nxt').click(); });
       on(q('#re'), 'click', function () { S.d[s.key] = null; save(); draw(); });
-    }, rev: function (s) { return (S.d[s.key] || {}).ok; }, ok: function (s) { return (S.d[s.key] || {}).ok; }
+    }, rev: function (s) { var d = S.d[s.key] || {}; return (d.log || []).length && !d.re; }, ok: function (s) { return ((S.d[s.key] || {}).log || []).length; }
   };
 
   /* hai hồ sơ giấy: đóng dấu cho phép lên một hồ sơ, rồi tô dòng quyết định */
@@ -356,29 +363,30 @@
     hold: function (s) { return [['#ta', (S.d[s.let] || '').trim(), 'Bạn viết lời nhắn trước nhé.'], ['.signbox', S.d[s.key], 'Bạn ký tên vào ô này nhé.']]; }
   };
 
-  /* clip; có ans thì học viên đoán một số trước, đoán xong clip mới hiện. by: clip đổi theo nơi làm việc đã chọn ở ga 5 */
+  /* clip; có o thì học viên trả lời một câu mở đầu trước (không có đáp án sai), trả lời xong clip mới hiện. by: clip đổi theo nơi làm việc đã chọn ở ga 5 */
   K.video = {
     h: function (s) {
-      var v, df; if (s.by) { v = s.by[K.day.ver(stepOf(5, 'day'))]; return this.clip(v, head(v)); }
-      if (s.ans) {
-        v = S.d[s.key]; df = Math.abs(v - s.ans);
-        if (!flag()) return head(s) + A.game() + '<div class="pn4 pgt" role="group" aria-label="Tuổi bạn đoán">' + s.o.map(function (n) { return '<button type="button" data-n="' + n + '">' + n + ' tuổi</button>'; }).join('') + '</div>';
-        return head({ h: s.h }) + shinSay(s.after + ' ' + (df ? 'Bạn đoán lệch ' + df + ' tuổi.' : 'Bạn đoán đúng rồi!'), 'wow') + '<p class="p">' + tx(s.p2) + '</p>' + this.clip(s, '');
+      var v; if (s.by) { v = s.by[K.day.ver(stepOf(5, 'day'))]; return this.clip(v, head(v)); }
+      if (s.o) {
+        v = S.d[s.key];
+        if (v == null) return head(s) + '<div class="pick pick--r pgt" role="group" aria-label="' + esc(s.h) + '">' + s.o.map(function (x, i) { return '<button type="button" class="pk" data-o="' + i + '">' + A.pic(x[0], 42) + '<b>' + esc(x[1]) + '</b></button>'; }).join('') + '</div>';
+        return head({ h: s.h }) + '<p class="p">Bạn chọn: <b>' + esc(s.o[v][1]) + '</b>.</p>' + shinSay(s.after, 'wow') + A.game() + '<p class="p pgk pgb">' + tx(s.p2) + '</p>' + this.clip(s, '') + itvH(s.itv);
       }
       return this.clip(s, head(s));
     },
     /* flat: clip nằm trong phần xem thêm, ý chính hiện luôn vì học viên đã bấm mở một lần */
     clip: function (s, hd, flat) {
-      var gl = '<ul class="ls">' + s.gist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      var gl = !s.gist ? '' : '<ul class="ls">' + s.gist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
       var src = 'https://www.youtube-nocookie.com/embed/' + s.yt + '?rel=0&playsinline=1&hl=vi' + (s.start ? '&start=' + s.start : '') + (s.end ? '&end=' + s.end : '') + (s.subs ? '&cc_load_policy=1&cc_lang_pref=vi' : '');
       if (s.ext) return hd + tilesH(s.tiles) + '<a class="vidx" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + s.yt + '&t=' + s.start + 's"><i>' + A.ic('play', 34) + '</i><b>Xem trên YouTube</b><span>' + esc(s.ext) + '</span></a>' + (s.from ? '<p class="cap">' + esc(s.from) + '</p>' : '') + (s.subs ? '<p class="tip">' + esc(W.CDKS_SUBS.vi) + '</p>' : '') + '<p class="lt">Nếu chưa xem được clip, bạn đọc ý chính ở đây nhé:</p>' + gl;
-      return hd + tilesH(s.tiles) + '<div class="vid"><iframe loading="lazy" src="' + src + '" title="' + esc(s.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
-        (s.from ? '<p class="cap">' + esc(s.from) + '</p>' : '') + (s.subs ? '<p class="tip">' + esc(W.CDKS_SUBS.vi) + '</p>' : '') +
-        (flat ? '<p class="lt">Ý chính của clip</p>' + gl : '<details class="more"><summary>Ý chính của clip</summary>' + gl + '</details>') +
+      return hd + tilesH(s.tiles) + '<div class="vid' + (s.o ? ' pgj' : '') + '"><iframe loading="lazy" src="' + src + '" title="' + esc(s.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
+        (s.from ? '<p class="cap">' + esc(s.from) + '</p>' : '') + (s.subs ? '<p class="tip' + (s.o ? ' pgj' : '') + '">' + esc(W.CDKS_SUBS.vi) + '</p>' : '') +
+        (!gl ? '' : flat ? '<p class="lt">Ý chính của clip</p>' + gl : '<details class="more"><summary>Ý chính của clip</summary>' + gl + '</details>') +
         '<p class="cap">Clip không chạy? Bạn <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + s.yt + (s.start ? '&t=' + s.start + 's' : '') + '">mở trên YouTube</a> nhé.</p>' + shinSay(s.note);
     },
-    w: function (s) { if (!s.ans || flag()) return; each('.pn4 button', 'click', function (b) { S.d[s.key] = +b.getAttribute('data-n'); flag(1); draw(); }); },
-    ok: function (s) { return !s.ans || flag(); }
+    w: function (s) { if (s.o) each('[data-o]', 'click', function (b) { S.d[s.key] = +b.getAttribute('data-o'); save(); draw(); }); },
+    ok: function (s) { return !s.o || S.d[s.key] != null; },
+    hold: function (s) { return s.o ? [['.pick--r', S.d[s.key] != null, 'Bạn chọn một câu nhé.']] : []; }
   };
 
   K.two = {
@@ -595,7 +603,7 @@
     if (key === 'pf') return [(find(s.opts, v.e) || {}).t, (find(W.CDKS_FIELDS, v.f) || {}).t].filter(Boolean).join('\n');
     if (s.k === 'trade') return v.v ? find(mySub(s).opts, v.v).t + (v.w ? '\nVì: ' + v.w : '') : '';
     if (s.k === 'talk') return v.done ? s.goals.map(function (g) { return g[1] + ' ' + (v.i[g[0]] ? v.i[g[0]][0] : 'Chưa biết'); }).join('\n') : '';
-    if (s.k === 'msg') return v.ok ? v.c.map(function (i, k) { return s.parts[k].o[i][0]; }).join(' ') : '';
+    if (s.k === 'msg') return v.log && v.log.length ? v.log[v.log.length - 1].c.map(function (i, k) { return s.parts[k].o[i][0]; }).join(' ') : '';
     if (s.k === 'offer') return v.map(function (i) { return s.rows[i].l + ': ' + s.rows[i].v; }).join('\n');
     if (s.k === 'two') return s.f.map(function (f) { return v[f.k] ? f.l + ': ' + v[f.k] : ''; }).filter(Boolean).join('\n');
     if (key === 'card') return v.map(function (i) { return s.opts[i]; }).join('\n');
@@ -714,7 +722,7 @@
       (r ? '<div class="banner__bar" role="img" aria-label="' + c + '/' + tot + ' chặng xong">' + l.map(function (x, i) { return '<i class="' + (ptDone(n, i) ? 'on' : i === nxt ? 'cur' : '') + '"></i>'; }).join('') + '<i class="' + (dn ? 'on' : nxt < 0 ? 'cur' : '') + '"></i></div><div class="banner__meta">' + (mn ? '<span aria-label="Còn ' + mn + ' phút">' + A.ic('clock', 15) + mn + ' phút</span>' : '') + '</div>' : '') + '</section>' +
       (c ? '<h2 class="gp1__t">' + esc(a.t) + '</h2>' : '<div class="shin">' + A.shin('hi') + '<p><b>' + esc(a.t) + '</b><br>' + esc(a.sub) + (/[?!.]$/.test(a.sub) ? '' : '.') + '</p></div>') +
       '<a class="warm' + (exOk(n) ? ' warm--done' : '') + '" href="#/ga/' + n + '/tham"><i>' + (pz ? A.pic('jig', 40) : TR.tart(s.tech[0].v)) + '</i><span><b>Khởi động · Thăm ga</b><small>' + (pz ? 'Ghép 12 mảnh hình để biết một thành tựu kỹ thuật Nhật Bản' : s.tech.map(function (x) { return esc(x.t); }).join('; ')) + '</small><em class="warm__m">' + A.ic('clock', 13) + (s.tech.length * 2 + 1) + ' phút</em></span>' + (exOk(n) ? A.ic('check', 20) : A.ic('next', 20)) + '</a>' +
-      (!op ? '' : '<div class="achs' + (nw ? ' achs--in' : '') + '">' + (r ? l.map(function (p, i) { var o = ptDone(n, i), x = i === nxt; return !ptOn(n, i) ? row(ptHref(n, i), ' ach--lock ach--s', A.ic('lock', 18), ptName(n, i).replace(/^c/, 'C')) : (o ? rowD(i) : row)(ptHref(n, i), (o ? ' ach--done' : '') + (x ? ' ach--next' : ' ach--s') + (p[5] ? ' ach--gk' : ''), o ? A.ic('check', 20) : p[5] ? A.ic('gear', 22) : i + 1, (p[5] === 2 ? 'Thói quen' : p[5] ? 'Góc kỹ năng' : 'Chặng ' + (i + 1)) + ' · ' + p[0], x ? p[1] : '', A.ic('clock', 13) + p[4] + ' phút' + (x ? '<i class="chip-go">Tiếp theo</i>' : o ? '<i class="chip-ok">Xong</i>' : '')); }).join('') : row('', ' ach--lock', A.ic('lock', 18), 'Các chặng của ga này', 'Phần này đang làm. Bạn vẫn vào thăm ga được nhé.')) +
+      (!op ? '' : '<div class="achs' + (nw ? ' achs--in' : '') + '">' + (r ? l.map(function (p, i) { var o = ptDone(n, i), x = i === nxt; return !ptOn(n, i) ? row(ptHref(n, i), ' ach--lock ach--s', A.ic('lock', 18), ptName(n, i).replace(/^c/, 'C')) : (o ? rowD(i) : row)(ptHref(n, i), (o ? ' ach--done' : '') + (x ? ' ach--next' : ' ach--s') + (p[5] === 2 ? ' ach--hb' : p[5] ? ' ach--gk' : ''), o ? A.ic('check', 20) : p[5] ? A.ic('gear', 22) : i + 1, (p[5] === 2 ? 'Thói quen' : p[5] ? 'Góc kỹ năng' : 'Chặng ' + (i + 1)) + ' · ' + p[0], x ? p[1] : '', A.ic('clock', 13) + p[4] + ' phút' + (x ? '<i class="chip-go">Tiếp theo</i>' : o ? '<i class="chip-ok">Xong</i>' : '')); }).join('') : row('', ' ach--lock', A.ic('lock', 18), 'Các chặng của ga này', 'Phần này đang làm. Bạn vẫn vào thăm ga được nhé.')) +
       row('#/ga/' + n + '/dk', ck ? (dn ? ' ach--done ach--s' : nxt < 0 ? ' ach--next' : ' ach--s') : ' ach--lock ach--s', dn ? A.ic('check', 20) : ck ? A.ic('flag', 20) : A.ic('lock', 18), ck ? 'Đúc kết của ga' : 'Đúc kết', dn || !ck || nxt >= 0 ? '' : LP.has(n) ? 'Ba điều chính, ghi chú, và phần Trước khi đến lớp' : 'Ba điều chính, ghi chú, và con dấu của ga', ck ? (dn && LP.has(n) && !LP.ok(n) ? '' : A.ic('clock', 13) + '3 phút') + (dn ? (LP.has(n) && !LP.ok(n) ? '<i class="chip-go">Chuẩn bị cho lớp</i>' : '<i class="chip-ok">Xong</i>') : nxt < 0 ? '<i class="chip-go">Tiếp theo</i>' : '') : '') + '</div>') +
       (dn && nx ? '<a class="btn btn--go" data-ride="' + (n + 1) + '" href="#/ga/' + (n + 1) + '">' + A.ic('train', 20) + 'Lên tàu đến ga ' + esc(nx.ga) + '</a>' : '') + '</section>';
     on(q('#rpl'), 'click', function () { U.arr = 1; draw(); });
@@ -921,7 +929,7 @@
     }, { rootMargin: '9999px 0px 0px 0px' });
     qa(sel, APP).forEach(function (e) { e._gap = gap; e.classList.add('rv'); RO.observe(e); });
   }
-  function lastShin() { var l = qa('.scr:not(.k-card3) > .shin, .scr:not(.k-card3) > div > .shin', APP); return l[l.length - 1]; }
+  function lastShin() { var l = qa('.scr:not(.k-card3) > .shin, .scr:not(.k-card3) > div:not(.lat) > .shin', APP); return l[l.length - 1]; }
   /* mỗi loại màn một màu nền; thanh trạng thái của điện thoại lấy đúng màu đó */
   function tone() {
     var k = cur.v === 'act' && step().k, c = k === 'habit' ? 'hbx' : k && partsOf(cur.a)[partAt(cur.a, cur.s)][5] ? 'skl' : '', m = D.querySelector('meta[name="theme-color"]'); D.documentElement.className = D.documentElement.className.replace(/ ?\b(hbx|skl)\b/g, '') + (c ? ' ' + c : '');
