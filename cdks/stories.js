@@ -85,7 +85,7 @@
     function hoi(x, y) { return ci(x, y, 11, OR) + tt(x, y + 6, 17, '?', '#fff'); }
     for (i = 0; i < 5; i++) { x = 6 + i * 49; y = 62 + i * 22; w = i === 4 ? 114 : 49.500; c = i < 2 ? BD : '#fff'; t += re(x, y, w, 190 - y, 0, ['#BFD1F2', '#A3BCEB', '#7598DC', '#4F7AD0', BL][i]) + re(x, y, w, 4, 0, 'rgba(255,255,255,.5)') + (i < 4 ? tt(x + 24.500, y + 21, 13, 'なぜ', c) + tt(x + 24.500, y + 35, 11.500, 'Vì sao', c) : tt(x + 50, y + 22, 13, 'なぜ', c) + tt(x + 50, y + 35, 11.500, 'Vì sao', c)); }
     t += re(16, 38, 40, 28, 3, '#8E9BBD') + re(16, 38, 40, 8, 3, '#B9C4DE') + ln('M34 38l5 9-6 6 6 13', RD, 3) + ci(26, 57, 3, '#E9F0FC') + ci(48, 57, 3, '#E9F0FC');
-    for (i = 0; i < 4; i++) t += hoi(79.500 + i * 49, 66 + i * 22);
+    for (i = 0; i < 4; i++) t += hoi(i < 3 ? 79.500 + i * 49 : 264, 66 + i * 22 + (i < 3 ? 0 : 4)); /* dấu cuối nằm bên phải người, không bị che */
     t += fig({ x: 228, y: 151, s: .98, c: '#5C7FC9', q: 'work', hair: 'bob', d: 1, a: [[-20, -68, 2, -62], [24, -72, 36, -82]] });
     t += re(248, 44, 58, 78, 4, '#fff') + '<rect x="248" y="44" width="58" height="78" rx="4" fill="none" stroke="' + LINE + '" stroke-width="2"/>' + re(266, 39, 22, 9, 3, GR);
     [58, 71, 84].forEach(function (v) { t += re(254, v, 8, 8, 2, GN) + ln('M256 ' + (v + 4) + 'l1.500 2 3-4', '#fff', 1.500) + ln('M268 ' + (v + 4) + 'h30', LINE, 3); });
