@@ -632,14 +632,15 @@
   function stampH(n) { return TR.stamp(n, (S.d.st || {})[n] || S.done[n]); }
   function pct(v, p) { return 'left:' + ((p[0] - v[0]) / v[2] * 100).toFixed(2) + '%;top:' + ((p[1] - v[1]) / v[3] * 100).toFixed(2) + '%'; }
   function pinOf(n) { return gaOn(n) ? artOf(n) : A.ic('lock', 22); }
+  function bySea() { var n = stopNow(); return n < 2 || (n === 2 && !(S.d.av || {})[2]); } /* từ Okinawa sang Kagoshima đi bằng tàu thủy, vào ga Kagoshima rồi mới lên tàu hỏa */
   function mapH(c) {
     var i, h = '<div class="nb" id="nb"><div class="nb__m"></div>';
     for (i = 1; i <= TOTAL; i++) h += '<a class="pn pn--' + TR.stops[i].lb + (S.done[i] ? ' dn' : '') + (i === c ? ' cur' : '') + (gaOn(i) ? '' : ' lk') + '" data-n="' + i + '" href="#/ga/' + i + '" aria-label="Ga ' + i + (gaOn(i) ? ', ' + esc(TR.stops[i].at) : ', chưa mở') + '"><i>' + pinOf(i) + '</i>' + (S.done[i] ? '<u>' + A.ic('check', 13) + '</u>' : '') + '<b>' + (gaOn(i) ? esc(TR.stops[i].ga) : 'Ga ' + i) + '</b></a>';
-    return h + TR.parts.map(function (t, k) { var l = PARTS[k].acts, z = l.filter(function (x) { return S.done[x]; }).length; return '<button type="button" class="rg' + (l.indexOf(c) >= 0 ? ' rg--c' : '') + '" data-rg="' + k + '" aria-label="' + esc(t) + ', xong ' + z + '/' + l.length + ' ga"><b>' + esc(t) + '</b>' + (z === l.length ? A.ic('check', 13) : '') + '</button>'; }).join('') + '<div class="nb__t" aria-hidden="true"><b lang="ja">日本技術の旅</b><span>19 ga kỹ thuật Nhật Bản</span></div><span class="trn" id="trn">' + TR.train + '</span><button type="button" class="nb__z" id="nbz">' + A.ic('back', 16) + esc(X.all) + '</button></div>';
+    return h + TR.parts.map(function (t, k) { var l = PARTS[k].acts, z = l.filter(function (x) { return S.done[x]; }).length; return '<button type="button" class="rg' + (l.indexOf(c) >= 0 ? ' rg--c' : '') + '" data-rg="' + k + '" aria-label="' + esc(t) + ', xong ' + z + '/' + l.length + ' ga"><b>' + esc(t) + '</b>' + (z === l.length ? A.ic('check', 13) : '') + '</button>'; }).join('') + '<div class="nb__t" aria-hidden="true"><b lang="ja">日本技術の旅</b><span>19 ga kỹ thuật Nhật Bản</span></div><span class="trn" id="trn">' + (bySea() ? TR.ship : TR.train) + '</span><button type="button" class="nb__z" id="nbz">' + A.ic('back', 16) + esc(X.all) + '</button></div>';
   }
   function place(v, m) { /* m = lớp hình bản đồ cần đổi khung nhìn */
     MV = v; q('.nb__s', m || q('#nb')).setAttribute('viewBox', v.join(' ')); qa('.pn', APP).forEach(function (e) { e.style.cssText = pct(v, TR.xy(+e.getAttribute('data-n'))); });
-    qa('.rg', APP).forEach(function (e, k) { e.style.cssText = pct(v, TR.rg[k]); }); var t = q('#trn'); if (t) { t.style.cssText = pct(v, TR.xy(stopNow())); t.classList.toggle('dw', TR.stops[stopNow()].lb === 't'); }
+    qa('.rg', APP).forEach(function (e, k) { e.style.cssText = pct(v, TR.rg[k]); }); var t = q('#trn'); if (t) { t.style.cssText = pct(v, TR.xy(stopNow())); t.classList.toggle('dw', TR.stops[stopNow()].lb === 't'); t.classList.toggle('sea', stopNow() === 2 && bySea()); }
   }
   function sides(v) { qa('.pn--r', APP).forEach(function (e) { e.classList.toggle('flip', (1 - (TR.xy(+e.getAttribute('data-n'))[0] - v[0]) / v[2]) * q('#nb').clientWidth < 116); }); } /* tên ga sát mép phải thì chuyển xuống dưới */
   function ratio() { var e = q('#nb'); return e.clientHeight && e.clientWidth ? e.clientWidth / e.clientHeight : 1; }

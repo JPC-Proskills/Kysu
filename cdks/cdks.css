@@ -793,3 +793,4 @@ svg.yrs{display:block;width:100%;max-width:292px;margin:0 auto 6px;border-radius
 .tc__q,.tc__r,.tc .read__q{scroll-margin-bottom:104px}.tc__m{text-wrap:balance}
 .tc__r--m{margin-bottom:5px;padding-left:40px}.read>div .tc__r--m p{border-radius:18px}
 .nb__m--l .nb__r{display:none}.nb--go .nb__m{transform-origin:0 0;will-change:transform,opacity}.nb--go .pn,.nb--go .rg,.nb--go .trn{will-change:transform;transition:none}.nb--go .nb__z{animation:nbz .4s .4s both}@keyframes nbz{from{opacity:0}}
+.nb:not(.nb--r) .trn.sea svg{left:-66px;top:16px}.nb--all:not(.nb--r) .trn.sea svg{left:-52px;top:2px} /* tàu thủy cập bến Kagoshima thì đậu dưới biển */
