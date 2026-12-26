@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.21.0';
+var CDKS_VER = '0.21.1';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -184,14 +184,17 @@ var CDKS_ACTS = {
         rep: ['Không sao cả. Phần 1 sẽ cho bạn thông tin cần biết, sang Phần 2 bạn sẽ viết ra kế hoạch của mình.', 'Khi viết ra, bạn sẽ thấy ngay mình còn thiếu chỗ nào. Đến ga 8 bạn sẽ viết nhé.', 'Đến ga 5, bạn sẽ được xem từng năm kỹ sư ngành mình làm những việc gì.', 'Bạn đã đi trước nhiều người rồi. Hãy dùng khóa này để kiểm tra xem các mục tiêu đó có hợp lý không.', 'Tốt quá. Trong Phần 1, bạn thử tìm xem có thông tin nào khiến kế hoạch của mình phải thay đổi không nhé.'] },
       { k: 'sign', key: 'sign', h: 'Viết cho chính mình lúc nản', p: 'Nếu có lúc bạn muốn bỏ cuộc, bạn cần nhớ lại điều gì? Bạn viết 1 đến 3 câu rồi ký tên. Đến ga 12, bạn sẽ đọc lại lời nhắn này.', need: 'Bạn viết lời nhắn và ký tên nhé.',
         let: 'letter', nx: 'Cất lời nhắn', vow: 'Mình sẽ học hết khóa này và viết xong kế hoạch 5 năm.',
-        reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', i: 'lan20', ia: 'Bảng 20 tờ kết quả phỏng vấn: 19 tờ trượt, một người vừa dán tờ thứ 20, đậu', m: 2,
-          /* bài dạng trò chuyện: [câu hỏi của học viên, lời anh Bách lấy nguyên văn từ bài gốc, dòng kể thêm]. Không tự viết lời cho người thật */
+        reads: [{ t: '20 lần phỏng vấn của anh Hà Ngọc Bách', i: 'lan20', ia: 'Bảng 20 tờ kết quả phỏng vấn: 19 tờ trượt, một người vừa dán tờ thứ 20, đậu', m: 3,
+          /* bài dạng trò chuyện: [câu hỏi của học viên, lời anh Bách lấy nguyên văn từ bài gốc (nhiều tin nhắn thì để trong một mảng), dòng kể thêm]. Không tự viết lời cho người thật */
           chat: { n: 'Anh Hà Ngọc Bách', r: 'Kỹ sư, cựu học viên lớp KS5', av: '212 34 40 40', l: [
-            ['Hồi sinh viên, anh đã định đi Nhật chưa ạ?', 'Trong những năm học tại trường, mình chưa bao giờ nghĩ rằng sẽ chọn Nhật Bản, thậm chí là chưa được định hướng tương lai.'],
-            ['Anh có bằng đại học rồi, chắc phỏng vấn dễ đậu lắm ạ?', 'Trước đây mình đã từng nghĩ bản thân tốt nghiệp đại học thì rất oai. Nhưng thực chất, bằng cấp chỉ là một điều kiện cần!', 'Anh Bách phỏng vấn 20 lần mới đậu, và học hơn 15 tháng.'],
-            ['Trượt nhiều như vậy, có lúc nào anh muốn bỏ không ạ?', 'Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.', 'Trước khi bay, anh đã đậu N2.'],
-            ['Anh khuyên em học tiếng Nhật thế nào ạ?', 'Cách khắc phục tốt nhất là đọc mỗi ngày, nói bất cứ khi nào có cơ hội.'],
-            ['Còn học chuyên môn thì sao ạ?', 'Phải tự học mới biết chỗ nào chưa hiểu và đi hỏi người khác, từ đó mới phát triển chuyên môn tốt hơn.', 'Sau 2,5 năm ở Nhật, anh về Việt Nam và giữ một vị trí chủ chốt ở chi nhánh Đà Nẵng của công ty Nhật.']] },
+            ['Hồi sinh viên, anh đã định đi Nhật chưa ạ?', ['Trong những năm học tại trường, mình chưa bao giờ nghĩ rằng sẽ chọn Nhật Bản, thậm chí là chưa được định hướng tương lai.', 'Khi gặp Esuhai tại Đà Nẵng, Bách nhận ra là mình chưa đủ kiến thức và mong muốn được học nhiều hơn nữa.', 'Đặc biệt, Nhật Bản là đất nước khá gần gũi với Việt Nam nên Bách quyết định chọn đây là điểm đến để bản thân được học hỏi.'], 'Lần đó, Esuhai tổ chức hội thảo việc làm Nhật Bản ở trường Bách khoa Đà Nẵng.'],
+            ['Anh có bằng đại học rồi, chắc phỏng vấn dễ đậu lắm ạ?', ['Trước đây mình đã từng nghĩ bản thân tốt nghiệp đại học thì rất oai. Nhưng thực chất, bằng cấp chỉ là một điều kiện cần!', 'Bởi, có những việc mà người có bằng cấp lại không thể làm được mà những người không có bằng lại có thể làm tốt hơn, giỏi hơn.'], 'Anh Bách phỏng vấn 20 lần mới đậu, và học hơn 15 tháng.'],
+            ['Trượt nhiều như vậy, có lúc nào anh muốn bỏ không ạ?', 'Đã có lúc mình từng rất nản chí, nản rất nhiều! Nhưng điều đó không có nghĩa là sẽ bỏ cuộc.', 'Trước khi bay, anh đã đậu N2. Nhờ vậy, sang Nhật anh có nhiều thời gian hơn để học chuyên môn.'],
+            ['Anh khuyên em học tiếng Nhật thế nào ạ?', 'Rào cản ngôn ngữ luôn là yếu tố mà các bạn lo ngại. Cách khắc phục tốt nhất là đọc mỗi ngày, nói bất cứ khi nào có cơ hội.'],
+            ['Sang Nhật rồi thì em luyện nói với ai ạ?', ['Ở Nhật bạn hãy cố gắng tham gia các trung tâm tiếng Nhật khi có thời gian rỗi.', 'Còn trong công việc thì tranh thủ những giờ giải lao để nói chuyện với đồng nghiệp, ban đầu là những câu chuyện về cuộc sống để quen với cách nói, cách phát âm và sau đó sẽ mạnh dạn hơn trong giao tiếp.']],
+            ['Làm sao để người Nhật tin mình ạ?', 'Bạn hãy tạo niềm tin cho người Nhật bằng cách cố gắng hết mình.', 'Bài viết kể thêm: anh Bách thấy người trẻ thường sợ sai. Theo anh, cứ sai để biết cách sửa, nhưng đừng lặp lại một lỗi quá ba lần. Gặp vấn đề thì tìm nguyên nhân, rồi báo cáo cấp trên để tìm cách giải quyết.'],
+            ['Còn học chuyên môn thì sao ạ?', 'Đặc biệt phải kiên trì và bản thân phải đề cao sự tự học vì mỗi người có một phương pháp học riêng, phải tự học mới biết chỗ nào chưa hiểu và đi hỏi người khác, từ đó mới phát triển chuyên môn tốt hơn.'],
+            ['Vì sao anh quay về Việt Nam ạ?', 'Bản thân mình quan niệm đã đi phải trở về và khi về sẽ phải mang gì đó.', 'Sau 2,5 năm ở Nhật, anh về Việt Nam và giữ một vị trí chủ chốt ở chi nhánh Đà Nẵng của công ty Nhật. Anh cũng khuyến khích nhân viên của mình sang Nhật học.']] },
           q: 'Nếu trượt phỏng vấn 5 lần liên tiếp, đến lần thứ 6 bạn sẽ thay đổi điều gì?', s: ['Esuhai: chuyện anh Hà Ngọc Bách', 'https://esuhai.vn/news/3E5F0/ban-nan-chi-vi-rot-phong-van-xem-ngay-ky-luc-gia-20-lan-rot-phong-van-di-nhat-nay-nhe.html'] }] }
     ],
     saved: [['pf', 'Kinh nghiệm và ngành'], ['why', 'Hai lý do lớn nhất'], ['road', 'Đường đến ngày bay'], ['clear0', 'Kế hoạch 5 năm tới rõ đến đâu']],

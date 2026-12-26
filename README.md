@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.21.0.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.21.1.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -14,7 +14,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 - Học theo từng chặng ngắn, phần lớn 2 đến 5 phút: trang chính mở thẳng chặng tiếp theo, trang ga ghi số phút còn lại. Trang còn việc chưa làm thì nút Tiếp cuộn tới chỗ đó và nhắc, chưa chuyển trang (`hold` của từng kiểu màn). Đang học dở thì vào lại đúng trang đang xem.
 - Ga 1 đến 19 có đủ các chặng và đúc kết. Clip xem ngay trong bài, riêng clip NHK mở trên YouTube vì NHK không cho nhúng.
 - Tab Kỹ thuật (`#/tg`): 23 thành tựu kỹ thuật từ năm 578 đến nay, lọc theo 8 ngành của học viên.
-- Mỗi ga có bài đọc thêm (bấm mới mở). Bài về anh Bách ở ga 1 là dạng trò chuyện (`chat` trong content.js): học viên bấm câu hỏi, câu trả lời lấy nguyên văn từ bài gốc. Ga 2, 3, 5, 7, 8, 10, 11, 16 và 19 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
+- Mỗi ga có bài đọc thêm (bấm mới mở). Bài về anh Bách ở ga 1 là dạng trò chuyện (`chat` trong content.js): học viên bấm câu hỏi, câu trả lời lấy nguyên văn từ bài gốc, câu dài thì tách thành nhiều tin nhắn. Ga 2, 3, 5, 7, 8, 10, 11, 16 và 19 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
 - Khóa có 81 chặng (99 màn), khoảng 275 phút, chưa tính 2 phút đúc kết mỗi ga. Góc kỹ năng có ở ga 1 đến 5, 7, 8, 11, 13, 14, 17, 18, 19. Thói quen để rèn có ở ga 1 đến 6, 8, 10, 11, 14, 17, 18, 19; ga 12 và 14 có thêm một gợi ý không bắt buộc.
 - Màn dài được chia thành từng phần ngắn, bấm Tiếp để sang phần sau, nút lùi ở thanh đáy và nút back của điện thoại đều về đúng bước ngay trước đó, ở bước đầu tiên thì về trang ga. Nút "Trang ga" ở góc trên để ra ngoài ngay.
 - Đúc kết của mỗi ga có ô ghi chú (không bắt buộc) và phần Trước khi đến lớp (ga 1 đến 5, 7, 9, 11, 13, 15, 17, 18, 19). Ga không có thói quen mới thì có một câu hỏi thăm thói quen đang rèn.

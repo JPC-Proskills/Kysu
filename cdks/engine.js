@@ -66,20 +66,25 @@
   function tcOf(i) { var r, n; for (n in ACTS) (ACTS[n].steps || []).forEach(function (s) { (s.reads || []).forEach(function (x) { if (x.i === i && x.chat) r = x; }); }); return r; }
   function tcA(r) { return '<i class="tc__a">' + (PH.r[r.i] ? photo(PH.r[r.i]) : A.story(r.i, '').replace('0 0 320 190', r.chat.av).replace(' role="img" aria-label=""', ' aria-hidden="true"')) + '</i>'; }
   function tcM(t) { return '<p class="tc__m">' + esc(t) + '</p>'; }
-  function tcR(r, x) { return '<div class="tc__r">' + tcA(r) + '<p>“' + esc(x[1]) + '”</p></div>' + (x[2] ? '<p class="tc__n">' + esc(x[2]) + '</p>' : ''); }
+  function tcL(x) { return [].concat(x[1]); } /* một câu trả lời có thể là nhiều tin nhắn; hình chỉ nằm cạnh tin cuối */
+  function tcB(r, x, k) { var l = tcL(x), z = k === l.length - 1; return '<div class="tc__r' + (z ? '' : ' tc__r--m') + '">' + (z ? tcA(r) : '') + '<p>“' + esc(l[k]) + '”</p></div>' + (z && x[2] ? '<p class="tc__n">' + esc(x[2]) + '</p>' : ''); }
+  function tcR(r, x) { return tcL(x).map(function (y, k) { return tcB(r, x, k); }).join(''); }
   function tcN(r, n) { var x = r.chat.l[n]; return x ? '<div class="tc__q"><small>' + (n ? 'Bạn hỏi tiếp nhé' : 'Bạn bấm vào câu hỏi để bắt đầu nhé') + '</small><button type="button" data-tcq="' + n + '"><span>' + esc(x[0]) + '</span>' + A.ic('next', 18) + '</button></div>' : r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : ''; }
   function tcH(r) { var n = (S.d.tc || {})[r.i] || 0; return '<header>' + tcA(r) + '<p><b>' + esc(r.chat.n) + '</b><small>' + esc(r.chat.r) + '</small></p></header><div class="tc__l" role="log">' + r.chat.l.slice(0, n).map(function (x) { return tcM(x[0]) + tcR(r, x); }).join('') + '</div>' + tcN(r, n); }
   on(D, 'click', function (e) {
     var b = e.target.closest && e.target.closest('[data-tcq]'), w, r, n, x, g; if (!b) return; w = b.closest('[data-tc]'); r = tcOf(w.getAttribute('data-tc')); n = +b.getAttribute('data-tcq'); x = r.chat.l[n];
-    (S.d.tc = S.d.tc || {})[r.i] = n + 1; save(); b = b.parentNode; b.parentNode.removeChild(b); g = q('.tc__l', w); g.insertAdjacentHTML('beforeend', tcM(x[0]) + '<div class="tc__r tc__t">' + tcA(r) + '<p aria-label="Đang gõ"><u></u><u></u><u></u></p></div>');
+    (S.d.tc = S.d.tc || {})[r.i] = n + 1; save(); b = b.parentNode; b.parentNode.removeChild(b); g = q('.tc__l', w); g.insertAdjacentHTML('beforeend', tcM(x[0]));
     function see(z) { z.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); }
-    see(g.lastChild); W.setTimeout(function () { if (!D.body.contains(w)) return; g.removeChild(q('.tc__t', g)); g.insertAdjacentHTML('beforeend', tcR(r, x)); w.insertAdjacentHTML('beforeend', tcN(r, n + 1)); see(w.lastChild); }, RM ? 0 : 900);
+    (function next(k) { /* từng tin hiện ra lần lượt, trước mỗi tin có dấu đang gõ */
+      g.insertAdjacentHTML('beforeend', '<div class="tc__r tc__t">' + tcA(r) + '<p aria-label="Đang gõ"><u></u><u></u><u></u></p></div>'); see(g.lastChild);
+      W.setTimeout(function () { if (!D.body.contains(w)) return; g.removeChild(q('.tc__t', g)); g.insertAdjacentHTML('beforeend', tcB(r, x, k)); if (k + 1 < tcL(x).length) next(k + 1); else { w.insertAdjacentHTML('beforeend', tcN(r, n + 1)); see(w.lastChild); } }, RM ? 0 : k ? 1300 : 900);
+    })(0);
   });
   /* bài đọc; có yt thì phần mở ra là một đoạn clip, chỉ tải khi học viên mở */
   function readsH(l) { return (l || []).map(function (r) { return r.yt ? '<details class="read read--v"><summary><i>' + A.ic('play', 20) + '</i><span><small>Xem thêm, ' + esc(r.m) + '</small><b>' + esc(r.t) + '</b></span></summary><div>' + K.video.clip(r, '', 1) + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '') + '</div></details>' : '<details class="read"><summary><i>' + A.ic('book', 20) + '</i><span><small>Đọc thêm, ' + r.m + ' phút</small><b>' + esc(r.t) + '</b></span></summary><div>' + (r.ch ? chartH(r.ch) : PH.r[r.i] ? photo(PH.r[r.i]) : A.story(r.i, r.ia)) + (r.chat ? '<div class="tc" data-tc="' + r.i + '">' + tcH(r) + '</div>' : r.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '')) + (r.s ? '<p class="cap">Nguồn: ' + (r.s[1] ? '<a target="_blank" rel="noopener" href="' + r.s[1] + '">' + esc(r.s[0]) + '</a>' : esc(r.s[0])) + '</p>' : '') + '</div></details>'; }).join(''); }
   function extra(s) { var k = K[s.k]; return !k.rev || k.rev(s) ? voiceH(s.voice) + readsH(s.reads) + tikH(s.tik) : ''; }
   /* mời đọc bài gốc trên Tikme: [tên bài, địa chỉ, bài có gì] */
-  function tikH(t) { return t ? '<a class="tik" target="_blank" rel="noopener" href="' + t[1] + '"><i>' + A.ic('book', 20) + '</i><span><small>Bài gốc trên Tikme</small><b>' + esc(t[0]) + '</b><em>' + esc(t[2]) + '</em></span>' + A.ic('out', 18) + '</a>' : ''; }
+  function tikH(t) { return t ? '<a class="tik" target="_blank" rel="noopener" href="' + t[1] + '"><span><small>Bài gốc trên <img src="img/tikme.webp" width="76" height="22" alt="Tikme"></small><b>' + esc(t[0]) + '</b><em>' + esc(t[2]) + '</em></span>' + A.ic('out', 18) + '</a>' : ''; }
   /* biểu đồ thanh ngang trong bài đọc: { t: tên, u: đơn vị, r: [lý do, số, 1 = tô đậm], k: ý nghĩa của màu đậm, n: ghi chú } */
   function chartH(c) { var m = Math.max.apply(null, c.r.map(function (x) { return x[1]; })); return '<figure class="cht"><figcaption><b>' + esc(c.t) + '</b><small>' + esc(c.u) + '</small></figcaption><ul>' + c.r.map(function (x) { return '<li class="' + (x[2] ? 'hi' : '') + '"><span>' + esc(x[0]) + '</span><p><i style="width:' + x[1] / m * 100 + '%"></i><b>' + String(x[1]).replace('.', ',') + '</b></p></li>'; }).join('') + '</ul><p class="cht__k"><i></i>' + esc(c.k) + '</p><p class="cap">' + esc(c.n) + '</p></figure>'; }
   function speak(t, rt) {
@@ -632,18 +637,42 @@
     for (i = 1; i <= TOTAL; i++) h += '<a class="pn pn--' + TR.stops[i].lb + (S.done[i] ? ' dn' : '') + (i === c ? ' cur' : '') + (gaOn(i) ? '' : ' lk') + '" data-n="' + i + '" href="#/ga/' + i + '" aria-label="Ga ' + i + (gaOn(i) ? ', ' + esc(TR.stops[i].at) : ', chưa mở') + '"><i>' + pinOf(i) + '</i>' + (S.done[i] ? '<u>' + A.ic('check', 13) + '</u>' : '') + '<b>' + (gaOn(i) ? esc(TR.stops[i].ga) : 'Ga ' + i) + '</b></a>';
     return h + TR.parts.map(function (t, k) { var l = PARTS[k].acts, z = l.filter(function (x) { return S.done[x]; }).length; return '<button type="button" class="rg' + (l.indexOf(c) >= 0 ? ' rg--c' : '') + '" data-rg="' + k + '" aria-label="' + esc(t) + ', xong ' + z + '/' + l.length + ' ga"><b>' + esc(t) + '</b>' + (z === l.length ? A.ic('check', 13) : '') + '</button>'; }).join('') + '<div class="nb__t" aria-hidden="true"><b lang="ja">日本技術の旅</b><span>19 ga kỹ thuật Nhật Bản</span></div><span class="trn" id="trn">' + TR.train + '</span><button type="button" class="nb__z" id="nbz">' + A.ic('back', 16) + esc(X.all) + '</button></div>';
   }
-  function place(v) {
-    MV = v; q('.nb__s').setAttribute('viewBox', v.join(' ')); qa('.pn', APP).forEach(function (e) { e.style.cssText = pct(v, TR.xy(+e.getAttribute('data-n'))); });
+  function place(v, m) { /* m = lớp hình bản đồ cần đổi khung nhìn */
+    MV = v; q('.nb__s', m || q('#nb')).setAttribute('viewBox', v.join(' ')); qa('.pn', APP).forEach(function (e) { e.style.cssText = pct(v, TR.xy(+e.getAttribute('data-n'))); });
     qa('.rg', APP).forEach(function (e, k) { e.style.cssText = pct(v, TR.rg[k]); }); var t = q('#trn'); if (t) { t.style.cssText = pct(v, TR.xy(stopNow())); t.classList.toggle('dw', TR.stops[stopNow()].lb === 't'); }
   }
   function sides(v) { qa('.pn--r', APP).forEach(function (e) { e.classList.toggle('flip', (1 - (TR.xy(+e.getAttribute('data-n'))[0] - v[0]) / v[2]) * q('#nb').clientWidth < 116); }); } /* tên ga sát mép phải thì chuyển xuống dưới */
   function ratio() { var e = q('#nb'); return e.clientHeight && e.clientWidth ? e.clientWidth / e.clientHeight : 1; }
+  /* phóng bản đồ (0.21.1): hai lớp hình chồng nhau, L[0] vẽ cả nước, L[1] vẽ vùng gần. Hai lớp cùng phóng to và mờ dần sang nhau. Chỉ đổi transform và opacity, tính sẵn các mốc rồi giao cho trình duyệt chạy, nên không phải vẽ lại bản đồ ở từng khung hình */
+  var ZM = null; /* lần phóng đang chạy; gọi ZM() thì kết thúc ngay */
+  function trnAt() { var c = W.getComputedStyle(q('#trn svg')); return [c.left, c.top, c.width].map(parseFloat); } /* chỗ đặt đầu tàu so với ga: hai mức phóng khác nhau */
+  function zoom(k, a, b, t0) {
+    var e = q('#nb'), wd = e.clientWidth, inn = k >= 0, far = inn ? a : b, near = inn ? b : a, r = near[2] / far[2], M = 28, ms = inn ? 900 : 780, i, V = [], P = [], L, m = q('.nb__m'), nm = m.cloneNode(true), rl, l;
+    function rp(x, p, z) { return Math.max(0, Math.min(1, (x - p) / (z - p))); }
+    for (i = 0; i <= M; i++) { l = i / M; l = l * l * l * (l * (6 * l - 15) + 10); if (!inn) l = 1 - l; P.push(l); l = (1 - Math.pow(r, l)) / (1 - r); V.push(far.map(function (v, j) { return v + (near[j] - v) * l; })); } /* bề rộng khung nhìn đổi theo cùng một tỷ lệ ở mỗi mốc, nên mắt thấy tốc độ phóng đều */
+    function run(x, f) { return x.animate(V.map(f), { duration: ms, fill: 'both' }); }
+    function pin(x, p, t, op) { return run(x, function (v, j) { var o = { transform: 'translate3d(' + ((p[0] - v[0]) / v[2] - (p[0] - b[0]) / b[2]) * wd + 'px,' + ((p[1] - v[1]) / v[2] - (p[1] - b[1]) / b[2]) * wd + 'px,0)' + (typeof t === 'function' ? t(P[j]) : t) }; if (op) o.opacity = op(P[j]); return o; }); }
+    q('.nb__s', nm).setAttribute('viewBox', b.join(' ')); q('.nb__s', nm).setAttribute('class', 'nb__s' + (inn ? '' : ' nb__s--d')); m.parentNode.insertBefore(nm, inn ? m.nextSibling : m); L = inn ? [m, nm] : [nm, m];
+    /* đường tàu của lớp cả nước nằm riêng một lớp và mờ đi sớm, để không bị phóng thành nét quá dày */
+    rl = L[0].cloneNode(true); qa('.nb__s > :not(.nb__r)', rl).forEach(function (x) { x.parentNode.removeChild(x); }); L[0].classList.add('nb__m--l'); m.parentNode.insertBefore(rl, L[1]); L.push(rl);
+    place(b, nm); var A2 = L.map(function (x, y) { var s = y === 1 ? near : far; return run(x, function (v, j) { return { transform: 'translate3d(' + (s[0] - v[0]) / v[2] * wd + 'px,' + (s[1] - v[1]) / v[2] * wd + 'px,0) scale(' + s[2] / v[2] + ')', opacity: y === 1 ? rp(P[j], .15, .5) : 1 - (y ? rp(P[j], .25, .5) : rp(P[j], .82, 1)) }; }); });
+    qa('.pn', APP).forEach(function (x) {
+      var n = +x.getAttribute('data-n'), big = !x.classList.contains('pn--d'); A2.push(pin(x, TR.xy(n), '', big ? null : function (p) { return 1 - rp(p, 0, .5); }));
+      if (big) { A2.push(run(q('i', x), function (v, j) { return { transform: 'scale(' + (.214 + .786 * P[j]) + ')' }; })); [q('b', x), q('u', x)].forEach(function (y) { if (y) A2.push(run(y, function (v, j) { return { opacity: rp(P[j], .7, 1) }; })); }); }
+    });
+    qa('.rg', APP).forEach(function (x, y) { A2.push(pin(x, TR.rg[y], ' translate(-50%,-50%)', function (p) { return 1 - rp(p, 0, .3); })); }); t0 = (function (s, t1) { return [t0[0] - s * t1[0], t0[1] - s * t1[1], s]; })(t0[2] / trnAt()[2], trnAt());
+    A2.push(pin(q('#trn'), TR.xy(stopNow()), function (l) { l = inn ? 1 - l : l; return ' translate(' + t0[0] * l + 'px,' + t0[1] * l + 'px) scale(' + (1 + (t0[2] - 1) * l) + ')'; }));
+    ZM = function () { ZM = null; [m, rl].forEach(function (x) { x.parentNode.removeChild(x); }); nm.classList.remove('nb__m--l'); e.classList.remove('nb--go'); if (!inn) dots(-1); A2.forEach(function (x) { x.onfinish = null; x.cancel(); }); };
+    A2[0].onfinish = function () { if (ZM) ZM(); };
+  }
+  function dots(k) { qa('.pn', APP).forEach(function (x) { x.classList.toggle('pn--d', k < 0 || PARTS[k].acts.indexOf(+x.getAttribute('data-n')) < 0); }); } /* ga ngoài vùng đang xem chỉ là một chấm */
   function anim(ms, fn, end) { var id = ++MT, t0 = 0; function f(t) { if (id !== MT) return; t0 = t0 || t; var k = Math.min(1, (t - t0) / ms); fn(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k < 1) W.requestAnimationFrame(f); else if (end) end(); } if (RM) { fn(1); if (end) end(); } else W.requestAnimationFrame(f); }
   function region(k, quick) {
-    var e = q('#nb'), a = MV, b = TR.view(k < 0 ? null : PARTS[k].acts, ratio()); MR = k; sides(b);
-    e.className = 'nb' + (k < 0 ? ' nb--all' : ''); qa('.pn', APP).forEach(function (x) { var i = k < 0 || PARTS[k].acts.indexOf(+x.getAttribute('data-n')) >= 0; x.classList.toggle('far', !i); x.tabIndex = k >= 0 && i ? 0 : -1; });
+    if (ZM) ZM(); var e = q('#nb'), a = MV, b = TR.view(k < 0 ? null : PARTS[k].acts, ratio()), o = MR, go = !quick && a && !RM && e.animate && (o < 0) !== (k < 0), t0 = go && trnAt(); MR = k; sides(b);
+    e.className = 'nb' + (k < 0 ? ' nb--all' : '') + (go ? ' nb--go' : ''); qa('.pn', APP).forEach(function (x) { var i = k < 0 || PARTS[k].acts.indexOf(+x.getAttribute('data-n')) >= 0; x.classList.toggle('far', !i); x.tabIndex = k >= 0 && i ? 0 : -1; });
     q('#nbh').textContent = k < 0 ? X.hint : X.zoom;
-    if (quick || !a) { MT++; place(b); } else anim(650, function (z) { place(a.map(function (v, i) { return v + (b[i] - v) * z; })); });
+    if (go) { dots(k < 0 ? o : k); return zoom(k, a, b, t0); }
+    MT++; dots(k); q('.nb__s').setAttribute('class', 'nb__s' + (k < 0 ? ' nb__s--d' : '')); place(b);
   }
   /* danh sách các Phần, thu gọn. OPN = những Phần đang mở; mở Phần nào thì Phần đang mở tự thu lại. Lúc đầu mở sẵn Mở đầu và Phần 1, từ Phần 2 thì mở sẵn Phần đang học */
   var OPN = null, OPC = -1;
@@ -827,7 +856,7 @@
     each('.rg', 'click', function (e, ev) { ev.stopPropagation(); region(+e.getAttribute('data-rg')); });
     on(q('#nb'), 'click', function (e) { if (MR >= 0) return; e.preventDefault(); var b = this.getBoundingClientRect(), x = MV[0] + (e.clientX - b.left) / b.width * MV[2], y = MV[1] + (e.clientY - b.top) / b.height * MV[3], m = 1e12, k = 0, i, p, d; for (i = 1; i <= TOTAL; i++) { p = TR.xy(i); d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < m) { m = d; k = i; } } region(partOf(k)); });
   }
-  on(W, 'resize', function () { if (q('#nb') && cur.v === 'home' && MR != null) { MT++; place(TR.view(MR < 0 ? null : PARTS[MR].acts, ratio())); } });
+  on(W, 'resize', function () { if (q('#nb') && cur.v === 'home' && MR != null) { if (ZM) ZM(); MT++; place(TR.view(MR < 0 ? null : PARTS[MR].acts, ratio())); } });
   /* mời cài lên màn hình chính: Android hỏi ngay, iPhone thì chỉ cách */
   function insH(all) { if (!AP.offer() || (!all && S.d.ino)) return ''; return '<div class="ins"><i>' + A.ic('phone', 24) + '</i><p><b>Cài khóa học lên điện thoại</b><small>' + (AP.ios ? 'Trong Safari, bạn bấm nút Chia sẻ, rồi chọn Thêm vào MH chính.' : AP.canAsk() ? 'Khóa học sẽ mở toàn màn hình như một ứng dụng, và xem được cả khi mất mạng.' : 'Trong Chrome, bạn bấm nút ⋮ ở góc trên, rồi chọn Thêm vào màn hình chính.') + '</small></p>' + (AP.canAsk() ? btn('insb', 'Cài', 'btn--s') : '') + (all ? '' : '<button type="button" class="ib" id="insx" aria-label="Ẩn lời mời này">' + A.ic('close', 18) + '</button>') + '</div>'; }
   function insW() { on(q('#insb'), 'click', function () { AP.install(function (ok) { if (ok) say('Đang cài. Lát nữa, bạn mở khóa học từ màn hình chính nhé.'); draw(1); }); }); on(q('#insx'), 'click', function () { S.d.ino = 1; save(); draw(1); }); }
