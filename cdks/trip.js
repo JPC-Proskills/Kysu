@@ -318,15 +318,12 @@
       acts.forEach(function (n) { var p = T.xy(n); x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }); w = Math.max((x1 - x0) * 1.52, 260); t = Math.max((y1 - y0) * 1.5, 260); if (acts.length === 1) w = 560; }
     if (w / t < r) w = t * r; else t = w / r; return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - t / 2, w, t];
   };
-  /* ---------- phần vẽ thêm cho bản đồ cả nước, theo kiểu bản đồ in cổ: núi, tên biển, la bàn, tàu biển, khung tên. ----------
+  /* ---------- phần vẽ thêm cho bản đồ cả nước, theo kiểu bản đồ in cổ: núi Phú Sĩ, tên biển, la bàn, tàu biển, khung tên. ----------
      Hình vẽ theo điểm ảnh rồi phóng lên 9 lần (1 điểm ảnh gần bằng 9 đơn vị bản đồ trên điện thoại). Phóng vào từng vùng thì các hình này ẩn đi. */
   function dc(l, k, h) { var p = xy(l); return '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + 9 * k + ')">' + h + '</g>'; }
-  function mt(c, s) { return '<path d="M-11 0L-3-12q3-3 6 0L11 0z" fill="' + c + '"/><path d="M0-13.500q2 0 3 1.500L11 0H3z" fill="#1A3A85" opacity=".16"/>' + (s ? '<path d="M-5.500-8.300L-3-12q3-3 6 0l2.500 3.700-2.700-1L0-7.300l-2.700-2z" fill="#fff"/>' : ''); }
   function deco() {
-    var g = '#A9C48E', d = '#8FB07A', s = '#9DB2CE', w = '<path d="M-9 0q3-3.500 6 0t6 0 6 0" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".75"/>', h = '';
-    /* dãy núi, đặt đúng chỗ thật: Kyushu, Chugoku, Kii, Alps Nhật Bản, Ou, Daisetsu */
-    [[131.05, 32.75, .62, g], [132.9, 34.95, .5, g], [135.9, 33.98, .5, g], [138.35, 36.75, .72, d, 1], [137.45, 36.05, .82, d, 1], [139.55, 37.55, .6, g], [140.65, 38.75, .62, d], [140.75, 39.75, .66, d], [142.3, 42.85, .66, s, 1], [143.35, 43.45, .78, s, 1], [142.45, 44.2, .62, s, 1]].forEach(function (m) { h += dc(m, m[2], mt(m[3], m[4])); });
-    /* núi Phú Sĩ */
+    var w = '<path d="M-9 0q3-3.500 6 0t6 0 6 0" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".75"/>', h = '';
+    /* chỉ có một ngọn núi là Phú Sĩ, cho đỡ rối (0.21.5) */
     h += dc([138.73, 35.3], 1, '<path d="M-19 0Q-8-5-3.500-15h7Q8-5 19 0z" fill="#4472D6"/><path d="M-3.500-15h7q1.500 3.600 3.600 6.500l-2.900-1.200L2-6.500 0-8.800l-2.300 2.500-2-3-2.800 1.200q2.100-3.300 3.600-6.900z" fill="#fff"/>');
     /* sóng biển và tên biển */
     [[133.2, 40.6], [136.1, 39.1], [130.2, 36.3], [144.2, 37.4], [141.9, 32.2], [136.4, 30.4], [143.4, 29.6], [131.6, 27.7]].forEach(function (p, i) { h += dc(p, i % 2 ? .8 : 1, w); });
