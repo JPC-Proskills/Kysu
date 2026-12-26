@@ -61,7 +61,8 @@
         each('[data-u]', 'click', function (b) { x.u = +b.getAttribute('data-u'); redo(); });
         on(q('#ua'), 'click', function () { x.u = null; redo(); });
       },
-      ok: function (s) { var x = get(s); return x.r && x.u != null; }
+      ok: function (s) { var x = get(s); return x.r && x.u != null; },
+      rev: function (s) { return this.ok(s); }
     };
 
     /* ---------- ga 3: tám món đồ trong phòng chờ, bấm vào món cần sửa thì hình đổi sang cách đúng; xong thì xếp 4 việc theo giờ ---------- */

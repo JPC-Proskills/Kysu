@@ -12,7 +12,7 @@
   var S = ST.load(), APP = D.getElementById('app'), BAR = D.getElementById('bar'), cur = { v: 'home' }, U = {}; /* U = trạng thái tạm của màn, mất khi rời màn */
   if (S.d.rev !== 2) { S.d = { rev: 2, f: {} }; S.done = {}; S.pos = {}; } /* bài từ 0.2.0 khác bản cũ, nên bắt đầu lại, chỉ giữ tên */
   if (!S.d.f) S.d.f = {}; /* cờ "đã làm" của từng màn: f['ga.khóa lưu'], ví dụ f['4.offer4'] */
-  cut11(); cut21();
+  cut11(); cut22(); cut21();
   /* 0.11.0 bớt màn nên số thứ tự màn đổi: giữ mọi câu trả lời, ga chưa xong thì đi lại từ chặng 1 */
   function cut11() {
     var o = { '2.1': '2.age', '3.3': '3.sim3', '4.4': '4.offer4', '5.5': '5.field' }, k, n; if (S.d.cut === 11) return;
@@ -25,15 +25,24 @@
 
   /* 0.20.21 tách một số chặng làm hai, nên số thứ tự chặng trong S.d.pt đổi: chặng cũ đã xong thì cả hai phần mới đều là xong. Bài làm giữ nguyên */
   function cut21() {
-    var P = S.d.pt, n, l, i, k, o, m, r; if (S.d.pv === 21) return; S.d.pv = 21; if (!P) return;
+    var P = S.d.pt, n, l, i, k, o, m, r; if (S.d.pv >= 21) return; S.d.pv = 22; if (!P) return;
     for (n in GA.parts) {
       l = GA.parts[n]; if (!P[n] && !(S.pos[n] > 1)) continue; o = P[n] || {}; m = {}; k = 0;
       for (i = 0; i < l.length; i++) { /* k: số thứ tự của chặng này ở bản cũ */
-        r = (+n === 4 && i === 1) || (+n === 19 && i === 3) || (i && l[i][5] === 2 && l[i - 1][5] === 1); if (i && !r) k++;
+        r = (+n === 3 && i === 1) || (+n === 4 && i === 1) || (+n === 19 && i === 3) || (i && l[i][5] === 2 && l[i - 1][5] === 1); if (i && !r) k++;
         if (o[k]) m[i] = o[k]; else if (S.pos[n] > l[i][3] && l[i + 1] && S.pos[n] === l[i + 1][3] && ((+n === 4 && !i) || (+n === 19 && i === 2) || (l[i][5] === 1 && l[i + 1][5] === 2))) m[i] = Date.now(); /* đang học dở nửa sau của chặng cũ */
       }
       P[n] = m;
     }
+  }
+
+  /* 0.22.0: ga 3 có thêm chặng 2 (tiếng Nhật và hiện trường) và thêm một màn, nên số thứ tự màn từ màn 4 trở đi và chặng từ chặng 2 trở đi đều lùi một. Ba điều hỏi công ty cũng đổi, chỉ còn câu trả lời "bao lâu" là dùng lại được */
+  function cut22() {
+    var P = S.d.pt, o, x = S.d.itv3; if (S.d.pv === 22) return;
+    if (S.pos[3] > 3) S.pos[3]++;
+    if (S.d.pgp && String(S.d.pgp.s).indexOf('3/') === 0) delete S.d.pgp;
+    if (x && x.i) x.i = x.i.t ? { t: x.i.t } : {};
+    if (S.d.pv === 21) { S.d.pv = 22; if ((o = P && P[3])) { P[3] = {}; [0, 0, 1, 2, 3].forEach(function (k, i) { if (o[k] && !(i === 1 && !o[1])) P[3][i] = o[k]; }); } }
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -82,8 +91,8 @@
       W.setTimeout(function () { if (!D.body.contains(w)) return; g.removeChild(q('.tc__t', g)); g.insertAdjacentHTML('beforeend', tcB(r, x, k)); if (k + 1 < tcL(x).length) next(k + 1); else { w.insertAdjacentHTML('beforeend', tcN(r, n + 1)); see(w.lastChild); } }, RM ? 0 : k ? 1300 : 900);
     })(0);
   });
-  /* bài đọc; có yt thì phần mở ra là một đoạn clip, chỉ tải khi học viên mở */
-  function readsH(l) { return (l || []).map(function (r) { return r.yt ? '<details class="read read--v"><summary><i>' + A.ic('play', 20) + '</i><span><small>Xem thêm, ' + esc(r.m) + '</small><b>' + esc(r.t) + '</b></span></summary><div>' + K.video.clip(r, '', 1) + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '') + '</div></details>' : '<details class="read"><summary><i>' + A.ic('book', 20) + '</i><span><small>Đọc thêm, ' + r.m + ' phút</small><b>' + esc(r.t) + '</b></span></summary><div>' + (r.ch ? chartH(r.ch) : PH.r[r.i] ? photo(PH.r[r.i]) : A.story(r.i, r.ia)) + (r.chat ? '<div class="tc" data-tc="' + r.i + '">' + tcH(r) + '</div>' : r.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '')) + (r.s ? '<p class="cap">Nguồn: ' + (r.s[1] ? '<a target="_blank" rel="noopener" href="' + r.s[1] + '">' + esc(r.s[0]) + '</a>' : esc(r.s[0])) + '</p>' : '') + '</div></details>'; }).join(''); }
+  /* bài đọc; có yt thì phần mở ra là một đoạn clip, chỉ tải khi học viên mở. p: mỗi đoạn là một câu chữ, hoặc [chữ Nhật, cách gọi, lời giải thích] thì thành một hàng có chữ Nhật lớn. s: một nguồn, hoặc danh sách nhiều nguồn */
+  function readsH(l) { return (l || []).map(function (r) { return r.yt ? '<details class="read read--v"><summary><i>' + A.ic('play', 20) + '</i><span><small>Xem thêm, ' + esc(r.m) + '</small><b>' + esc(r.t) + '</b></span></summary><div>' + K.video.clip(r, '', 1) + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '') + '</div></details>' : '<details class="read"><summary><i>' + A.ic('book', 20) + '</i><span><small>Đọc thêm, ' + r.m + ' phút</small><b>' + esc(r.t) + '</b></span></summary><div>' + (r.ch ? chartH(r.ch) : PH.r[r.i] ? photo(PH.r[r.i]) : A.story(r.i, r.ia)) + (r.chat ? '<div class="tc" data-tc="' + r.i + '">' + tcH(r) + '</div>' : r.p.map(function (x) { return x.join ? '<p class="gw"><b lang="ja">' + esc(x[0]) + '</b><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></p>' : '<p>' + esc(x) + '</p>'; }).join('') + (r.q ? '<p class="read__q">' + esc(r.q) + '</p>' : '')) + (r.s ? '<p class="cap">Nguồn: ' + (r.s[0].join ? r.s : [r.s]).map(function (y) { return y[1] ? '<a target="_blank" rel="noopener" href="' + y[1] + '">' + esc(y[0]) + '</a>' : esc(y[0]); }).join('; ') + '</p>' : '') + '</div></details>'; }).join(''); }
   function extra(s) { var k = K[s.k]; return !k.rev || k.rev(s) ? voiceH(s.voice) + readsH(s.reads) + tikH(s.tik) : ''; }
   /* mời đọc bài gốc trên Tikme: [tên bài, địa chỉ, bài có gì] */
   function tikH(t) { return t ? '<a class="tik" target="_blank" rel="noopener" href="' + t[1] + '"><span><small>Bài gốc trên <img src="img/tikme.webp" width="76" height="22" alt="Tikme"></small><b>' + esc(t[0]) + '</b><em>' + esc(t[2]) + '</em></span>' + A.ic('out', 18) + '</a>' : ''; }
@@ -215,71 +224,72 @@
     }, rev: function (s) { var d = S.d[s.key] || {}; return (d.log || []).length && !d.re; }, ok: function (s) { return ((S.d[s.key] || {}).log || []).length; }
   };
 
-  /* hai hồ sơ giấy: đóng dấu cho phép lên một hồ sơ, rồi tô dòng quyết định */
+  /* hai hồ sơ giấy: đóng dấu cho phép lên một hồ sơ, rồi tô dòng quyết định. Mỗi lượt là hai hồ sơ; x.n = tên lượt, hiện ở nút xem lại */
   K.pairs = {
     h: function (s) {
-      var d = S.d[s.key] || {}, n = s.items.length, i = U.i, x, c, all = this.ok(s), k, st;
+      var d = S.d[s.key] || {}, n = s.items.length, i = U.i, x, c, all = this.ok(s), k;
       if (i == null) { i = 0; while (i < n - 1 && d[i] && d[i].r) i++; U.i = i; } x = s.items[i]; c = d[i] || {}; k = U.k || (c.p ? (x.ok === 'a' ? 'b' : 'a') : 'a');
       var dos = function (z) {
         var col = z === 'a' ? 2 : 3;
-        return '<article class="dos" data-z="' + z + '"><header><span lang="ja">在留資格審査</span><b>Hồ sơ ' + z.toUpperCase() + '</b></header><div class="dos__t"><div class="dos__p">' + A.pic(z === 'a' ? x.pa : x.pb) + '</div><p><small>Tên</small><i></i><small>Xin visa</small><b>Kỹ sư (技人国)</b></p></div><div class="dos__r">' + x.rows.map(function (r) { return '<button type="button" class="rw' + (c.r === r[0] || (c.r && x.r.indexOf(r[0]) >= 0) ? ' mark' : '') + '" data-r="' + r[0] + '"' + (c.p && !c.r ? '' : ' disabled') + '><small>' + esc(r[1]) + '</small><b>' + esc(r[col]) + '</b></button>'; }).join('') + '</div>' +
+        return '<article class="dos" data-z="' + z + '"><header><span lang="ja">在留資格審査</span><b>Hồ sơ ' + z.toUpperCase() + '</b></header><div class="dos__t"><div class="dos__p">' + A.pic(z === 'a' ? x.pa : x.pb) + '</div><p><small>Tên</small><i></i><small>Xin visa</small><b>Kỹ sư (技人国)</b></p></div><div class="dos__r">' + x.rows.map(function (r) { return '<button type="button" class="rw' + (c.r === r[0] || (c.r && x.r.indexOf(r[0]) >= 0) ? ' mark' : '') + '" data-r="' + r[0] + '"' + (c.p && !c.r ? '' : ' disabled') + '><small>' + esc(r[1]) + '</small><b><span>' + esc(r[col]) + '</span></b></button>'; }).join('') + '</div>' +
           (c.p ? '<span class="stp stp--' + (x.ok === z ? 'ok' : 'no') + '" lang="ja">' + (x.ok === z ? '許可' : '不許可') + '</span>' : '<button type="button" class="dos__s" data-p="' + z + '">Đóng dấu vào hồ sơ ' + z.toUpperCase() + '</button>') + '</article>';
       };
-      return head(s) + '<div class="dots">' + s.items.map(function (z, m) { return '<button type="button" data-i="' + m + '" class="' + (m === i ? 'cur ' : '') + (d[m] && d[m].r ? 'has' : '') + '" aria-label="Cặp ' + (m + 1) + '">' + (m + 1) + '</button>'; }).join('') + '</div>' +
+      return head(s) + '<div class="dots">' + s.items.map(function (z, m) { return '<button type="button" data-i="' + m + '" class="' + (m === i ? 'cur ' : '') + (d[m] && d[m].r ? 'has' : '') + '" aria-label="Lượt ' + (m + 1) + '">' + (m + 1) + '</button>'; }).join('') + '</div>' +
         (c.p ? '' : '<div class="kit"><span class="hanko" lang="ja" id="hk">許可</span><p>Bạn kéo con dấu lên hồ sơ được duyệt, hoặc bấm nút trên hồ sơ.</p></div>') +
-        (c.p && !c.r ? '<div class="qbox" id="qd"><small>' + (c.p === x.ok ? 'Bạn chọn đúng hồ sơ' : 'Cục Xuất nhập cảnh quyết định ngược lại') + '</small><p>Hồ sơ ' + (x.ok === 'a' ? 'B' : 'A') + ' bị từ chối. Bạn bấm vào dòng mà bạn cho là lý do nhé.</p></div>' : '') + (U.n ? '<div class="qbox qbox--n"><p>' + esc(U.n) + '</p></div>' : '') +
+        (c.p && !c.r ? '<div class="qbox' + (U.n ? ' qbox--n' : '') + '" id="qd"><small>' + (U.n ? 'Chưa phải dòng này' : c.p === x.ok ? 'Bạn chọn đúng hồ sơ' : 'Cục Xuất nhập cảnh quyết định ngược lại') + '</small><p>' + (U.n ? esc(U.n) : 'Hồ sơ ' + (x.ok === 'a' ? 'B' : 'A') + ' bị từ chối. Bạn bấm vào dòng trên hồ sơ mà bạn cho là lý do nhé.') + '</p></div>' : '') +
         '<div class="desk" data-on="' + k + '"><div class="desk__t">' + ['a', 'b'].map(function (z) { return '<button type="button" data-k="' + z + '" aria-pressed="' + (k === z) + '">Hồ sơ ' + z.toUpperCase() + '</button>'; }).join('') + '</div><div class="desk__b">' + dos('a') + dos('b') + '</div></div>' +
-        (c.r ? '<div class="qbox" id="qw"><small>' + (c.p === x.ok && !c.x ? 'Bạn đúng cả hai phần' : 'Điểm quyết định') + '</small><p>' + esc(x.why) + '</p></div>' + (all ? '' : btn('nx', 'Cặp tiếp theo')) : '') +
-        '<p class="cap">' + (x.made ? 'Đây là ví dụ do khóa học đặt ra, dựa trên quy định.' : 'Nội dung dựa theo ví dụ mà Cục Xuất nhập cảnh Nhật công bố. Khóa học viết gọn lại vào mẫu giấy tự vẽ.') + '</p>' +
-        (all ? shinSay('Bạn trả lời đúng ngay lần đầu ' + s.items.filter(function (z, m) { return d[m].p === z.ok && !d[m].x; }).length + '/' + n + ' cặp. Muốn xem lại cặp nào, bạn bấm vào số ở trên nhé.', 'proud') : '');
+        (c.r ? '<div class="qbox" id="qw"><small>' + (c.p === x.ok && !c.x ? 'Bạn đúng cả hai phần' : 'Điểm quyết định') + '</small><p>' + esc(x.why) + '</p></div>' + (all ? '' : btn('nx', 'Xem hai hồ sơ tiếp theo')) : '') +
+        '<p class="cap">Nội dung dựa theo ví dụ mà Cục Xuất nhập cảnh Nhật công bố. Khóa học viết gọn lại vào mẫu giấy tự vẽ.</p>' +
+        (all ? shinSay('Bạn trả lời đúng ngay lần đầu ' + s.items.filter(function (z, m) { return d[m].p === z.ok && !d[m].x; }).length + '/' + n + ' lượt. Muốn xem lại lượt nào, bạn bấm vào nút bên dưới nhé.', 'proud') + '<div class="rvw pgj">' + s.items.map(function (z, m) { return '<button type="button" class="btn btn--soft" data-i="' + m + '"><i>' + (m + 1) + '</i><span>' + esc(z.n) + '</span>' + A.ic('next', 18) + '</button>'; }).join('') + '</div>' : '');
     },
     w: function (s) {
-      var d = S.d[s.key] || (S.d[s.key] = {}), x = s.items[U.i], c = d[U.i];
-      function put(z) { d[U.i] = { p: z }; U.n = ''; U.k = x.ok === 'a' ? 'b' : 'a'; save(); draw(1); var e = q('#qd'); PG.into(e, { block: 'center', behavior: 'smooth' }); }
-      each('.dots button', 'click', function (b) { U.i = +b.getAttribute('data-i'); U.k = U.n = ''; draw(1); });
+      var d = S.d[s.key] || (S.d[s.key] = {}), x = s.items[U.i], c = d[U.i], busy = 0;
+      /* dấu của bạn hiện trên hồ sơ trước, một lúc sau mới tới kết quả của Cục Xuất nhập cảnh */
+      function put(z) {
+        if (busy) return; busy = 1; var i = U.i, h = q('#hk'), e = q('.dos[data-z="' + z + '"]', APP), m = D.createElement('span');
+        m.className = 'stp stp--me'; m.lang = 'ja'; m.textContent = '許可'; e.appendChild(m); if (h) h.style.visibility = 'hidden'; if (navigator.vibrate) try { navigator.vibrate(30); } catch (er) {}
+        W.setTimeout(function () { if (!D.body.contains(m)) return; d[i] = { p: z }; U.n = ''; U.k = x.ok === 'a' ? 'b' : 'a'; save(); draw(1); PG.into(q('#qd'), { block: 'center', behavior: 'smooth' }); }, RM ? 500 : 1100);
+      }
+      each('.dots button,.rvw button', 'click', function (b) { U.i = +b.getAttribute('data-i'); U.k = U.n = ''; draw(1); PG.into(q('.dots'), { block: 'nearest' }); });
       each('.desk__t button', 'click', function (b) { U.k = b.getAttribute('data-k'); draw(1); });
       each('.dos__s', 'click', function (b) { put(b.getAttribute('data-p')); });
       if (q('#hk')) drag(q('#hk'), { move: function (a, b) { qa('.dos').forEach(function (e) { e.classList.toggle('over', !!e.offsetWidth && inside(e, a, b)); }); }, done: function (a, b) { var h = qa('.dos').filter(function (e) { e.classList.remove('over'); return e.offsetWidth && inside(e, a, b); })[0]; if (h) { put(h.getAttribute('data-z')); return 1; } }, tap: function () { say('Bạn kéo con dấu lên hồ sơ, hoặc bấm nút trên hồ sơ nhé.'); } });
+      /* lướt chuột hoặc ngón tay tới dòng nào thì gạch dưới dòng đó */
+      function hv(e) { var t = D.elementFromPoint(e.clientX, e.clientY), r = t && t.closest && t.closest('.rw:not(:disabled)'); qa('.rw.hv', APP).forEach(function (y) { if (y !== r) y.classList.remove('hv'); }); if (r) r.classList.add('hv'); }
+      ['pointerdown', 'pointermove'].forEach(function (v) { on(q('.desk__b'), v, hv, { passive: true }); }); ['pointerleave', 'pointercancel'].forEach(function (v) { on(q('.desk__b'), v, function () { qa('.rw.hv', APP).forEach(function (y) { y.classList.remove('hv'); }); }); });
       each('.rw', 'click', function (b) {
         var k = b.getAttribute('data-r'); if (!c || c.r) return;
-        if (x.r.indexOf(k) >= 0) { c.r = k; U.n = ''; save(); draw(1); show('#nx,#qw'); } else { c.x = 1; U.n = x.near[k] || 'Dòng này không phải là chỗ khác nhau quan trọng giữa hai hồ sơ. Bạn so lại các dòng khác nhé.'; save(); draw(1); var e = q('.qbox--n'); PG.into(e, { block: 'center', behavior: 'smooth' }); }
+        if (x.r.indexOf(k) >= 0) { c.r = k; U.n = ''; save(); draw(1); show('#nx,#qw'); } else { c.x = 1; U.n = x.near[k] || 'Dòng này không phải là chỗ khác nhau quan trọng giữa hai hồ sơ. Bạn so lại các dòng khác nhé.'; save(); draw(1); PG.into(q('#qd'), { block: 'center', behavior: 'smooth' }); }
       });
       on(q('#nx'), 'click', function () { for (var k = 0; k < s.items.length; k++) if (!d[k] || !d[k].r) { U.i = k; break; } U.k = U.n = ''; draw(); });
     }, ok: function (s) { var d = S.d[s.key] || {}; return s.items.every(function (x, i) { return d[i] && d[i].r; }); }
-  };
-
-  /* chỉnh thời gian và điều kiện đào tạo, đèn đổi màu theo quy định */
-  K.sim = {
-    st: function (s) { return S.d[s.key] || (S.d[s.key] = JSON.parse(JSON.stringify(s.start))); },
-    ev: function (s, d) { return !d.jp ? ['no', s.r.jp] : d.t / 12 / d.n > .5 ? ['no', s.r.big] : d.t > 12 && !d.pl ? ['wa', s.r.pl] : ['ok', s.r.ok]; },
-    ms: function (t) { var y = Math.floor(t / 12), m = t % 12; return !t ? 'Không có' : (y ? y + ' năm ' : '') + (m ? m + ' tháng' : ''); },
-    body: function (s) { var d = this.st(s), e = this.ev(s, d), w = Math.min(100, d.t / 12 / d.n * 100); return '<div class="tl"><div class="tl__p">' + A.pic('wrench', 40) + A.pic('cad', 40) + '</div><div class="tl__b"><u style="width:' + w + '%"></u></div><div class="tl__x"><span>' + this.ms(d.t) + '</span><span>' + d.n + ' năm</span></div></div><div class="lamp lamp--' + e[0] + '"><i></i><b>' + ({ no: 'Khó được duyệt', wa: 'Còn thiếu giấy tờ', ok: 'Có khả năng được duyệt' })[e[0]] + '</b><span>' + esc(e[1]) + '</span></div>'; },
-    h: function (s) { var d = this.st(s); return head(s) + '<div id="sb">' + this.body(s) + '</div><div class="ctl"><label><b>' + esc(s.l.t) + '</b><input type="range" min="0" max="36" step="3" value="' + d.t + '" data-k="t"></label><label><b>' + esc(s.l.n) + '</b><input type="range" min="1" max="10" step="1" value="' + d.n + '" data-k="n"></label>' + ['jp', 'pl'].map(function (k) { return '<label class="ck1"><input type="checkbox" data-k="' + k + '"' + (d[k] ? ' checked' : '') + '><span>' + esc(s.l[k]) + '</span></label>'; }).join('') + '</div><div id="sa">' + (flag() ? shinSay(s.after, 'proud') : '') + '</div>'; },
-    w: function (s) { var me = this; each('.ctl input', 'input', function (b) { var d = me.st(s), k = b.getAttribute('data-k'); d[k] = b.type === 'checkbox' ? +b.checked : +b.value; q('#sb').innerHTML = me.body(s); if (me.ev(s, d)[0] === 'ok' && !flag()) { flag(1); q('#sa').innerHTML = shinSay(s.after, 'proud'); } save(); nav(); }); },
-    ok: function () { return flag(); }
   };
 
   /* phỏng vấn thử như một cuộc gọi video: câu trả lời đổi theo câu bạn nói, có giới hạn lượt */
   K.talk = {
     h: function (s) {
       var d = S.d[s.key], t = U.t, me = this;
-      if (!t) { if (d && d.done) return head(s) + this.res(s, d) + btn('go', 'Phỏng vấn lại', 'btn--soft'); return head(s) + s.qs.map(function (x) { return '<div class="qa">' + jpH(x) + '</div>'; }).join('') + '<div class="call">' + A.boss('hi') + '</div>' + btn('go', 'Vào phỏng vấn', 'btn--soft'); }
+      if (!t) { if (d && d.done) return head({ h: 'Kết quả phỏng vấn thử' }) + this.res(s, d) + btn('go', 'Phỏng vấn lại', 'btn--soft'); return head(s) + s.qs.map(function (x) { return '<div class="qa">' + jpH(x) + '</div>'; }).join('') + '<div class="call">' + A.boss('hi') + '</div>' + btn('go', 'Vào phỏng vấn', 'btn--soft'); }
       var x = s.n[t.at], over = t.end || t.n >= s.max, o = x.o || s.hub.filter(function (y) { return y.end || !t.i[y.g]; });
-      return '<div class="call">' + A.boss(x.face || 'hi') + '<span class="call__n">' + esc(s.who) + '</span><span class="call__m" role="img" aria-label="Không khí ' + t.m + '/5">' + [1, 2, 3, 4, 5].map(function (k) { return '<i' + (k <= t.m ? ' class="on"' : '') + '></i>'; }).join('') + '<small>Không khí</small></span><span class="call__u">' + esc((S.name || 'B').trim().charAt(0).toUpperCase()) + '</span>' + jpH(x, 1) + '</div>' + this.goals(s, t.i) +
-        (over ? '<p class="cap c">' + (t.end ? 'Cuộc phỏng vấn đã kết thúc.' : 'Bạn đã nói đủ ' + s.max + ' lượt.') + '</p>' + btn('fi', 'Xem kết quả') : '<p class="lt">Bạn sẽ nói gì? <small>Còn ' + (s.max - t.n) + ' lượt</small></p><div class="opts opts--1">' + o.map(function (y, k) { return '<button type="button" class="opt say1" data-o="' + k + '"><b lang="ja">' + esc(y.ja) + '</b><small lang="ja">' + esc(y.yomi) + '</small><span>' + esc(y.vi) + '</span></button>'; }).join('') + '</div>');
+      return '<div class="call call--on">' + A.boss(x.face || 'hi') + '<span class="call__n">' + esc(s.who) + '</span><span class="call__m" role="img" aria-label="Không khí ' + t.m + '/5">' + [1, 2, 3, 4, 5].map(function (k) { return '<i' + (k <= t.m ? ' class="on"' : '') + '></i>'; }).join('') + '<small>Không khí</small></span><span class="call__u">' + esc((S.name || 'B').trim().charAt(0).toUpperCase()) + '</span>' + jpH(x, 1) + '</div>' + this.goals(s, t.i).replace('"goals"', '"goals goals--s pgj"') +
+        (over ? '<p class="cap c">' + (t.end ? 'Cuộc phỏng vấn đã kết thúc.' : 'Bạn đã nói đủ ' + s.max + ' lượt.') + '</p>' + btn('fi', 'Xem kết quả') : '<div class="pgj"><p class="lt">Bạn sẽ nói gì? <small>Còn ' + (s.max - t.n) + ' lượt</small></p><div class="opts opts--1">' + o.map(function (y, k) { return '<button type="button" class="opt say1" data-o="' + k + '"><b lang="ja">' + esc(y.ja) + '</b><small lang="ja">' + esc(y.yomi) + '</small><span>' + esc(y.vi) + '</span></button>'; }).join('') + '</div></div>');
     },
     goals: function (s, i) { return '<div class="goals">' + s.goals.map(function (g) { var v = i[g[0]]; return '<div class="' + (v ? (v[1] > 1 ? 'yes' : 'may') : '') + '">' + A.pic(g[2]) + '<b>' + esc(g[1]) + '</b><small>' + (v ? esc(v[0]) : 'Chưa biết') + '</small></div>'; }).join('') + '</div>'; },
-    res: function (s, d) { var full = s.goals.every(function (g) { return d.i[g[0]]; }), soft = s.goals.some(function (g) { return d.i[g[0]] && d.i[g[0]][1] === 1; }); return '<div class="call">' + A.boss(d.m > 3 ? 'smile' : 'hi') + '</div>' + this.goals(s, d.i) + shinSay((full ? s.res.full : s.res.part) + (soft ? ' ' + s.res.soft : ''), full ? 'proud' : 'curious'); },
+    res: function (s, d) { var full = s.goals.every(function (g) { return d.i[g[0]]; }), soft = s.goals.some(function (g) { return d.i[g[0]] && d.i[g[0]][1] === 1; }); return '<div class="call call--r">' + A.boss(d.m > 3 ? 'smile' : 'hi') + '</div>' + this.goals(s, d.i).replace('"goals"', '"goals pgj"') + shinSay((full ? s.res.full : s.res.part) + (soft ? ' ' + s.res.soft : ''), full ? 'proud' : 'curious'); },
     w: function (s) {
       var t = U.t;
-      on(q('#go'), 'click', function () { U.t = { at: 'start', n: 0, m: s.mood, i: {} }; draw(); speak(s.n.start.ja); });
+      function keep() { (U.hs = U.hs || []).push(JSON.stringify(U.t || null)); }
+      on(q('#go'), 'click', function () { keep(); U.t = { at: 'start', n: 0, m: s.mood, i: {} }; draw(); speak(s.n.start.ja); });
       each('.say1', 'click', function (b) {
         var x = s.n[t.at], o = (x.o || s.hub.filter(function (y) { return y.end || !t.i[y.g]; }))[+b.getAttribute('data-o')], y;
-        t.n++; t.m = Math.max(1, Math.min(5, t.m + (o.m || 0))); if (o.end) { t.end = 1; draw(1); show('#fi'); return; }
+        keep(); t.n++; t.m = Math.max(1, Math.min(5, t.m + (o.m || 0))); if (o.end) { t.end = 1; draw(); return; }
         t.at = o.to; y = s.n[o.to]; if (y.i) t.i[y.i[0]] = [y.i[1], y.i[2]]; draw(); speak(y.ja);
       });
-      on(q('#fi'), 'click', function () { S.d[s.key] = { done: 1, i: t.i, m: t.m }; U.t = null; save(); draw(); });
-    }, ok: function (s) { return !U.t && (S.d[s.key] || {}).done; }
+      on(q('#fi'), 'click', function () { keep(); S.d[s.key] = { done: 1, i: t.i, m: t.m }; U.t = null; save(); draw(); });
+    },
+    rev: function (s) { return this.ok(s); },
+    pre: function () { return U.t ? 2 : U.hs && U.hs.length ? 3 : 0; }, /* số bước đã qua trước lần vẽ này, để thanh bước không lùi lại */
+    undo: function () { if (!U.hs || !U.hs.length) return 0; U.t = JSON.parse(U.hs.pop()); return 1; }, /* nút lùi: về lượt nói ngay trước đó */ ok: function (s) { return !U.t && (S.d[s.key] || {}).done; }
   };
 
   /* tờ giấy mời làm việc: tô dòng cần hỏi, rồi bấm từng dòng để xem nhận xét */
@@ -450,7 +460,7 @@
 
   /* kiểu màn của các phần sau nằm ở tệp riêng, dùng chung hàm của bộ máy */
   var EH = { rest: function () { return '<p class="rst">' + A.ic('clock', 18) + '<span>Bạn đã xem được một nửa Góc kỹ năng này rồi. Muốn nghỉ thì bạn cứ thoát ra, lần sau sẽ học tiếp từ trang này.</span></p>'; }, speak: speak, pmH: pmH, pmW: pmW, voice: function () { return !!(W.speechSynthesis && W.SpeechSynthesisUtterance); }, A: A, S: function () { return S; }, U: function () { return U; }, RM: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), esc: esc, q: function (s, r) { return q(s, r || APP); }, qa: function (s, r) { return qa(s, r || APP); }, on: on, each: each, find: find, head: head, top: topH, btn: btn, shinSay: shinSay, jpH: jpH, save: save, draw: function (k) { draw(k); }, nav: function () { nav(); }, show: show, into: function (x, o) { PG.into(x, o); }, open: function (x) { PG.open(x); }, photo: photo, say: say, drag: drag, inside: inside, stepOf: stepOf, voiceH: voiceH, opts: optsH, optsW: optsW, tkBtn: tkBtn, tkW: tkW, word: word, chart: chartH, val: function (a, k) { return val(a, k); }, snd: function (k) { snd(k); }, K: K };
-  [W.CDKS_MORE1, W.CDKS_MORE, W.CDKS_MORE3, W.CDKS_MORE4, W.CDKS_MORE5, W.CDKS_MORE6, W.CDKS_MORE7, W.CDKS_MORE8].forEach(function (F) { var m = F && F(EH), k; for (k in m) K[k] = m[k]; });
+  [W.CDKS_MORE1, W.CDKS_MORE, W.CDKS_MORE3, W.CDKS_MORE4, W.CDKS_MORE5, W.CDKS_MORE6, W.CDKS_MORE7, W.CDKS_MORE8, W.CDKS_MORE9].forEach(function (F) { var m = F && F(EH), k; for (k in m) K[k] = m[k]; });
   var LT = W.CDKS_LETTER(EH), PZ = W.CDKS_PUZZLE(EH), SH = W.CDKS_SHIN, PH = W.CDKS_PHOTO, LP = W.CDKS_LOP(EH), FN;
   EH.TOTAL = TOTAL; EH.parts = partsOf; EH.lopCard = LP.card; EH.lopN = function () { var i, a = 0, b = 0; for (i = 1; i <= TOTAL; i++) if (LP.has(i)) { b++; if (LP.ok(i)) a++; } return [a, b]; }; EH.gaOn = gaOn; EH.vis = vis; FN = W.CDKS_FINISH(EH);
 
@@ -487,7 +497,7 @@
   var PN = {};
   function stp() {
     var e = q('#stp', APP), v = cur.v, k, i, j, c, p, x, h = '', no = 0, tot = 0, ok = RDY[0] && !PG.more(), tb = (GA.pg || {})[cur.a] || []; if (!e || !PGD) return;
-    k = PG.at(); x = k + PG.left(); U.T = Math.max(U.T || (v === 'act' && !okNow() ? tb[cur.s - 1] : 0) || 0, x); if (ok) k = U.T - 1;
+    x = v === 'act' && ACTS[cur.a].steps[cur.s - 1]; k = PG.at() + (x && K[x.k].pre ? K[x.k].pre(x) : 0); x = k + PG.left(); U.T = Math.max(U.T || (v === 'act' && !okNow() ? tb[cur.s - 1] : 0) || 0, x); if (ok) k = U.T - 1;
     p = v === 'act' ? partsOf(cur.a)[partAt(cur.a, cur.s)] : [0, 0, 1, 1]; if (v === 'act') PN[cur.a + '/' + cur.s] = U.T;
     for (j = p[2]; j <= p[3]; j++) {
       x = v !== 'act' || j === cur.s; c = x ? U.T : PN[cur.a + '/' + j] || tb[j - 1] || 1; if (x) no = tot + k + 1; tot += c;
@@ -534,10 +544,12 @@
 
   /* ---------- đi giữa các màn: mỗi mục lịch sử giữ đường đi (s) và phần đang xem (p). Trong bài, mỗi lần bấm Tiếp là một mục,
      nên Back của máy và nút lùi ở thanh đáy đều về đúng bước ngay trước đó. Phần thứ k của một màn ghi trong stk là '#/14/5|k' ---------- */
+  /* GEN: mỗi lần một màn tự vẽ lại từ đầu (ví dụ vào phỏng vấn) thì tăng một. Số trang ghi trong lịch sử trước đó là của lần vẽ cũ, không dùng cho lần vẽ mới được */
+  var GEN = (W.history.state || {}).g || 0;
   var stk = [], pend = null, dir = '', RP = null; /* RP = phần cần mở lại sau khi vẽ màn */
   function hs() { return W.location.hash || '#/'; }
   function dep(h) { return h === '#/' ? 0 : h === '#/tg' ? 10 : h === '#/so' ? 9 : /^#\/ga\/\d+$/.test(h) ? 2 : 3; }
-  function keepAt(h, push, p) { try { W.history[push ? 'pushState' : 'replaceState']({ s: stk, p: p }, '', h); } catch (e) {} }
+  function keepAt(h, push, p) { try { W.history[push ? 'pushState' : 'replaceState']({ s: stk, p: p, g: GEN }, '', h); } catch (e) {} }
   function base(h) { return String(h || '').split('|')[0]; }
   function stepBack() {
     var n = stk.length; if (n > 1 && dep(stk[n - 2]) === 3) { dir = 'back'; W.history.back(); return; }
@@ -902,7 +914,7 @@
     APP.innerHTML = '<section class="scr book"><div class="nbt"><h1>Sổ tay</h1><a class="nbx" href="' + bk + '" aria-label="Đóng sổ tay">' + A.ic('close', 20) + '</a></div><div class="tabs" role="tablist">' + T.map(function (x, k) { return '<button type="button" role="tab" data-bk="' + k + '" aria-selected="' + (k === g) + '">' + x[0] + '</button>'; }).join('') + '</div><div class="bkp" role="tabpanel">' + T[g][1]() + '</div></section>';
     each('[data-bk]', 'click', function (b) { S.d.bk = +b.getAttribute('data-bk'); U.w = 0; save(); draw(1); W.scrollTo(0, 0); });
     insW(); tkBookW(); FN.slgW(); on(q('#snd'), 'change', function () { S.d.snd = +this.checked; save(); if (this.checked) snd('chime'); });
-    on(q('#wipe'), 'click', function () { if (!U.w) { U.w = 1; draw(1); return; } S = ST.clear(); S.d.rev = 2; S.d.f = {}; S.d.pt = {}; S.d.cut = 11; S.d.pv = 21; MR = null; OPN = null; if (stk.length > 1) go('#/'); else draw(); });
+    on(q('#wipe'), 'click', function () { if (!U.w) { U.w = 1; draw(1); return; } S = ST.clear(); S.d.rev = 2; S.d.f = {}; S.d.pt = {}; S.d.cut = 11; S.d.pv = 22; MR = null; OPN = null; if (stk.length > 1) go('#/'); else draw(); });
   }
   /* vé hoàn thành, sau khi qua đủ 19 ga */
   function drawVe() {
@@ -935,14 +947,16 @@
     var k = cur.v === 'act' && step().k, c = k === 'habit' ? 'hbx' : k && partsOf(cur.a)[partAt(cur.a, cur.s)][5] ? 'skl' : '', m = D.querySelector('meta[name="theme-color"]'); D.documentElement.className = D.documentElement.className.replace(/ ?\b(hbx|skl)\b/g, '') + (c ? ' ' + c : '');
     if (m) m.setAttribute('content', c === 'hbx' ? '#F0F9F3' : c === 'skl' ? '#FAF9F5' : '#F4F6FE');
   }
-  function draw(keep) {
+  /* keep: vẽ lại tại chỗ. rt = 1: vừa vào màn này nên mở lại trang đang học dở; 2: đang lùi. Không có cả hai là màn tự vẽ lại từ đầu, luôn bắt đầu ở trang 1 */
+  function draw(keep, rt) {
+    if (!keep && !rt) { if (cur.a && S.d.pgp && S.d.pgp.s === pgk()) delete S.d.pgp; if (cur.v === 'act' && K[step().k].undo) { GEN++; stk = stk.concat(hs() + '|g' + GEN); keepAt(hs(), 1); } }
     if (!keep) AP.quiet();
     APP.className = (cur.v === 'act' && step().wide ? 'wide' : '') + (/^(act|tham|dk|ve)$/.test(cur.v) ? ' pgd' : '') + (keep ? '' : ' in-' + (dir || 'fwd')); dir = ''; if (!keep) { T0 = Date.now(); U.full = 0; } PGD = 0; tone();
     /* tải trước ảnh của ga này, để lật tới là có ngay */
     if (!keep && S.name) { if (cur.a) PH.pre(cur.a); else W.setTimeout(function () { PH.pre(stopNow()); }, 800); }
     A.grow = [SH.stage(doneN()), S.done[1] ? 0 : ptCount(1)]; if (!keep && RO) RO.disconnect();
     var y = W.pageYOffset, o = keep && lastShin(), t = o ? o.textContent : '', n, od = keep ? qa('details[open] > summary', APP).map(function (x) { return x.textContent; }) : []; hush();
-    cur.v === 'act' ? drawAct() : cur.v === 'tham' ? drawTham() : cur.v === 'dk' ? drawKeep() : cur.v === 'ga' ? drawGa() : cur.v === 'tg' ? drawLine() : cur.v === 'so' ? drawBook() : cur.v === 've' ? drawVe() : drawHome(); if (!U.full) bar(); if (od.length) qa('details > summary', APP).forEach(function (x) { if (od.indexOf(x.textContent) >= 0) x.parentNode.open = true; }); PGD = 1; if (!keep && !RP) resume(); PG.layout(keep ? 'draw' : 'new'); if (RP) { if (!keep) PG.restore(RP); RP = null; } if (U.op) { PG.open(U.op); U.op = 0; } W.scrollTo(0, keep ? y : 0); if (!keep && RV[cur.v]) reveal(RV[cur.v][0], RV[cur.v][1]);
+    cur.v === 'act' ? drawAct() : cur.v === 'tham' ? drawTham() : cur.v === 'dk' ? drawKeep() : cur.v === 'ga' ? drawGa() : cur.v === 'tg' ? drawLine() : cur.v === 'so' ? drawBook() : cur.v === 've' ? drawVe() : drawHome(); if (!U.full) bar(); if (od.length) qa('details > summary', APP).forEach(function (x) { if (od.indexOf(x.textContent) >= 0) x.parentNode.open = true; }); PGD = 1; if (rt === 1 && !RP) resume(); PG.layout(keep ? 'draw' : 'new'); if (RP) { if (!keep) PG.restore(RP); RP = null; } if (U.op) { PG.open(U.op); U.op = 0; } W.scrollTo(0, keep ? y : 0); if (!keep && RV[cur.v]) reveal(RV[cur.v][0], RV[cur.v][1]);
     /* câu trả lời mới của Shin nằm dưới thanh nút thì cuộn cho thấy */
     n = keep && lastShin(); if (n && n.textContent !== t && (!n.offsetParent || n.getBoundingClientRect().bottom > W.innerHeight - 96)) PG.into(n, { block: 'end', behavior: 'smooth' });
   }
@@ -964,12 +978,12 @@
     else if (ACTS[a] && ACTS[a].steps && S.name) { if (p[1] === 'xong') cur = { v: canKeep(a) ? 'dk' : 'ga', a: a }; else { cur = { v: 'act', a: a, s: Math.max(1, Math.min(ACTS[a].steps.length, +p[1] || 1)) }; S.pos[a] = cur.s; save(); } }
     else cur = { v: 'home' };
     if (cur.v === 'dk' && p[2] === 'lop') { U.lp = 1; U.op = '#lpf'; } else if (cur.v === 'dk' && S.d.pgp && S.d.pgp.lp && S.d.pgp.s === 'ga/' + cur.a + '/dk' && !pgOff(S.d.pgp)) U.lp = 1;
-    draw();
+    draw(0, 1);
   }
   on(D, 'click', function (e) { var b = e.target.closest && e.target.closest('a[href^="#/"]'); if (b && !e.defaultPrevented && !e.ctrlKey && !e.metaKey) { e.preventDefault(); var x = lockOf(b.getAttribute('href')); if (x) say(x[0]); else go(b.getAttribute('href')); return; } b = e.target.closest && e.target.closest('[data-say]'); if (b) speak(b.getAttribute('data-say')); b = e.target.closest && e.target.closest('.mean'); if (b) { var m = D.createElement('em'); m.textContent = b.getAttribute('data-m'); b.parentNode.replaceChild(m, b); } });
   on(W, 'popstate', function (e) {
     var h = hs(), x; if (pend) { stk = (e.state && e.state.s || stk).slice(0, -1).concat(pend); h = pend; pend = null; keepAt(h); route(); return; }
-    if (e.state && e.state.s) { if (!dir) dir = e.state.s.length < stk.length ? 'back' : 'fwd'; x = stk[stk.length - 1]; stk = e.state.s; if (base(x) === base(stk[stk.length - 1]) && dep(x) === 3 && !q('.ov')) { dir = ''; PG.restore(e.state.p || { h: [], a: 0 }, 1); return; } RP = e.state.p; } else { stk = stk.concat(h); keepAt(h); } /* địa chỉ gõ tay */
+    if (e.state && e.state.s) { if (!dir) dir = e.state.s.length < stk.length ? 'back' : 'fwd'; x = stk[stk.length - 1]; stk = e.state.s; if (base(x) === base(stk[stk.length - 1]) && dep(x) === 3 && !q('.ov')) { dir = ''; x = K[cur.v === 'act' && step().k]; if ((e.state.g || 0) === GEN || !x || !x.undo) { PG.restore(e.state.p || { h: [], a: 0 }, 1); return; } if (e.state.g > GEN) { GEN = e.state.g; return; } GEN = e.state.g || 0; if (!x.undo()) { W.history.back(); return; } dir = 'back'; RP = e.state.p; draw(0, 2); return; } RP = e.state.p; } else { stk = stk.concat(h); keepAt(h); } /* địa chỉ gõ tay */
     route();
   });
   /* mở thẳng một màn sâu thì dựng sẵn các cấp phía trên cho nút quay lại */

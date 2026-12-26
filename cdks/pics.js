@@ -39,6 +39,7 @@
   P.plane = pa('M6 36l8-3 9 5 14-6L20 12l6-2 25 16 7-3q5 0 4 4-1 3-6 5L24 47q-3 1-6-2z', '#4472D6') + ln('M8 56h48', '#A9B8DA') + pa('M30 38l6 14-5 1-9-12z', '#2149A6');
   P.heart = pa('M32 54Q6 38 6 22 6 9 19 9q9 0 13 9 4-9 13-9 13 0 13 13 0 16-26 32z', '#E0567C') + pa('M22 34l10-9 10 9v11H22z', '#fff') + re(29, 37, 6, 8, 1, '#E0567C');
   P.swap = ln('M10 24h36l-9-9', '#2C5BC4', 6) + ln('M54 42H18l9 9', '#F07F1E', 6);
+  P.ring = '<circle cx="32" cy="41" r="16" fill="none" stroke="#D99A0B" stroke-width="6"/><circle cx="32" cy="41" r="16" fill="none" stroke="#FFC93C" stroke-width="3"/>' + pa('M22 6h20l7 9-17 15L15 15z', '#79AEE6') + pa('M22 6h20l-10 24z', '#BFE0FF') + ln('M15 15h34', '#4472D6', 1.6);
   P.pen = pa('M12 52l4-15L43 10l11 11-27 27z', '#FFC93C') + pa('M12 52l4-15 11 11z', '#fff') + pa('M12 52l2-7 5 5z', '#18203F') + pa('M38 15l5-5 11 11-5 5z', '#E0567C');
 
   /* giấy tờ, công ty */

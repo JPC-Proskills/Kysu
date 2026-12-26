@@ -26,7 +26,7 @@
   /* mặt cô Masako Wakamiya, hình vẽ vui cho bài phỏng vấn ở ga 2 */
   A.waka = function () {
     var ln = function (d, c, w) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
-    return '<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#FFE3EC"/><path d="M12 80c1-13 11-18 28-18s27 5 28 18z" fill="#C94F7C"/><path d="M31 56h18v7q-9 8-18 0z" fill="#F1C7A5"/>' +
+    return '<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#DCE8FF"/><path d="M12 80c1-13 11-18 28-18s27 5 28 18z" fill="#C94F7C"/><path d="M31 56h18v7q-9 8-18 0z" fill="#F1C7A5"/>' +
       '<path d="M15 41C11 20 24 8 41 8s29 13 24 34q-1 8-7 9H22q-6-2-7-10z" fill="#C9CDD8"/><ellipse cx="18.500" cy="42" rx="4" ry="5" fill="#F7D3B5"/><ellipse cx="61.500" cy="42" rx="4" ry="5" fill="#F7D3B5"/>' +
       '<path d="M19 36q0-17 21-17t21 17q1 13-6 19-7 6-15 6t-15-6q-7-6-6-19z" fill="#FCE0C6"/><path d="M17 38c-1-14 8-24 24-24s23 10 22 23q-4-3-6-10-6 5-17 4-9-1-14-4-3 8-9 11z" fill="#E3E6EE"/>' + ln('M27 20q6-5 14-5M46 16q8 2 12 9', '#C9CDD8', 1.8) +
       '<circle cx="26" cy="49" r="4" fill="#F6A9A0" opacity=".65"/><circle cx="54" cy="49" r="4" fill="#F6A9A0" opacity=".65"/><g class="wk__e">' + ln('M27.500 42.500q3-4 6 0M46.500 42.500q3-4 6 0', '#2B2F45', 2.6) + '</g>' +

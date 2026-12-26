@@ -8,7 +8,7 @@
 (function (W, D) {
   'use strict';
   /* những cặp phải nằm cùng một trang: chỗ kéo, bấm và chỗ xem kết quả */
-  var KEEP = '.cap:not(.ctl+.cap):not(.wk+.cap),.pgt,.lab+.lt,.seg2+.ntw,.ntw+.ctl,.seg2+.pcb,.pcb+.ctl,#sb+.ctl,.wkp+.wkr,.wkr+.wk,.wk+.chk,.try+.yb,.try+.tip1,.tip1+.yb,.abt+.abp,#s9+.s9l,#s9p,.cvw+.cvt,.cvt+.cvb,.b3+.b3n,.b3n+.b3q,.rdr+.rdl,.g5+.btn,.g5p+.btn,.yb+#cm,.plc+.btn,.pgj,.paper+.opts,.cardimg+.btn,.cardimg+.pgc,.hbs+.tip,.hbf+.hbf,.seg2+.sl,.wp__h+.wp,.wp+.wp__i,.ino~.inr,.cap+.cll,.k-plan6 .yb+.chk,.k-plan6 .chk+.req,.k-plan6 .req+.btn,.kit+.desk,.jg__s+.jg__s';
+  var KEEP = '#qd+.desk,.cap:not(.ctl+.cap):not(.wk+.cap),.pgt,.lab+.lt,.seg2+.ntw,.ntw+.ctl,.seg2+.pcb,.pcb+.ctl,#sb+.ctl,.wkp+.wkr,.wkr+.wk,.wk+.chk,.try+.yb,.try+.tip1,.tip1+.yb,.abt+.abp,#s9+.s9l,#s9p,.cvw+.cvt,.cvt+.cvb,.b3+.b3n,.b3n+.b3q,.rdr+.rdl,.g5+.btn,.g5p+.btn,.yb+#cm,.plc+.btn,.pgj,.paper+.opts,.cardimg+.btn,.cardimg+.pgc,.hbs+.tip,.hbf+.hbf,.seg2+.sl,.wp__h+.wp,.wp+.wp__i,.ino~.inr,.cap+.cll,.k-plan6 .yb+.chk,.k-plan6 .chk+.req,.k-plan6 .req+.btn,.kit+.desk,.jg__s+.jg__s';
   W.CDKS_PAGER = function (o) { /* o = { app, bar, on(): màn này có chia trang không, paint(): vẽ lại nút và tiến độ, turned(phần): vừa sang phần sau, rm } */
     var B = [], a = 0, end = 0, hist = [], sg = [], pa = -1, big = 0, vw = W.innerWidth, HT = [], fl = -1; /* fl: đang bấm Tiếp thì trang mới phải nằm sau khối này, để không bao giờ đứng yên một chỗ */
     function m(e, s) { try { return e.matches(s); } catch (x) { return false; } }

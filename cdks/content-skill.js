@@ -64,7 +64,14 @@ var CDKS_SKILL = {
             ['Nói với leader: “10 giờ em phải nộp số liệu cho Trưởng phòng. Em nên làm việc nào trước ạ?”', 1, 'Người mới vào làm nên hỏi như vậy. Leader biết hết các việc nên sẽ quyết định nhanh hơn, và có thể gọi thêm người.']
           ] },
         after: 'Có việc gấp thì đổi thứ tự là bình thường. Bạn nhớ báo cho người đang chờ, và báo trước giờ hẹn.',
-        word: { ja: '段取り八分、仕事二分', yomi: 'だんどり はちぶ、しごと にぶ', vi: 'Chuẩn bị tám phần, làm hai phần', note: 'Câu này người Nhật hay nói ở xưởng và công trường: chuẩn bị và xếp thứ tự tốt thì coi như xong 80% công việc.' } },
+        word: { ja: '段取り八分、仕事二分', yomi: 'だんどり はちぶ、しごと にぶ', vi: 'Chuẩn bị tám phần, làm hai phần', note: 'Câu này người Nhật hay nói ở xưởng và công trường: chuẩn bị và xếp thứ tự tốt thì coi như xong 80% công việc.' },
+        reads: [{ t: 'Trưởng phòng Tanaka: dồn sức cho phần chuẩn bị', i: 'dandori', ia: 'Một người quản lý công trường đánh dấu vào bảng việc cần chuẩn bị, vật liệu đã xếp sẵn. Bên dưới là thanh chia 8 phần chuẩn bị, 2 phần làm', m: 2, p: [
+          'Tanaka Ryuhei (田中隆平) là Trưởng phòng ở bộ phận thi công nhà gỗ của công ty Open House Architect. Trước khi vào đây năm 2010, Tanaka đã quản lý thi công nhà ở được 9 năm.',
+          'Được hỏi về cách làm việc, Tanaka trả lời bằng đúng câu bạn vừa học: “Điều tôi coi trọng là 段取り八分、仕事二分.” Vì vậy, Tanaka dồn nhiều công sức cho phần chuẩn bị, trước khi vào công trường.',
+          'Chuẩn bị là để cho người khác làm việc tốt hơn: “Tôi lo sẵn mọi thứ, để người thợ dùng được hết 100% sức của mình.” Có lần gặp điều kiện rất khó, nhờ xếp việc thật kỹ, Tanaka và các đội thợ đã xong công trình với thời gian ngắn nhất từ trước đến lúc đó của công ty.',
+          'Chuẩn bị xong, Tanaka vẫn ra công trường theo từng công đoạn, xem tận mắt và hỏi thợ: “Chỗ này mình làm thế nào?” Thấy sai sớm thì thợ dễ sửa hơn nhiều so với lúc gần xong.',
+          'Nghề khác cũng vậy. Uchiki Noriaki (内木教彰), Giám đốc một công ty lắp điều hòa, có hơn 20 năm trong nghề, viết: “段取り không phải là tài năng, cũng không phải là kinh nghiệm. Đó là thói quen chuẩn bị đều đặn.”'],
+          q: 'Ngày mai bạn có việc gì quan trọng? Tối nay, bạn chuẩn bị trước được gì?', s: [['Open House Architect, 29/9/2023: phỏng vấn Tanaka Ryuhei', 'https://oha.openhouse-group.com/architectnow/interview/797/'], ['Uchiki Noriaki, 7/11/2025', 'https://note.com/noritaroo/n/n54446c584fc5']] }] },
       { k: 'habit', key: 'hb2', h: 'Quan sát, hỏi và ghi lại', ic: 'pen', ga: 2, id: 'memo',
         why: ['Ở ga này, bạn tìm ra nguyên nhân gây lỗi vì xưởng đã ghi số liệu theo từng ca và từng lô thép. Không ai ghi thì chỉ còn cách đoán.', 'Khi mới vào làm, mỗi ngày bạn được chỉ rất nhiều việc. Ghi lại thì bạn không phải hỏi lại cùng một câu.'],
         w: ['Thầy Cô hoặc senpai hướng dẫn', 'thấy một cách làm hay', 'chưa hiểu một lời dặn'], a: ['ghi lại ít nhất một ý vào sổ tay', 'ghi: việc gì, khi nào, cần lưu ý gì', 'hỏi lại một câu rồi ghi câu trả lời'] }
@@ -77,9 +84,9 @@ var CDKS_SKILL = {
         p: 'Cuộc phỏng vấn bắt đầu lúc 10 giờ. Một ứng viên đang ngồi chờ với 8 thứ dưới đây. Bạn bấm vào chỗ mà mình thấy cần sửa.',
         /* [hình trong kinds-skill.js, tên, 1 = cần sửa, lời, tên sau khi sửa] */
         s: [
-          ['clock', 'Đến lúc 9:25', 1, 'Nếu bạn đến sớm hơn 30 phút thì người phỏng vấn chưa kịp chuẩn bị để đón bạn. Bạn chờ ở gần đó, rồi báo với quầy lễ tân trước giờ hẹn khoảng 5 phút.', 'Báo lễ tân lúc 9:55'],
+          ['clock', 'Đến lúc 9:25', 1, 'Nếu bạn đến sớm hơn 30 phút thì người phỏng vấn chưa kịp chuẩn bị để đón bạn. Bạn chờ ở gần đó, rồi báo với anh/chị phụ trách trước giờ hẹn khoảng 5 phút.', 'Báo đã đến lúc 9:55'],
           ['phone', 'Điện thoại đang reo', 1, 'Bạn tắt máy hoặc để im lặng, rồi cất vào túi trước khi vào công ty.', 'Tắt chuông và cất đi'],
-          ['note', 'Sổ ghi 3 câu hỏi', 0, 'Đọc lại 3 câu hỏi công ty trong lúc chờ là cách dùng thời gian rất tốt.', ''],
+          ['note', 'Mở sổ đọc lại câu muốn hỏi', 0, 'Trong sổ có ghi sẵn 3 câu mà bạn muốn hỏi công ty. Đọc lại trong lúc chờ thì lát nữa bạn hỏi trôi chảy hơn.', ''],
           ['coat', 'Áo khoác vứt trên ghế', 1, 'Ở Nhật, bạn cởi áo khoác trước khi bước vào tòa nhà. Áo gấp gọn thì không chiếm ghế của người khác.', 'Gấp lại, cầm trên tay'],
           ['cv', 'Hồ sơ nhăn, có vết nước', 1, 'Bạn để hồ sơ trong bìa cứng thì lúc lấy ra sẽ phẳng và sạch.', 'Để trong bìa cứng'],
           ['bag', 'Cặp đặt cạnh chân', 0, 'Cặp dựng đứng dưới sàn, ngay cạnh chân, không chiếm ghế của người khác.', ''],
@@ -87,13 +94,13 @@ var CDKS_SKILL = {
           ['shoe', 'Giày bẩn, tuột dây', 1, 'Người phỏng vấn nhìn thấy đôi giày ngay từ lúc bạn bước vào. Bạn mang theo khăn giấy để lau.', 'Lau sạch, buộc dây']
         ],
         ot: 'Bây giờ bạn xếp lại 15 phút trước giờ phỏng vấn', op: 'Bấm lần lượt từ việc làm trước đến việc làm sau.',
-        o: [['Đến trước tòa nhà, cởi áo khoác', '9:45'], ['Tắt điện thoại, chỉnh lại quần áo và giày', '9:50'], ['Báo với lễ tân: tên mình, hẹn 10 giờ', '9:55'], ['Ngồi chờ, đọc lại 3 câu hỏi', '9:57']],
+        o: [['Đến trước tòa nhà, cởi áo khoác', '9:45'], ['Tắt điện thoại, chỉnh lại quần áo và giày', '9:50'], ['Báo với anh/chị phụ trách: tên mình, hẹn 10 giờ', '9:55'], ['Ngồi chờ, đọc lại 3 câu muốn hỏi công ty', '9:57']],
         sh: [2, 0, 3, 1],
         after: '15 phút này là để sửa những chỗ nhỏ và bình tĩnh lại. Phỏng vấn online cũng vậy: trước giờ hẹn 15 phút, bạn mở máy, thử mic và tắt thông báo.',
-        word: { ja: '10時に面接のお約束をいただいている[Tên]です。', yomi: '10じに めんせつの おやくそくを いただいている [Tên]です。', vi: 'Tôi là [Tên], có hẹn phỏng vấn lúc 10 giờ ạ.', note: 'Đây là câu bạn nói ở quầy lễ tân.' },
-        src: [['Mynavi Agent, giờ đến và quầy lễ tân, 7/10/2026', 'https://mynavi-agent.jp/knowledge/interview/1539.html'], ['Recruit Agent, cách ứng xử khi phỏng vấn, 13/8/2026', 'https://www.r-agent.com/guide/?p=2555']] },
+        word: { ja: '10時に面接のお約束をいただいている[Tên]です。', yomi: '10じに めんせつの おやくそくを いただいている [Tên]です。', vi: 'Tôi là [Tên], có hẹn phỏng vấn lúc 10 giờ ạ.', note: 'Đây là câu bạn nói với anh/chị phụ trách.' },
+        src: [['Mynavi Agent, giờ đến và cách báo khi tới nơi, 7/10/2026', 'https://mynavi-agent.jp/knowledge/interview/1539.html'], ['Recruit Agent, cách ứng xử khi phỏng vấn, 13/8/2026', 'https://www.r-agent.com/guide/?p=2555']] },
       { k: 'habit', key: 'hb3', note: 'Ngày đầu có thể hơi ngại. Bạn bắt đầu với một người quen trước nhé.', ph: 'hop', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
-        why: ['Khi đi phỏng vấn, công ty bắt đầu nhìn bạn từ lúc bạn chào ở quầy lễ tân, chứ không đợi đến câu hỏi đầu tiên. Lúc hồi hộp, mình thường chỉ làm được những gì đã quen.', 'Ở nhà máy và công trường Nhật, mỗi sáng mọi người chào nhau “ご安全に” (go-anzen ni), nghĩa là chúc làm việc an toàn. Khi bạn chưa nói được nhiều tiếng Nhật, lời chào là cách dễ nhất để mọi người nhớ bạn.'],
+        why: ['Khi đi phỏng vấn, công ty bắt đầu nhìn bạn từ lúc bạn chào anh/chị phụ trách, chứ không đợi đến câu hỏi đầu tiên. Lúc hồi hộp, mình thường chỉ làm được những gì đã quen.', 'Ở nhà máy và công trường Nhật, mỗi sáng mọi người chào nhau “ご安全に” (go-anzen ni), nghĩa là chúc làm việc an toàn. Khi bạn chưa nói được nhiều tiếng Nhật, lời chào là cách dễ nhất để mọi người nhớ bạn.'],
         w: ['bước qua cổng trường hoặc cổng công ty', 'vào lớp và gặp Thầy Cô', 'được ai đó giúp'], a: ['nhìn vào mắt và chào trước bằng tiếng Nhật', 'dừng lại, cúi chào rồi mới đi tiếp', 'cảm ơn và nói rõ vì điều gì'] }
     ]
   },

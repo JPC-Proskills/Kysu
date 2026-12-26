@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.21.6';
+var CDKS_VER = '0.22.0';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -207,17 +207,17 @@ var CDKS_ACTS = {
     steps: [
       { k: 'video', key: 'st2', h: 'Muốn làm ra một sản phẩm, kỹ sư nên bắt đầu từ đâu?', p: 'Câu này không có đáp án sai, bạn chọn theo suy nghĩ của mình nhé.', need: 'Bạn chọn một câu nhé.',
         o: [['cap', 'Học thật giỏi kỹ thuật trước đã'], ['magnify', 'Tìm hiểu xem người dùng đang gặp khó ở đâu'], ['gear', 'Làm thử một bản, sai chỗ nào thì sửa chỗ đó'], ['team', 'Tìm một người giỏi để học theo']],
-        after: 'Cô Masako Wakamiya, người Nhật, làm ra trò chơi điện thoại đầu tiên của mình năm 81 tuổi. Trước đó cô chưa từng học lập trình. Bạn xem cô bắt đầu từ đâu nhé.', p2: 'Clip dài khoảng 3 phút. Bạn vừa xem vừa tìm câu trả lời cho 3 câu hỏi này nhé:', tiles: [['magnify', 'Vấn đề ở đây là gì?'], ['team', 'Ai đang gặp vấn đề đó?'], ['bulb', 'Để giải quyết, cô còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
+        after: 'Cô Masako Wakamiya, người Nhật, làm ra trò chơi điện thoại đầu tiên của mình năm 81 tuổi. Trước đó cô chưa từng làm một ứng dụng nào. Bạn xem cô bắt đầu từ đâu nhé.', p2: 'Clip dài khoảng 3 phút. Bạn vừa xem vừa tìm câu trả lời cho 3 câu hỏi này nhé:', tiles: [['magnify', 'Vấn đề ở đây là gì?'], ['team', 'Ai đang gặp vấn đề đó?'], ['bulb', 'Để giải quyết, cô còn thiếu gì?']], yt: 'UFYJ2DE9wlM', start: 0, end: 0, title: 'Clip về cô Masako Wakamiya', subs: 1,
         /* phỏng vấn cô Wakamiya: lời cô lấy từ hai bài phỏng vấn thật, ja là nguyên văn; phần chú thích là lời kể lại */
         itv: { i: 'waka', h: 'Phỏng vấn cô Wakamiya', p: 'Xem clip xong, bạn thử hỏi cô 4 câu nhé.',
           chat: { n: 'Cô Masako Wakamiya', r: 'Làm trò chơi điện thoại đầu tiên năm 81 tuổi', l: [
-            ['Sao cô lại tự làm một trò chơi ạ?', 'Nếu chưa có trò chơi nào dễ dùng cho người lớn tuổi, thì cô làm luôn một trò hợp với cách người lớn tuổi dùng điện thoại.', 'Trước đó cô đã kể ý tưởng này với nhiều người, nhưng không bạn trẻ nào muốn làm.'],
-            ['Người lớn tuổi thấy khó ở chỗ nào ạ?', ['Có tuổi rồi thì khó vuốt màn hình lắm, vì phải cử động đầu ngón tay thật khéo.', 'Với lại, đầu ngón tay cũng khô nữa.'], 'Vì vậy, trong trò chơi của cô, người chơi chỉ cần chạm, không phải vuốt.'],
-            ['Cô chưa biết lập trình thì cô học thế nào ạ?', ['Cô đọc sách, hết cuốn này đến cuốn khác.', 'Chỗ nào không hiểu thì cô hỏi thầy Koizumi qua Skype, còn lại là cô tự học hết.'], 'Thầy Koizumi là người hướng dẫn cô lập trình. Cô nói nhờ có thầy nên 6 tháng là làm xong.'],
-            ['Lúc trò chơi bị lỗi thì cô làm sao ạ?', 'Chuyện gì cô cũng coi là một dịp để học.', 'Cô tự tìm lỗi rồi tự sửa. Cô kể rằng nếu không có lỗi thì cô đã không biết cách sửa.']
+            ['Sao cô lại tự làm một trò chơi ạ?', ['Cô thấy ứng dụng nào cũng khó dùng với người lớn tuổi. Còn ứng dụng để người lớn tuổi chơi cho vui thì chẳng có cái nào.', 'Nên cô nghĩ: phải làm một trò chơi mà người lớn tuổi thắng được cả người trẻ.', 'Nếu chưa có trò chơi nào dễ dùng cho người lớn tuổi, thì cô làm luôn một trò hợp với cách người lớn tuổi dùng điện thoại.'], 'Trước đó cô đã kể ý tưởng này với nhiều người, nhưng không bạn trẻ nào muốn làm.'],
+            ['Người lớn tuổi thấy khó ở chỗ nào ạ?', ['Có tuổi rồi thì khó vuốt màn hình lắm, vì phải cử động đầu ngón tay thật khéo.', 'Với lại, đầu ngón tay cũng khô nữa.', 'Tai thì nghe kém dần, mắt cũng khó nhìn hơn.'], 'Vì vậy, trong trò chơi của cô, người chơi chỉ cần chạm, không phải vuốt.'],
+            ['Cô học lập trình thế nào ạ?', ['Cô từng làm trang web rồi, nên từng dòng lệnh thì cô viết được.', 'Nhưng viết cả một chương trình chạy đúng theo câu chuyện mình nghĩ ra thì lại khó theo một kiểu khác hẳn.', 'Cô đọc sách, hết cuốn này đến cuốn khác. Chỗ nào không hiểu thì cô hỏi thầy Koizumi qua Skype, còn lại là cô tự học hết.'], 'Thầy Koizumi là người hướng dẫn cô lập trình. Cô nói nhờ có thầy nên 6 tháng là làm xong.'],
+            ['Lúc trò chơi bị lỗi thì cô làm sao ạ?', ['Chuyện gì cô cũng coi là một dịp để học.', 'Lỗi trong trò chơi là cô tự sửa. Nếu không có lỗi nào, chắc cô đã không có dịp học cách sửa lỗi.', 'Có nhiều người sợ thất bại, nghĩ trước quá nhiều nên không dám bắt đầu. Nhưng cô thấy chính thất bại mới giúp mình lớn lên.']]
           ] },
           q: 'Còn ở nơi bạn học hoặc làm việc, ai đang gặp một chuyện bất tiện mà chưa có ai sửa?',
-          ja: ['シニア世代に使いやすいゲームがないなら、シニア世代のスマホ操作に配慮したゲームをつくっちゃおうと。', '高齢になると、手先の敏感な動きが要求される「スワイプ」はうまくできないんですよ。指先が乾燥しているしね。', 'とにかく本を読み漁って。／わからないところがあれば小泉さんにSkypeで聞いたけれど、すべて独学です。', '私はすべて学習する機会と捉えます。'],
+          ja: ['どのアプリも高齢者には使いにくいと感じたから。／シニアが楽しめるアプリが全然なかったから、シニアが若い人たちに勝てるようなゲームを作りたいと思いたちましてね。／シニア世代に使いやすいゲームがないなら、シニア世代のスマホ操作に配慮したゲームをつくっちゃおうと。', '高齢になると、手先の敏感な動きが要求される「スワイプ」はうまくできないんですよ。指先が乾燥しているしね。／年寄りは、耳も少しずつ聞こえなくなるし、目も見えにくくなる。', 'ホームページを作ったことはあって、if文とかwhile文とか、一行コメントを書くことはできた。／でも、自分が作ったストーリーに合った一連のプログラムを書くって、別次元の難しさなんです。／とにかく本を読み漁って。／わからないところがあれば小泉さんにSkypeで聞いたけれど、すべて独学です。', '私はすべて学習する機会と捉えます。／私は「hinadan」に見つかったバグを自分で修正しましたが、もし、私が開発したアプリにバグがなかったら、「バグの修正」ということを学習する機会がなかったと思うんです。／失敗したらどうしようとか、先のことを考えすぎて、何かに踏み出すことが怖いという人もいますよね。／でも、むしろ失敗こそが生きる糧といってもいいんじゃないかしら。'],
           s: [['Business Insider Japan, 1/2/2018', 'https://www.businessinsider.jp/article/161128/'], ['Nikkei BOOK PLUS, 31/8/2022', 'https://bookplus.nikkei.com/atcl/column/041500053/082400040/']] } },
       { k: 'lab', key: 'q21', ph: ['thep', 'dap'], h: 'Hàng lỗi tăng lên. Tại ca đêm hay tại thép?', p: 'Leader nói: “Ca đêm làm ẩu.” Xưởng này dùng thép từ hai lô, A và B. Bạn kiểm tra xem leader nói có đúng không nhé.', how: 'Bấm cửa sổ để đổi ca, bấm cuộn thép để đổi lô nhé.', need: 'Bạn xem số liệu rồi chọn 1 kết luận nhé.', views: 4,
         data: { dA: [2000, 24], dB: [800, 28], nA: [500, 6], nB: [1500, 53] },
@@ -260,73 +260,114 @@ var CDKS_ACTS = {
 
   /* ===================== 3 · Khó ===================== */
   3: {
-    t: 'Visa Kỹ sư: được duyệt hay bị từ chối?', sub: 'So sánh những bộ hồ sơ gần giống nhau, rồi tự hỏi công ty bằng tiếng Nhật', min: 9, lv: 'Khó',
+    t: 'Visa Kỹ sư: được duyệt hay bị từ chối?', sub: 'Làm đúng chuyên ngành, dùng được tiếng Nhật trong công việc, và hiểu hiện trường', min: 13, lv: 'Khó',
     steps: [
-      { k: 'read', h: 'Thử làm người xét visa', p: 'Trong mỗi cặp hồ sơ chỉ có một hồ sơ được duyệt. Muốn được duyệt thì phải đủ 4 điều kiện này:', tiles: [['bulb', 'Công việc cần có chuyên môn'], ['link', 'Công việc phù hợp với ngành đã học'], ['yen', 'Lương bằng người Nhật'], ['office', 'Công ty ổn định, có đủ việc kỹ thuật để giao']],
+      { k: 'read', h: 'Thử làm người xét visa', p: 'Mỗi lượt, bạn xem hai hồ sơ và chỉ duyệt một. Hồ sơ được duyệt phải đủ 4 điều kiện này:', tiles: [['cap', 'Công việc phù hợp với ngành đã học'], ['bulb', 'Công việc cần có chuyên môn'], ['yen', 'Lương bằng người Nhật'], ['office', 'Công ty ổn định, có đủ việc kỹ thuật để giao']],
         word: { ja: '技人国', yomi: 'ぎじんこく', vi: 'cách gọi tắt của visa Kỹ sư', note: 'Tên đầy đủ: 技術・人文知識・国際業務.' } },
-      { k: 'pairs', key: 'pairs3', wide: 1, h: 'Hồ sơ nào được duyệt?', p: 'Bạn đóng dấu 許可 (きょか, cho phép) lên một hồ sơ. Sau đó bấm vào dòng khiến hai hồ sơ có kết quả khác nhau.', need: 'Bạn làm hết 3 cặp nhé.',
+      { k: 'pairs', key: 'pairs3', wide: 1, h: 'Hồ sơ nào được duyệt?', p: 'Có 3 lượt, mỗi lượt hai hồ sơ. Bạn đóng dấu 許可 (きょか, cho phép) lên hồ sơ được duyệt, rồi tìm lý do hồ sơ kia bị từ chối.', need: 'Bạn làm hết 3 lượt nhé.',
         /* rows: [mã, tên dòng, hồ sơ A, hồ sơ B]; r = dòng quyết định; near = dòng gần đúng, kèm lời giải thích */
         items: [
-          { ok: 'b', pa: 'laptop', pb: 'code', rows: [['ng', 'Ngành học', 'Khối kỹ thuật', 'Phát triển hệ thống thông tin'], ['ct', 'Công ty', 'Dịch vụ máy tính', 'Sản xuất thiết bị điện'], ['vi', 'Công việc', 'Kỹ sư', 'Viết chương trình, lắp mạng cho hệ thống ở xưởng'], ['lu', 'Lương', '135.000 yên. Người Nhật làm cùng việc: 180.000 yên', 'Bằng người Nhật làm cùng việc']],
-            r: ['lu'], near: { vi: 'Công việc của hồ sơ A cũng là việc của kỹ sư, nên dòng này vẫn đạt.' }, why: 'Công việc thì đúng, nhưng lương lại thấp hơn người Nhật làm cùng việc.' },
-          { ok: 'a', pa: 'gear', pb: 'chip', rows: [['ct', 'Công ty', 'Sản xuất máy công cụ', 'Gia công linh kiện điện'], ['vi', 'Công việc', 'Chỉnh máy, lập trình, chọn dao, lắp ráp', 'Gia công, lắp ráp, kiểm tra, đóng gói'], ['ai', 'Ai đang làm công việc này', 'Người Nhật tốt nghiệp ngành kỹ thuật', 'Thực tập sinh']],
+          { n: 'Ngành học và công việc', ok: 'b', pa: 'ring', pb: 'code', rows: [['ng', 'Ngành học', 'Thiết kế trang sức', 'Phát triển hệ thống thông tin'], ['ct', 'Công ty', 'Dịch vụ máy tính', 'Sản xuất thiết bị điện'], ['vi', 'Công việc', 'Trả lời khách nước ngoài, phiên dịch', 'Viết chương trình, lắp mạng cho hệ thống ở xưởng']],
+            r: ['ng', 'vi'], near: { ct: 'Công ty làm ngành nào cũng có thể tuyển kỹ sư. Bạn thử so ngành học với công việc của từng hồ sơ nhé.' }, why: 'Người ở hồ sơ A học thiết kế trang sức, nhưng vào công ty lại trả lời khách và phiên dịch. Công việc không liên quan đến ngành đã học. Còn ở hồ sơ B, những môn đã học dùng được ngay trong công việc.' },
+          { n: 'Ai đang làm công việc này', ok: 'a', pa: 'gear', pb: 'chip', rows: [['ct', 'Công ty', 'Sản xuất máy công cụ', 'Gia công linh kiện điện'], ['vi', 'Công việc', 'Chỉnh máy, lập trình, chọn dao, lắp ráp', 'Gia công, lắp ráp, kiểm tra, đóng gói'], ['ai', 'Ai đang làm công việc này', 'Người Nhật tốt nghiệp ngành kỹ thuật', 'Thực tập sinh']],
             r: ['ai'], near: { vi: 'Gần đúng rồi. Nhưng cả hai đều có việc lắp ráp, nên chỉ nhìn tên công việc thì chưa đủ. Cục Xuất nhập cảnh còn xem những ai đang làm công việc đó.' }, why: 'Công việc của hồ sơ B thì thực tập sinh cũng đang làm. Vì vậy Cục Xuất nhập cảnh không coi đó là việc cần chuyên môn.' },
-          { ok: 'b', pa: 'bento', pb: 'office', rows: [['ct', 'Nơi tuyển dụng', 'Trụ sở của chuỗi nhà hàng', 'Trụ sở của chuỗi siêu thị'], ['vi', 'Công việc lúc đầu', 'Phục vụ, nấu ăn', 'Xếp hàng, thu ngân'], ['tg', 'Thời gian làm ở cửa hàng', 'Vài năm, chưa có thời hạn rõ', 'Đúng 2 năm'], ['sa', 'Sau đó', 'Chỉ người được chọn mới lên trụ sở', 'Ai cũng được chuyển lên trụ sở, giống nhân viên Nhật']],
+          { n: 'Thời gian ở hiện trường', ok: 'b', pa: 'bento', pb: 'office', rows: [['ct', 'Nơi tuyển dụng', 'Trụ sở của chuỗi nhà hàng', 'Trụ sở của chuỗi siêu thị'], ['vi', 'Công việc lúc đầu', 'Phục vụ, nấu ăn', 'Xếp hàng, thu ngân'], ['tg', 'Thời gian làm ở cửa hàng', 'Vài năm, chưa có thời hạn rõ', 'Đúng 2 năm'], ['sa', 'Sau đó', 'Chỉ người được chọn mới lên trụ sở', 'Ai cũng được chuyển lên trụ sở, giống nhân viên Nhật']],
             r: ['tg', 'sa'], near: { vi: 'Lúc đầu, cả hai đều làm việc không cần chuyên môn, nên dòng này không phải là chỗ khác nhau.' }, why: 'Công ty được cho nhân viên học việc ở cửa hàng, nếu có thời hạn rõ ràng và ai cũng phải học như nhau.' }
         ] },
-      { k: 'sim', key: 'sim3', h: 'Làm ở hiện trường bao lâu thì được?', p: 'Với hồ sơ này, visa khó được duyệt. Bạn thử chỉnh lại cho đến khi ô màu đỏ bên dưới chuyển sang màu xanh lá.', need: 'Bạn chỉnh cho đến khi ô màu đỏ chuyển sang màu xanh lá nhé.', start: { t: 24, n: 3, jp: 1, pl: 0 },
-        l: { t: 'Thời gian ở hiện trường', n: 'Dự kiến làm việc ở Nhật', jp: 'Nhân viên Nhật mới vào cũng làm như vậy', pl: 'Có kế hoạch đào tạo bằng văn bản' },
-        r: { jp: 'Nếu chỉ người nước ngoài phải làm thì khó được chấp nhận.', big: 'Nếu thời gian đào tạo chiếm phần lớn thời gian làm việc ở Nhật thì khó được chấp nhận.', pl: 'Đào tạo quá 1 năm thì công ty phải nộp kế hoạch đào tạo.', ok: 'Đã đủ các điều kiện chính.' },
-        after: 'Khi công ty nói “em ra hiện trường trước nhé”, bạn hãy hỏi đúng 4 điều này. Đây là cách tính đơn giản để dễ học, còn thực tế thì từng hồ sơ được xét riêng.',
+      /* một ngày làm việc bằng tiếng Nhật: nghe chỉ thị, dùng phần mềm, đọc bản vẽ (kiểu màn và hình vẽ ở kinds-ga3.js) */
+      { k: 'jpw', key: 'jw3', h: 'Một ngày dùng tiếng Nhật', p: 'Đúng chuyên ngành rồi, nhưng chỉ thị, phần mềm và bản vẽ ở công ty đều bằng tiếng Nhật. Bạn thử làm 3 việc trong một ngày của kỹ sư thiết kế nhé.', need: 'Bạn làm đủ 3 việc nhé.',
+        a: { tm: '9 giờ', h: 'Leader giao việc', ja: 'この穴を8ミリに変更して、3時までに図面を送ってください。', yomi: 'このあなを 8ミリに へんこうして、3じまでに ずめんを おくってください。', vi: 'Em đổi lỗ này thành 8 mm, rồi gửi bản vẽ cho tôi trước 3 giờ nhé.',
+          wd: [['穴', 'あな', 'lỗ'], ['変更', 'へんこう', 'thay đổi'], ['図面', 'ずめん', 'bản vẽ'], ['までに', 'までに', 'trước, chậm nhất là']], q: 'Leader nhờ bạn làm gì?',
+          o: [['Khoan 8 lỗ giống lỗ này, rồi gửi bản vẽ trước 3 giờ', '8ミリ là 8 mm, tức là đường kính của lỗ. Nghe nhầm thành 8 lỗ thì tấm này phải bỏ đi, làm lại từ đầu.'], ['Đổi lỗ này thành 8 mm, rồi gửi bản vẽ trước 3 giờ', 'Đúng rồi. Bạn sửa kịp bản vẽ, và xưởng làm đúng ngay lần đầu.'], ['Đo lại lỗ này, đến 3 giờ thì bắt đầu sửa bản vẽ', '変更 là thay đổi, không phải đo lại. Còn 3時までに nghĩa là phải gửi xong trước 3 giờ, chứ không phải 3 giờ mới bắt đầu.']], ok: 1 },
+        b: { tm: '10 giờ', h: 'Sửa bản vẽ trên máy', p: 'Phần mềm CAD ở công ty dùng tiếng Nhật. Bạn bấm vào nút mà mình cho là đúng.',
+          bt: [['線', 'せん', 'đường thẳng'], ['円', 'えん', 'đường tròn'], ['寸法', 'すんぽう', 'kích thước'], ['削除', 'さくじょ', 'xóa'], ['保存', 'ほぞん', 'lưu']],
+          q: [{ t: 'Bạn cần ghi kích thước 8 mm cho lỗ tròn. Bạn bấm nút nào?', a: 2, tip: 'Gợi ý: đọc theo âm Hán Việt, từ cần tìm là “thốn pháp”.', w: { 0: 'Nút này để vẽ đường thẳng.', 1: 'Nút này để vẽ thêm một đường tròn.', 3: 'Nút này để xóa. Cái lỗ vừa biến mất rồi. Bạn đừng lo, bấm Ctrl + Z là lấy lại được.', 4: 'Nút này để lưu. Nhưng bản vẽ chưa có kích thước, nên bạn khoan lưu nhé.' } },
+            { t: 'Đã có kích thước 8 mm. Giờ bạn lưu bản vẽ lại để gửi cho leader.', a: 4, tip: 'Gợi ý: đọc theo âm Hán Việt, từ cần tìm là “bảo tồn”.', w: { 0: 'Nút này để vẽ đường thẳng.', 1: 'Nút này để vẽ thêm một đường tròn.', 2: 'Nút này để ghi kích thước, bạn vừa dùng rồi.', 3: 'Nút này để xóa. Cái lỗ vừa biến mất rồi. Bạn đừng lo, bấm Ctrl + Z là lấy lại được.' } }],
+          done: 'Bạn lưu xong rồi. Biết 5 từ này là bạn đã dùng được những nút hay bấm nhất.' },
+        c: { tm: '14 giờ', h: 'Xưởng gọi lên hỏi bản vẽ', p: 'Xưởng hỏi câu nào, bạn bấm vào ô trả lời được câu đó trên bản vẽ.',
+          bx: [['図番', 'ずばん', 'số bản vẽ', 'A-102'], ['材質', 'ざいしつ', 'vật liệu', 'SUS304'], ['板厚', 'いたあつ', 'độ dày tấm', '2'], ['公差', 'こうさ', 'sai số cho phép', '±0.1'], ['数量', 'すうりょう', 'số lượng', '50'], ['尺度', 'しゃくど', 'tỷ lệ bản vẽ', '1:1']],
+          q: [{ t: 'Cái này làm bằng vật liệu gì?', a: 1, tip: 'Gợi ý: đọc theo âm Hán Việt, từ cần tìm là “tài chất”.' }, { t: 'Phải làm bao nhiêu cái?', a: 4, tip: 'Gợi ý: đọc theo âm Hán Việt, từ cần tìm là “số lượng”.' }, { t: 'Kích thước được phép lệch bao nhiêu?', a: 3, tip: 'Gợi ý: đọc theo âm Hán Việt, từ cần tìm là “công sai”.' }],
+          done: 'Xưởng có đủ thông tin nên bắt đầu làm được ngay.' },
+        after: 'Mới một ngày mà bạn đã dùng tiếng Nhật ba lần: nghe chỉ thị, dùng phần mềm và đọc bản vẽ. Chuyên môn giúp bạn làm được việc, còn tiếng Nhật giúp bạn làm đúng việc được giao.',
+        word: { ja: '指示', yomi: 'しじ', vi: 'chỉ thị, lời giao việc', note: 'Nghe chưa rõ thì bạn hỏi lại ngay: もう一度お願いします。(もういちど おねがいします, nhờ anh/chị nói lại một lần nữa ạ)' },
+        voice: { ja: '普通に日常生活の言葉は使えるから、それに少しだけ専門用語をきちんと勉強させれば、問題なく普通に意思疎通できます', vi: 'Các bạn ấy dùng được tiếng Nhật hằng ngày rồi. Chỉ cần học thêm một ít từ chuyên môn cho chắc là trao đổi được bình thường, không có vấn đề gì.', who: 'Giám đốc Kinjo (金城), công ty Sanko Kogyo, nơi có kỹ sư người Việt làm thiết kế', d: 'Factory Lab, 31/3/2023', u: 'https://lab-one.jp/article/t05' },
+        reads: [
+          { t: 'Kỹ sư Sơn và Giám đốc Kinjo: điều đáng lo nhất là từ chuyên môn', i: 'son', ia: 'Một kỹ sư ngồi vẽ khớp nối ống trên máy tính, bên cạnh là cuốn sổ ghi từ chuyên môn; Giám đốc đứng xem', m: 2, p: [
+            'Sơn là kỹ sư người Việt ở công ty Sanko Kogyo, nơi làm khớp nối chính xác cho ống dẫn khí và máy bán dẫn. Ở đại học, Sơn học ngành kỹ thuật ô tô, và từ năm thứ hai thì học thêm tiếng Nhật. Bây giờ, Sơn dùng CAD để vẽ chi tiết và thiết kế sản phẩm mới.',
+            'Lúc mới vào, Sơn rất lo, không biết kiến thức ở công ty cũ có dùng được ở đây không. Sơn kể cách mình đã làm: “Lúc không hiểu thì mình chủ động nói là không hiểu, hỏi lại, rồi ghi chép thật nhiều.”',
+            'Còn Giám đốc Kinjo thì lo chuyện khác: “Các bạn ấy có nhớ đúng từ chuyên môn hay không, đó là điều tôi lo nhất.” Công ty tuyển người từ N3 trở lên. Theo Giám đốc, vào làm rồi thì công ty nên dạy thêm đều đặn, nhất là từ chuyên môn.',
+            'Sơn thấy kính ngữ vẫn còn khó, nên ngày nào cũng học thêm từ dùng trong công việc. Cuối bài viết có ghi chú: sau đó Sơn đã đậu kỳ thi năng lực tiếng Nhật cấp 1.'],
+            q: 'Trong ngành của bạn, 5 từ chuyên môn nào được dùng nhiều nhất? Bạn đã biết từ nào bằng tiếng Nhật?', s: ['Factory Lab, 31/3/2023: công ty Sanko Kogyo', 'https://lab-one.jp/article/t05'] },
+          { t: 'Anh Long: chỉ giỏi phần mềm thôi thì chưa đủ', m: '1 phút 10 giây', yt: 'a1K8plvezAY', start: 487, end: 557, title: 'Anh Lê Xuân Long nói về chuyên môn và tiếng Nhật', from: 'Anh Lê Xuân Long, kỹ sư thiết kế máy ở Tokyo, sang Nhật cuối năm 2015',
+            gist: ['Phần mềm chỉ là công cụ để mình vẽ ra ý tưởng.', 'Nếu chuyên môn chưa chắc, bản vẽ của mình có khi xưởng không gia công được. Mà gia công được rồi thì cũng chưa chắc đã bền, chưa chắc đã lắp vừa.', 'Nếu hai bên không hiểu tiếng của nhau thì mình giỏi đến đâu cũng khó làm được việc.'],
+            q: 'Phần mềm, chuyên môn, tiếng Nhật: bạn thấy mình cần học thêm điều nào nhất?' }
+        ] },
+      { k: 'site', key: 'si3', h: 'Vì sao cần ra hiện trường?', p: 'Trên máy tính, bản vẽ này không có lỗi gì. Bạn bấm “Ra hiện trường” để xem lúc lắp thật thì thế nào nhé.', need: 'Bạn ra hiện trường xem, rồi chọn một ý kiến nhé.',
+        v: [['Xem trên máy', 'Con ốc nằm đúng chỗ, kích thước nào cũng đủ. Bản vẽ này nhìn rất ổn.'], ['Ra hiện trường', 'Cờ lê bị vướng vào thành máy nên không siết được con ốc. Ra tận nơi, bạn thấy ngay là phải dời con ốc ra xa hơn.']], made: 'Đây là ví dụ do khóa học đặt ra.',
+        h2: 'Mới vào thì ra hiện trường học việc được không?', p2: 'Với visa Kỹ sư thì được, nếu có đủ 3 điều này:', rows: [['calendar', 'Có thời hạn rõ ràng', 'Công ty nói được là mấy tháng.'], ['team', 'Người Nhật mới vào cũng làm như vậy', 'Không phải chỉ riêng người nước ngoài.'], ['cad', 'Sau đó làm đúng việc của kỹ sư', 'Học việc xong thì chuyển sang công việc đúng chuyên ngành.']],
+        q: 'Theo bạn, thời gian làm việc ở hiện trường có cần thiết không? Tại sao?',
+        o: [['Rất cần', 'Ra tận nơi thì bạn vẽ và tính toán sát thực tế hơn. Bạn chỉ cần hỏi thêm công ty: làm ở đó bao lâu, và sau đó mình làm việc gì nhé.'], ['Cần, nhưng đừng lâu quá', 'Đúng vậy, ra hiện trường là để hiểu công việc của mình hơn. Vì thế, thời gian này cần có hạn, và sau đó bạn được làm đúng chuyên ngành.'], ['Không cần lắm', 'Bạn muốn làm chuyên môn ngay cũng dễ hiểu. Bạn thử đọc bài về ba chữ “hiện” ở bên dưới, xem mình có đổi ý không nhé.']], ph: 'Tại sao bạn nghĩ vậy? Bạn viết một câu, hoặc để trống cũng được.',
         voice: { ja: '日本人の補助ではなく、メインの業務を担当させるべきです。', vi: 'Nên giao cho các bạn ấy công việc chính, chứ không phải những việc phụ giúp người Nhật.', who: 'Ông Shimada Hideki, Giám đốc công ty gia công kim loại Shinei Seiki, Osaka. 13 trong 28 người ở đây có visa Kỹ sư', d: 'Phỏng vấn tháng 8/2021', u: 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/shinneiseiki.pdf' },
-        reads: [{ t: 'Quy định về đào tạo ở hiện trường, bản rút gọn', i: 'xuong', ia: 'Hai nhân viên mới cùng được chỉ việc ở xưởng. Bên dưới là thanh thời gian: đoạn đào tạo ngắn, đoạn làm công việc chuyên môn dài', m: 3, p: [
+        reads: [
+          { t: 'Nguyên tắc Tam hiện: đến tận nơi, xem vật thật, nắm sự thật', i: 'tamhien', ia: 'Ba khung hình: kỹ sư đi tới máy đang dừng; tay cầm bánh răng bị nứt; tay ghi số đo và vẽ biểu đồ', m: 3, p: [
+            'Ở công ty Nhật, bạn sẽ hay nghe từ 三現主義 (さんげんしゅぎ, sangen-shugi), nghĩa là nguyên tắc Tam hiện, còn gọi là 3G. Trước khi kết luận một chuyện gì, bạn phải đến hiện trường, xem vật thật và nắm sự thật.',
+            ['現場', 'Genba, hiện trường', 'Đến đúng nơi xảy ra sự việc, không đánh giá qua báo cáo hay lời người khác kể lại.'],
+            ['現物', 'Genbutsu, hiện vật', 'Cầm và xem tận tay vật thật, ví dụ chi tiết máy bị lỗi.'],
+            ['現実', 'Genjitsu, hiện thực', 'Nắm sự thật dựa trên dữ liệu và quan sát thực tế, không dựa trên suy đoán hay báo cáo đã qua xử lý.'],
+            'Năm 2017, khi đang là Giám đốc hãng Honda, ông Hachigo Takahiro viết trên báo Nikkan Kogyo về nguyên tắc này. Ông nói mạng internet giúp mình xem được một nơi ở rất xa, nhưng: “Hình dáng cái cốc thì truyền đi được. Còn vị của thứ ở trong cốc thì đến giờ vẫn chưa truyền được.”',
+            'Một kỹ sư sản xuất ở công ty Nippon Steel Chemical & Material kể: cùng một sản phẩm mà chạy ở dây chuyền khác thì tính chất có khi thay đổi một chút. Những lúc đó, kỹ sư này luôn xuống xưởng, tận mắt xem sản phẩm đang chạy, rồi mới quyết định chỉnh ở đâu.'],
+            q: 'Lần gần đây nhất có đồ bị hỏng, bạn xem tận nơi hay chỉ nghe kể lại?', s: [['Nikkan Kogyo, 7/2017: bài của ông Hachigo Takahiro', 'https://newswitch.jp/p/9633'], ['Nippon Steel Chemical & Material: phỏng vấn nhân viên', 'https://www.nscm.nipponsteel.com/recruit/people_introduction_08.html']] },
+          { t: 'Quy định về đào tạo ở hiện trường, bản rút gọn', i: 'xuong', ia: 'Hai nhân viên mới cùng được chỉ việc ở xưởng. Bên dưới là thanh thời gian: đoạn đào tạo ngắn, đoạn làm công việc chuyên môn dài', m: 3, p: [
           'Cục Xuất nhập cảnh gọi thời gian này là 実務研修 (じつむけんしゅう), nghĩa là đào tạo qua công việc thực tế. Bình thường, người có visa Kỹ sư không được làm công nhân nhà máy, công nhân công trường, phục vụ hay dọn dẹp. Nhưng trong thời gian đào tạo này thì được, nếu có đủ các điều kiện dưới đây.',
           'Điều kiện thứ nhất: nhân viên Nhật tốt nghiệp đại học khi mới vào cũng được đào tạo như vậy. Nếu chỉ người nước ngoài phải làm mà công ty không có lý do hợp lý thì hồ sơ không được chấp nhận. Học tiếng Nhật được xem là một lý do hợp lý.',
           'Điều kiện thứ hai: thời gian đào tạo không được chiếm phần lớn thời gian bạn dự kiến làm việc ở Nhật. Cục Xuất nhập cảnh đưa ra ví dụ: hợp đồng chỉ có 3 năm, không gia hạn, mà đào tạo đến 2 năm thì không được.',
           'Nếu đào tạo quá 1 năm, công ty phải nộp kế hoạch đào tạo. Lần đầu, visa thường chỉ được cấp 1 năm. Sau đó, Cục Xuất nhập cảnh sẽ kiểm tra xem bạn có chuyển sang đúng công việc của kỹ sư hay không.',
           'Đến lúc gia hạn, nếu bạn vẫn đang làm những việc của thời gian đào tạo mà không có lý do hợp lý, visa có thể không được gia hạn. Khi đó, người bị ảnh hưởng trực tiếp chính là bạn.'],
-          q: 'Trong 4 điều cần kiểm tra ở trên, bạn nghĩ công ty hay trả lời chung chung nhất ở điều nào?', s: ['Cục Xuất nhập cảnh Nhật, Phụ lục 1', 'https://www.moj.go.jp/isa/content/001413640.pdf'] }] },
+          q: 'Nếu công ty chỉ nói “em cứ ra hiện trường trước đã”, bạn sẽ hỏi lại câu nào đầu tiên?', s: ['Cục Xuất nhập cảnh Nhật, Phụ lục 1', 'https://www.moj.go.jp/isa/content/001413640.pdf'] }] },
       { k: 'talk', key: 'itv3', h: 'Phỏng vấn thử', p: 'Bạn bấm loa để nghe, rồi đọc to 3 câu này trước. Khi vào phỏng vấn, bạn được nói 5 lần, và phải hỏi được đủ 3 thông tin.', need: 'Bạn phỏng vấn cho đến hết nhé.', who: 'Giám đốc', max: 5, mood: 3,
         qs: [
-          { pic: 'calendar', ja: '現場の仕事はどのくらいですか。', yomi: 'げんばの しごとは どのくらいですか。', vi: 'Em sẽ làm ở hiện trường trong bao lâu ạ?' },
-          { pic: 'team', ja: '日本人の新入社員も同じ仕事をしますか。', yomi: 'にほんじんの しんにゅうしゃいんも おなじ しごとを しますか。', vi: 'Nhân viên Nhật mới vào cũng làm việc này phải không ạ?' },
-          { pic: 'cad', ja: 'そのあと、どんな仕事をしますか。', yomi: 'そのあと、どんな しごとを しますか。', vi: 'Sau đó em sẽ làm công việc gì ạ?' }
+          { pic: 'cap', ja: '大学で勉強した専門を使う仕事ですか。', yomi: 'だいがくで べんきょうした せんもんを つかう しごとですか。', vi: 'Công việc này có dùng chuyên ngành em đã học ở đại học không ạ?' },
+          { pic: 'talk', ja: '仕事で、日本語をどんなときに使いますか。', yomi: 'しごとで、にほんごを どんなときに つかいますか。', vi: 'Trong công việc, em dùng tiếng Nhật vào những lúc nào ạ?' },
+          { pic: 'calendar', ja: '現場の仕事はどのくらいですか。', yomi: 'げんばの しごとは どのくらいですか。', vi: 'Em sẽ làm ở hiện trường trong bao lâu ạ?' }
         ],
-        goals: [['t', 'Làm bao lâu?', 'calendar'], ['j', 'Người Nhật có làm không?', 'team'], ['s', 'Sau đó làm gì?', 'cad']],
+        goals: [['n', 'Đúng ngành không?', 'cap'], ['j', 'Dùng tiếng Nhật lúc nào?', 'talk'], ['t', 'Ở hiện trường bao lâu?', 'calendar']],
         /* n = các đoạn hội thoại; o = câu của bạn: m = không khí, i = thông tin có được, to = đoạn tiếp theo */
         n: {
-          start: { ja: '最初は現場で勉強してもらいます。', yomi: 'さいしょは げんばで べんきょうして もらいます。', vi: 'Thời gian đầu, em sẽ học việc ở hiện trường nhé.', o: [
-            { ja: 'どのくらいですか。', yomi: 'どのくらいですか。', vi: 'Bao lâu ạ?', to: 'dep' },
+          start: { ja: 'うちでは、エンジニアとして働いてもらいます。', yomi: 'うちでは、エンジニアとして はたらいて もらいます。', vi: 'Ở công ty tôi, em sẽ làm kỹ sư nhé.', o: [
+            { ja: '大学の専門を使えますか。', yomi: 'だいがくの せんもんを つかえますか。', vi: 'Em có được dùng chuyên ngành đã học không ạ?', to: 'spec' },
             { ja: 'はい、がんばります。', yomi: 'はい、がんばります。', vi: 'Vâng, em sẽ cố gắng.', m: 1, to: 'nice' },
-            { ja: 'そのあと、設計の仕事をしますか。', yomi: 'そのあと、せっけいの しごとを しますか。', vi: 'Sau đó em có được làm thiết kế không ạ?', m: -1, to: 'few' } ] },
-          nice: { face: 'smile', ja: 'いいですね。質問はありますか。', yomi: 'いいですね。しつもんは ありますか。', vi: 'Tốt lắm. Em có muốn hỏi gì không?', hub: 1 },
+            { ja: 'どんな仕事をしますか。', yomi: 'どんな しごとを しますか。', vi: 'Em sẽ làm những việc gì ạ?', to: 'job' } ] },
+          nice: { face: 'smile', ja: 'いいですね。日本語は大丈夫ですか。', yomi: 'いいですね。にほんごは だいじょうぶですか。', vi: 'Tốt lắm. Tiếng Nhật của em ổn chứ?', o: [
+            { ja: 'はい、大丈夫です。', yomi: 'はい、だいじょうぶです。', vi: 'Dạ, ổn ạ.', to: 'more' },
+            { ja: '毎日勉強しています。仕事では、どんなときに使いますか。', yomi: 'まいにち べんきょうしています。しごとでは、どんなときに つかいますか。', vi: 'Ngày nào em cũng học ạ. Trong công việc thì em dùng lúc nào ạ?', m: 1, to: 'jp' } ] },
           more: { ja: 'ほかに、質問はありますか。', yomi: 'ほかに、しつもんは ありますか。', vi: 'Em còn muốn hỏi gì nữa không?', hub: 1 },
-          dep: { face: 'think', ja: '人によりますね。', yomi: 'ひとに よりますね。', vi: 'Cái đó thì tùy từng người.', o: [
+          job: { ja: '図面の仕事と、現場の仕事です。', yomi: 'ずめんの しごとと、げんばの しごとです。', vi: 'Có việc bản vẽ và việc ở hiện trường.', o: [
+            { ja: 'わかりました。', yomi: 'わかりました。', vi: 'Dạ, em hiểu rồi ạ.', m: 1, to: 'more' },
+            { ja: 'どちらが多いですか。', yomi: 'どちらが おおいですか。', vi: 'Việc nào nhiều hơn ạ?', to: 'draw' },
+            { ja: '現場の仕事はどのくらいですか。', yomi: 'げんばの しごとは どのくらいですか。', vi: 'Em sẽ làm ở hiện trường trong bao lâu ạ?', to: 'dep' } ] },
+          draw: { face: 'smile', ja: '図面が7割くらいです。機械の設計ですよ。', yomi: 'ずめんが ななわりくらいです。きかいの せっけいですよ。', vi: 'Việc bản vẽ chiếm khoảng 70%. Là thiết kế máy đấy.', i: ['n', 'Khoảng 70% là thiết kế máy', 2], hub: 1 },
+          spec: { face: 'think', ja: 'うーん、人によりますね。', yomi: 'うーん、ひとに よりますね。', vi: 'Ừm, cái đó thì tùy từng người.', o: [
+            { ja: 'わかりました。', yomi: 'わかりました。', vi: 'Dạ, em hiểu rồi ạ.', m: 1, to: 'more' },
+            { ja: '先輩は、専門を使っていますか。', yomi: 'せんぱいは、せんもんを つかっていますか。', vi: 'Các anh chị vào trước có dùng đúng chuyên ngành không ạ?', to: 'two' },
+            { ja: 'たぶん、使えますよね。', yomi: 'たぶん、つかえますよね。', vi: 'Chắc là dùng được phải không ạ?', to: 'maybe1' } ] },
+          two: { face: 'smile', ja: 'はい、2人が設計の仕事をしています。', yomi: 'はい、ふたりが せっけいの しごとを しています。', vi: 'Có chứ, 2 người đang làm thiết kế.', i: ['n', 'Có 2 người vào trước đang làm thiết kế', 2], hub: 1 },
+          maybe1: { face: 'think', ja: 'そうですね、だいたい。', yomi: 'そうですね、だいたい。', vi: 'Ừ, đại khái là vậy.', i: ['n', 'Chắc là có, nhưng chưa rõ việc gì', 1], hub: 1 },
+          jp: { face: 'smile', ja: '毎日使います。図面も会議も日本語です。', yomi: 'まいにち つかいます。ずめんも かいぎも にほんごです。', vi: 'Ngày nào cũng dùng. Bản vẽ hay họp hành đều bằng tiếng Nhật.', i: ['j', 'Mỗi ngày, khi đọc bản vẽ và khi họp', 2], hub: 1 },
+          dep: { ja: '最初は現場で勉強してもらいます。', yomi: 'さいしょは げんばで べんきょうして もらいます。', vi: 'Thời gian đầu, em sẽ học việc ở hiện trường nhé.', o: [
             { ja: 'わかりました。', yomi: 'わかりました。', vi: 'Dạ, em hiểu rồi ạ.', m: 1, to: 'more' },
             { ja: '先輩は、どのくらいでしたか。', yomi: 'せんぱいは、どのくらいでしたか。', vi: 'Các anh chị vào trước thì làm bao lâu ạ?', to: 'six' },
             { ja: '1年くらいですか。', yomi: 'いちねんくらいですか。', vi: 'Chắc khoảng 1 năm phải không ạ?', to: 'maybe' } ] },
           six: { ja: '去年の人は、6か月でした。', yomi: 'きょねんの ひとは、ろっかげつでした。', vi: 'Người vào năm ngoái thì làm 6 tháng.', i: ['t', '6 tháng, giống người vào năm ngoái', 2], hub: 1 },
-          maybe: { face: 'think', ja: 'そうですね、だいたい。', yomi: 'そうですね、だいたい。', vi: 'Ừ, khoảng đó.', i: ['t', 'Khoảng 1 năm, nhưng chưa chắc', 1], hub: 1 },
-          same: { face: 'smile', ja: 'はい、日本人も同じです。', yomi: 'はい、にほんじんも おなじです。', vi: 'Có chứ, người Nhật cũng làm như vậy.', i: ['j', 'Người Nhật cũng làm như vậy', 2], hub: 1 },
-          few: { face: 'think', ja: '設計の仕事は、少ないです。', yomi: 'せっけいの しごとは、すくないです。', vi: 'Ở đây không có nhiều việc thiết kế đâu.', o: [
-            { ja: 'わたしは、設計の仕事がしたいです。', yomi: 'わたしは、せっけいの しごとが したいです。', vi: 'Em muốn làm thiết kế ạ.', to: 'third' },
-            { ja: '現場から設計に行った人はいますか。', yomi: 'げんばから せっけいに いった ひとは いますか。', vi: 'Đã có ai từ hiện trường chuyển sang làm thiết kế chưa ạ?', m: 1, to: 'two' },
-            { ja: 'どんな仕事が多いですか。', yomi: 'どんな しごとが おおいですか。', vi: 'Vậy việc nào có nhiều hơn ạ?', to: 'qc' } ] },
-          third: { ja: 'わかりました。でも、3年はかかります。', yomi: 'わかりました。でも、さんねんは かかります。', vi: 'Tôi hiểu. Nhưng phải mất 3 năm đấy.', i: ['s', 'Được làm thiết kế, nhưng phải sau 3 năm', 2], hub: 1 },
-          two: { face: 'smile', ja: 'はい、2人います。', yomi: 'はい、ふたり います。', vi: 'Có rồi, 2 người.', i: ['s', 'Đã có 2 người chuyển lên thiết kế', 2], hub: 1 },
-          qc: { ja: '品質管理の仕事が多いです。', yomi: 'ひんしつかんりの しごとが おおいです。', vi: 'Việc quản lý chất lượng thì có nhiều.', i: ['s', 'Chủ yếu là quản lý chất lượng', 2], hub: 1 }
+          maybe: { face: 'think', ja: 'そうですね、だいたい。', yomi: 'そうですね、だいたい。', vi: 'Ừ, khoảng đó.', i: ['t', 'Khoảng 1 năm, nhưng chưa chắc', 1], hub: 1 }
         },
         hub: [
+          { g: 'n', ja: '大学で勉強した専門を使う仕事ですか。', yomi: 'だいがくで べんきょうした せんもんを つかう しごとですか。', vi: 'Công việc này có dùng chuyên ngành em đã học ở đại học không ạ?', to: 'spec' },
+          { g: 'j', ja: '仕事で、日本語をどんなときに使いますか。', yomi: 'しごとで、にほんごを どんなときに つかいますか。', vi: 'Trong công việc, em dùng tiếng Nhật vào những lúc nào ạ?', to: 'jp' },
           { g: 't', ja: '現場の仕事はどのくらいですか。', yomi: 'げんばの しごとは どのくらいですか。', vi: 'Em sẽ làm ở hiện trường trong bao lâu ạ?', to: 'dep' },
-          { g: 'j', ja: '日本人の新入社員も同じ仕事をしますか。', yomi: 'にほんじんの しんにゅうしゃいんも おなじ しごとを しますか。', vi: 'Nhân viên Nhật mới vào cũng làm việc này phải không ạ?', to: 'same' },
-          { g: 's', ja: 'そのあと、どんな仕事をしますか。', yomi: 'そのあと、どんな しごとを しますか。', vi: 'Sau đó em sẽ làm công việc gì ạ?', to: 'few' },
           { end: 1, ja: 'ありません。ありがとうございます。', yomi: 'ありません。ありがとうございます。', vi: 'Dạ không ạ. Em cảm ơn.', m: 1 }
         ],
-        res: { full: 'Bạn đã hỏi được đủ thông tin để quyết định. Vậy bạn có nhận lời làm ở công ty này không? Vì sao?', part: 'Bạn vẫn còn thiếu thông tin. Với chừng này thông tin, bạn chưa biết được công việc có đúng với visa Kỹ sư hay không. Bạn thử lại với cách hỏi khác nhé.', soft: 'Có một câu trả lời chưa chắc chắn. Khi bạn tự đoán con số rồi hỏi “phải không ạ”, người ta rất dễ gật đầu cho qua.' },
+        res: { full: 'Bạn đã hỏi được đủ thông tin để quyết định. Vậy bạn có nhận lời làm ở công ty này không? Vì sao?', part: 'Bạn vẫn còn thiếu thông tin để quyết định. Khi công ty trả lời chung chung, bạn hỏi thêm về người đã vào làm trước nhé. Bạn có thể phỏng vấn lại, hoặc đi tiếp cũng được.', soft: 'Có một câu trả lời chưa chắc chắn. Khi bạn tự đoán rồi hỏi “phải không ạ”, người ta rất dễ gật đầu cho qua.' },
         reads: [
-          { t: 'Anh Long: chỉ giỏi phần mềm thôi thì chưa đủ', m: '1 phút 10 giây', yt: 'a1K8plvezAY', start: 487, end: 557, title: 'Anh Lê Xuân Long nói về chuyên môn và tiếng Nhật', from: 'Anh Lê Xuân Long, kỹ sư thiết kế máy ở Tokyo, sang Nhật cuối năm 2015',
-            gist: ['Phần mềm chỉ là công cụ để mình vẽ ra ý tưởng.', 'Nếu chuyên môn chưa chắc, bản vẽ của mình có khi xưởng không gia công được. Mà gia công được rồi thì cũng chưa chắc đã bền, chưa chắc đã lắp vừa.', 'Nếu hai bên không hiểu tiếng của nhau thì mình giỏi đến đâu cũng khó làm được việc.'],
-            q: 'Nếu bạn muốn làm thiết kế thì 2 năm làm ở xưởng giúp được gì cho bạn, và khiến bạn chậm lại ở chỗ nào?' },
           { t: 'Chị Thanh: kỹ sư thiết kế cầu ở Tokyo', i: 'cau', ia: 'Một nữ kỹ sư cầm bản vẽ đứng trước cây cầu', m: 2, p: [
             'Chị Nguyễn Thị Yến Thanh học kỹ thuật xây dựng và tiếng Nhật ở một trường cao đẳng tại Việt Nam. Ra trường, chị làm khoảng 1 năm ở một công ty xây dựng có làm việc với Nhật.',
             'Lúc mới vào công ty I.S.S. ở Tokyo, chị chưa nói được nhiều tiếng Nhật. Khoảng 5 tháng đầu, chị ở Việt Nam làm thử việc từ xa, và có phiên dịch hỗ trợ. Khi mới sang Nhật, chị vẫn phải dùng thêm máy phiên dịch.',
@@ -335,8 +376,8 @@ var CDKS_ACTS = {
             q: 'Ngoài chuyên môn, bạn có điều gì mà một kỹ sư Nhật không có?', s: ['JETRO, 19/3/2025: công ty I.S.S.', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/d025a91175252425.html'] }
         ] }
     ],
-    saved: [['itv3', 'Thông tin bạn hỏi được khi phỏng vấn thử']],
-    src: [['Cục Xuất nhập cảnh Nhật: ví dụ hồ sơ được duyệt và bị từ chối (Phụ lục 3)', 'https://www.moj.go.jp/isa/content/001413912.pdf'], ['Cục Xuất nhập cảnh Nhật: quy định về đào tạo (Phụ lục 1)', 'https://www.moj.go.jp/isa/content/001413640.pdf'], ['Cục Kinh tế Kansai: phỏng vấn công ty Shinei Seiki, 8/2021', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/shinneiseiki.pdf'], ['Esutech: gặp gỡ anh Lê Xuân Long', 'https://www.youtube.com/watch?v=a1K8plvezAY'], ['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], ['JP-MIRAI: visa Kỹ thuật, Tri thức nhân văn, Nghiệp vụ quốc tế là gì?', 'https://portal.jp-mirai.org/vi/work/s/highly-skilled-hr/gijinkoku-conditions-and-features'], ['JETRO, 19/3/2025: công ty I.S.S.', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/d025a91175252425.html']]
+    saved: [['si3', 'Ý kiến của bạn về thời gian ở hiện trường'], ['itv3', 'Thông tin bạn hỏi được khi phỏng vấn thử']],
+    src: [['Cục Xuất nhập cảnh Nhật: ví dụ hồ sơ được duyệt và bị từ chối (Phụ lục 3)', 'https://www.moj.go.jp/isa/content/001413912.pdf'], ['Cục Xuất nhập cảnh Nhật: quy định về đào tạo (Phụ lục 1)', 'https://www.moj.go.jp/isa/content/001413640.pdf'], ['Cục Kinh tế Kansai: phỏng vấn công ty Shinei Seiki, 8/2021', 'https://www.kansai.meti.go.jp/2kokuji/jireishokai/shinneiseiki.pdf'], ['Esutech: gặp gỡ anh Lê Xuân Long', 'https://www.youtube.com/watch?v=a1K8plvezAY'], ['Factory Lab, 31/3/2023: phỏng vấn công ty Sanko Kogyo', 'https://lab-one.jp/article/t05'], ['Nikkan Kogyo, 7/2017: ông Hachigo Takahiro viết về Tam hiện', 'https://newswitch.jp/p/9633'], ['Nippon Steel Chemical & Material: phỏng vấn nhân viên', 'https://www.nscm.nipponsteel.com/recruit/people_introduction_08.html'], ['JASSO: sách hướng dẫn tìm việc cho du học sinh, bản 2027', 'https://www.jasso.go.jp/en/ryugaku/after_study_j/job/guide.html'], ['JP-MIRAI: visa Kỹ thuật, Tri thức nhân văn, Nghiệp vụ quốc tế là gì?', 'https://portal.jp-mirai.org/vi/work/s/highly-skilled-hr/gijinkoku-conditions-and-features'], ['JETRO, 19/3/2025: công ty I.S.S.', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/d025a91175252425.html']]
   },
 
   /* ===================== 4 · Khó ===================== */
@@ -445,7 +486,7 @@ var CDKS_GA = {
   parts: {
     1: [['Vì sao bạn chọn Nhật', 'Kinh nghiệm, ngành và hai lý do lớn nhất của bạn', 1, 3, 3], ['Đường đến ngày bay', 'Có năm bước, xem bạn đang ở bước nào', 4, 4, 2], ['Năm năm tới', 'Xem kế hoạch rõ đến đâu, viết lời nhắn và ký tên', 5, 6, 3]],
     2: [['Người lập trình 81 tuổi', 'Xem clip, rồi phỏng vấn cô Wakamiya', 1, 1, 3], ['Tìm nguyên nhân gây lỗi', 'Tự lọc số liệu của xưởng để kiểm tra', 2, 2, 3], ['Báo cáo cho Trưởng phòng', 'Ghép tin nhắn, rồi viết về một vấn đề của bạn', 3, 4, 3]],
-    3: [['Xét hồ sơ visa', 'Đóng dấu cho phép hồ sơ đạt yêu cầu', 1, 3, 5], ['Hỏi công ty bằng tiếng Nhật', 'Đọc to 3 câu hỏi, rồi phỏng vấn thử', 4, 4, 4]],
+    3: [['Xét hồ sơ visa', 'Tìm hồ sơ làm đúng chuyên ngành', 1, 2, 4], ['Tiếng Nhật và hiện trường', 'Nghe chỉ thị, dùng phần mềm, đọc bản vẽ', 3, 4, 5], ['Ba câu hỏi công ty', 'Đọc to bằng tiếng Nhật, rồi phỏng vấn thử', 5, 5, 4]],
     4: [['Hai kỹ sư, cùng một loại visa', 'Phóng sự NHK, dài khoảng 3 phút', 1, 1, 4], ['Ba tin trên báo Nhật', 'Đoán chỗ bị che, rồi mở ra xem', 2, 2, 3], ['Lời mời làm việc và tiền lương', 'Tìm dòng cần hỏi lại, tính số tiền còn lại', 3, 4, 4], ['Ba điều cần hỏi trước khi ký', 'Lưu thành ảnh để mang theo', 5, 5, 2]],
     5: [['Một ngày làm việc', 'Sáu lần phải quyết định, theo đúng ngành của bạn', 1, 1, 4], ['Chuyện thật ở chỗ làm', 'Kỹ sư của Esuhai kể, rồi đến một tình huống khó', 2, 3, 4], ['Sáu năm đầu của ngành bạn', 'Xem từng năm, rồi viết điều bạn hiểu thêm', 4, 5, 3]]
   },
@@ -453,7 +494,7 @@ var CDKS_GA = {
   keep: {
     1: { k: ['Lý do đi Nhật phải là lý do của chính mình. Lúc nản, bạn hãy nhớ lại lý do đó.', 'Từ hôm nay đến ngày bay có 5 bước. Học tiếng Nhật là bước dài nhất, nên bạn bắt đầu ngay nhé.', 'Chưa có kế hoạch 5 năm cũng không sao. Đến cuối khóa, bạn sẽ viết xong.'], do: 'Kể cho một người thân nghe hai lý do mình muốn đi Nhật, rồi hỏi xem người đó nghĩ gì.', eng: 'Muốn làm tấm acrylic dày 60 cm thì phải dán nhiều tấm lại với nhau. Hãng Nippura đã tự làm ra loại keo để dán. Khi chưa có ai làm trước, kỹ sư phải tự tìm ra cách.' },
     2: { k: ['Khi nghe ai đó giải thích, bạn hãy kiểm tra bằng số liệu rồi hãy tin.', 'Muốn so sánh hai nhóm, bạn tách số liệu ra trước: ca nào, lô nào.', 'Một báo cáo tốt có 3 phần: số liệu, điều mình đang đoán, và giờ sẽ báo lại.'], do: 'Chọn một vấn đề ở trường hoặc ở chỗ làm, rồi ghi số liệu trong 3 ngày.', eng: 'Hayabusa2 đặt mục tiêu lấy về 0,1 gam đất đá, và thực tế đã mang về khoảng 5,4 gam. Mục tiêu có con số cụ thể thì mình mới biết là đã đạt hay chưa.' },
-    3: { k: ['Muốn có visa Kỹ sư cần đủ 4 điều: việc cần chuyên môn, hợp với ngành đã học, lương bằng người Nhật, và công ty có đủ việc kỹ thuật để giao.', 'Thời gian đầu, bạn vẫn có thể ra hiện trường, miễn là để đào tạo, có thời hạn rõ, và người Nhật mới vào cũng làm như vậy.', 'Khi phỏng vấn, bạn nhớ hỏi 3 điều: làm ở hiện trường bao lâu, người Nhật có làm không, và sau đó mình làm gì.'], do: 'Mỗi ngày dành 5 phút đọc to 3 câu hỏi công ty bằng tiếng Nhật.', eng: 'Sony chuyển phần dây dẫn ra phía sau cảm biến, nhờ vậy ánh sáng vào được nhiều hơn. Có khi chỉ cần đổi cách sắp xếp là giải quyết được vấn đề.' },
+    3: { k: ['Với visa Kỹ sư, công việc phải cần chuyên môn và phù hợp với ngành mình đã học. Xem tin tuyển dụng, bạn kiểm tra điều này trước nhé.', 'Kỹ sư dùng tiếng Nhật mỗi ngày: nghe chỉ thị, dùng phần mềm, đọc bản vẽ. Ra hiện trường học việc cũng tốt, miễn là có thời hạn rõ.', 'Khi phỏng vấn, bạn nhớ hỏi 3 điều: công việc có đúng ngành không, dùng tiếng Nhật lúc nào, và làm ở hiện trường bao lâu.'], do: 'Mỗi ngày dành 5 phút đọc to 3 câu hỏi công ty bằng tiếng Nhật.', eng: 'Sony chuyển phần dây dẫn ra phía sau cảm biến, nhờ vậy ánh sáng vào được nhiều hơn. Có khi chỉ cần đổi cách sắp xếp là giải quyết được vấn đề.' },
     4: { k: ['Cùng một loại visa nhưng công việc có thể khác nhau rất nhiều. Vì vậy, bạn cần xem cụ thể mình sẽ làm việc gì.', 'Chỗ nào chưa rõ thì hỏi trước khi ký. Nhìn cách công ty trả lời, bạn sẽ biết thêm nhiều điều về công ty đó.', 'Lương ghi trên giấy khác với số tiền nhận được. Bạn tính xem còn lại bao nhiêu, rồi mới hứa gửi về nhà.'], do: 'Nhờ một người bạn đóng vai công ty, rồi tập hỏi 3 điều cần hỏi trước khi ký.', eng: 'Người ta hạ chiếc cần trục ở Nagasaki xuống để kiểm tra trước, rồi mới tính cách giữ gìn. Kỹ sư kiểm tra từ trước, chứ không đợi đến lúc hỏng.' },
     5: { k: ['Chọn cách nào cũng có cái được và cái mất. Bạn cần biết điều gì là quan trọng nhất với mình.', 'Ở lại phụ đồng nghiệp thì học nghề nhanh hơn. Nhưng bạn cần hỏi rõ công ty: những giờ đó có được tính lương làm thêm không?', 'Muốn được giao việc khó hơn, bạn vừa phải làm chắc việc đang có, vừa phải nói rõ mình muốn làm gì.'], do: 'Mỗi tối, ghi lại một việc mình đã làm tốt và một việc mình muốn làm khác đi.', eng: 'Hãng Yaskawa làm động cơ điện từ năm 1915, nhưng đến năm 1977 mới bán con robot chạy điện đầu tiên. Họ làm được robot là nhờ đã giỏi về động cơ từ trước.' }
   }

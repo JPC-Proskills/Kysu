@@ -115,6 +115,37 @@
       re(18, 142, 66, 14, 7, OR) + re(80, 142, 222, 14, 7, BL) + re(78, 142, 12, 14, 0, OR) + re(90, 142, 12, 14, 0, BL) + '<circle cx="90" cy="149" r="9" fill="#fff"/>' + ok(90, 149, 6.500) + tt(50, 175, 11, 'Đào tạo', '#9A4B05') + tt(200, 175, 11, 'Công việc chuyên môn', BD);
   };
 
+  /* ga 2 · dồn sức cho phần chuẩn bị: bảng việc, vật liệu xếp sẵn, thanh 8 phần và 2 phần */
+  ST.dandori = function () {
+    var i, t = re(0, 0, 320, 190, 0, '#EAF0FA') + re(0, 126, 320, 64, 0, '#D6DFF0');
+    t += ln('M196 126V52l44-28 44 28v74M196 52h88M240 24v102M196 90h88', WD, 6) + ln('M196 126l44-36 44 36', WE, 4);
+    t += re(18, 16, 104, 92, 5, '#fff') + '<rect x="18" y="16" width="104" height="92" rx="5" fill="none" stroke="' + LINE + '" stroke-width="2.500"/>' + re(18, 16, 104, 17, 5, BL) + tt(70, 28.500, 11, 'Chuẩn bị', '#fff');
+    for (i = 0; i < 4; i++) t += (i < 3 ? re(27, 41 + i * 16, 10, 10, 2.500, GN) + ln('M29.500 ' + (46 + i * 16) + 'l2 2.500 3.500-5', '#fff', 1.800) : box(27, 41 + i * 16, 10, 10, 2.500, '#fff', OR)) + ln('M45 ' + (46 + i * 16) + 'h' + [62, 50, 66, 44][i], LINE, 4);
+    for (i = 0; i < 4; i++) t += re(206, 100 + i * 6.500, 62, 5, 1.500, i % 2 ? '#D9B383' : WD); t += box(272, 104, 26, 22, 2, '#F4DCAB', WE) + ln('M285 104v22', WE, 2);
+    t += fig({ x: 154, y: 150, s: 1.02, c: '#5C7FC9', q: 'vest', hair: 'short', helm: '#fff', d: -1, m: 'smile', half: 1, a: [[-28, -74, -40, -86], [22, -70, 8, -60]], h: '' }) + re(0, 128, 320, 62, 0, '#fff') + re(0, 128, 320, 3, 0, LINE);
+    return t + re(18, 143, 226, 15, 7, OR) + re(236, 143, 10, 15, 0, OR) + re(250, 143, 52, 15, 7, BL) + re(250, 143, 9, 15, 0, BL) + tt(132, 176, 12, 'Chuẩn bị: 8 phần', '#9A4B05') + tt(274, 176, 12, 'Làm: 2 phần', BD);
+  };
+
+  /* ga 3 · ba chữ "hiện": đến nơi, cầm vật thật, ghi số đo */
+  ST.tamhien = function () {
+    function pan(x, c, ja, vi) { return re(x, 8, 98, 174, 10, c) + tt(x + 49, 154, 15, ja, BD) + tt(x + 49, 171, 10.500, vi, INK); }
+    var gear = '', i, a; for (i = 0; i < 8; i++) { a = i * 45; gear += '<rect x="-5.500" y="-29" width="11" height="12" rx="2" fill="#8C97AE" transform="rotate(' + a + ')"/>'; }
+    return re(0, 0, 320, 190, 0, '#fff') + pan(8, '#E3ECFB', '現場', 'Đến hiện trường') + pan(111, '#FFF1CF', '現物', 'Xem vật thật') + pan(214, '#E3F5EA', '現実', 'Nắm sự thật') +
+      re(8, 116, 98, 20, 0, '#C5D2EA') + re(62, 48, 40, 68, 4, BM) + re(69, 56, 26, 22, 2, PALE) + ci(76, 92, 4, RD) + ci(88, 92, 4, '#8FA6D6') + ln('M66 40l-5-8M82 38v-10M96 41l6-7', RD, 3) + fig({ x: 36, y: 132, s: .74, c: '#5C7FC9', q: 'work', hair: 'short', helm: YE, d: 1, m: 'open', l: ['M-5-50L-16-26-26-10', 'M5-50L14-28 16-6'], a: [[-24, -72, -14, -58], [22, -74, 32, -84]] }) +
+      g(160, 68, 1.12, gear + ci(0, 0, 21, '#8C97AE') + ci(0, 0, 21, 'rgba(255,255,255,.18)') + ci(0, 0, 7.500, '#FFF1CF') + ln('M9 6l5 3-1 5 7 4', RD, 3)) + ln('M118 134Q128 112 144 98', '#5C7FC9', 15) + ln('M202 134Q192 112 177 98', '#5C7FC9', 15) + ci(146, 95, 8.500, S1) + ci(175, 95, 8.500, S1) + ln('M150 90l8-6M171 90l-8-6', S1, 6) +
+      box(226, 34, 74, 92, 5, '#fff', LINE) + re(226, 34, 74, 10, 4, GN) + ln('M235 104V58M235 104h56', GR, 2.400) + re(241, 86, 9, 18, 1, BM) + re(254, 78, 9, 26, 1, BM) + re(267, 62, 9, 42, 1, OR) + re(280, 82, 9, 22, 1, BM) + ln('M235 114h42', LINE, 3) + ln('M284 116l18-24', YE, 6) + ln('M284 116l3-4', INK, 4) + ci(303, 94, 7.500, S2);
+  };
+
+  /* ga 3 · kỹ sư vẽ khớp nối ống bằng CAD, sổ ghi từ chuyên môn, Giám đốc đứng xem */
+  ST.son = function () {
+    var scr = re(0, 0, 104, 66, 0, '#22305E') + '<g fill="none" stroke="#7FB4FF" stroke-width="2.400"><path d="M14 20h34q18 0 18 18v18M14 38h30q4 0 4 4v14"/><path d="M10 16h8v26h-8zM44 52h26v8H44z" stroke="#fff"/></g>' + ln('M76 20h16M76 28h12M76 36h16', '#7CE0A6', 2.400);
+    return room('#EEF3FC', '#D5DFF2') + re(16, 20, 62, 46, 3, '#fff') + '<rect x="16" y="20" width="62" height="46" rx="3" fill="none" stroke="' + LINE + '" stroke-width="2.500"/>' + ln('M24 34h30M24 44h44M24 54h36', LINE, 3) +
+      fig({ x: 268, y: 182, s: 1.08, c: '#2B3A6B', q: 'suit', hair: 'side', hc: '#5A5F75', gl: 1, d: -1, m: 'smile', a: [[-24, -70, -14, -54], [22, -68, 16, -50]] }) +
+      fig({ x: 104, y: 204, s: 1.06, c: '#6F8BC2', q: 'work', hair: 'short', d: 1, half: 1, m: 'smile', a: [[-18, -66, 4, -50], [24, -66, 40, -52]] }) +
+      mon(144, 62, 92, 58, '<g transform="scale(.885)">' + scr + '</g>') + re(20, 146, 214, 8, 3, WD) + re(28, 154, 198, 36, 0, WE) +
+      '<g transform="rotate(-4 60 128)">' + box(18, 108, 78, 40, 3, '#FFFEFA', OR) + ln('M50 108v40', '#F2C99A', 2) + tt(34, 124, 10.500, '継手', INK) + tt(73, 124, 8.500, 'khớp nối', INK) + tt(34, 139, 10.500, '公差', INK) + tt(73, 139, 8.500, 'sai số', INK) + '</g>';
+  };
+
   /* ga 3 · kỹ sư thiết kế cầu ra tận nơi xem */
   ST.cau = function () {
     var i, c = '';
@@ -256,5 +287,6 @@
   };
 
   A.STORY = ST;
+  A.fig = fig; /* người vẽ sẵn, kinds-ga3.js dùng lại */
   A.story = function (n, alt) { return ST[n] ? '<svg class="story" viewBox="0 0 320 190" role="img" aria-label="' + String(alt || '').replace(/"/g, '&quot;') + '">' + ST[n]() + '</svg>' : ''; };
 })(window);
