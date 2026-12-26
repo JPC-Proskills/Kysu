@@ -52,14 +52,14 @@ var CDKS_P2 = {
   },
   /* hiện khi đặt mốc chứng chỉ */
   cert: {
-    xd: '施工管理 (せこうかんり) là chứng chỉ quốc gia về quản lý thi công. Kỳ 1 thì chỉ cần đủ 17 tuổi là thi được. Kỳ 2 thì cần có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.',
-    cd: '施工管理 (せこうかんり) là chứng chỉ quốc gia về quản lý thi công. Kỳ 1 thì chỉ cần đủ 17 tuổi là thi được. Kỳ 2 thì cần có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.',
-    ck: 'CAD利用技術者 (キャドりようぎじゅつしゃ) là kỳ thi vẽ CAD của Nhật.',
-    dt: 'QC検定 (キューシーけんてい) là kỳ thi về quản lý chất lượng của Nhật.',
-    nh: '冷凍機械責任者 (れいとうきかいせきにんしゃ) là chứng chỉ dành cho người phụ trách máy lạnh cỡ lớn.',
-    mt: '公害防止管理者 (こうがいぼうしかんりしゃ) là chứng chỉ quốc gia dành cho người quản lý ô nhiễm ở nhà máy.',
-    rd: '統計検定 (とうけいけんてい) là kỳ thi về thống kê của Nhật.',
-    it: '基本情報技術者 (きほんじょうほうぎじゅつしゃ) là chứng chỉ quốc gia về kiến thức IT cơ bản.'
+    xd: 'Quản lý thi công (施工管理) là chứng chỉ quốc gia. Kỳ 1 thì chỉ cần đủ 17 tuổi là thi được. Kỳ 2 thì cần có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.',
+    cd: 'Quản lý thi công (施工管理) là chứng chỉ quốc gia. Kỳ 1 thì chỉ cần đủ 17 tuổi là thi được. Kỳ 2 thì cần có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.',
+    ck: 'Đây là kỳ thi vẽ CAD của Nhật (CAD利用技術者).',
+    dt: 'Đây là kỳ thi về quản lý chất lượng của Nhật (QC検定).',
+    nh: 'Đây là chứng chỉ dành cho người phụ trách máy lạnh cỡ lớn (冷凍機械責任者).',
+    mt: 'Đây là chứng chỉ quốc gia dành cho người quản lý ô nhiễm ở nhà máy (公害防止管理者).',
+    rd: 'Đây là kỳ thi về thống kê của Nhật (統計検定).',
+    it: 'Đây là chứng chỉ quốc gia về kiến thức IT cơ bản (基本情報技術者).'
   },
   /* [việc 1–3 năm đầu, việc từ năm 4, chứng chỉ, chứng chỉ bước 2 nếu có] */
   field: {
@@ -106,7 +106,7 @@ CDKS_ACTS[6] = {
         q: 'Nếu là bạn, bạn có đổi việc không? Trong 3 điều quan trọng nhất của bạn, điều nào khiến bạn quyết định như vậy?', s: ['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/'] }] },
     { k: 'price', key: 'price', h: 'Trả thêm bao nhiêu thì bạn đồng ý bỏ?', p: 'Một công ty trả lương cao hơn, nhưng bạn sẽ mất điều này. Bạn bấm dấu cộng đến mức mà mình thấy đồng ý được, giữ nút thì số tăng nhanh hơn.', need: 'Bạn chọn mức cho cả 3 điều nhé.' },
     { k: 'sign3', key: 'sign6', h: 'Làm sao biết công ty có điều này?', p: 'Cả ba thông tin đều có ích. Bạn chọn thông tin đáng tin nhất nhé.', need: 'Bạn trả lời cho cả 3 điều nhé.', after: 'Ba câu hỏi tiếng Nhật này đã được lưu vào Sổ tay. Bạn sẽ dùng khi tập phỏng vấn ở ga 13.',
-      word: { ja: '優先順位', yomi: 'ゆうせんじゅんい', vi: 'thứ tự ưu tiên', note: 'Ở công ty, cấp trên hay hỏi: 優先順位は何ですか。(Em định làm việc nào trước?)' } }
+      word: { ja: '優先順位', yomi: 'ゆうせんじゅんい', vi: 'thứ tự ưu tiên', note: 'Ở công ty, cấp trên hay hỏi: “Em định làm việc nào trước?” (優先順位は何ですか。)' } }
   ],
   saved: [['top', 'Ba điều quan trọng nhất'], ['price', 'Mức lương khiến bạn đồng ý đổi'], ['sign6', 'Câu bạn sẽ hỏi công ty']],
   src: [['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/']]
@@ -164,7 +164,7 @@ CDKS_ACTS[7] = {
 CDKS_ACTS[8] = {
   t: 'Kế hoạch 5 năm, bản đầu tiên', sub: 'Sửa một kế hoạch có lỗi, xếp kế hoạch của bạn, rồi thử xem nếu một mốc bị trễ thì sao', min: 11, lv: 'Khó',
   steps: [
-    { k: 'clash', key: 'clash', h: 'Kế hoạch này sai ở đâu?', p: 'Có bốn mốc đang bị xếp sai năm. Bạn tìm ra và chuyển chúng sang năm phù hợp hơn.', need: 'Bạn sửa hết 4 lỗi nhé.', who: 'Minh là kỹ sư xây dựng. Lúc bay sang Nhật, Minh đã có N3, lương 23 man.', note: '施工管理 (せこうかんり) là chứng chỉ quản lý thi công, phải thi 2 kỳ.',
+    { k: 'clash', key: 'clash', h: 'Kế hoạch này sai ở đâu?', p: 'Có bốn mốc đang bị xếp sai năm. Bạn tìm ra và chuyển chúng sang năm phù hợp hơn.', need: 'Bạn sửa hết 4 lỗi nhé.', who: 'Minh là kỹ sư xây dựng. Lúc bay sang Nhật, Minh đã có N3, lương 23 man.', note: 'Chứng chỉ quản lý thi công (施工管理) phải thi 2 kỳ.',
       lanes: [[1, 'Năm 1'], [2, 'Năm 2'], [3, 'Năm 3'], [4, 'Năm 4'], [5, 'Năm 5'], [6, 'Sau năm 5']],
       items: [
         { id: 'ht', pic: 'wrench', at: 1, t: 'Làm ở công trường, có kế hoạch đào tạo', why: 'Công ty có kế hoạch đào tạo, và nhân viên Nhật mới vào cũng làm như vậy, nên visa cho phép.' },
@@ -173,7 +173,7 @@ CDKS_ACTS[8] = {
         { id: 'gui', pic: 'coins', at: 2, t: 'Gửi về nhà thêm 2 man mỗi tháng', fix: [3, 4, 5, 6], why: 'Đúng rồi. Từ tháng 6 của năm 2, lương của Minh bị trừ thêm thuế cư trú, nên tiền nhận được ít đi. Đến năm 3, Minh mới được tăng lương.', hint: 'Bạn xem đến năm nào thì tiền Minh nhận được tăng lên.' },
         { id: 'n2', pic: 'jp', at: 3, t: 'Đậu N2', why: 'Lúc bay, Minh đã có N3. Học hai năm để lên N2 là hợp lý.' },
         { id: 'do', pic: 'board', at: 3, t: 'Phụ trách đo đạc, được tăng lương', why: 'Sau 2 năm ở công trường thì việc này vừa sức với Minh.' },
-        { id: 'k2', pic: 'docok', at: 3, t: 'Đậu 施工管理 cấp 2, kỳ 2', fix: [5, 6], why: 'Đúng rồi. Muốn thi kỳ 2 phải có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1. Minh đậu kỳ 1 ở năm 2, nên sớm nhất cũng phải đến năm 5.', hint: 'Muốn thi kỳ 2 phải có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.' },
+        { id: 'k2', pic: 'docok', at: 3, t: 'Đậu kỳ 2 chứng chỉ quản lý thi công cấp 2', fix: [5, 6], why: 'Đúng rồi. Muốn thi kỳ 2 phải có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1. Minh đậu kỳ 1 ở năm 2, nên sớm nhất cũng phải đến năm 5.', hint: 'Muốn thi kỳ 2 phải có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1.' },
         { id: 'kem', pic: 'team', at: 4, t: 'Hướng dẫn một kỹ sư mới sang', why: 'Minh đã làm chắc công việc này được 3 năm.' },
         { id: 'vt', pic: 'house', at: 5, t: 'Xin vĩnh trú', fix: [6], why: 'Đúng rồi. Thông thường phải ở Nhật đủ 10 năm mới xin được. Ngoài ra còn phải xét tiếng Nhật và thu nhập.', hint: 'Thông thường, phải ở Nhật bao nhiêu năm thì mới xin được vĩnh trú?' }
       ], after: 'Cả bốn lỗi đều vì còn thiếu một việc phải làm trước, hoặc chưa đủ thời gian. Khi xếp kế hoạch, bạn hãy tự hỏi: “Muốn làm được việc này, mình cần có gì trước?”' },
@@ -184,13 +184,13 @@ CDKS_ACTS[8] = {
         'Ở Nhật, mỗi năm có 2 kỳ thi JLPT, vào Chủ nhật đầu tiên của tháng 7 và tháng 12. Lỡ một kỳ là bạn chậm mất khoảng nửa năm.',
         'Visa Kỹ sư có loại 3 tháng, 1 năm, 3 năm và 5 năm. Từ ngày 1/10/2026, nếu gia hạn tại quầy thì lệ phí là 33.000 yên cho 1 năm, 64.000 yên cho 3 năm và 75.000 yên cho 5 năm.',
         'Thuế cư trú được tính theo thu nhập của năm trước. Vì vậy, người mới đi làm thường đến tháng 6 của năm thứ hai mới bắt đầu bị trừ. Với mức lương 21 man thì khoảng 6.500 yên mỗi tháng.',
-        'Chứng chỉ 施工管理 cấp 2 phải thi 2 kỳ. Theo quy định mới từ năm 2024, muốn thi kỳ 2 phải có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1. Vì vậy, ai đậu kỳ 1 trễ thì kỳ 2 cũng bị trễ theo.',
+        'Chứng chỉ quản lý thi công cấp 2 phải thi 2 kỳ. Theo quy định mới từ năm 2024, muốn thi kỳ 2 phải có 3 năm kinh nghiệm, tính từ sau khi đậu kỳ 1. Vì vậy, ai đậu kỳ 1 trễ thì kỳ 2 cũng bị trễ theo.',
         'Muốn xin vĩnh trú, thông thường phải ở Nhật đủ 10 năm. Theo hướng dẫn mới, phần lớn áp dụng cho hồ sơ nộp từ ngày 1/4/2027, người ta còn xét thêm tiếng Nhật và thu nhập của gia đình. Vì vậy, đủ 10 năm cũng chưa chắc đã được.'],
-        q: 'Trong 5 điều này, điều nào khiến bạn phải sửa lại kế hoạch của mình?', s: ['Bộ Đất đai, Hạ tầng Nhật Bản: thi 施工管理 từ 2024', 'https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo13_hh_000001_00176.html'] }],
-      word: { ja: '計画', yomi: 'けいかく', vi: 'kế hoạch', note: 'Ở công ty, bạn sẽ hay gặp câu: 計画より 遅れて います。(Đang bị trễ so với kế hoạch.)' } }
+        q: 'Trong 5 điều này, điều nào khiến bạn phải sửa lại kế hoạch của mình?', s: ['Bộ Đất đai, Hạ tầng Nhật Bản: thi quản lý thi công từ 2024', 'https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo13_hh_000001_00176.html'] }],
+      word: { ja: '計画', yomi: 'けいかく', vi: 'kế hoạch', note: 'Ở công ty, bạn sẽ hay gặp câu: “Đang bị trễ so với kế hoạch.” (計画より 遅れて います。)' } }
   ],
   saved: [['plan', 'Kế hoạch 5 năm, bản đầu tiên'], ['slip', 'Mốc không được để trễ']],
-  src: [['Bộ Đất đai, Hạ tầng Nhật Bản: thi 施工管理 từ 2024', 'https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo13_hh_000001_00176.html'], ['Agaroot: điều kiện thi kỳ 2', 'https://www.agaroot.jp/kentikusekou/column/2nd-class-qualification-to-take-the-exam/'], ['Financial Field: thuế cư trú năm thứ hai', 'https://financial-field.com/income/entry-301258/2'], ['Tokyo: các tư cách lưu trú và thời hạn', 'https://www.hataraku.metro.tokyo.lg.jp/shiryo/12%20status_of_residence_2.pdf'], ['JETRO: công ty Nishimuragumi', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/213554e6c84444c7.html'], ['Tikme: công việc từng năm của mỗi ngành', 'https://tikme.com/visa/ky-su']]
+  src: [['Bộ Đất đai, Hạ tầng Nhật Bản: thi quản lý thi công từ 2024', 'https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo13_hh_000001_00176.html'], ['Agaroot: điều kiện thi kỳ 2', 'https://www.agaroot.jp/kentikusekou/column/2nd-class-qualification-to-take-the-exam/'], ['Financial Field: thuế cư trú năm thứ hai', 'https://financial-field.com/income/entry-301258/2'], ['Tokyo: các tư cách lưu trú và thời hạn', 'https://www.hataraku.metro.tokyo.lg.jp/shiryo/12%20status_of_residence_2.pdf'], ['JETRO: công ty Nishimuragumi', 'https://www.jetro.go.jp/biz/areareports/special/2024/0304/213554e6c84444c7.html'], ['Tikme: công việc từng năm của mỗi ngành', 'https://tikme.com/visa/ky-su']]
 };
 
 /* ===================== 9 · Khó ===================== */
@@ -217,7 +217,7 @@ CDKS_ACTS[9] = {
         q: 'Nếu muốn đậu N2 sau 1 năm như chị Trân, bạn phải kéo thanh “Mỗi ngày” lên đến mấy giờ?' }] },
     { k: 'goal', key: 'goal', h: 'Mục tiêu đầu tiên của bạn', p: 'Bạn chọn một mốc gần nhất trong kế hoạch 5 năm của mình. Bạn viết đến đâu, khóa học kiểm tra đến đó.', need: 'Bạn viết cho đến khi đủ 5 dấu xanh, và ghi tên người sẽ kiểm tra giúp mình nhé.', phg: 'Ví dụ: Thi N3 được từ 95 điểm trở lên, mỗi phần từ 19 điểm trở lên.', phw: 'Ví dụ: Mỗi ngày làm 1 đề thi thử và ôn 40 từ.',
       how: [{ v: 'giay', t: 'Giấy báo điểm hoặc chứng chỉ' }, { v: 'thu', t: 'Bài thi thử có chấm điểm' }, { v: 'ky', t: 'Thầy Cô hoặc cấp trên xác nhận' }, { v: 'thay', t: 'Mình tự thấy là đã đạt', no: 1 }],
-      word: { ja: '目標', yomi: 'もくひょう', vi: 'mục tiêu', note: 'Bạn tập nói: 7月に N3に 合格します。(Tháng 7, em sẽ thi đậu N3.)' } }
+      word: { ja: '目標', yomi: 'もくひょう', vi: 'mục tiêu', note: 'Bạn tập nói: “Tháng 7, em sẽ thi đậu N3.” (7月に N3に 合格します。)' } }
   ],
   saved: [['pace', 'Kỳ thi và giờ học'], ['goal', 'Mục tiêu đầu tiên']],
   src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['Esutech: phỏng vấn kỹ sư ở công ty Technohama', 'https://www.youtube.com/watch?v=m_Vu5Z2Gnjg']]

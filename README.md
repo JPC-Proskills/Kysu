@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.22.0.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.23.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -16,6 +16,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 - Tab Kỹ thuật (`#/tg`): 23 thành tựu kỹ thuật từ năm 578 đến nay, lọc theo 8 ngành của học viên.
 - Ga 2, chặng 1: câu hỏi mở đầu không có đáp án sai, clip, rồi phỏng vấn cô Wakamiya (`itv` trong content.js). Lời cô dịch từ hai bài phỏng vấn thật, nguyên văn tiếng Nhật và nguồn nằm trong mục gập; hình cô là hình vẽ (`A.waka` trong art.js).
 - Ga 3 có 3 trọng tâm: làm đúng chuyên ngành đã học (`pairs`), tiếng Nhật trong công việc (`jpw`), hiện trường (`site`); phỏng vấn thử (`talk`) hỏi đủ 3 điều này. Máy đang học dở bản cũ được chuyển số màn và số chặng bằng `cut22` trong engine.js.
+- Đây là môn Kỹ năng, nên tiếng Việt luôn đứng trước, tiếng Nhật chỉ là chú thích nhỏ bên dưới hoặc trong ngoặc. Dùng `E.jpH` cho lời thoại, `E.oj(vi, ja)` cho câu để chọn, `E.jl(ja, yomi)` cho dòng chữ Nhật (bấm vào thì hiện cách đọc), `E.jaBox` cho câu gốc tiếng Nhật trong hộp Bài học. Ga 11 tập hỏi lại và nhắc lại để xác nhận, phần nghe tiếng Nhật không bắt buộc (`rp` là câu nhắc lại, trong `CDKS_EAR`; phần tử thứ 9 của mỗi từ trong `CDKS_JARGON` là câu dịch từng chữ). Ga 13 soạn bài bằng tiếng Việt trước, bản tiếng Nhật để tập đọc nằm ở trang sau.
 - Lời trích của người Nhật và công ty nằm trong hộp Bài học, giống tờ giấy memo (`voiceH` trong engine.js).
 - Mỗi ga có bài đọc thêm (bấm mới mở). Bài về anh Bách ở ga 1 là dạng trò chuyện (`chat` trong content.js): học viên bấm câu hỏi, câu trả lời lấy nguyên văn từ bài gốc, câu dài thì tách thành nhiều tin nhắn. Ga 2, 3, 5, 7, 8, 10, 11, 16 và 19 có lời của lãnh đạo công ty Nhật hoặc người đi trước, kèm nguồn và ngày.
 - Khóa có 82 chặng (100 màn), khoảng 280 phút, chưa tính 2 phút đúc kết mỗi ga. Góc kỹ năng có ở ga 1 đến 5, 7, 8, 11, 13, 14, 17, 18, 19. Thói quen để rèn có ở ga 1 đến 6, 8, 10, 11, 14, 17, 18, 19; ga 12 và 14 có thêm một gợi ý không bắt buộc.

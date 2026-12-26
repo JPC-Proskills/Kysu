@@ -76,7 +76,7 @@
             '<div class="foc">' + z.o.filter(function (c) { return !dn || p.indexOf(c) >= 0; }).map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (p.indexOf(c) >= 0) + '"' + (dn ? ' disabled' : '') + '><i>' + A.ic('check', 14) + '</i>' + esc(s.c[c]) + '</button>'; }).join('') + '</div>' +
             (dn ? '' : '<button type="button" class="btn btn--soft" id="fgo"' + (p.length === 3 ? '' : ' disabled') + '>' + (p.length === 3 ? 'Gửi tin này' : 'Đã chọn ' + p.length + '/3') + '</button>') +
             (r ? '<div class="for" id="frr" role="status">' + z.y.filter(function (c) { return r.indexOf(c) < 0; }).slice(0, 1).map(function (c) { return '<p><small>Còn thiếu, nên ' + esc(k === 1 ? 'bạn ấy' : 'người nghe') + ' hỏi lại</small>' + esc(z.m[c]) + '</p>'; }).join('') + r.filter(function (c) { return z.y.indexOf(c) < 0; }).slice(0, 1).map(function (c) { return '<p><small>Câu “' + esc(s.c[c]) + '” thì chưa cần</small>' + esc(z.z[c]) + '</p>'; }).join('') + '</div>' : '') +
-            (dn ? '<div class="for y" id="fok' + k + '"><p><small>' + esc(z.n) + ' trả lời</small>' + esc(z.ok) + '</p></div>' + '<p class="lt">Mở đầu bằng tiếng Nhật</p>' + E.jpH(z.j) : '') + '</section>';
+            (dn ? '<div class="for y" id="fok' + k + '"><p><small>' + esc(z.n) + ' trả lời</small>' + esc(z.ok) + '</p></div>' + '<p class="lt">Câu mở đầu</p>' + E.jpH(z.j) : '') + '</section>';
         })(s.to[i], i);
         return n < s.to.length ? h : h + '<div class="pgb" id="foe">' + shinSay(s.why, 'proud') + '</div>' + E.voiceH(s.v) + '<div class="pgb">' + shinSay(s.after, 'proud') + '</div>' + E.word(s.word) + btn('re', 'Gửi lại bốn tin', 'btn--link');
       },

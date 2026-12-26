@@ -29,9 +29,9 @@
         o = x.o; function off(z) { return Math.abs(l.indexOf(z[0]) - s.items.indexOf(z)); }
         if (o) { far = s.items.slice().sort(function (a, b) { return off(b) - off(a); })[0]; hit = s.items.filter(function (z) { return !off(z); }).length; }
         return head(o ? { h: s.h } : s) + (o ? '<div class="g5 g5--o">' + s.items.map(function (z, i) {
-          var k = l.indexOf(z[0]) + 1; return '<div class="g5__r">' + A.pic(z[0], 36) + '<div><p><b>' + (i + 1) + '. ' + esc(z[1]) + '</b><small lang="ja">' + esc(z[3]) + '</small><i class="' + (k === i + 1 ? 'y' : '') + '">' + (k === i + 1 ? 'Bạn xếp đúng' : 'Bạn xếp thứ ' + k) + '</i></p><div class="g5__b" role="img" aria-label="' + pc(z[2]) + ' công ty chọn"><u style="width:' + z[2] / s.max * 100 + '%"></u></div><strong>' + pc(z[2]) + '</strong></div></div>';
+          var k = l.indexOf(z[0]) + 1; return '<div class="g5__r">' + A.pic(z[0], 36) + '<div><p><b>' + (i + 1) + '. ' + esc(z[1]) + '</b><i class="' + (k === i + 1 ? 'y' : '') + '">' + (k === i + 1 ? 'Bạn xếp đúng' : 'Bạn xếp thứ ' + k) + '</i></p><div class="g5__b" role="img" aria-label="' + pc(z[2]) + ' công ty chọn"><u style="width:' + z[2] / s.max * 100 + '%"></u></div><strong>' + pc(z[2]) + '</strong></div></div>';
         }).join('') + '</div>' + shinSay((off(far) ? 'Bạn xếp đúng chỗ ' + hit + '/' + s.items.length + ' điều. Lệch nhiều nhất là ' + low(far[1]) + ': bạn xếp thứ ' + (l.indexOf(far[0]) + 1) + ', thực tế đứng thứ ' + (s.items.indexOf(far) + 1) + '. ' : 'Bạn xếp đúng cả ' + s.items.length + ' điều! ') + s.after, 'wow') + '<div class="qbox" id="g5c"><small>' + esc(s.cmp.t) + '</small><p>' + esc(s.cmp.p) + '</p></div><p class="cap">' + esc(s.src) + '</p>' + btn('re', 'Xếp lại', 'btn--link') :
-          '<div class="g5p">' + s.ord.map(function (i) { var z = s.items[i], k = l.indexOf(z[0]) + 1; return '<button type="button" data-k="' + z[0] + '" aria-pressed="' + (k > 0) + '"><i>' + (k || '') + '</i>' + A.pic(z[0], 36) + '<span><b>' + esc(z[1]) + '</b><small lang="ja">' + esc(z[3]) + '</small></span></button>'; }).join('') + '</div>' + btn('go', 'Xem kết quả', 'btn--soft'));
+          '<div class="g5p">' + s.ord.map(function (i) { var z = s.items[i], k = l.indexOf(z[0]) + 1; return '<button type="button" data-k="' + z[0] + '" aria-pressed="' + (k > 0) + '"><i>' + (k || '') + '</i>' + A.pic(z[0], 36) + '<span><b>' + esc(z[1]) + '</b></span></button>'; }).join('') + '</div>' + btn('go', 'Xem kết quả', 'btn--soft'));
       },
       w: function (s) {
         var x = get(s);
@@ -48,7 +48,7 @@
         var x = get(s), r = x.r || (x.r = {}), u = E.U(), n = s.who.filter(function (w, i) { return r[i]; }).length, i, c, all = n >= s.min, w, tag;
         if (u.i == null) { for (i = 0; i < s.who.length && r[i]; i++); u.i = all ? -1 : i; } i = u.i; w = s.who[i]; tag = function (t) { return s.tags.filter(function (z) { return z[0] === t; })[0]; };
         c = '<div class="pnl__t">' + s.who.map(function (z, k) { return '<button type="button" data-i="' + k + '" aria-pressed="' + (k === i) + '" class="' + (r[k] ? 'dn' : '') + '" aria-label="' + esc(z.n) + '">' + A.pic(z.pic, 34) + (r[k] ? '<em>' + A.pic(tag(z.t)[2], 18) + '</em>' : '') + '</button>'; }).join('') + '</div>';
-        if (w) return head(s) + c + '<article class="pnl"><header><b>' + esc(w.n) + '</b><span lang="ja">' + esc(w.jn) + '</span><small>' + esc(w.r) + '</small></header><blockquote><p lang="ja">「' + esc(w.ja.replace(/^「(.+?)」/, '『$1』')) + '」</p>' + spk(w.ja) + '<p>“' + esc(w.vi.replace(/[“”]/g, function (m) { return m === '“' ? '‘' : '’'; })) + '”</p></blockquote>' +
+        if (w) return head(s) + c + '<article class="pnl"><header><b>' + esc(w.n) + '</b><span lang="ja">' + esc(w.jn) + '</span><small>' + esc(w.r) + '</small></header><blockquote><p>“' + esc(w.vi.replace(/[“”]/g, function (m) { return m === '“' ? '‘' : '’'; })) + '”</p>' + E.jaBox(w.ja.replace(/^「(.+?)」/, '『$1』')) + '</blockquote>' +
           (r[i] ? '<div class="pnl__a" id="pa"><b>' + A.pic(tag(w.t)[2], 26) + esc(tag(w.t)[1]) + (r[i] === w.t ? '' : '<small>Bạn chọn: ' + esc(tag(r[i])[1]) + '</small>') + '</b><p>' + esc(w.w) + '</p>' + src(w.s) + '</div>' + btn('nx', all ? 'So các công ty đã đọc' : 'Công ty tiếp theo', 'btn--soft') :
             '<p class="lt">Họ để ý điều gì trước?</p><div class="pnl__q">' + s.tags.map(function (z) { return '<button type="button" data-t="' + z[0] + '">' + A.pic(z[2], 32) + '<b>' + esc(z[1]) + '</b></button>'; }).join('') + '</div>') + '</article>';
         return head({ h: 'Bạn hợp với công ty nào?', p: s.after }) + c + '<div class="pnl__s">' + s.tags.map(function (z) { return '<div><b>' + A.pic(z[2], 26) + esc(z[1]) + '</b>' + s.who.map(function (k, m) { return r[m] && k.t === z[0] ? '<span>' + esc(k.n.replace(/^(Ông|Xưởng đóng tàu|Công ty) /, '')) + '</span>' : ''; }).join('') + '</div>'; }).join('') + '</div>' + (n < s.who.length ? '<p class="cap">Vẫn còn ' + (s.who.length - n) + ' công ty ở hàng trên. Nếu muốn đọc thêm, bạn bấm vào nhé.</p>' : '') + '<p class="lt">' + esc(s.q) + '</p><div class="sug sug--u">' + s.who.map(function (z, k) { return !r[k] ? '' : '<button type="button" data-h="' + k + '" aria-pressed="' + (x.h === k) + '">' + esc(z.n) + '</button>'; }).join('') + '</div>' + (x.h != null ? area(s.wl, x.w, s.ph, 'w') : '');
@@ -123,34 +123,38 @@
     };
 
     /* ================= ga 11 ================= */
-    /* nghe rồi làm: chọn chỗ đứng, chọn số, xếp thứ tự, chọn câu trả lời */
+    /* nhận việc rồi làm theo: chọn chỗ đứng, chọn số, xếp thứ tự, chọn câu trả lời */
     function its(s) { return W.CDKS_EAR[fld()].concat(s.items); }
     function floor(v, pic) {
       function z(i, x, w, t) { return '<g data-z="' + i + '" role="button" tabindex="0" aria-label="' + t + '" class="spt' + (v === i ? ' on' : '') + '"><rect x="' + x + '" y="0" width="' + w + '" height="180" fill="transparent"/><circle cx="' + (x + w / 2) + '" cy="138" r="19" fill="' + (v === i ? '#2C5BC4' : '#fff') + '" stroke="#2C5BC4" stroke-width="3"/><text x="' + (x + w / 2) + '" y="144" font-size="16" font-weight="800" text-anchor="middle" fill="' + (v === i ? '#fff' : '#2C5BC4') + '">' + (i + 1) + '</text></g>'; }
       return '<svg class="flr" viewBox="0 0 340 180"><rect width="340" height="180" rx="16" fill="#E7EDF8"/><rect width="150" height="180" fill="#FBE7E1"/><g transform="translate(26 14) scale(1.5)">' + A.pic(pic, 64).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</g><rect x="150" width="14" height="180" fill="#FFC93C"/><path d="M150 0h14M150 30l14-14M150 60l14-14M150 90l14-14M150 120l14-14M150 150l14-14M150 180l14-14" stroke="#18203F" stroke-width="2" opacity=".35"/><g transform="translate(226 16) scale(1.2)">' + A.pic('board', 64).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</g>' + z(0, 0, 122, 'Trong khu nguy hiểm') + z(1, 128, 58, 'Trên vạch vàng') + z(2, 192, 148, 'Ngoài vạch vàng') + '</svg>';
     }
+    /* (0.23.0) lời giao việc bằng tiếng Việt: đọc một lần, bấm "Mình nhớ rồi", làm theo; quên thì hỏi lại. Nghe tiếng Nhật là phần thử thêm ở cuối.
+       x.r[i] = { h: số lần hỏi lại, e: số lần sai }; máy học bản cũ còn trường n (số lần nghe), không dùng nữa */
     K.ear = {
       h: function (s) {
-        var x = get(s), l = its(s), r = x.r || (x.r = []), u = E.U(), n = r.length, i, z, w, b = '', no;
+        var x = get(s), l = its(s), r = x.r || (x.r = []), u = E.U(), n = r.length, i, z, w, b = '', rd;
         if (u.i == null) u.i = Math.min(n, l.length); i = u.i; z = l[i]; w = u.w;
-        if (!z) return head({ h: 'Bạn đã xong cả 4 tình huống', p: s.after }) + l.map(function (y, k) { return '<div class="erd"><small>' + esc(y.t) + ', nghe ' + (r[k] || {}).n + ' lần' + ((r[k] || {}).e ? ', sai ' + r[k].e + ' lần' : '') + '</small>' + E.jpH(y) + '</div>'; }).join('') + btn('re', 'Làm lại từ đầu', 'btn--link');
-        u.n = u.n || 0; no = !E.voice() || u.t;
+        if (!z) return head({ h: 'Bạn đã xong cả 4 tình huống', p: s.after }) + l.map(function (y) { return y.k === 'spot' ? E.photo(s.ph) : ''; }).join('') + '<h2 class="pgb">Thử nghe bằng tiếng Nhật</h2><p class="cap">Phần này không bắt buộc. Bạn bấm loa để nghe 4 câu vừa rồi, bấm vào chữ Nhật để xem cách đọc.</p><div class="pgj">' + l.map(function (y, k) { var q = r[k] || {}, m = [q.h ? 'hỏi lại ' + q.h + ' lần' : '', q.e ? 'sai ' + q.e + ' lần' : ''].filter(Boolean).join(', '); return '<div class="erd"><small>' + esc(y.t) + (m ? ', ' + m : '') + '</small>' + E.jpH(y) + '</div>' + (k === 1 ? '</div><div class="pgb">' : ''); }).join('') + '</div>' + btn('re', 'Làm lại từ đầu', 'btn--link');
+        rd = u.rd || u.ok || z.k === 'rep';
         if (z.k === 'spot') b = floor(w, z.pic); else if (z.k === 'num') b = '<div class="enm' + (z.o[0].length > 6 ? ' enm--t' : '') + '">' + z.o.map(function (o, k) { return '<button type="button" data-p="' + k + '" aria-pressed="' + (w === k) + '">' + o + (z.u ? '<small>' + z.u + '</small>' : '') + '</button>'; }).join('') + '</div>';
         else if (z.k === 'seq') { u.s = u.s || []; b = '<div class="esq">' + z.o.map(function (o, k) { var m = u.s.indexOf(k); return '<button type="button" data-q="' + k + '" aria-pressed="' + (m >= 0) + '">' + A.pic(o[0], 44) + '<b>' + esc(o[1]) + '</b><i>' + (m < 0 ? '' : m + 1) + '</i></button>'; }).join('') + '</div>'; }
-        else b = '<div class="opts opts--1">' + z.o.map(function (o, k) { return '<button type="button" class="opt" data-p="' + k + '" aria-pressed="' + (w === k) + '"><b lang="ja">' + esc(o[0]) + '</b>' + (w === k || u.ok ? '<span>' + esc(o[1]) + '</span>' : '') + '</button>'; }).join('') + '</div>';
-        return head(s) + '<div class="stp3">' + l.map(function (y, k) { return '<i class="' + (k < i ? 'dn' : k === i ? 'on' : '') + '"></i>'; }).join('') + '</div><section class="ear"><small>Tình huống ' + (i + 1) + ': ' + esc(z.t) + '</small><div class="ear__b"><button type="button" class="ear__p" id="ep" aria-label="Nghe">' + A.ic('sound', 34) + '</button><div><button type="button" class="cp" id="es">Nghe chậm</button><button type="button" class="cp" id="et"' + (u.n < 2 && !u.ok ? ' disabled' : '') + '>' + (u.n < 2 && !u.ok ? 'Xem chữ sau 2 lần nghe' : 'Xem chữ') + '</button></div></div>' + (no || u.ok ? '<div class="ear__t">' + (u.ok ? E.jpH(z) : '<b lang="ja">' + esc(z.ja) + '</b><span lang="ja">' + esc(z.yomi) + '</span>') + '</div>' : '') + (E.voice() ? '' : '<p class="cap">Máy của bạn chưa đọc được tiếng Nhật, nên bạn đọc chữ thay nhé.</p>') + '</section><p class="lt">' + esc(z.q) + '</p>' + b +
-          (u.ok ? '<div class="qbox qbox--y" id="eo"><p>' + (z.k === 'rep' ? esc(z.o[z.a][2]) : 'Đúng rồi.') + '</p></div>' + (z.k === 'spot' ? E.photo(s.ph) : '') + btn('en', i + 1 < l.length ? 'Tình huống tiếp theo' : 'Xem lại cả 4 câu', 'btn--soft') : u.no ? '<div class="qbox qbox--n" id="eo"><p>' + esc(u.no) + '</p></div>' : '');
+        else b = '<div class="opts opts--1">' + z.o.map(function (o, k) { return '<button type="button" class="opt" data-p="' + k + '" aria-pressed="' + (w === k) + '">' + E.oj(o[1], o[0]) + '</button>'; }).join('') + '</div>';
+        return head(i || rd ? { h: s.h } : s) + '<div class="stp3">' + l.map(function (y, k) { return '<i class="' + (k < i ? 'dn' : k === i ? 'on' : '') + '"></i>'; }).join('') + '</div><section class="ear"><small>Tình huống ' + (i + 1) + ': ' + esc(z.t) + '</small>' +
+          (!rd || z.k === 'rep' ? '<div class="ear__t">' + E.jpH(z) + '</div>' : u.ok ? '' : '<p class="ear__g">Cấp trên dặn xong rồi. Giờ bạn làm theo nhé.</p>') + (rd ? (u.ok || z.k === 'rep' ? '' : '<button type="button" class="cp" id="ea">Hỏi lại</button>') : '') + '</section>' +
+          (rd ? '<p class="lt">' + esc(z.q) + '</p>' + b : btn('er', 'Mình nhớ rồi')) +
+          (u.ok ? '<div class="qbox qbox--y pgj" id="eo"><p>' + (z.k === 'rep' ? esc(z.o[z.a][2]) : 'Đúng rồi. Bạn nhắc lại để xác nhận: “' + esc(z.rp) + '”') + '</p></div>' + btn('en', i + 1 < l.length ? 'Tình huống tiếp theo' : 'Xem lại cả 4 câu', 'btn--soft pgj') : u.no ? '<div class="qbox qbox--n pgj" id="eo"><p>' + esc(u.no) + '</p></div>' : '');
       },
       w: function (s) {
         var x = get(s), u = E.U(), l = its(s), z = l[u.i];
-        on(q('#re'), 'click', function () { x.r = []; u.i = 0; u.n = 0; u.ok = u.w = u.no = u.s = u.t = null; redo(); }); if (!z) return;
-        function hear(r) { E.speak(z.say || z.yomi, r); u.n++; if (u.n === 2) { E.draw(1); } }
-        function done(v) { var a = z.k === 'seq' ? v.join() === z.a.join() : v === z.a; u.ok = a; if (a) { x.r[u.i] = { n: Math.max(1, u.n), e: u.e || 0 }; u.no = null; } else { u.e = (u.e || 0) + 1; u.no = z.k === 'rep' ? z.o[v][2] : typeof z.no === 'string' ? z.no : z.no[v]; } redo(); E.show(a ? '#en' : '#eo'); }
-        function pick(v) { if (u.ok) return; if (!u.n && E.voice()) { E.say('Bạn bấm nút loa để nghe trước nhé.'); return; } u.w = v; done(v); }
-        on(q('#ep'), 'click', function () { hear(.95); }); on(q('#es'), 'click', function () { hear(.65); }); on(q('#et'), 'click', function () { u.t = 1; E.draw(1); });
+        function clr() { u.n = u.e = 0; u.ok = u.w = u.no = u.s = u.rd = null; }
+        on(q('#re'), 'click', function () { x.r = []; u.i = 0; clr(); redo(); }); if (!z) return;
+        function done(v) { var a = z.k === 'seq' ? v.join() === z.a.join() : v === z.a; u.ok = a; if (a) { x.r[u.i] = { h: u.n || 0, e: u.e || 0 }; u.no = null; } else { u.e = (u.e || 0) + 1; u.no = z.k === 'rep' ? z.o[v][2] : typeof z.no === 'string' ? z.no : z.no[v]; } redo(); E.show(a ? '#en' : '#eo'); }
+        function pick(v) { if (u.ok) return; u.w = v; done(v); }
+        on(q('#er'), 'click', function () { u.rd = 1; E.draw(1); }); on(q('#ea'), 'click', function () { u.rd = null; u.n = (u.n || 0) + 1; u.no = u.w = u.s = null; E.draw(1); });
         each('[data-p]', 'click', function (b) { pick(+at(b, 'data-p')); }); each('[data-z]', 'click', function (b) { pick(+at(b, 'data-z')); }); each('[data-z]', 'keydown', function (b, e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+at(b, 'data-z')); } });
-        each('[data-q]', 'click', function (b) { var k = +at(b, 'data-q'), m = u.s.indexOf(k); if (u.ok) return; if (!u.n && E.voice()) { E.say('Bạn bấm nút loa để nghe trước nhé.'); return; } if (m >= 0) u.s.splice(m); else u.s.push(k); u.no = null; if (u.s.length === z.o.length) { var o = u.s; done(o); if (!u.ok) { u.s = []; E.draw(1); } } else E.draw(1); });
-        on(q('#en'), 'click', function () { u.i++; u.n = 0; u.e = 0; u.ok = u.w = u.no = u.s = u.t = null; redo(); E.into(q('h1'), { block: 'start' }); });
+        each('[data-q]', 'click', function (b) { var k = +at(b, 'data-q'), m = u.s.indexOf(k); if (u.ok) return; if (m >= 0) u.s.splice(m); else u.s.push(k); u.no = null; if (u.s.length === z.o.length) { var o = u.s; done(o); if (!u.ok) { u.s = []; E.draw(1); } } else E.draw(1); });
+        on(q('#en'), 'click', function () { u.i++; clr(); redo(); E.into(q('h1'), { block: 'start' }); });
       },
       ok: function (s) { return its(s).every(function (z, i) { return (get(s).r || [])[i]; }); }
     };
@@ -161,12 +165,12 @@
         var x = get(s), r = x.r || (x.r = {}), l = W.CDKS_JARGON[fld()], n = 0; if (x.f !== fld()) { x.f = fld(); r = x.r = {}; } while (n < l.length && r[n] != null) n++;
         return head(s) + l.map(function (z, i) {
           var v = r[i]; if (i > n) return '';
-          return '<article class="jg" id="jg' + i + '"><header>' + spk(z[0]) + '<p><b lang="ja">' + esc(z[0]) + '</b><span lang="ja">' + esc(z[1]) + '</span></p><small>Thường dùng khi: ' + esc(z[2]) + '</small></header><div class="jg__s">' + spk(z[4]) + '<p><b lang="ja">' + esc(z[3]) + '</b><span lang="ja">' + esc(z[4]) + '</span></p></div><div class="jg__o">' + z[5].map(function (o, k) { return '<button type="button" data-i="' + i + '" data-k="' + k + '"' + (v == null ? '' : ' disabled class="' + (k === z[6] ? 'yes' : k === v ? 'non' : '') + '"') + '>' + esc(o) + '</button>'; }).join('') + '</div>' + (v == null ? '' : '<p class="jgn">' + (v === z[6] ? 'Bạn đoán đúng rồi. ' : '') + esc(z[7]) + '</p>') + '</article>';
+          return '<article class="jg" id="jg' + i + '"><header>' + spk(z[0]) + '<p><b>“' + esc(z[2]) + '”</b></p><small lang="ja">' + esc(z[0]) + ' (' + esc(z[1]) + ')</small></header><div class="jg__s">' + spk(z[4]) + '<p><b>' + esc(z[8]) + '</b>' + E.jl(z[3], z[4]) + '</p></div><div class="jg__o">' + z[5].map(function (o, k) { return '<button type="button" data-i="' + i + '" data-k="' + k + '"' + (v == null ? '' : ' disabled class="' + (k === z[6] ? 'yes' : k === v ? 'non' : '') + '"') + '>' + esc(o) + '</button>'; }).join('') + '</div>' + (v == null ? '' : '<p class="jgn">' + (v === z[6] ? 'Bạn đoán đúng rồi. ' : '') + esc(z[7]) + '</p>') + '</article>';
         }).join('') + (n >= l.length ? shinSay(s.after, 'proud') : '');
       },
       w: function (s) { var x = get(s); each('.jg__o button', 'click', function (b) { var i = +at(b, 'data-i'); x.r[i] = +at(b, 'data-k'); redo(); E.show(q('#jg' + (i + 1)) ? '#jg' + (i + 1) : '.shin'); }); },
       ok: function (s) { var x = get(s), l = W.CDKS_JARGON[fld()]; return x.f === fld() && l.every(function (z, i) { return (x.r || {})[i] != null; }); },
-      val: function (s, x) { return x.f ? W.CDKS_JARGON[x.f].map(function (z) { return z[0] + ' (' + z[1] + '): ' + z[5][z[6]]; }).join('\n') : ''; }
+      val: function (s, x) { return x.f ? W.CDKS_JARGON[x.f].map(function (z) { return '“' + z[2] + '” (' + z[0] + ', ' + z[1] + '): ' + z[5][z[6]]; }).join('\n') : ''; }
     };
 
     /* nghe giao việc rồi ghép câu nhắc lại */
@@ -175,19 +179,19 @@
         var x = get(s), dn = x.n || 0, u = E.U(), c = u.c || (u.c = []);
         return head(s) + s.items.map(function (z, i) {
           if (i > dn) return ''; var ok = i < dn, l = ok ? z.a : c;
-          return '<section class="ech"><small>Lần ' + (i + 1) + '</small><div class="ech__b">' + A.boss(ok ? 'smile' : 'hi') + '<div class="ech__m">' + E.jpH(z, !ok) + '</div></div>' +
-            (ok ? '' : '<div class="ech__p">' + z.p.map(function (o, k) { return '<div>' + o.map(function (t, m) { return '<button type="button" lang="ja" data-k="' + k + '" data-m="' + m + '" aria-pressed="' + (c[k] === m) + '">' + esc(t) + '</button>'; }).join('') + '</div>'; }).join('') + '</div>') +
-            '<div class="ech__y"><p lang="ja">' + (z.p.map(function (o, k) { return l[k] == null ? '<i></i>' : esc(o[l[k]]); }).join(z.end ? '、' : ' ') + z.end) + '</p>' + (ok ? spk(z.p.map(function (o, k) { return o[l[k]]; }).join('、') + z.end) : '') + '</div>' +
-            (ok ? '<div class="ech__r"><b lang="ja">' + esc(z.ok) + '</b><span>' + esc(z.okv) + '</span></div>' : (u.no ? '<div class="qbox qbox--n" id="ecn"><p>' + esc(u.no) + '</p></div>' : '') + btn('ec', 'Nói lại câu này', 'btn--soft')) + '</section>';
+          return '<section class="ech"><small>Lần ' + (i + 1) + '</small><div class="ech__b">' + A.boss(ok ? 'smile' : 'hi') + '<div class="ech__m">' + E.jpH(z) + '</div></div>' +
+            (ok ? '' : '<div class="ech__p">' + z.v.map(function (o, k) { return '<div>' + o.map(function (t, m) { return '<button type="button" data-k="' + k + '" data-m="' + m + '" aria-pressed="' + (c[k] === m) + '">' + esc(t) + '</button>'; }).join('') + '</div>'; }).join('') + '</div>') +
+            '<div class="ech__y"><p>' + z.v.map(function (o, k) { return l[k] == null ? '<i></i>' : esc(o[l[k]]); }).join(z.end ? ', ' : ' ') + z.ve + (ok ? '<small lang="ja">' + esc(z.p.map(function (o, k) { return o[l[k]]; }).join(z.end ? '、' : ' ') + z.end) + '</small>' : '') + '</p>' + (ok ? spk(z.p.map(function (o, k) { return o[l[k]]; }).join('、') + z.end) : '') + '</div>' +
+            (ok ? '<div class="ech__r"><b>' + esc(z.okv) + '</b><span lang="ja">' + esc(z.ok) + '</span></div>' : (u.no ? '<div class="qbox qbox--n" id="ecn"><p>' + esc(u.no) + '</p></div>' : '') + btn('ec', 'Nói lại câu này', 'btn--soft')) + '</section>';
         }).join('') + (dn >= s.items.length ? shinSay(s.after, 'proud') + this.wd(s.word) : '');
       },
-      wd: function (w) { return '<div class="word"><small>Từ hôm nay</small>' + spk(w.ja, 'Nghe từ ' + w.vi) + '<b lang="ja">' + esc(w.ja) + '</b><span lang="ja">' + esc(w.yomi) + '</span><em>' + esc(w.vi) + '</em><p>' + esc(w.note) + '</p></div>'; },
+      wd: function (w) { return E.word(w); },
       w: function (s) {
         var x = get(s), u = E.U(), z = s.items[x.n || 0]; if (!z) return;
         each('.ech__p button', 'click', function (b) { u.c[+at(b, 'data-k')] = +at(b, 'data-m'); u.no = null; E.draw(1); });
         on(q('#ec'), 'click', function () {
           var bad = z.p.filter(function (o, k) { return u.c[k] !== z.a[k]; }), part = ['bản vẽ', 'số lượng', 'giờ']; if (z.p.some(function (o, k) { return u.c[k] == null; })) { E.say('Bạn chọn đủ các phần nhé.'); return; }
-          if (bad.length) u.no = z.no || 'Cấp trên nói: いいえ、違います。(Không phải đâu.) Bạn nghe lại ' + (bad.length === z.p.length ? 'cả câu' : z.p.map(function (o, k) { return u.c[k] !== z.a[k] ? 'phần “' + part[k] + '”' : ''; }).filter(Boolean).join(' và ')) + ' nhé.'; else { x.n = (x.n || 0) + 1; u.c = []; u.no = null; E.speak(z.ok); }
+          if (bad.length) u.no = z.no || 'Cấp trên nói: “Không phải đâu.” (いいえ、違います。) Bạn xem lại ' + (bad.length === z.p.length ? 'cả câu' : z.p.map(function (o, k) { return u.c[k] !== z.a[k] ? 'phần “' + part[k] + '”' : ''; }).filter(Boolean).join(' và ')) + ' nhé.'; else { x.n = (x.n || 0) + 1; u.c = []; u.no = null; E.speak(z.ok); }
           redo(); E.show(bad.length ? '#ecn' : '.ech:last-of-type');
         });
       },
@@ -217,7 +221,7 @@
         var x = get(s), r = x.r || (x.r = {}), n = 0, me = s; while (n < s.items.length && r[n] != null) n++;
         return head(s) + s.items.map(function (z, i) {
           if (i > n) return ''; var t = z.p[0] + z.p[1] + z.p[2], ok = t >= me.sum && z.p.every(function (v) { return v >= me.min; }), v = r[i];
-          return '<article class="mk3' + (v == null ? '' : ' dn') + '" id="mk' + i + '"><header><small>日本語能力試験 N3</small><b>' + esc(z.n) + '</b>' + (v == null ? '' : '<em class="' + (ok ? 'y' : 'n') + '">' + (ok ? 'ĐẬU' : 'TRƯỢT') + '</em>') + '</header><div class="mk3__p">' + z.p.map(function (p, k) { return '<div><small>' + esc(me.cols[k]) + '</small><i><u style="width:' + p / 60 * 100 + '%"' + (v != null && p < me.min ? ' class="lo"' : '') + '></u></i><b>' + p + '<small>/60</small></b></div>'; }).join('') + '</div>' +
+          return '<article class="mk3' + (v == null ? '' : ' dn') + '" id="mk' + i + '"><header><small>Kỳ thi năng lực tiếng Nhật N3</small><b>' + esc(z.n) + '</b>' + (v == null ? '' : '<em class="' + (ok ? 'y' : 'n') + '">' + (ok ? 'ĐẬU' : 'TRƯỢT') + '</em>') + '</header><div class="mk3__p">' + z.p.map(function (p, k) { return '<div><small>' + esc(me.cols[k]) + '</small><i><u style="width:' + p / 60 * 100 + '%"' + (v != null && p < me.min ? ' class="lo"' : '') + '></u></i><b>' + p + '<small>/60</small></b></div>'; }).join('') + '</div>' +
             (v == null ? '<div class="mk3__b"><button type="button" data-i="' + i + '" data-v="1">Đậu</button><button type="button" data-i="' + i + '" data-v="0">Trượt</button></div>' : '<p>' + (!!v === ok ? 'Bạn chấm đúng rồi. ' : 'Bạn chấm chưa đúng. ') + esc(z.w || 'Tổng vừa đúng 95 điểm, và phần nào cũng từ 19 điểm trở lên. Vậy là đủ điều kiện đậu.') + '</p>') + '</article>';
         }).join('') + (n >= s.items.length ? shinSay(s.after, 'proud') : '');
       },
@@ -299,9 +303,9 @@
       h: function (s) {
         var x = get(s), p = x.p || (x.p = {}), u = E.U(), y = yrs(), l = introLines(s), me = this, ev = (d().ev10 || {}).w, a = u.a; if (a == null) { for (a = 0; a < s.parts.length && p[a] != null; a++); u.a = a; }
         return head(s) + (has(ev) ? '<div class="qbox"><small>Chuyện thật bạn đã viết ở ga 10</small><p>' + esc(ev) + '</p></div>' : '') + (s.field[fld()][3] ? '<div class="yrs"><span>Chuyên ngành</span>' + s.field[fld()][3].map(function (z, i) { return '<button type="button" class="cp" style="width:auto;padding:0 14px" data-mj="' + i + '" aria-pressed="' + (z === major(s)) + '">' + esc(z[2].charAt(0).toUpperCase() + z[2].slice(1)) + '</button>'; }).join('') + '</div>' : '') + (yopt().length ? '<div class="yrs"><span>Bạn đã đi làm mấy năm?</span>' + yopt().map(function (k) { return '<button type="button" class="cp" data-y="' + k + '" aria-pressed="' + (y === YR[k]) + '">' + k + (k === 5 ? '+' : '') + '</button>'; }).join('') + '</div>' : '') + s.parts.map(function (z, i) {
-          var o = mine(z.o[p[i]], s); if (i !== a) return '<button type="button" class="inr' + (o ? ' dn' : '') + '" data-a="' + i + '"><i>' + (o ? A.ic('check', 16) : i + 1) + '</i><span><b>' + esc(z.t) + '</b>' + (o ? '<small lang="ja">' + esc(exam(o[0].replace('{y}', y ? y[0] : '1年'))) + '</small>' : '') + '</span></button>';
-          return '<section class="ino" id="ino"><h2>' + (i + 1) + '. ' + esc(z.t) + '</h2>' + z.o.map(function (o, k) { o = mine(o, s); if (/\{y\}/.test(o[0]) && !y) return ''; return '<button type="button" data-i="' + i + '" data-k="' + k + '" aria-pressed="' + (p[i] === k) + '"><b lang="ja">' + esc(exam(o[0].replace('{y}', y ? y[0] : ''))) + '</b><small>' + esc(exam(o[2].replace('{yv}', y ? y[2] : ''))) + '</small></button>'; }).join('') + '</section>';
-        }).join('') + (me.ok(s) ? '<div class="ins13" id="scr13"><header><b>Bài của bạn</b><em>khoảng ' + secs(l) + ' giây</em></header>' + l.map(function (z) { return E.jpH(z); }).join('') + '</div>' + btn('all', A.ic('sound', 18) + 'Nghe cả bài', 'btn--soft') + shinSay(s.warn, 'curious') : '');
+          var o = mine(z.o[p[i]], s); if (i !== a) return '<button type="button" class="inr' + (o ? ' dn' : '') + '" data-a="' + i + '"><i>' + (o ? A.ic('check', 16) : i + 1) + '</i><span><b>' + esc(z.t) + '</b>' + (o ? '<small>' + esc(exam(o[2].replace('{yv}', y ? y[2] : '1 năm'))) + '</small>' : '') + '</span></button>';
+          return '<section class="ino" id="ino"><h2>' + (i + 1) + '. ' + esc(z.t) + '</h2>' + z.o.map(function (o, k) { o = mine(o, s); if (/\{y\}/.test(o[0]) && !y) return ''; return '<button type="button" data-i="' + i + '" data-k="' + k + '" aria-pressed="' + (p[i] === k) + '"><b>' + esc(exam(o[2].replace('{yv}', y ? y[2] : ''))) + '</b></button>'; }).join('') + '</section>';
+        }).join('') + (me.ok(s) ? '<div class="ins13" id="scr13"><header><b>Bài của bạn</b><em>khoảng ' + secs(l) + ' giây</em></header>' + l.map(function (z) { return '<p>' + esc(z.vi) + '</p>'; }).join('') + '</div>' + shinSay(s.warn, 'curious') + '<div class="ins13 ins13--j pgb"><header><b>Bản tiếng Nhật để tập đọc</b></header>' + l.map(function (z) { return '<div class="jp">' + spk(z.yomi) + '<div><b lang="ja">' + esc(z.ja) + '</b><span lang="ja">' + esc(z.yomi) + '</span></div></div>'; }).join('') + '</div>' + btn('all', A.ic('sound', 18) + 'Nghe cả bài', 'btn--soft') : '');
       },
       w: function (s) {
         var x = get(s), u = E.U(), me = this;
@@ -309,7 +313,7 @@
         each('[data-k]', 'click', function (b) { var i = +at(b, 'data-i'); x.p[i] = +at(b, 'data-k'); for (u.a = 0; u.a < s.parts.length && x.p[u.a] != null; u.a++); redo(); E.show(me.ok(s) ? '#scr13' : '#ino'); });
         on(q('#all'), 'click', function () { E.speak(introLines(s).map(function (z) { return z.yomi; }).join(' ')); });
       },
-      val: function (s, x) { return x.p && s.parts.every(function (z, i) { return x.p[i] != null; }) ? introLines(s).map(function (z) { return z.ja; }).join('\n') : ''; }
+      val: function (s, x) { return x.p && s.parts.every(function (z, i) { return x.p[i] != null; }) ? introLines(s).map(function (z) { return z.vi; }).join('\n') + '\n\n' + introLines(s).map(function (z) { return z.ja; }).join('\n') : ''; }
     };
 
     /* thu âm: tiếng chỉ nằm trong bộ nhớ của trang, không lưu và không gửi đi */
@@ -321,7 +325,7 @@
       h: function (s) {
         var x = get(s), f = E.stepOf(13, 'pr13'), l = introLines(f), n = R.on || (!x.a ? 'a' : !x.b ? 'b' : ''), u = E.U(), me = this;
         function take(k) { var c = x['c' + k] || (x['c' + k] = {}); return '<section class="tak" id="tk' + k + '"><header><b>Lần ' + (k === 'a' ? 1 : 2) + '</b><em>' + x[k] + ' giây</em></header>' + (R.url[k] ? '<audio controls src="' + R.url[k] + '"></audio>' : '<p class="cap">' + (x.no ? 'Lần này bạn nói mà không thu âm.' : 'Bản thu sẽ bị xóa khi bạn chuyển sang phần khác.') + '</p>') + '<div class="tak__c">' + s.chk.map(function (t, i) { return '<label class="ck1"><input type="checkbox" data-t="' + k + '" data-i="' + i + '"' + (c[i] ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('') + '</div></section>'; }
-        return head(s) + '<div class="prm' + (u.hd ? ' hd' : '') + '">' + l.map(function (z) { return '<p lang="ja">' + esc(z.ja) + '</p>'; }).join('') + '<button type="button" class="cp" id="hd" aria-pressed="' + !!u.hd + '">' + (u.hd ? 'Hiện chữ' : 'Che chữ') + '</button></div>' +
+        return head(s) + '<div class="prm' + (u.hd ? ' hd' : '') + '">' + l.map(function (z) { return '<p>' + esc(z.vi) + '<small lang="ja">' + esc(z.ja) + '</small></p>'; }).join('') + '<button type="button" class="cp" id="hd" aria-pressed="' + !!u.hd + '">' + (u.hd ? 'Hiện chữ' : 'Che chữ') + '</button></div>' +
           (R.on ? '<div class="rcb on"><b id="rt">0</b><span>giây, tối đa ' + s.max + '</span>' + btn('sp', 'Dừng', '') + '</div>' : '') + (x.a && R.on !== 'a' ? take('a') + '<p class="lt" id="fx">Ở lần 2, bạn muốn sửa điểm nào?</p><div class="sug sug--u">' + s.fix.map(function (t, i) { return '<button type="button" data-f="' + i + '" aria-pressed="' + (x.fix === i) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
           (n && !R.on && (n === 'a' || x.fix != null) ? '<div class="rcb" id="rcb"><button type="button" class="rcb__m" id="go" aria-label="Bắt đầu lần ' + (n === 'a' ? 1 : 2) + '"><i></i></button><span>Bấm để ' + (x.no ? 'nói' : 'thu') + ' lần ' + (n === 'a' ? 1 : 2) + '</span></div>' : '') + (x.b && R.on !== 'b' ? take('b') + this.cmp(s, x) + shinSay(s.after, 'proud') + btn('re', 'Thu lại từ đầu', 'btn--link') : '') +
           (x.a || R.on ? '' : '<p class="cap">' + esc(s.priv) + '</p>' + (x.no ? '' : btn('nm', 'Không thu âm được? Bạn cứ nói mà không cần thu', 'btn--link')));
@@ -356,10 +360,10 @@
         return l.concat(s.more);
       },
       on: function (s, l) { var t = get(s).t; return t ? l.filter(function (y) { return y.ja === t[0]; })[0] : null; },
-      h: function (s) { var l = this.list(s), z = this.on(s, l); return head(s) + '<div class="ech__b">' + A.boss(z ? 'smile' : 'hi') + '<div class="ech__m">' + E.jpH(s.lead) + '</div></div><p class="lt">Bạn hỏi lại</p><div class="opts opts--1">' + l.map(function (y, i) { return '<button type="button" class="opt" data-i="' + i + '" aria-pressed="' + (y === z) + '"><b lang="ja">' + esc(y.ja) + '</b><span>' + esc(y.vi) + '</span></button>'; }).join('') + '</div>' + (z ? '<div id="aqz">' + E.jpH(z) + '<div class="qbox"><p>' + esc(z.w) + '</p></div>' + shinSay(s.after, 'proud') + '</div>' : ''); },
+      h: function (s) { var l = this.list(s), z = this.on(s, l); return head(s) + '<div class="ech__b">' + A.boss(z ? 'smile' : 'hi') + '<div class="ech__m">' + E.jpH(s.lead) + '</div></div><p class="lt">Bạn hỏi lại</p><div class="opts opts--1">' + l.map(function (y, i) { return '<button type="button" class="opt" data-i="' + i + '" aria-pressed="' + (y === z) + '">' + E.oj(y.vi, y.ja) + '</button>'; }).join('') + '</div>' + (z ? '<div id="aqz">' + E.jpH(z) + '<div class="qbox"><p>' + esc(z.w) + '</p></div>' + shinSay(s.after, 'proud') + '</div>' : ''); },
       w: function (s) { var x = get(s), l = this.list(s); each('.opt', 'click', function (b) { var y = l[+at(b, 'data-i')]; x.t = [y.ja, y.vi]; redo(); E.speak(y.yomi); E.show('#aqz'); }); },
       ok: function (s) { return !!this.on(s, this.list(s)); },
-      val: function (s, x) { return x.t ? x.t.join('\n') : ''; }
+      val: function (s, x) { return x.t ? x.t[1] + '\n' + x.t[0] : ''; }
     };
     return K;
   };

@@ -24,7 +24,7 @@
         var x = get(s), g = x.g || [], n = g.length, c = x.c || [], m = c.length, me = this, all = m === s.c.length;
         return E.top(s) + E.photo(s.ph) + s.g.slice(0, n + 1).map(function (z, i) {
           var v = g[i]; return '<section class="gs1" id="gs' + i + '"><p class="lt">' + esc(z.q) + '</p><div class="opts opts--1">' + z.o.map(function (o, k) { return '<button type="button" class="opt' + (v == null ? '' : k === z.ok ? ' yes' : k === v ? ' non' : ' oth') + '" data-g="' + k + '"' + (v == null ? '' : ' disabled') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
-            (v == null ? '' : '<blockquote class="gqt"><small>' + (v === z.ok ? 'Bạn đoán đúng rồi.' : 'Chuyện thật thì khác.') + ' Ông Fukui kể:</small><p lang="ja">「' + esc(z.ja) + '」</p><p>' + esc(z.vi) + '</p></blockquote>') + '</section>';
+            (v == null ? '' : '<blockquote class="gqt"><small>' + (v === z.ok ? 'Bạn đoán đúng rồi.' : 'Chuyện thật thì khác.') + ' Ông Fukui kể:</small><p>' + esc(z.vi) + '</p>' + E.jaBox(z.ja) + '</blockquote>') + '</section>';
         }).join('') + (n < s.g.length ? '' : E.voiceH(s.end) + shinSay(s.why) + '<section class="srt pgs" id="srt"><h2 class="pgb" id="srh">' + esc(s.st) + '</h2>' + (all ? '' : '<p class="cap">' + esc(s.sp) + '</p>') + (m ? '<div class="srt__r" id="srr">' + me.fb(s, c, m - 1) + '</div>' : '') +
           (all ? '<div class="srt__e">' + [0, 1].map(function (k) { return '<div class="k' + k + '"><b>' + esc(s.l[k]) + '</b><ul>' + s.c.filter(function (z) { return z[2] === k; }).map(function (z) { return '<li>' + esc(z[1]) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div><p class="cap">Bạn phân loại đúng ' + s.c.filter(function (z, i) { return c[i] === z[2]; }).length + '/' + s.c.length + ' tình huống.</p>' + shinSay(s.after, 'proud') + src(s.src) + btn('re', 'Phân loại lại', 'btn--link') :
             '<div class="srt__s"><article class="srt__c" id="sc">' + A.pic(s.c[m][0], 46) + '<p>' + esc(s.c[m][1]) + '</p><small>' + (m + 1) + '/' + s.c.length + '</small></article></div><div class="row srt__b pgt">' + [0, 1].map(function (k) { return '<button type="button" class="btn btn--soft btn--s k' + k + '" data-c="' + k + '">' + esc(s.l[k]) + '</button>'; }).join('') + '</div>') + '</section>');
@@ -224,7 +224,7 @@
       blocks: function (c, x) { return [{ l: 'Mình đếm hoặc đo', t: x.w }, { l: c.u, bar: [1, 2, 3].map(function (i) { return ['Ngày ' + i, has(x['d' + i]) ? +x['d' + i] : null]; }) }, { l: 'Mình thấy', t: x.r }]; },
       ok: function (x) { return has(x.w) && has(x.d1) && has(x.d2) && has(x.d3) && has(x.r); }, need: 'Bạn ghi đủ số liệu 3 ngày nhé. Chưa đủ 3 ngày thì mai bạn quay lại ghi tiếp.'
     };
-    /* ga 3: ba câu hỏi bằng tiếng Nhật, đánh dấu câu đã đọc trôi chảy */
+    /* ga 3: ba câu hỏi để hỏi công ty, đánh dấu câu đã đọc trôi chảy */
     L.hoi3 = {
       qs: function () { return E.stepOf(3, 'itv3').qs; },
       form: function (c, x) { return '<p class="lt">' + esc(c.q) + '</p>' + this.qs().map(function (z, i) { return '<div class="qa">' + E.jpH(z) + '<label class="ck1"><input type="checkbox" data-c="c' + i + '"' + (x['c' + i] ? ' checked' : '') + '><span>Mình đọc trôi chảy câu này rồi</span></label></div>'; }).join(''); },
@@ -275,10 +275,10 @@
           if (b.pic) { var pw = b.cv ? 330 : 380, hh = pw * b.pic.height / b.pic.width; if (hh > 440) { pw = pw * 440 / hh; hh = 440; } g.drawImage(b.pic, 84, y - 26, pw, hh); y += hh + 22; return; }
           if (b.img) { if (sig && sig.width) { g.drawImage(sig, 470, y - 24, 340, 340 * sig.height / sig.width); y += 340 * sig.height / sig.width; } return; }
           if (b.l) { g.fillStyle = '#4A5275'; g.font = '700 26px ' + F; g.fillText(b.l, 84, y); y += 46; }
-          if (b.ja) { g.fillStyle = '#18203F'; g.font = '700 36px ' + J; y = wrap(g, b.ja, 84, y + 4, 732, 50); g.fillStyle = '#4A5275'; g.font = '400 25px ' + J; y = wrap(g, b.yo, 84, y - 4, 732, 38) + 4; }
+          if (b.ja) { g.fillStyle = '#18203F'; g.font = '700 33px ' + F; y = wrap(g, b.t, 84, y + 2, 732, 46); g.fillStyle = '#4A5275'; g.font = '400 26px ' + J; y = wrap(g, b.ja, 84, y - 2, 732, 40); g.font = '400 23px ' + J; y = wrap(g, b.yo, 84, y - 4, 732, 36) + 4; }
           if (b.jl) { g.fillStyle = '#18203F'; g.font = '500 29px ' + J; y = wrap(g, b.jl, 84, y + 2, 732, 45); }
           if (b.li) b.li.forEach(function (t, i) { g.fillStyle = '#2C5BC4'; g.beginPath(); g.arc(104, y - 11, 21, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 25px ' + F; g.textAlign = 'center'; g.fillText(i + 1, 104, y - 2); g.textAlign = 'left'; g.fillStyle = '#18203F'; g.font = '600 32px ' + I; y = wrap(g, t, 144, y, 670, 44) + 8; });
-          if (b.t) { g.fillStyle = '#18203F'; g.font = (b.big ? '700 39px ' : '500 31px ') + (b.big ? F : I); y = wrap(g, b.t, 84, y, 732, b.big ? 52 : 44); }
+          if (b.t && !b.ja) { g.fillStyle = '#18203F'; g.font = (b.big ? '700 39px ' : '500 31px ') + (b.big ? F : I); y = wrap(g, b.t, 84, y, 732, b.big ? 52 : 44); }
           if (b.line && !b.t) { g.strokeStyle = '#CBD3E8'; g.lineWidth = 3; for (var i = 0; i < b.line; i++) { g.beginPath(); g.moveTo(84, y + 14); g.lineTo(816, y + 14); g.stroke(); y += 58; } }
           if (b.bar) { var m = Math.max.apply(null, b.bar.map(function (z) { return z[1] || 0; })) || 1; b.bar.forEach(function (z) { g.fillStyle = '#18203F'; g.font = '600 28px ' + I; g.fillText(z[0], 84, y + 6); g.fillStyle = '#E9F0FC'; g.fillRect(210, y - 24, 470, 40); g.fillStyle = '#2C5BC4'; g.fillRect(210, y - 24, 470 * Math.max(0, z[1] || 0) / m, 40); g.fillStyle = '#18203F'; g.font = '700 30px ' + F; g.fillText(z[1] == null ? '' : String(z[1]).replace('.', ','), 700, y + 6); y += 58; }); }
           if (b.dots != null) { for (i = 0; i < 21; i++) { g.beginPath(); g.arc(106 + i % 7 * 58, y + Math.floor(i / 7) * 54, 21, 0, 7); g.fillStyle = i < b.dots ? '#1E9E5A' : '#E3E7F5'; g.fill(); } g.fillStyle = '#18203F'; g.font = '800 70px ' + F; g.fillText(b.dots + '/21', 540, y + 78); y += 176; }

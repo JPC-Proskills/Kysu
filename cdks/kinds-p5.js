@@ -173,14 +173,14 @@
       var x = page(), p = hasPlan() ? fin().p : {}, c = document.createElement('canvas'), g = c.getContext('2d'), y, f = E.find(W.CDKS_FIELDS, (d().pf || {}).f || d().field), b = abcDir('b'), j = s.ja[pdir()][x.j || 0], ms, dt = new Date();
       c.width = 1000; c.height = 1414; g.fillStyle = '#fff'; g.fillRect(0, 0, 1000, 1414); g.fillStyle = x.c; g.fillRect(0, 0, 1000, 250);
       function T(t, X, Y, z, w, k) { g.fillStyle = k || '#18203F'; g.font = w + ' ' + z + 'px ' + (w >= 700 ? F : I); g.fillText(t, X, Y); }
-      T('5年後の わたし', 70, 84, 28, 600, 'rgba(255,255,255,.88)'); g.font = '800 56px ' + F; T(wrapT(g, E.S().name || 'Kế hoạch của mình', 860, 1)[0], 70, 156, 56, 800, '#fff'); T((f ? f.t + '. ' : '') + 'Hướng chính: ' + dir(pdir()).t, 70, 208, 26, 600, '#fff');
+      T('Mình của 5 năm sau', 70, 84, 28, 600, 'rgba(255,255,255,.88)'); g.font = '800 56px ' + F; T(wrapT(g, E.S().name || 'Kế hoạch của mình', 860, 1)[0], 70, 156, 56, 800, '#fff'); T((f ? f.t + '. ' : '') + 'Hướng chính: ' + dir(pdir()).t, 70, 208, 26, 600, '#fff');
       y = 316;
       function box(l, t, n) { T(l, 70, y, 23, 700, x.c); y += 42; g.font = '500 29px ' + I; wrapT(g, t || '…', 860, n).forEach(function (z) { T(z, 70, y, 29, 500); y += 40; }); y += 28; }
       box(s.l.why[0], x.why, 3); T('Các mốc chính', 70, y, 23, 700, x.c); y += 30;
       ms = x.m.filter(function (k) { return p[k] != null; }).sort(function (a, e) { return p[a] - p[e]; });
       ms.forEach(function (k, i) { if (i < ms.length - 1) { g.fillStyle = '#CBD3E8'; g.fillRect(87, y + 34, 6, 68); } g.fillStyle = x.c; g.beginPath(); g.arc(90, y + 32, 15, 0, 7); g.fill(); T(YR[p[k]], 130, y + 23, 21, 700, '#4A5275'); g.font = '700 30px ' + F; T(wrapT(g, PL.stone(k).t, 800, 1)[0], 130, y + 60, 30, 700); y += 84; }); y += 44;
       box(s.l.now[0], x.now, 3); box(s.l.help[0], x.help, 2); if (b) box('Nếu không đi được theo hướng chính', dir(b).t, 1);
-      g.fillStyle = '#F1F4FC'; g.fillRect(0, 1234, 1000, 180); T(s.five[0] + j[0], 70, 1296, 33, 700, x.c); T(s.five[2] + low(j[2]), 70, 1338, 23, 500, '#4A5275'); T('Career Design cho Kỹ sư, ' + (dt.getMonth() + 1) + '/' + dt.getFullYear(), 70, 1382, 19, 500, '#4A5275');
+      g.fillStyle = '#F1F4FC'; g.fillRect(0, 1234, 1000, 180); g.font = '700 28px ' + F; wrapT(g, s.five[2] + low(j[2]), 860, 2).forEach(function (z, i) { T(z, 70, 1278 + i * 36, 28, 700, x.c); }); T(s.five[0] + j[0], 70, 1349, 22, 500, '#4A5275'); T('Career Design cho Kỹ sư, ' + (dt.getMonth() + 1) + '/' + dt.getFullYear(), 70, 1382, 19, 500, '#4A5275');
       return c.toDataURL('image/png');
     }
     K.page = {
@@ -191,7 +191,7 @@
         if (!hasPlan()) return noPlan(s);
         return head(s) + '<img class="cardimg pgi" id="pgi" alt="Trang kế hoạch của bạn"><div class="pgc" role="group" aria-label="Màu của trang">' + ['#2149A6', '#137A45', '#A8431C', '#5B3AAE'].map(function (c, i) { return '<button type="button" data-cl="' + c + '" aria-pressed="' + (x.c === c) + '" style="background:' + c + '" aria-label="Màu ' + (i + 1) + '"></button>'; }).join('') + '</div>' +
           area(s.l.why[0], x.why, s.l.why[1], 'why', 130) + '<p class="lt">Bạn chọn ' + s.low + ' hoặc ' + s.max + ' mốc quan trọng nhất</p><div class="sug sug--u pgm">' + ks.map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="' + (x.m.indexOf(k) >= 0) + '"><small>' + YR[p[k]] + '</small>' + esc(PL.stone(k).t) + '</button>'; }).join('') + '</div>' + area(s.l.now[0], x.now, s.l.now[1], 'now', 130) + area(s.l.help[0], x.help, s.l.help[1], 'help', 90) +
-          '<p class="lt">Chọn câu tiếng Nhật ở cuối trang</p><div class="tch">' + j.map(function (z, i) { return '<button type="button" data-j="' + i + '" aria-pressed="' + (x.j === i) + '"><b lang="ja">' + esc(s.five[0] + z[0]) + '</b></button>'; }).join('') + '</div>' + (x.j == null ? '' : '<div id="pgj">' + E.jpH({ ja: s.five[0] + j[x.j][0], yomi: s.five[1] + j[x.j][1], vi: s.five[2] + low(j[x.j][2]) }) + '</div>') +
+          '<p class="lt">Chọn câu để nói bằng tiếng Nhật</p><div class="tch">' + j.map(function (z, i) { return '<button type="button" data-j="' + i + '" aria-pressed="' + (x.j === i) + '">' + E.oj(s.five[2] + low(z[2]), s.five[0] + z[0]) + '</button>'; }).join('') + '</div>' + (x.j == null ? '' : '<div id="pgj">' + E.jpH({ ja: s.five[0] + j[x.j][0], yomi: s.five[1] + j[x.j][1], vi: s.five[2] + low(j[x.j][2]) }) + '</div>') +
           '<div id="pge">' + this.end(s) + '</div>';
       },
       end: function (s) { return this.ok(s) ? '<a class="btn btn--soft" id="dl" download="ke-hoach-5-nam.png">Lưu trang này vào máy</a><p class="cap">Trên iPhone, bạn nhấn giữ vào ảnh ở đầu trang rồi chọn Lưu vào Ảnh.</p>' + shinSay(s.after, 'proud') : ''; },
@@ -206,7 +206,7 @@
         each('[data-j]', 'click', function (b) { var z; x.j = +at(b, 'data-j'); z = s.ja[pdir()][x.j]; rf(); E.speak(s.five[1] + z[1]); E.show('#pgj'); });
       },
       ok: function (s) { if (!hasPlan()) return false; var x = page(), p = fin().p; return has(x.why) && has(x.now) && has(x.help) && x.j != null && x.m.filter(function (k) { return p[k] != null; }).length >= s.low; },
-      val: function (s, x) { if (x.j == null || !hasPlan()) return ''; var p = fin().p; return 'Hướng chính: ' + dir(pdir()).t + '\n' + ['why', 'now', 'help'].map(function (k) { return x[k] ? s.l[k][0] + ': ' + x[k] : ''; }).filter(Boolean).join('\n') + '\nMốc: ' + (x.m || []).filter(function (k) { return p[k] != null; }).map(function (k) { return PL.stone(k).t + ' (' + YR[p[k]].toLowerCase() + ')'; }).join('; ') + '\n' + s.five[0] + s.ja[pdir()][x.j][0]; }
+      val: function (s, x) { if (x.j == null || !hasPlan()) return ''; var p = fin().p; return 'Hướng chính: ' + dir(pdir()).t + '\n' + ['why', 'now', 'help'].map(function (k) { return x[k] ? s.l[k][0] + ': ' + x[k] : ''; }).filter(Boolean).join('\n') + '\nMốc: ' + (x.m || []).filter(function (k) { return p[k] != null; }).map(function (k) { return PL.stone(k).t + ' (' + YR[p[k]].toLowerCase() + ')'; }).join('; ') + '\n' + s.five[2] + low(s.ja[pdir()][x.j][2]) + '\n' + s.five[0] + s.ja[pdir()][x.j][0]; }
     };
 
     /* tập nói: mỗi phần có chữ nhắc và đồng hồ đếm ngược */

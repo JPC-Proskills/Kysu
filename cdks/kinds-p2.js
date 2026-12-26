@@ -105,7 +105,7 @@
       },
       w: function (s) { var x = get(s); each('.sg .opt', 'click', function (b) { x[b.getAttribute('data-v')] = +b.getAttribute('data-i'); redo(); E.show('.sg:last-of-type'); }); },
       ok: function (s) { var x = get(s), o = top3(); return o.length && o.every(function (v) { return x[v] != null; }); },
-      val: function () { return top3().map(function (v) { return V(v).ask.ja + '\n' + V(v).ask.vi; }).join('\n'); }
+      val: function () { return top3().map(function (v) { return V(v).ask.vi + '\n' + V(v).ask.ja; }).join('\n'); }
     };
 
     /* ================= ga 7 ================= */

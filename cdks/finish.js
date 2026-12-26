@@ -26,7 +26,7 @@
     }
     function back(n, tot) {
       var h = '', i; for (i = 1; i <= tot; i++) h += '<li class="' + (S().done[i] ? 'on' : '') + '"><i>' + (S().done[i] ? A.ic('check', 14) : i) + '</i>' + (E.gaOn(i) ? esc(TR.stops[i].ga) : 'Ga ' + i) + '</li>';
-      return '<section class="hero vtk vtk--b" aria-label="Mặt sau vé"><div class="hero__b"><div class="vtk__h"><p><b lang="ja">旅の記録</b><small>Các ga đã qua</small></p><span>' + n + '/' + tot + '</span></div><ul class="vst">' + h + '</ul></div><div class="hero__f slg" id="slg">' + slgH() + '</div></section>';
+      return '<section class="hero vtk vtk--b" aria-label="Mặt sau vé"><div class="hero__b"><div class="vtk__h"><p><b>Các ga đã qua</b><small lang="ja">旅の記録</small></p><span>' + n + '/' + tot + '</span></div><ul class="vst">' + h + '</ul></div><div class="hero__f slg" id="slg">' + slgH() + '</div></section>';
     }
     function flipW() {
       var t = q('#tkf0'), f; if (!t) return; f = t.querySelectorAll('.vtk');
