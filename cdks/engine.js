@@ -762,7 +762,7 @@
   function drawArr(n) {
     var s = TR.stops[n], sh = n === 2, was = U.arr; U.full = 1; bar(); W.scrollTo(0, 0); var m = D.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#4472D6');
     D.title = 'Đến ga ' + s.ga + ' · Career Design cho Kỹ sư';
-    APP.innerHTML = '<section class="arv" id="arv"><div class="arv__in"><div class="arv__sign"><i></i><i></i><div class="arv__bd"><small>' + (n === TOTAL ? 'Ga cuối' : 'Ga ' + no2(n)) + '</small><b lang="ja">' + s.jp + '</b><span lang="ja">' + s.kana + '</span><em>' + esc(s.ga) + '</em></div></div><div class="arv__v">' + TR.wide(n) + '<div class="arv__t">' + (sh ? TR.waves : TR.rail()) + '<span class="arv__w"><span class="arv__sp"><i></i><i></i><i></i></span>' + (sh ? TR.bigShip : TR.bigTrain()) + '</span></div></div>' +
+    APP.innerHTML = '<section class="arv" id="arv"><div class="arv__in"><div class="arv__sign"><i></i><i></i><div class="arv__bd"><small>' + (n === TOTAL ? 'Ga cuối' : 'Ga ' + no2(n)) + '</small><b lang="ja">' + s.jp + '</b><span lang="ja">' + s.kana + '</span><em>' + esc(s.ga) + '</em></div></div><div class="arv__v">' + TR.wide(n) + '<div class="arv__t">' + (sh ? TR.waves : TR.rail()) + '<span class="arv__w"><span class="arv__sp"><i></i><i></i><i></i></span>' + (sh ? TR.bigShip() : TR.bigTrain()) + '</span></div></div>' +
       '<div class="shin">' + A.shin('hi') + '<p>' + esc(GA.arr[n]) + '</p></div>' + btn('in', 'Vào ga thôi!', 'btn--go') + '</div></section>';
     snd(RM || sh ? 'chime' : 'train');
     on(q('#in'), 'click', function () { S.d.av[n] = 1; save(); U = {}; dir = 'fwd'; draw(); });
