@@ -9,12 +9,11 @@ function shinEyes(m,x1,x2,y,r){
   var K="#2A2118";
   function arc(x){ return 'M'+(x-r)+' '+(y+1)+'q'+r+' '+(-r*1.5)+' '+(2*r)+' 0'; }
   function eye(x,R,ox,oy,pr){ return '<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle cx="'+(x+ox)+'" cy="'+(y+oy)+'" r="'+(R*(pr||.6))+'" fill="'+K+'"/><circle cx="'+(x+ox-R*.22)+'" cy="'+(y+oy-R*.25)+'" r="'+(R*.22)+'" fill="#fff"/>'; }
-  if(m==="cheer"||m==="party"||m==="touched") return '<path d="'+arc(x1)+arc(x2)+'" stroke="'+K+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+(m==="touched"?'<path d="M'+(x2+r+1)+' '+(y+3)+'q2 4 0 6q-2-2 0-6z" fill="#7FC4FF"/><path d="M'+(x1-r-1)+' '+(y+3)+'q2 4 0 6q-2-2 0-6z" fill="#7FC4FF"/>':'');
+  if(m==="cheer"||m==="party"||m==="touched"||m==="love") return '<path d="'+arc(x1)+arc(x2)+'" stroke="'+K+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+(m==="touched"?'<path d="M'+(x2+r+1)+' '+(y+3)+'q2 4 0 6q-2-2 0-6z" fill="#7FC4FF"/><path d="M'+(x1-r-1)+' '+(y+3)+'q2 4 0 6q-2-2 0-6z" fill="#7FC4FF"/>':'');
   function shut(x){ return 'M'+(x-r)+' '+(y+.6)+'q'+r+' '+(r*.9)+' '+(2*r)+' 0'; }
   if(m==="blink"||m==="sleep") return '<path d="'+shut(x1)+shut(x2)+'" stroke="'+K+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
   if(m==="squint") return '<path d="M'+(x1-r*.8)+' '+(y-r*.7)+'l'+(r*1.6)+' '+(r*.8)+'l'+(-r*1.6)+' '+(r*.8)+'M'+(x2+r*.8)+' '+(y-r*.7)+'l'+(-r*1.6)+' '+(r*.8)+'l'+(r*1.6)+' '+(r*.8)+'" stroke="'+K+'" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   if(m==="lookL"||m==="lookR"){ var d=m==="lookL"?-1.7:1.7; return eye(x1,r,d,.2)+eye(x2,r,d,.2); }
-  if(m==="love"){ return [x1,x2].map(function(x){ return '<path d="M'+x+' '+(y+r*1.1)+'c'+(-r*2.1)+' '+(-r*1.3)+' '+(-r*1.2)+' '+(-r*2.8)+' 0 '+(-r*1.2)+'c'+(r*1.2)+' '+(-r*1.6)+' '+(r*2.1)+' '+(-r*.1)+' 0 '+(r*1.2)+'z" fill="#F0476F"/>'; }).join(''); }
   if(m==="encourage"||m==="wink"||m==="tongue") return '<path d="'+arc(x1)+'" stroke="'+K+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+eye(x2,r,0,.3);
   if(m==="surprise") return eye(x1,r*1.3,0,0,.34)+eye(x2,r*1.3,0,0,.34)+'<path d="M'+(x1-r)+' '+(y-r*2)+'q'+r+' -3 '+(2*r)+' 0M'+(x2-r)+' '+(y-r*2)+'q'+r+' -3 '+(2*r)+' 0" stroke="'+K+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
   if(m==="sad") return eye(x1,r,0,1.4)+eye(x2,r,0,1.4)+'<path d="M'+(x1-r)+' '+(y-r-1)+'l'+(2*r)+' -2.5M'+(x2+r)+' '+(y-r-1)+'l'+(-2*r)+' -2.5" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/><path d="M'+(x2+2)+' '+(y+r+2)+'q2.4 4.5 0 7q-2.4-2.5 0-7z" fill="#7FC4FF"/>';
@@ -35,19 +34,19 @@ function shinFace(mood,stg){
   return shinEyes(mood,43,57,42,3.8)+(mood==="think"?'<path d="M39 36l7 2M61 36l-7 2" stroke="#2A2118" stroke-width="1.8" stroke-linecap="round"/>':'')+
     (mood==="tongue"?'<g transform="translate(1 -13)">'+T+'</g><path d="M45 48h12q3 2 0 5h-12z" fill="#F2B21B"/>':o?'<path d="M45 48h12q3 2 0 5h-12z" fill="#F2B21B"/><path d="M46 54h9l-3 3z" fill="#D9960A"/>':'<path d="M45 47h12q5 2 1 8q-2-3-13-3z" fill="#F2B21B" stroke="#C48A0A" stroke-width="1"/>');
 }
-/* hình nhỏ quanh Shin: dấu hỏi, trái tim, nốt nhạc... */
+/* hình nhỏ quanh Shin: dấu hỏi, hoa anh đào, nốt nhạc... */
+function flower(x,y,k,c){ var t="",i; for(i=0;i<5;i++) t+='<path d="M0 0C-4.500-3-4-8.500-1.300-9.500L0-8.200 1.300-9.500C4-8.500 4.500-3 0 0z" transform="rotate('+i*72+')"/>'; return '<g transform="translate('+x+' '+y+') scale('+k+')" fill="'+c+'">'+t+'<circle r="1.800" fill="#F2B21B"/></g>'; }
 function shinEx(mood){
   var ex="";
   if(mood==="think") ex='<text x="84" y="22" font-size="20" font-weight="700" fill="#1D5FD1" font-family="Be Vietnam Pro,sans-serif">?</text>';
   if(mood==="party") ex='<rect x="8" y="10" width="5" height="9" rx="1.5" fill="#F2B21B" transform="rotate(-20 10 14)"/><rect x="86" y="8" width="5" height="9" rx="1.5" fill="#E0567F" transform="rotate(25 88 12)"/><circle cx="92" cy="34" r="3" fill="#22A05E"/><circle cx="6" cy="36" r="3" fill="#7A55D3"/>';
   if(mood==="hi") ex='<path d="M86 22l4-6M90 30l7-2M82 15v-6" stroke="#F2B21B" stroke-width="2.5" stroke-linecap="round"/>';
   if(mood==="surprise") ex='<text x="82" y="26" font-size="24" font-weight="800" fill="#E0453A" font-family="Be Vietnam Pro,sans-serif">!</text><path d="M14 22l-5-5M12 32l-7-1" stroke="#E0453A" stroke-width="2.4" stroke-linecap="round"/>';
-  if(mood==="touched") ex='<path class="hrt h1" d="M84 26c-2-3-7-1-5 3l5 5 5-5c2-4-3-6-5-3z" fill="#FF6F9C"/><path class="hrt h2" d="M14 34c-1.6-2.4-5.6-.8-4 2.4l4 4 4-4c1.6-3.2-2.4-4.8-4-2.4z" fill="#FF9CBA"/>';
+  if(mood==="touched"||mood==="love") ex=flower(86,24,.95,"#FF8FB3")+flower(13,31,.7,"#FFB3CB");
   if(mood==="encourage") ex='<path d="M84 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#22A05E"/><path d="M14 26l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#F2B21B"/>';
   if(mood==="pout") ex='<path d="M80 14l4 4M88 12l-2 6M92 20l-6 1M84 24l2-3" stroke="#E0453A" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="22" cy="70" rx="5" ry="3" fill="#FF9FB0" opacity=".8"/><ellipse cx="78" cy="70" rx="5" ry="3" fill="#FF9FB0" opacity=".8"/>';
   if(mood==="sad") ex='<path d="M10 14h16a5 5 0 0 0-5-6 6 6 0 0 0-11 2 3 3 0 0 0 0 4z" fill="#C9D3E6"/><path d="M14 18l-1 4M19 18l-1 4M24 18l-1 4" stroke="#7FA4D8" stroke-width="1.6" stroke-linecap="round"/>';
   if(mood==="sing") ex='<g class="nt"><path d="M84 30V16l9-2v13" stroke="#7A55D3" stroke-width="2.2" fill="none" stroke-linejoin="round"/><ellipse cx="81.500" cy="30" rx="3" ry="2.300" fill="#7A55D3"/><ellipse cx="90.500" cy="27" rx="3" ry="2.300" fill="#7A55D3"/></g><g class="nt nt2"><path d="M14 30V17q5 1 5 6" stroke="#E0567F" stroke-width="2.200" fill="none" stroke-linecap="round"/><ellipse cx="11.500" cy="30" rx="3" ry="2.300" fill="#E0567F"/></g>';
-  if(mood==="love") ex='<path class="hrt h1" d="M84 26c-2-3-7-1-5 3l5 5 5-5c2-4-3-6-5-3z" fill="#FF6F9C"/><path class="hrt h2" d="M14 34c-1.6-2.400-5.600-.8-4 2.400l4 4 4-4c1.600-3.200-2.400-4.800-4-2.400z" fill="#FF9CBA"/>';
   if(mood==="wink"||mood==="tongue") ex='<path class="tw" d="M85 24l2.400 6 6 2.400-6 2.400-2.400 6-2.400-6-6-2.400 6-2.400z" fill="#F2B21B"/>';
   if(mood==="sleep") ex='<g class="zz" fill="#5B7BC9" font-family="Be Vietnam Pro,sans-serif" font-weight="800"><text x="76" y="32" font-size="13">z</text><text x="84" y="20" font-size="17">Z</text></g>';
   if(mood==="stamp") ex='<g class="hk"><path d="M10 34q0-7 7-7t7 7l-2 16H12z" fill="#A5683A"/><path d="M12.500 34q0-4.500 4.500-4.500" stroke="#D9A06C" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="6" y="49" width="22" height="8" rx="2" fill="#C2402C"/></g>';

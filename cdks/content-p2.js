@@ -18,7 +18,7 @@ var CDKS_P2 = {
     nguoi: { t: 'Đồng nghiệp tốt', pic: 'team', bg: 'food', sc: [['team', 30, 22, 1.7], ['talk', 150, 26, 1.3], ['bento', 240, 60, 1]], loss: 'cả ngày gần như không ai nói chuyện với bạn',
       sign: [['Trong 3 năm gần đây, có bao nhiêu người mới vào đã nghỉ việc', 'Nếu nhiều người mới vào đã nghỉ thì thường phải có lý do. Bạn hãy hỏi tiếp xem vì sao.'], ['Ảnh cả công ty đi chơi trên trang web', 'Tấm ảnh chỉ cho thấy một ngày vui. Bạn vẫn chưa biết ngày thường mọi người có giúp nhau không.'], ['Công ty có nhiều người Việt', 'Có người Việt thì dễ nói chuyện hơn, nhưng chưa chắc đã hợp nhau. Có khi bạn còn ít dùng tiếng Nhật hơn.']], ok: 0,
       ask: { ja: 'いっしょに 働く 人は 何人ですか。', yomi: 'いっしょに はたらく ひとは なんにんですか。', vi: 'Em sẽ làm chung với bao nhiêu người ạ?' } },
-    nha: { t: 'Gần gũi gia đình', pic: 'heart', bg: 'dusk', sc: [['house', 24, 20, 1.6], ['heart', 146, 30, 1.2], ['phone', 240, 46, 1]], loss: 'suốt 3 năm không được về thăm nhà',
+    nha: { t: 'Gần gũi gia đình', pic: 'family', bg: 'dusk', sc: [['house', 24, 20, 1.6], ['family', 146, 30, 1.2], ['phone', 240, 46, 1]], loss: 'suốt 3 năm không được về thăm nhà',
       sign: [['Giám đốc nói rằng công ty rất quý trọng gia đình', 'Nghe vậy thì tốt, nhưng bạn vẫn cần biết mình được nghỉ mấy ngày.'], ['Lịch nghỉ cả năm, và đợt nghỉ dài nhất được mấy ngày', 'Đợt nghỉ có đủ dài thì bạn mới về Việt Nam được.'], ['Công ty trả vé máy bay lúc sang Nhật', 'Đó chỉ là vé lượt đi. Bạn cần biết về những lần về thăm nhà sau này.']], ok: 1,
       ask: { ja: '長い 休みは いつ ありますか。', yomi: 'ながい やすみは いつ ありますか。', vi: 'Đợt nghỉ dài là vào lúc nào ạ?' } },
     dai: { t: 'Ổn định lâu dài', pic: 'shield', bg: 'day', sc: [['office', 20, 10, 1.8], ['docok', 160, 36, 1.3], ['shield', 246, 52, 1]], loss: 'hợp đồng ký lại từng năm, năm sau chưa chắc còn việc',
@@ -48,7 +48,7 @@ var CDKS_P2 = {
     quy: { c: 'ts', pic: 'wallet', t: 'Để dành đủ tiền sống 3 tháng, phòng khi cần', z: 1 },
     gui: { c: 'ts', pic: 'coins', t: 'Tháng nào cũng gửi tiền về nhà', i: 'Từ tháng 6 của năm thứ hai, lương của bạn bắt đầu bị trừ thêm thuế cư trú. Với mức lương 21 man thì khoảng 6.500 yên mỗi tháng. Bạn hãy trừ khoản này ra trước rồi mới tính tiền gửi về nhà.' },
     tham: { c: 'ts', pic: 'plane', t: 'Về thăm nhà' },
-    gd: { c: 'ts', pic: 'heart', t: 'Đón vợ, chồng hoặc con sang Nhật', r: [['quy', 0, 'Trước khi đón người nhà sang, bạn nên để dành đủ tiền sống ít nhất 3 tháng.', 1]], i: 'Người sang theo visa Gia đình muốn đi làm thêm thì phải xin phép, và mỗi tuần chỉ được làm tối đa 28 giờ.' }
+    gd: { c: 'ts', pic: 'family', t: 'Đón vợ, chồng hoặc con sang Nhật', r: [['quy', 0, 'Trước khi đón người nhà sang, bạn nên để dành đủ tiền sống ít nhất 3 tháng.', 1]], i: 'Người sang theo visa Gia đình muốn đi làm thêm thì phải xin phép, và mỗi tuần chỉ được làm tối đa 28 giờ.' }
   },
   /* hiện khi đặt mốc chứng chỉ */
   cert: {

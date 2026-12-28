@@ -177,7 +177,7 @@
         var x = get(s), full = x.w && x.a, me = this;
         ['w', 'a'].forEach(function (k) { if (x[k]) x[k] = x[k].replace(/thầy cô/g, 'Thầy Cô'); }); /* bài lưu trước 0.20.15 viết chữ thường */
         function chips(k, l) { return '<div class="hbc">' + l.map(function (t, i) { return '<button type="button" class="cp" data-h="' + k + '" data-i="' + i + '" aria-pressed="' + (x[k] === t) + '">' + esc(t) + '</button>'; }).join('') + '</div><input type="text" maxlength="90" data-hi="' + k + '" value="' + esc(l.indexOf(x[k]) < 0 ? x[k] : '') + '" placeholder="Hoặc bạn tự viết" aria-label="' + (k === 'w' ? 'Khi nào' : 'Sẽ làm gì') + '">'; }
-        return E.top(s) + (s.up ? this.old(s) : '') + E.photo(s.ph) + '<h2>Vì sao kỹ sư cần thói quen này?</h2>' + s.why.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+        return E.top(s) + (s.up ? this.old(s) : '') + '<div class="hbw"><h2>Vì sao kỹ sư cần thói quen này?</h2><div class="hbw__h">' + E.shinDo('hbw__s', 'cheer', ['hop wink', 'wave love', 'hat tongue', 'dance wink', 'spin wave'][+s.key.slice(2) % 5]) + '<p>' + esc(s.sh) + '</p></div></div>' + E.photo(s.ph) + '<section class="hbw">' + s.why.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>' +
           '<div class="hbf pgb"><p class="lt">Khi…</p>' + chips('w', s.w) + '</div><div class="hbf"><p class="lt">Tôi sẽ…</p>' + chips('a', s.a) + '</div>' +
           '<figure class="hbs pgb' + (full ? '' : ' off') + '" id="hs"><figcaption>Công thức của ' + esc(E.S().name || 'bạn') + '</figcaption><p id="hp">' + (full ? esc(this.say(x)) : 'Khi …, tôi sẽ …') + '</p></figure><div id="hg">' + this.go(s, x) + '</div>';
       },

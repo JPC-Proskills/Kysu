@@ -73,7 +73,7 @@ CDKS_ACTS[10] = {
       cmp: { t: 'Còn du học sinh thì muốn công ty nhìn vào điểm nào của mình?', p: '37,8% chọn nhiệt huyết. Nhưng trong 6 điều mà công ty chọn nhiều nhất khi tuyển kỹ sư lại không có điều này.' },
       src: 'Số liệu lấy từ hai khảo sát của Career-tasu: khảo sát 487 công ty lớn ở Nhật, tháng 12/2025, phần tuyển người ngành kỹ thuật; và khảo sát 283 du học sinh, tháng 6–7/2025.' },
     { k: 'panel', key: 'pn10', h: 'Nghe từng công ty nói', p: 'Bạn đọc lời của 3 công ty, rồi chọn xem mỗi công ty để ý điều gì trước nhất.', need: 'Bạn đọc đủ 3 công ty, chọn công ty khó nhất với mình và viết 1 câu nhé.', min: 3,
-      tags: [['jp', 'Tiếng Nhật', 'jp'], ['td', 'Thái độ, tính cách', 'heart'], ['cm', 'Chuyên môn', 'blueprint']],
+      tags: [['jp', 'Tiếng Nhật', 'jp'], ['td', 'Thái độ, tính cách', 'smile'], ['cm', 'Chuyên môn', 'blueprint']],
       who: [
         { n: 'Ông Takano', jn: '髙野剛', r: 'Chủ tịch xưởng kết cấu thép Takano Tekko, Miyagi', pic: 'crane', t: 'td', ja: '言葉よりも表情や振る舞いを見て、誠実さが感じられる人を採用するようにしています。', vi: 'Tôi để ý nét mặt và cách cư xử nhiều hơn là lời nói. Tôi chọn người cho tôi thấy được sự chân thành.', w: 'Ông kể rằng ai đi phỏng vấn cũng nói “có chuyện gì em cũng sẽ cố gắng”, nên nghe câu đó, ông không biết nên chọn ai.', s: 'toh' },
         { n: 'Ông Hanaoka', jn: '花岡善仁', r: 'Quản lý phòng Tổng vụ công ty tái chế Seinan Shoji, Aomori', pic: 'factory', t: 'jp', ja: '仕事に支障のないレベルの日本語ができるのが望ましいです。', vi: 'Chúng tôi cần người có tiếng Nhật đủ để làm việc không bị vướng.', w: 'Trong công ty không có ai giỏi ngoại ngữ để giúp bạn.', s: 'toh' },

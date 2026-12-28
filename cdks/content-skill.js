@@ -30,7 +30,8 @@ var CDKS_SKILL = {
         ],
         after: 'Khi bị nhắc về công việc, bạn nghe hết, hỏi lại chỗ cần sửa, sửa xong thì báo. Còn nếu bị xúc phạm nhiều lần, bạn ghi lại ngày giờ và lời nói, rồi kể với người phụ trách hoặc quầy tư vấn lao động. Ở đó có hỗ trợ tiếng Việt.',
         src: ['Bộ Lao động Nhật, hướng dẫn về quấy rối ở chỗ làm', 'https://www.mhlw.go.jp/content/11900000/000605661.pdf'] },
-      { k: 'habit', key: 'hb1', h: 'Chuẩn bị cho ngày mai', ic: 'plan', ga: 1,
+      { k: 'habit', key: 'hb1',
+          sh: 'Tối nào mình cũng xem trước ngày mai tàu đi đâu. Nhờ vậy, sáng dậy mình không bị cuống.', h: 'Chuẩn bị cho ngày mai', ic: 'plan', ga: 1,
         p: 'Từ ga này, mỗi ga sẽ mời bạn rèn một thói quen nhỏ mà kỹ sư cần đến. Đây là thói quen đầu tiên.',
         why: ['Nhiều công ty Nhật họp ngắn mỗi sáng. Leader hay hỏi: “Hôm nay em làm gì?” Ai viết sẵn từ tối hôm trước thì trả lời được ngay.', 'Còn bây giờ, bạn vừa học tiếng Nhật vừa chuẩn bị phỏng vấn, có khi còn đi làm. Biết trước ngày mai cần làm gì thì bạn sẽ đỡ bỏ sót.'],
         w: ['cắm sạc điện thoại buổi tối', 'ăn tối xong', 'dọn bàn học trước khi đi ngủ'], a: ['viết nhiều nhất 3 việc cho ngày mai', 'viết 1 việc quan trọng nhất của ngày mai', 'chuẩn bị sẵn sách vở và quần áo cho ngày mai'],
@@ -72,7 +73,8 @@ var CDKS_SKILL = {
           'Chuẩn bị xong, Tanaka vẫn ra công trường theo từng công đoạn, xem tận mắt và hỏi thợ: “Chỗ này mình làm thế nào?” Thấy sai sớm thì thợ dễ sửa hơn nhiều so với lúc gần xong.',
           'Nghề khác cũng vậy. Uchiki Noriaki (内木教彰), Giám đốc một công ty lắp điều hòa, có hơn 20 năm trong nghề, viết: “Chuẩn bị giỏi không phải là tài năng, cũng không phải là kinh nghiệm. Đó là thói quen chuẩn bị đều đặn.”'],
           q: 'Ngày mai bạn có việc gì quan trọng? Tối nay, bạn chuẩn bị trước được gì?', s: [['Open House Architect, 29/9/2023: phỏng vấn Tanaka Ryuhei', 'https://oha.openhouse-group.com/architectnow/interview/797/'], ['Uchiki Noriaki, 7/11/2025', 'https://note.com/noritaroo/n/n54446c584fc5']] }] },
-      { k: 'habit', key: 'hb2', h: 'Quan sát, hỏi và ghi lại', ic: 'pen', ga: 2, id: 'memo',
+      { k: 'habit', key: 'hb2',
+          sh: 'Mình lúc nào cũng mang theo một cuốn sổ nhỏ. Thấy gì lạ là mình ghi lại ngay.', h: 'Quan sát, hỏi và ghi lại', ic: 'pen', ga: 2, id: 'memo',
         why: ['Ở ga này, bạn tìm ra nguyên nhân gây lỗi vì xưởng đã ghi số liệu theo từng ca và từng lô thép. Không ai ghi thì chỉ còn cách đoán.', 'Khi mới vào làm, mỗi ngày bạn được chỉ rất nhiều việc. Ghi lại thì bạn không phải hỏi lại cùng một câu.'],
         w: ['Thầy Cô hoặc senpai hướng dẫn', 'thấy một cách làm hay', 'chưa hiểu một lời dặn'], a: ['ghi lại ít nhất một ý vào sổ tay', 'ghi: việc gì, khi nào, cần lưu ý gì', 'hỏi lại một câu rồi ghi câu trả lời'] }
     ]
@@ -99,7 +101,8 @@ var CDKS_SKILL = {
         after: '15 phút này là để sửa những chỗ nhỏ và bình tĩnh lại. Phỏng vấn online cũng vậy: trước giờ hẹn 15 phút, bạn mở máy, thử mic và tắt thông báo.',
         word: { ja: '10時に面接のお約束をいただいている[Tên]です。', yomi: '10じに めんせつの おやくそくを いただいている [Tên]です。', vi: 'Tôi là [Tên], có hẹn phỏng vấn lúc 10 giờ ạ.', note: 'Đây là câu bạn nói với anh/chị phụ trách.' },
         src: [['Mynavi Agent, giờ đến và cách báo khi tới nơi, 7/10/2026', 'https://mynavi-agent.jp/knowledge/interview/1539.html'], ['Recruit Agent, cách ứng xử khi phỏng vấn, 13/8/2026', 'https://www.r-agent.com/guide/?p=2555']] },
-      { k: 'habit', key: 'hb3', note: 'Ngày đầu có thể hơi ngại. Bạn bắt đầu với một người quen trước nhé.', ph: 'hop', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
+      { k: 'habit', key: 'hb3',
+          sh: 'Đến ga nào mình cũng chào thật to. Bạn có nghe thấy không?', note: 'Ngày đầu có thể hơi ngại. Bạn bắt đầu với một người quen trước nhé.', ph: 'hop', h: 'Chào hỏi và cảm ơn', ic: 'talk', ga: 3, id: 'chao',
         why: ['Khi đi phỏng vấn, công ty bắt đầu nhìn bạn từ lúc bạn chào anh/chị phụ trách, chứ không đợi đến câu hỏi đầu tiên. Lúc hồi hộp, mình thường chỉ làm được những gì đã quen.', 'Ở nhà máy và công trường Nhật, mỗi sáng mọi người chào nhau bằng câu chúc làm việc an toàn: “go-anzen ni” (ご安全に). Khi bạn chưa nói được nhiều tiếng Nhật, lời chào là cách dễ nhất để mọi người nhớ bạn.'],
         w: ['bước qua cổng trường hoặc cổng công ty', 'vào lớp và gặp Thầy Cô', 'được ai đó giúp'], a: ['nhìn vào mắt và chào trước bằng tiếng Nhật', 'dừng lại, cúi chào rồi mới đi tiếp', 'cảm ơn và nói rõ vì điều gì'] }
     ]
@@ -126,7 +129,8 @@ var CDKS_SKILL = {
           s: 'Không phải công ty nào cũng làm được như vậy. Nhưng khi quản lý hỏi “Dạo này em thế nào?”, bạn đừng chỉ trả lời “Dạ, em ổn ạ”. Đó là lúc hợp nhất để đưa ra câu hỏi mà bạn vừa viết.' },
         keep: 'Bạn mang câu nào lên lớp?', kp: 'Bạn chọn một câu, rồi sửa lại theo cách nói của mình nếu muốn.',
         after: 'Nỗi lo để trong đầu thì cứ lặp đi lặp lại. Viết thành câu hỏi rồi thì bạn biết mình cần hỏi ai, và hỏi xong là có việc để làm.' },
-      { k: 'habit', key: 'hb4', note: 'Bạn vẫn còn lo cũng không sao. Gọi được tên cảm xúc của mình là bạn đã làm được rồi.', h: 'Nhận biết và điều chỉnh cảm xúc', ic: 'pulse', ga: 4, id: 'camxuc',
+      { k: 'habit', key: 'hb4',
+          sh: 'Mình cũng có lúc lo và bực lắm. Những lúc đó, mình dừng lại, hít thở vài cái rồi mới làm tiếp.', note: 'Bạn vẫn còn lo cũng không sao. Gọi được tên cảm xúc của mình là bạn đã làm được rồi.', h: 'Nhận biết và điều chỉnh cảm xúc', ic: 'smile', ga: 4, id: 'camxuc',
         why: ['Lúc đang lo hoặc đang bực, mình dễ đọc sót một dòng trong hợp đồng, dễ gật đầu khi chưa hiểu, và dễ trả lời tin nhắn quá nhanh.', 'Kỹ sư còn phải quyết định khi có sự cố, lúc ai cũng đang vội. Gọi được tên cảm xúc của mình rồi dừng lại một chút thì đầu óc sẽ rõ hơn.'],
         w: ['nhận ra mình nghĩ đi nghĩ lại một chuyện', 'sắp trả lời một tin nhắn làm mình bực', 'thấy hồi hộp trước khi nói tiếng Nhật'], a: ['viết điều đang lo và một việc mình có thể làm', 'dừng lại, thở chậm 3 nhịp rồi mới làm tiếp', 'gọi tên cảm xúc: mình đang lo, đang bực hay đang mệt'] }
     ]
@@ -155,10 +159,11 @@ var CDKS_SKILL = {
         quiet: 'Ở nhà hay trong lớp, bạn không cần nói to. Chỉ dùng ngón tay chạm vào từng điểm là đã bớt nhầm nhiều rồi. Khi vào xưởng Nhật, bạn làm theo mọi người: vừa chỉ, vừa nói “Yoshi!” (よし), nghĩa là “Được rồi!”.',
         src: ['Bộ Lao động Nhật, trang An toàn ở chỗ làm', 'https://anzeninfo.mhlw.go.jp/yougo/yougo72_1.html'],
         ut: 'Tuần này bạn thử cách này ở đâu?', up: 'Bạn chọn một chỗ mà mình hay làm nhanh cho xong.',
-        use: [['doc', 'Trước khi nộp bài hoặc gửi hồ sơ', 'Chạm vào tên, ngày sinh, số điện thoại, tệp đính kèm'], ['talk', 'Trước khi gửi một tin nhắn quan trọng', 'Chạm vào tên người nhận, giờ hẹn, địa điểm'], ['house', 'Trước khi ra khỏi nhà', 'Chỉ vào bếp, cửa sổ, ổ khóa, ví và điện thoại']],
+        use: [['doc', 'Trước khi nộp bài hoặc gửi hồ sơ', 'Chạm vào tên, ngày sinh, số điện thoại, tệp đính kèm'], ['talk', 'Trước khi gửi một tin nhắn quan trọng', 'Chạm vào tên người nhận, giờ hẹn, địa điểm'], ['door', 'Trước khi ra khỏi nhà', 'Chỉ vào bếp, cửa sổ, ổ khóa, ví và điện thoại']],
         after: 'Người mới hay nghĩ kiểm tra nhiều là chậm. Thật ra 30 giây kiểm tra đỡ mất công hơn nhiều so với một ngày làm lại.',
         word: { ja: '指差確認', yomi: 'ゆびさし かくにん', vi: 'Chỉ tay để kiểm tra', note: 'Ở nhà máy, mọi người thường vừa chỉ vừa nói to (指差呼称).' } },
-      { k: 'habit', key: 'hb5', note: 'Nếu biết mình sẽ trễ mà bạn báo sớm, hôm đó vẫn tính là làm được nhé.', h: 'Đúng giờ, đúng hẹn', ic: 'calendar', ga: 5, id: 'som',
+      { k: 'habit', key: 'hb5',
+          sh: 'Mình lái tàu nên sợ nhất là đến trễ. Trễ một phút thôi là cả ga phải chờ.', note: 'Nếu biết mình sẽ trễ mà bạn báo sớm, hôm đó vẫn tính là làm được nhé.', h: 'Đúng giờ, đúng hẹn', ic: 'calendar', ga: 5, id: 'som',
         why: ['Ở nhà máy, một người đến trễ thì máy sau phải chờ. Ở công trường, xe bê tông đến lúc 8 giờ thì mọi người phải sẵn sàng từ trước 8 giờ.', 'Khi biết mình sẽ trễ, bạn báo sớm và nói rõ mấy giờ xong. Nhờ vậy, người khác mới tin và giao việc khó hơn cho bạn.'],
         w: ['có giờ học hoặc giờ hẹn', 'nhận một việc có hạn nộp', 'biết là mình sẽ trễ'], a: ['đến nơi trước 5 phút', 'ghi ngay hạn nộp vào lịch, và đặt nhắc trước một ngày', 'nhắn ngay cho người đang chờ và nói rõ mấy giờ mình tới'] }
     ]

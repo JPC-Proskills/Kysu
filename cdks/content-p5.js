@@ -22,7 +22,7 @@ CDKS_ACTS[18] = {
         dir: { t: 'Hướng đi', pic: 'plan', q: 'Trong kế hoạch đã có mốc nào giúp bạn đi theo hướng này chưa?' },
         bad: { t: 'Chuyện không may', pic: 'shield', q: 'Trong kế hoạch đã có mốc nào giúp bạn lo được chuyện này chưa?' },
         week: { t: 'Thời gian mỗi tuần', pic: 'calendar', q: 'Vào năm có nhiều mốc nhất, với số giờ này thì bạn có làm kịp không?' },
-        hard: { t: 'Khó khăn năm đầu', pic: 'pulse', q: 'Năm 1 có đang bị xếp quá nhiều việc không?' }
+        hard: { t: 'Khó khăn năm đầu', pic: 'worry', q: 'Năm 1 có đang bị xếp quá nhiều việc không?' }
       } },
     { k: 'plan6', key: 'fin18', min: 6, h: 'Sửa kế hoạch của bạn', p: 'Đây là bản chép lại từ kế hoạch ở ga 8. Bản cũ vẫn còn nguyên để lát nữa bạn so.', need: 'Bạn sửa xong việc nào thì bấm vào việc đó, rồi xem 3 dòng kiểm tra ở cuối nhé.', tabs: [['ng', 'Nghề'], ['jp', 'Bằng cấp'], ['gt', 'Giấy tờ'], ['ts', 'Cuộc sống'], ['own', 'Tự viết']] },
     { k: 'wipe', key: 'wip18', h: 'So bản đầu với bản cuối', p: 'Bạn kéo thanh ở giữa để so hai bản.', need: 'Bạn kéo thanh để so, chọn 1 thay đổi rồi viết lý do nhé.', ph: 'Ví dụ: Ở ga 14, mình thấy mỗi tuần chỉ học được 6 giờ, nên mình dời N2 sang năm 4.',

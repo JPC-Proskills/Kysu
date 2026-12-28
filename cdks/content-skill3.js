@@ -33,7 +33,8 @@
           after: 'Ở công ty Nhật, phần của bạn xong thì vẫn chưa gọi là xong. Cả nhóm xong thì mới là xong.',
           word: { ja: '共有します', yomi: 'きょうゆうします', vi: 'Em xin chia sẻ để cả nhóm cùng biết', note: 'Bạn dùng khi gửi một thông tin vào nhóm chung. Ví dụ: “Em xin chia sẻ chỗ vừa thay đổi ạ.” (変更を 共有します。)' },
           src: [['Persol Excel HR Partners: ba kỹ sư Việt Nam ở công ty làm xe công trình', PERSOL]] },
-        { k: 'habit', key: 'hb14', h: 'Giúp đỡ một việc', ic: 'team', ga: 14, id: 'giup',
+        { k: 'habit', key: 'hb14',
+          sh: 'Thấy bạn cùng ga đang bận, mình hay chạy lại hỏi: “Mình phụ một tay nhé?”', h: 'Giúp đỡ một việc', ic: 'team', ga: 14, id: 'giup',
           why: ['Tuần nào cũng có người bận hơn bạn, và cũng có tuần bạn là người bận nhất. Người hay giúp người khác thì lúc cần cũng dễ nhờ hơn.', 'Giúp một việc nhỏ còn cho bạn biết người khác đang làm gì. Biết việc của nhau thì cả nhóm ít bị sót.'],
           w: ['làm xong phần của mình', 'thấy một bạn đang loay hoay', 'học nhóm xong'], a: ['hỏi “có việc gì mình giúp được không?”', 'nhận giúp một việc nhỏ', 'chỉ lại một điều mà mình vừa hiểu'],
           note: 'Giúp một việc nhỏ thôi là đủ, đừng nhận nhiều đến mức mình không kịp học. Nếu hay thức khuya, bạn thêm thẻ “Ngủ đủ giấc” trong Shin-routine nhé.' }
@@ -68,7 +69,8 @@
           after: 'Gửi xong bốn tin thì vẫn còn một bước: xác nhận. Đến 16 giờ, bạn hỏi lại xem khách đã nhận hàng mới chưa, rồi báo cho Trưởng phòng một câu là đã xong.',
           word: { ja: '不良', yomi: 'ふりょう', vi: 'Hàng lỗi', note: 'Ở xưởng, bạn sẽ nghe từ này hằng ngày, ví dụ: “Có 3 cái bị lỗi.” (不良が 3個 あります。)' },
           src: [['Cục Kinh tế Kansai: phỏng vấn Daiko Seisakusho, 7/2021', DAIKO]] },
-        { k: 'habit', key: 'hb17', note: 'Một câu ngắn là đủ: việc gì, đã xong chưa, còn vướng chỗ nào.', h: 'Báo cáo và xác nhận', ic: 'talk', ga: 17, id: 'horenso',
+        { k: 'habit', key: 'hb17',
+          sh: 'Đến ga nào mình cũng báo về trung tâm một câu. Nhờ vậy, mọi người yên tâm.', note: 'Một câu ngắn là đủ: việc gì, đã xong chưa, còn vướng chỗ nào.', h: 'Báo cáo và xác nhận', ic: 'talk', ga: 17, id: 'horenso',
           why: ['Gặp chuyện khó mà nói sớm thì chuyện nhỏ không thành chuyện lớn. Nhưng lúc rối thì khó mở lời lắm, nên ngày thường bạn phải tập báo cho quen.', 'Bạn có thể tập ngay ở lớp: làm xong bài Thầy Cô giao thì bạn báo một câu. Đừng đợi Thầy Cô hỏi.'],
           w: ['làm xong một việc được giao', 'thấy mình sắp trễ hoặc làm sai', 'biết có người đang đợi việc của mình'], a: ['báo ngay trong ngày hôm đó', 'nhắn một câu có con số và có giờ', 'báo một câu, rồi hỏi người đó cần gì thêm không'] }
       ]
@@ -101,7 +103,8 @@
           after: 'Người mới thấy được những chỗ mà người làm lâu năm đã quen mắt. Vì vậy, vài tháng đầu là lúc bạn nên ghi lại nhiều nhất.',
           word: { ja: 'こう したら どうですか', yomi: 'こう したら どうですか', vi: 'Làm như thế này thì sao ạ?', note: 'Bạn dùng câu này khi đưa ra một ý, rồi chỉ vào hình hoặc ảnh. Trước đó, bạn nên hỏi: “Vì sao mình đang làm theo cách này ạ?” (どうして この やり方ですか。)' },
           src: [['Tạp chí Kojo Kanri 1/2023: phong trào kaizen ở Otsuka Sangyo Material', OTSUKA], ['ITmedia: phỏng vấn ông Kawai Mitsuru, Toyota, 27/3/2018', KAWAI]] },
-        { k: 'habit', key: 'hb18', note: 'Tuần nào chưa nghĩ ra, bạn hỏi một người bạn: “Việc nào làm bạn mất thời gian nhất?”', h: 'Mỗi tuần đề xuất một cải tiến', ic: 'bulb', ga: 18, id: 'viecko', hc: 'Dám thử việc khó', up: 11,
+        { k: 'habit', key: 'hb18',
+          sh: 'Tuần nào mình cũng nghĩ ra một việc nhỏ để chuyến tàu tốt hơn.', note: 'Tuần nào chưa nghĩ ra, bạn hỏi một người bạn: “Việc nào làm bạn mất thời gian nhất?”', h: 'Mỗi tuần đề xuất một cải tiến', ic: 'bulb', ga: 18, id: 'viecko', hc: 'Dám thử việc khó', up: 11,
           ut: 'Bây giờ bạn lên mức khó hơn: ngoài việc dám nói, bạn đưa ra một ý để việc chung tốt hơn.',
           why: ['Đưa ra một ý thì ai cũng ngại. Bạn tập trước với chuyện nhỏ ở lớp, thì khi vào công ty sẽ bớt ngại.', 'Ý của bạn không cần lớn. Bớt được một phút mỗi ngày cho cả lớp 20 người thì một tháng cũng được mấy tiếng rồi.'],
           w: ['phải làm lại một việc lần thứ hai', 'mất thời gian đi tìm đồ hoặc tìm bài', 'học xong buổi cuối tuần'], a: ['viết một câu đề xuất vào sổ', 'nghĩ một cách nhanh hơn rồi thử luôn', 'kể với Thầy Cô hoặc cả nhóm một ý để làm tốt hơn'] }
@@ -126,7 +129,8 @@
           after: 'Kế hoạch 5 năm của bạn cũng có ba thứ này: chất lượng, chi phí và thời hạn. Khi đổi một thứ, bạn nhớ xem hai thứ còn lại.',
           word: { ja: '納期', yomi: 'のうき', vi: 'Hạn giao hàng', note: 'Công ty Nhật rất coi trọng việc giữ đúng hạn giao (納期を 守る).' },
           src: [['Blog công ty Yatabe Meiban, 28/8/2026', YATABE]] },
-        { k: 'habit', key: 'hb19', ph: 's5', h: '5S: gọn và sạch mỗi ngày', ic: 'board', ga: 19, id: '5s', hc: '5S',
+        { k: 'habit', key: 'hb19',
+          sh: 'Trước khi chạy tàu, mình dọn buồng lái cho gọn. Cần gì là lấy được ngay.', ph: 's5', h: '5S: gọn và sạch mỗi ngày', ic: 'board', ga: 19, id: '5s', hc: '5S',
           why: ['5S là bỏ bớt, sắp xếp, quét dọn, giữ sạch và tập thành nếp. Xưởng nào ở Nhật cũng có, và người mới được dạy việc này trước cả việc dùng máy.', 'Bàn gọn thì bạn tìm đồ nhanh, ít nhầm và ít hỏng. Khách Nhật đến xem xưởng cũng nhìn chỗ này đầu tiên.'],
           w: ['học xong, trước khi đứng lên', 'về đến phòng', 'chuẩn bị đi ngủ'], a: ['dọn bàn trong một phút', 'đặt ba món đồ về đúng chỗ', 'bỏ đi một thứ mình không dùng nữa'],
           note: 'Đây là thói quen cuối của khóa này. Bạn chọn một hoặc hai thói quen hợp với mình nhất, và mang theo sang Nhật nhé.' }
@@ -152,5 +156,5 @@
   W.CDKS_ACTS[19].saved.push(['sk19', 'Khi bị giục, bạn sẽ làm gì']);
   /* số bước (số lần bấm Tiếp) của từng màn, đo trên điện thoại cao 760 điểm. Thanh tiến độ cần số này để chia đoạn,
      vì có màn làm xong phần trên thì phần dưới mới hiện. Thêm hay bớt nội dung nhiều thì đo lại; lệch một hai bước cũng không sao. */
-  W.CDKS_GA.pg = { 1: [1, 2, 1, 2, 1, 1, 7, 3], 2: [2, 3, 3, 1, 3, 3], 3: [1, 4, 6, 7, 5, 3, 4], 4: [2, 3, 2, 2, 2, 5, 3], 5: [2, 1, 3, 2, 1, 5, 3], 6: [1, 2, 3, 3, 3], 7: [4, 2, 1, 9], 8: [2, 2, 2, 9, 3], 9: [2, 2, 2], 10: [2, 2, 5, 4, 3, 3], 11: [2, 1, 3, 2, 10, 3], 12: [3, 2, 1, 2], 13: [3, 2, 3, 5, 6], 14: [3, 1, 4, 3, 6, 3], 15: [1, 2], 16: [1, 2, 2], 17: [1, 3, 7, 3], 18: [5, 2, 1, 3, 7, 3], 19: [1, 4, 1, 3, 5, 3] };
+  W.CDKS_GA.pg = { 1: [1, 2, 1, 2, 1, 1, 7, 3], 2: [2, 3, 3, 1, 3, 3], 3: [1, 4, 6, 7, 5, 3, 4], 4: [2, 3, 2, 2, 2, 5, 3], 5: [9, 1, 3, 2, 1, 5, 3], 6: [1, 2, 3, 3, 3], 7: [4, 2, 1, 9], 8: [2, 2, 2, 9, 3], 9: [2, 2, 2], 10: [2, 2, 5, 4, 3, 3], 11: [2, 1, 3, 2, 10, 3], 12: [3, 2, 1, 2], 13: [3, 2, 3, 5, 6], 14: [3, 1, 4, 3, 6, 3], 15: [1, 2], 16: [1, 2, 2], 17: [1, 3, 7, 3], 18: [5, 2, 1, 3, 7, 3], 19: [1, 4, 1, 3, 5, 3] };
 })(window);
