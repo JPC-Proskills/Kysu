@@ -60,7 +60,7 @@
       /* đường tàu 19 ga */
       y = 548; g.strokeStyle = '#FFC93C'; g.lineWidth = 6; g.beginPath(); g.moveTo(140, y); g.lineTo(860, y); g.stroke();
       for (i = 0; i < 19; i++) { X = 140 + i * 40; g.fillStyle = '#FFC93C'; g.beginPath(); g.arc(X, y, i % 18 ? 9 : 16, 0, 7); g.fill(); g.fillStyle = '#1B3C8A'; g.beginPath(); g.arc(X, y, i % 18 ? 4 : 8, 0, 7); g.fill(); }
-      T('首里', 140, 516, 30, 700, '#fff', J); T('札幌', 860, 516, 30, 700, '#fff', J); T('Shuri', 140, 598, 24, 500, '#DCE6FB'); T('Sapporo', 860, 598, 24, 500, '#DCE6FB'); T(dmy(x.t0) + ' đến ' + dmy(x.t1), 500, 598, 24, 600, '#fff');
+      T('沖縄', 140, 516, 30, 700, '#fff', J); T('北海道', 860, 516, 30, 700, '#fff', J); T('Okinawa', 140, 598, 24, 500, '#DCE6FB'); T('Hokkaido', 860, 598, 24, 500, '#DCE6FB'); T(dmy(x.t0) + ' đến ' + dmy(x.t1), 500, 598, 24, 600, '#fff');
       /* mục tiêu */
       g.fillStyle = 'rgba(255,255,255,.96)'; g.beginPath();
       var H, B = [['Mục tiêu quan trọng của mình', x.goal || 'Đi theo kế hoạch 5 năm mà mình đã viết', 38, 700, 2], ['Hướng đi trong 5 năm tới', x.p.dir, 31, 600, 1], ['Việc đang làm mỗi tuần', x.p.now, 31, 600, 2], ['Thói quen đang rèn', x.slg ? '' : x.hb[x.hb.length - 1], 31, 600, 2]].filter(function (b) { return has(b[1]); });
