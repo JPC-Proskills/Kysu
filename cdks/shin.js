@@ -50,6 +50,7 @@ function shinEx(mood){
   if(mood==="love") ex='<path class="hrt h1" d="M84 26c-2-3-7-1-5 3l5 5 5-5c2-4-3-6-5-3z" fill="#FF6F9C"/><path class="hrt h2" d="M14 34c-1.6-2.400-5.600-.8-4 2.400l4 4 4-4c1.600-3.200-2.400-4.800-4-2.400z" fill="#FF9CBA"/>';
   if(mood==="wink"||mood==="tongue") ex='<path class="tw" d="M85 24l2.400 6 6 2.400-6 2.400-2.400 6-2.400-6-6-2.400 6-2.400z" fill="#F2B21B"/>';
   if(mood==="sleep") ex='<g class="zz" fill="#5B7BC9" font-family="Be Vietnam Pro,sans-serif" font-weight="800"><text x="76" y="32" font-size="13">z</text><text x="84" y="20" font-size="17">Z</text></g>';
+  if(mood==="stamp") ex='<g class="hk"><path d="M10 34q0-7 7-7t7 7l-2 16H12z" fill="#A5683A"/><path d="M12.500 34q0-4.500 4.500-4.500" stroke="#D9A06C" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="6" y="49" width="22" height="8" rx="2" fill="#C2402C"/></g>';
   if(mood==="sneeze") ex='<path d="M60 74l12 6M58 78l8 9M62 70l13 0" stroke="#8FC1F2" stroke-width="2.600" stroke-linecap="round"/>';
   return ex;
 }
@@ -95,7 +96,7 @@ var ST = { hi: 'wave', party: 'flap', surprise: 'jolt', think: 'tilt', touched: 
 var IDLE = ['look', 'wink', 'tongue', 'dance', 'hop', 'tilt', 'hat', 'love', 'nap', 'sneeze', 'spin', 'wave', 'flap'], EGG = ['look', 'wink', 'tongue', 'dance', 'hop', 'tilt', 'nap', 'sneeze', 'hat'];
 /* mỗi ga Shin vào ga một kiểu, xoay vòng */
 var ARR = [['toot', 'wave', 'hop'], ['doze', 'wake', 'wave'], ['hide', 'jolt', 'tongue'], ['dance', 'hat', 'wink'], ['look', 'flap', 'love'], ['toot', 'sneeze', 'hat'], ['hide', 'spin', 'wave']];
-AC.toot = [1500, 'sing', 'sing']; AC.doze = [1700, 'sleep', 'sleep'];
+AC.toot = [1500, 'sing', 'sing']; AC.doze = [1700, 'sleep', 'sleep']; AC.stamp = [1000, 'cheer', 'stamp'];
 var RMQ = W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches, last = '', seen = {};
 function find(e, c) { return e.querySelector(c); }
 function face(e, m, x) { var f = find(e, '.fc'), g = find(e, '.ex'); if (f) f.innerHTML = shinFace(m, +e.getAttribute('data-s')); if (g && x != null) g.innerHTML = shinEx(x); }
@@ -115,6 +116,7 @@ function live(e) {
     if (!document.documentElement.contains(e)) return; if (!shown(e)) { wait(900); return; }
     n++; if (n % 2) act(e, 'blink', function () { wait(500 + Math.random() * 700); }); else act(e, pick(egg ? EGG : IDLE), function () { wait(900 + Math.random() * 900); });
   }
+  if (seq && e.hasAttribute('data-o')) { if (Date.now() - (seen[seq] || 0) < 15000) seq = ''; else seen[seq] = Date.now(); } /* data-o: màn vẽ lại thì không diễn lại */
   if (seq) { seq = seq.split(' '); (function nxt() { if (!document.documentElement.contains(e)) return; if (!seq.length) { n = 1; wait(900); return; } act(e, seq.shift(), function () { e._w = setTimeout(nxt, 260); }); })(); }
   /* màn vẽ lại vì học viên vừa bấm thì Shin không chào lại từ đầu */
   else if (ST[m] && !(Date.now() - (seen[m] || 0) < 15000)) { seen[m] = Date.now(); e._w = setTimeout(function () { if (shown(e)) act(e, ST[m], function () { wait(900); }); else wait(900); }, 450); } else wait(1000);

@@ -8,7 +8,7 @@
 (function (W, D) {
   'use strict';
   /* những cặp phải nằm cùng một trang: chỗ kéo, bấm và chỗ xem kết quả */
-  var KEEP = '#qd+.desk,.cap:not(.ctl+.cap):not(.wk+.cap),.pgt,.lab+.lt,.seg2+.ntw,.ntw+.ctl,.seg2+.pcb,.pcb+.ctl,#sb+.ctl,.wkp+.wkr,.wkr+.wk,.wk+.chk,.try+.yb,.try+.tip1,.tip1+.yb,.abt+.abp,#s9+.s9l,#s9p,.cvw+.cvt,.cvt+.cvb,.b3+.b3n,.b3n+.b3q,.rdr+.rdl,.g5+.btn,.g5p+.btn,.yb+#cm,.plc+.btn,.pgj,.paper+.opts,.cardimg+.btn,.cardimg+.pgc,.hbs+.tip,.hbf+.hbf,.seg2+.sl,.wp__h+.wp,.wp+.wp__i,.ino~.inr,.cap+.cll,.k-plan6 .yb+.chk,.k-plan6 .chk+.req,.k-plan6 .req+.btn,.kit+.desk,.jg__s+.jg__s';
+  var KEEP = '.kpw+.kph,.kph+.kpl,#qd+.desk,.cap:not(.ctl+.cap):not(.wk+.cap),.pgt,.lab+.lt,.seg2+.ntw,.ntw+.ctl,.seg2+.pcb,.pcb+.ctl,#sb+.ctl,.wkp+.wkr,.wkr+.wk,.wk+.chk,.try+.yb,.try+.tip1,.tip1+.yb,.abt+.abp,#s9+.s9l,#s9p,.cvw+.cvt,.cvt+.cvb,.b3+.b3n,.b3n+.b3q,.rdr+.rdl,.g5+.btn,.g5p+.btn,.yb+#cm,.plc+.btn,.pgj,.paper+.opts,.cardimg+.btn,.cardimg+.pgc,.hbs+.tip,.hbf+.hbf,.seg2+.sl,.wp__h+.wp,.wp+.wp__i,.ino~.inr,.cap+.cll,.k-plan6 .yb+.chk,.k-plan6 .chk+.req,.k-plan6 .req+.btn,.kit+.desk,.jg__s+.jg__s';
   W.CDKS_PAGER = function (o) { /* o = { app, bar, on(): màn này có chia trang không, paint(): vẽ lại nút và tiến độ, turned(phần): vừa sang phần sau, rm } */
     var B = [], a = 0, end = 0, hist = [], sg = [], pa = -1, big = 0, vw = W.innerWidth, HT = [], fl = -1; /* fl: đang bấm Tiếp thì trang mới phải nằm sau khối này, để không bao giờ đứng yên một chỗ */
     function m(e, s) { try { return e.matches(s); } catch (x) { return false; } }
@@ -38,7 +38,7 @@
         for (j = i + 1; j <= n; j++) {
           x = HT[j - 1]; h += x; if (x > top) top = x;
           if (seen && x && m(B[j - 1], '.pgb')) soft += 70;
-          if (x) { seen = 1; if (!m(B[j - 1], 'h1,h2,p,.kpm,.qbox,.tip')) lead = false; if (!talk(B[j - 1])) only = false; }
+          if (x) { seen = 1; if (!m(B[j - 1], 'h1,h2,p,.kpm,.kpw,.qbox,.tip')) lead = false; if (!talk(B[j - 1])) only = false; }
           if (j < n && (brk[j] < 0 || !best[j])) continue;
           if (!seen) { c = 0; f = 0; } else { f = h / top; l = Math.max(0, h / R - 1.5); c = 45 + soft + (lead && j < n ? 500 : 0) + (only && i ? 420 : 0) + (f > 1 ? 2500 * (f - 1) * (f - 1) : 0) + 900 * l * l + (h < .45 * R ? 400 * (.45 - h / R) : 0); }
           c += best[j][0] + (j < n && best[j][2] ? brk[j] : 0);
