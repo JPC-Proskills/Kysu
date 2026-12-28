@@ -11,7 +11,8 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.27.0';
+var CDKS_VER = '0.28.0';
+var CDKS_AT = '11:16, 28/12/2026'; /* ngày giờ cập nhật, hiện ở cuối trang chính; đổi cùng lúc với CDKS_VER */
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -25,11 +26,17 @@ var CDKS_PARTS = [
 var CDKS_HOME = {
   lab: 'Dành cho kỹ sư chuẩn bị sang Nhật',
   title: 'Career Design cho Kỹ sư',
-  hi: 'Chào [Tên]! Học xong khóa này, bạn sẽ tự trả lời được 3 câu hỏi:',
-  qs: ['Kỹ sư ở Nhật hằng ngày làm những việc gì?', 'Ngay bây giờ mình cần làm gì?', 'Năm năm nữa mình muốn trở thành người như thế nào?'],
   askName: 'Chào bạn, mình là Shin. Bạn tên là gì?',
   soon: 'Đang làm'
 };
+
+/* hướng dẫn học ở lần đầu mở khóa: [phần được làm sáng, lời của Shin] */
+var CDKS_TOUR = [
+  ['#tkf0', 'Chào [Tên]! Đây là Vé hành trình của bạn. Bấm nút vàng để học tiếp, hoặc bấm vào vé để xem mặt sau.'],
+  ['#nb', 'Khóa học có 19 ga, đi từ Okinawa đến Sapporo. Bạn bấm vào một vùng để phóng to, rồi bấm vào ga để ghé thăm.'],
+  ['#lst .cur', 'Mỗi ga có Khởi động, vài chặng ngắn và Đúc kết. Bạn học xong ga này thì ga sau sẽ mở.'],
+  ['.nv a[href="#/so"]', 'Bài bạn làm nằm trong Sổ tay. Bạn có thể nghỉ giữa chừng, lần sau mở ra là học tiếp được ngay.']
+];
 
 var CDKS_SUBS = {
   vi: 'Muốn xem phụ đề tiếng Việt, bạn bấm nút bánh răng trên clip, chọn Phụ đề, Dịch tự động, rồi Tiếng Việt.'

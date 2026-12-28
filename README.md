@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản chạy thử 0.27.0.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản 0.28.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -9,6 +9,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 - Chạy như ứng dụng trên điện thoại: thanh điều hướng ở đáy, thanh bước chia đoạn ở đầu mỗi màn như Career Design 01, không phóng to, không kéo xuống để tải lại, cài được lên màn hình chính, mở được khi mất mạng (clip và âm đọc thì cần mạng hoặc giọng đọc của máy).
 - Trang chính: vé hành trình ở trên, kéo xuống là bản đồ Nhật Bản có 19 ga, từ Okinawa đến Sapporo, rồi đến các Phần thu gọn (mở Phần nào thì Phần đang mở tự thu lại). Vé được in ra, có âm thanh, khi học viên vừa nhập tên và mỗi khi qua thêm một ga.
 - Học theo thứ tự: xong ga này mới mở ga sau. Vào ga mới có cảnh tàu vào ga, rồi trang ga chỉ có banner và Khởi động; xong Khởi động thì các chặng, Góc kỹ năng, Thói quen, Đúc kết hiện ra, xong chặng này mới mở chặng sau. Phần chưa mở chỉ có tên chung và ổ khóa.
+- Lần đầu mở khóa có hướng dẫn 4 bước (`CDKS_TOUR` trong content.js, `tour` trong engine.js). Xem lại ở Sổ tay, mục Cài đặt.
 - Chế độ demo: nhập tên có chữ “oden” thì mở hết ga và chặng, để Thầy Cô xem trước. Muốn thoát thì vào Sổ tay, mục Cài đặt, xóa bài làm rồi nhập tên khác.
 - Khởi động (thăm ga) có ở cả 19 ga: địa điểm, văn hóa, chuyện kỹ thuật Nhật Bản, 1 câu đoán. Từ ga 2 có thêm một câu “Bạn còn nhớ không?” hỏi lại bài của ga trước.
 - Học theo từng chặng ngắn, phần lớn 2 đến 5 phút: trang chính mở thẳng chặng tiếp theo, trang ga ghi số phút còn lại. Trang còn việc chưa làm thì nút Tiếp cuộn tới chỗ đó và nhắc, chưa chuyển trang (`hold` của từng kiểu màn). Đang học dở thì vào lại đúng trang đang xem.
@@ -79,7 +80,7 @@ Rồi mở http://localhost:8000. Không mở thẳng file `index.html`, vì You
 
 ## Khi sửa
 
-- Đổi số phiên bản ở `CDKS_VER` (content.js) và `?v=` trong `cdks/index.html`, để điện thoại không giữ bản cũ.
+- Đổi số phiên bản ở `CDKS_VER`, ngày giờ ở `CDKS_AT` (content.js) và `?v=` trong `cdks/index.html`, để điện thoại không giữ bản cũ.
 - Một màn có hai phần nối tiếp thì đặt phần sau vào `sub` của bước. Làm xong phần trên, phần dưới mới hiện.
 - Một người hoặc một clip chỉ dùng ở tối đa 2 ga.
 - Lời trong khóa: nói thẳng, câu ngắn, từ quen thuộc, không ẩn dụ. Người học đã tốt nghiệp đại học, có cả nam và nữ, có người từng đi làm.
