@@ -132,7 +132,10 @@
     var gear = '', i, a; for (i = 0; i < 8; i++) { a = i * 45; gear += '<rect x="-5.500" y="-29" width="11" height="12" rx="2" fill="#8C97AE" transform="rotate(' + a + ')"/>'; }
     return re(0, 0, 320, 190, 0, '#fff') + pan(8, '#E3ECFB', '現場', 'Đến hiện trường') + pan(111, '#FFF1CF', '現物', 'Xem vật thật') + pan(214, '#E3F5EA', '現実', 'Nắm sự thật') +
       re(8, 116, 98, 20, 0, '#C5D2EA') + re(62, 48, 40, 68, 4, BM) + re(69, 56, 26, 22, 2, PALE) + ci(76, 92, 4, RD) + ci(88, 92, 4, '#8FA6D6') + ln('M66 40l-5-8M82 38v-10M96 41l6-7', RD, 3) + fig({ x: 36, y: 132, s: .74, c: '#5C7FC9', q: 'work', hair: 'short', helm: YE, d: 1, m: 'open', l: ['M-5-50L-16-26-26-10', 'M5-50L14-28 16-6'], a: [[-24, -72, -14, -58], [22, -74, 32, -84]] }) +
-      g(160, 68, 1.12, gear + ci(0, 0, 21, '#8C97AE') + ci(0, 0, 21, 'rgba(255,255,255,.18)') + ci(0, 0, 7.500, '#FFF1CF') + ln('M9 6l5 3-1 5 7 4', RD, 3)) + ln('M118 134Q128 112 144 98', '#5C7FC9', 15) + ln('M202 134Q192 112 177 98', '#5C7FC9', 15) + ci(146, 95, 8.500, S1) + ci(175, 95, 8.500, S1) + ln('M150 90l8-6M171 90l-8-6', S1, 6) +
+      g(131, 95, 1, '<g transform="rotate(14)">' + ln('M-7 4L-3-14M0 6L5-12', S1, 7) + '</g>') + g(157, 60, 1.06, gear + ci(0, 0, 21, '#8C97AE') + ci(0, 0, 21, 'rgba(255,255,255,.18)') + ci(0, 0, 7.500, '#FFF1CF') + ln('M9 6l5 3-1 5 7 4', RD, 3)) +
+      /* tay trái đỡ bánh răng, ngón cái ở phía trước; tay phải chỉ vào vết nứt bằng ngón trỏ, ba ngón còn lại nắm lại, ngón cái đè lên */
+      cut(111, 8, 98, 128, ln('M4 132Q8 112 18 99', '#5C7FC9', 16) + ln('M19 98l2-3', S1, 13) + ln('M24 92L37 82', S1, 7) +
+        '<g transform="translate(68 70) rotate(38)">' + ln('M30 5h34', '#5C7FC9', 18) + re(21, -5, 6, 20, 2, '#fff') + ln('M1-1.500H16', S1, 6.500) + re(7, -5, 17, 20, 6, S1) + re(3, 2.500, 12, 5.400, 2.700, S1) + re(4, 7, 11, 5, 2.500, S1) + re(5.500, 11, 10, 4.600, 2.300, S1) + '<path d="M4.500 7.200h9M5.500 11.600h8M5 2.200h8" stroke="#C98F66" stroke-width="1.100" stroke-linecap="round"/>' + ln('M18-2.500Q13 3 9 5', S2, 5) + '</g>') +
       box(226, 34, 74, 92, 5, '#fff', LINE) + re(226, 34, 74, 10, 4, GN) + ln('M235 104V58M235 104h56', GR, 2.400) + re(241, 86, 9, 18, 1, BM) + re(254, 78, 9, 26, 1, BM) + re(267, 62, 9, 42, 1, OR) + re(280, 82, 9, 22, 1, BM) + ln('M235 114h42', LINE, 3) + ln('M284 116l18-24', YE, 6) + ln('M284 116l3-4', INK, 4) + ci(303, 94, 7.500, S2);
   };
 
@@ -287,6 +290,8 @@
   };
 
   A.STORY = ST;
+  /* ảnh thẻ trên hồ sơ và thẻ ứng viên: chỉ vẽ từ vai trở lên. o như fig, thêm bg = màu nền */
+  A.face = function (o) { return '<svg class="fce" viewBox="0 0 56 64" aria-hidden="true">' + re(0, 0, 56, 64, 0, o.bg || '#DCE8FB') + fig({ x: 28, y: 169, s: 1.24, c: o.c, q: o.q, hair: o.hair, hc: o.hc, k: o.k, gl: o.gl, tie: o.tie, m: 'smile', half: 1, a: [[-19, -66, -19, -40], [19, -66, 19, -40]] }) + '</svg>'; };
   A.fig = fig; /* người vẽ sẵn, kinds-ga3.js dùng lại */
   A.story = function (n, alt) { return ST[n] ? '<svg class="story" viewBox="0 0 320 190" role="img" aria-label="' + String(alt || '').replace(/"/g, '&quot;') + '">' + ST[n]() + '</svg>' : ''; };
 })(window);

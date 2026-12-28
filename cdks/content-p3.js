@@ -86,9 +86,9 @@ CDKS_ACTS[10] = {
       after: 'Cùng là tuyển kỹ sư, nhưng mỗi công ty lại để ý một điều khác nhau. Vì vậy, trước khi phỏng vấn, bạn hãy tìm hiểu xem công ty đó đang cần gì.' },
     { k: 'boss3', key: 'boss10', h: 'Nếu bạn là Giám đốc', p: 'Bạn là Giám đốc một xưởng gia công linh kiện có 40 người. Bạn cần tuyển 1 kỹ sư: năm đầu làm ở xưởng, sau đó chuyển sang phòng kỹ thuật, và 5 năm nữa có thể hướng dẫn người mới.', need: 'Bạn hỏi đủ 3 câu, chọn 1 người và viết lý do nhé.', note: 'Ba ứng viên này do khóa học nghĩ ra. Còn câu hỏi về thời gian ở Nhật và về bộ phận làm việc là hai câu mà công ty Nhật hay hỏi thật, theo sách hướng dẫn của JASSO, tổ chức hỗ trợ sinh viên của Nhật.', max: 3,
       who: [
-        { n: 'Lâm', pic: 'wrench', c: '#2C5BC4', f: ['27 tuổi', 'Cơ khí', 'N4', '3 năm kiểm tra hàng ở xưởng'] },
-        { n: 'Vy', pic: 'cap', c: '#7A55D3', f: ['23 tuổi', 'Cơ khí', 'N4', 'Đồ án: tự làm máy đo'] },
-        { n: 'Tuấn', pic: 'jp', c: '#1E9E5A', f: ['26 tuổi', 'Cơ khí', 'N2', '2 năm làm phiên dịch ở nhà máy'] }
+        { n: 'Lâm', fc: { hair: 'short', q: 'work', c: '#4472D6', k: '#E2B186' }, c: '#2C5BC4', f: ['27 tuổi', 'Cơ khí', 'N4', '3 năm kiểm tra hàng ở xưởng'] },
+        { n: 'Vy', fc: { hair: 'long', q: 'shirt', c: '#7A55D3', bg: '#EEE8FB' }, c: '#7A55D3', f: ['23 tuổi', 'Cơ khí', 'N4', 'Đồ án: tự làm máy đo'] },
+        { n: 'Tuấn', fc: { hair: 'side', gl: 1, q: 'suit', c: '#2B3A6B', tie: '#1E9E5A', bg: '#E3F1EA' }, c: '#1E9E5A', f: ['26 tuổi', 'Cơ khí', 'N2', '2 năm làm phiên dịch ở nhà máy'] }
       ],
       qs: [
         { q: 'Em kể về một lần mình làm sai đi.', a: ['Có lần em bỏ sót 1 lô hàng lỗi. Em báo ngay và thêm một bước kiểm tra nữa.', 'Máy đo em làm bị lệch 0,2 mm. Em tự mò 3 tuần mới tìm ra lỗi, không hỏi ai cả.', 'Có lần em dịch nhầm một con số. Từ đó, lúc nào em cũng đọc lại số để kiểm tra.'], w: 'Nghe câu trả lời này, bạn biết khi có lỗi thì người đó sẽ báo sớm hay giấu đi.' },

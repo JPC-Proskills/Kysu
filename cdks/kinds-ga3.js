@@ -50,14 +50,14 @@
           (d1 ? '<section class="jw pgb" id="jwb">' + top(b, 2) + '<p>' + esc(b.p) + '</p><div class="jw__c jw__c--k"><div class="cadb" role="group" aria-label="Các nút trong phần mềm">' + b.bt.map(function (w, i) { return '<button type="button" data-b="' + i + '"' + (d2 ? ' disabled' : '') + ' class="' + (bl === i ? 'at' : '') + '"><b>' + E.cap1(esc(w[2])) + '</b><small lang="ja">' + esc(w[0]) + '</small></button>'; }).join('') + '</div>' + svg(132, cad(m), 'Bản vẽ tấm thép có lỗ tròn trên phần mềm CAD') + '</div>' +
             (d2 ? note('jwt', 1, esc(b.done)) : prog((bn + 1) + '/' + b.q.length, bq.t) + (bl != null && bl !== bq.a && bq.w[bl] ? note('jwt', 0, yo(b.bt[bl]) + ': ' + esc(bq.w[bl])) : bn && bl == null ? note('jwt', 1, 'Đúng rồi. Số 8 đã hiện trên bản vẽ.') : '')) + '</section>' : '') +
           (d1 && d2 ? '<section class="jw pgb" id="jwd">' + top(c, 3) + '<p>' + esc(c.p) + '</p><div class="jw__c jw__p">' + svg(112, re(0, 0, 320, 112, 0, '#FFFEFA') + '<g transform="translate(26 6)"><rect x="0" y="6" width="150" height="88" rx="4" fill="none" stroke="' + INK + '" stroke-width="2.200"/><circle cx="75" cy="50" r="17" fill="none" stroke="' + INK + '" stroke-width="2.200"/>' + [[14, 20], [136, 20], [14, 80], [136, 80]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.500" fill="none" stroke="' + INK + '" stroke-width="1.800"/>'; }).join('') + ln('M75 24v52M49 50h52', RD, 1) + ln('M87 38l9-9h22', GN, 1.8) + tt(107, 26, 11.5, 'φ8', GN) + '</g><g transform="translate(222 12)"><rect width="13" height="88" fill="#DCE4F2" stroke="' + INK + '" stroke-width="2.200"/>' + ln('M0 34h13M0 54h13', INK, 1.4) + '</g>' + ln('M262 14v84M256 14h12M256 98h12', LINE, 1.6) + tt(284, 60, 11.5, '60', GR), 'Bản vẽ kỹ thuật của tấm thép') +
-            '<div class="ttb" role="group" aria-label="Khung tên của bản vẽ">' + c.bx.map(function (w, i) { return '<button type="button" data-c="' + i + '"' + (d3 ? ' disabled' : '') + ' class="' + (cs.indexOf(i) >= 0 ? 'op' : '') + (u.c === i ? ' at' : '') + '"><small>' + E.cap1(esc(w[2])) + '</small><b>' + esc(w[3]) + '</b><em lang="ja">' + esc(w[0]) + '</em></button>'; }).join('') + '</div></div>' +
+            '<div class="ttb" role="group" aria-label="Khung tên của bản vẽ">' + c.bx.map(function (w, i) { return '<button type="button" data-c="' + i + '" class="' + (cs.indexOf(i) >= 0 ? 'op' : '') + (u.c === i && !d3 ? ' at' : '') + '"><em lang="ja">' + esc(w[0]) + '</em><b>' + esc(w[3]) + '</b><small>' + (cs.indexOf(i) >= 0 ? E.cap1(esc(w[2])) : '<i aria-label="Bấm để xem nghĩa">?</i>') + '</small></button>'; }).join('') + '</div></div>' +
             (d3 ? note('jwu', 1, esc(c.done)) : prog((cn + 1) + '/' + c.q.length, '“' + cq.t + '”') + (u.c != null && u.c !== cq.a ? note('jwu', 0, 'Ô này ghi ' + esc(c.bx[u.c][2]) + '. Bạn tìm ô khác nhé.') : cn && u.c == null ? note('jwu', 1, 'Đúng rồi. ' + yo(c.bx[c.q[cn - 1].a]) + ': ' + esc(c.bx[c.q[cn - 1].a][3]) + '.') : '')) + '</section>' : '') +
           (d1 && d2 && d3 ? E.shinSay(s.after, 'proud') + E.word(s.word) : '');
       },
       w: function (s) {
         var x = get(s), u = E.U();
         each('[data-a]', 'click', function (b) { x.a = num(b, 'data-a'); redo(); E.show('#jwr'); });
-        function pick(k, z, id) { return function (b) { var i = num(b, 'data-' + k), n = x[k] || 0, l = x[k + 's'] || (x[k + 's'] = []); if (l.indexOf(i) < 0) l.push(i); if (i === z.q[n].a) { x[k] = n + 1; u[k] = null; } else u[k] = i; redo(); E.show(id); }; }
+        function pick(k, z, id) { return function (b) { var i = num(b, 'data-' + k), n = x[k] || 0, l = x[k + 's'] || (x[k + 's'] = []); if (l.indexOf(i) < 0) l.push(i); if (!z.q[n]) { redo(); return; } if (i === z.q[n].a) { x[k] = n + 1; u[k] = null; } else u[k] = i; redo(); E.show(id); }; }
         each('[data-b]', 'click', pick('b', s.b, '#jwt')); each('[data-c]', 'click', pick('c', s.c, '#jwu'));
       },
       hold: function (s) { var x = get(s); return [['#jwo', x.a != null, 'Bạn chọn một câu nhé.'], ['.cadb', (x.b || 0) >= s.b.q.length, 'Bạn bấm vào một nút trong phần mềm nhé.'], ['.ttb', (x.c || 0) >= s.c.q.length, 'Bạn bấm vào một ô trên bản vẽ nhé.']]; },
@@ -73,20 +73,34 @@
         '<g opacity=".4">' + ln('M85 98L55 72', '#7C86A8', 11) + '</g>' + ln('M85 97L148 74', '#C5CEE2', 11) + ci(85, 98, 12, '#C5CEE2') + ci(85, 98, 6.5, GR) +
         pa('M46 54l5 9 10-4-4 10 9 5-10 4 3 10-9-5-6 8-1-10-10-1 8-7-6-8 10 1z', RD) + F({ x: 222, y: 158, s: 1.02, c: '#5C7FC9', q: 'work', hair: 'bob', helm: YE, d: -1, m: 'open', a: [[-30, -72, -46, -82], [22, -68, 12, -56]], h: re(2, -64, 22, 16, 2, '#fff') + ln('M6-59h13M6-54h9', LINE, 2) });
     }
+    /* mặt cắt con đường ở Hadano: hồ sơ ghi có ống nước sát hố cáp; đào lên thì không có, lại gặp một ống khác nằm giữa hố. Vẽ lại theo tài liệu gốc, không đúng tỉ lệ */
+    function road(v) {
+      var box = '<rect x="150" y="62" width="92" height="92" rx="3" fill="' + (v ? 'none' : '#fff') + '" stroke="' + INK + '" stroke-width="2.500" stroke-dasharray="7 5"/>';
+      function pipe(x, y, r, c, d) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (d ? 'none' : '#fff') + '" stroke="' + c + '" stroke-width="' + (d ? 2.4 : 6) + '"' + (d ? ' stroke-dasharray="4 4"' : '') + '/>'; }
+      if (!v) return re(0, 0, 320, 176, 0, '#FFFEFA') + ln('M0 46h320', INK, 3) + ln('M0 40h70M250 40h70', LINE, 2) + box + tt(196, 104, 13, 'Hố cáp', INK) + tt(196, 121, 13, 'sắp làm', INK) + pipe(132, 122, 17, '#2C7BE5') + tt(62, 120, 13, 'Ống nước', '#1F5FB8') + tt(62, 136, 12, '(theo hồ sơ)', GR) + ln('M96 118h12', '#1F5FB8', 1.6) + tt(160, 26, 13, 'Mặt đường', GR);
+      return re(0, 0, 320, 176, 0, '#EAF0FA') + re(0, 46, 320, 130, 0, '#C79A6B') + re(0, 46, 320, 13, 0, '#6B7192') + pa('M112 46h146l-8 116H120z', '#EBD3B4') + box + pipe(136, 122, 17, '#1F5FB8', 1) + tt(136, 127, 14, '✕', '#1F5FB8') + tt(56, 104, 12.5, 'Không có', '#fff') + tt(56, 120, 12.5, 'ống nước', '#fff') + pipe(196, 108, 19, RD) + tt(196, 115, 20, '?', RD) + tt(196, 146, 12.5, 'Ống lạ', RD);
+    }
+    function real(s, r) {
+      var z = s.real, v = E.U().r || 0; if (!z) return '';
+      return '<section class="pgb" id="st1"><h2>' + esc(z.h) + '</h2><p>' + esc(z.p) + '</p><div class="stv"><div class="seg2" role="group">' + z.v.map(function (y, i) { return '<button type="button" data-r="' + i + '" aria-pressed="' + (v === i) + '">' + esc(y[0]) + '</button>'; }).join('') + '</div>' + (z.v[v][2] ? E.photo(z.v[v][2]) : svg(176, road(v), z.v[v][1])) + '<p role="status">' + esc(z.v[v][1]) + '</p></div><p class="cap">' + esc(z.made) + '</p>' +
+        '</section>' + (r ? '<section class="pgb" id="st1b"><h2>' + esc(z.h2) + '</h2>' + (z.ph ? E.photo(z.ph) : '') + '<ol class="how">' + z.rows.map(function (y) { return '<li>' + A.pic(y[0], 44) + '<div><b>' + esc(y[1]) + '</b><p>' + esc(y[2]) + '</p></div></li>'; }).join('') + '</ol></section>' : '');
+    }
+
     K.site = {
       h: function (s) {
         var x = get(s), u = E.U(), v = u.v == null ? (x.v ? 1 : 0) : u.v, o = x.o;
         return E.head(s) + '<div class="stv pgk"><div class="seg2" role="group">' + s.v.map(function (z, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (v === i) + '">' + esc(z[0]) + '</button>'; }).join('') + '</div>' + svg(176, site(v), s.v[v][1]) + '<p role="status">' + esc(s.v[v][1]) + '</p></div><p class="cap">' + esc(s.made) + '</p>' +
-          (x.v ? '<section class="pgb" id="st2"><h2>' + esc(s.h2) + '</h2><p>' + esc(s.p2) + '</p><ol class="how">' + s.rows.map(function (r) { return '<li>' + A.pic(r[0], 44) + '<div><b>' + esc(r[1]) + '</b><p>' + esc(r[2]) + '</p></div></li>'; }).join('') + '</ol></section>' +
+          (x.v ? real(s, x.r) + '<section class="pgb" id="st2"><h2>' + esc(s.h2) + '</h2><p>' + esc(s.p2) + '</p><ol class="how">' + s.rows.map(function (r) { return '<li>' + A.pic(r[0], 44) + '<div><b>' + esc(r[1]) + '</b><p>' + esc(r[2]) + '</p></div></li>'; }).join('') + '</ol></section>' +
             '<section class="pgb" id="st3"><p class="lt">' + esc(s.q) + '</p><div class="opts opts--1" id="sto">' + s.o.map(function (z, i) { return '<button type="button" class="opt" data-o="' + i + '" aria-pressed="' + (o === i) + '">' + esc(z[0]) + '</button>'; }).join('') + '</div><label class="fl"><textarea rows="2" maxlength="220" data-w placeholder="' + esc(s.ph) + '" aria-label="Lý do của bạn">' + esc(x.w) + '</textarea></label></section>' + (o != null ? E.shinSay(s.o[o][1], 'proud') : '') : '');
       },
       w: function (s) {
         var x = get(s);
         each('[data-v]', 'click', function (b) { E.U().v = num(b, 'data-v'); if (E.U().v) x.v = 1; redo(); });
+        each('[data-r]', 'click', function (b) { E.U().r = num(b, 'data-r'); if (E.U().r) x.r = 1; redo(); });
         each('[data-o]', 'click', function (b) { x.o = num(b, 'data-o'); redo(); });
         on(q('[data-w]'), 'input', function () { x.w = this.value; E.save(); });
       },
-      hold: function (s) { var x = get(s); return [['.stv .seg2', x.v, 'Bạn bấm “Ra hiện trường” để xem nhé.'], ['#sto', x.o != null, 'Bạn chọn một ý kiến nhé.']]; },
+      hold: function (s) { var x = get(s); return [['.stv .seg2', x.v, 'Bạn bấm “Ra hiện trường” để xem nhé.'], ['#st1 .seg2', !s.real || x.r || x.o != null, 'Bạn bấm “' + (s.real ? s.real.v[1][0] : '') + '” để xem nhé.'], ['#sto', x.o != null, 'Bạn chọn một ý kiến nhé.']]; },
       ok: function (s) { var x = get(s); return !!x.v && x.o != null; },
       rev: function (s) { return this.ok(s); },
       val: function (s, x) { return x.o == null ? '' : s.o[x.o][0] + ((x.w || '').trim() ? '\nVì: ' + x.w.trim() : ''); }
