@@ -11,8 +11,8 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.28.2';
-var CDKS_AT = '11:43, 28/12/2026'; /* ngày giờ cập nhật, hiện ở cuối trang chính; đổi cùng lúc với CDKS_VER */
+var CDKS_VER = '0.28.3';
+var CDKS_AT = '11:55, 28/12/2026'; /* ngày giờ cập nhật, hiện ở cuối trang chính; đổi cùng lúc với CDKS_VER */
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
