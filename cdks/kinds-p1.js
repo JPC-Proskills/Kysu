@@ -58,6 +58,11 @@
        Tỷ lệ lấy từ bảng của axxis cho lương 230.000 yên: bảo hiểm và thuế thu nhập 37.515 yên, thuế cư trú 8.741 yên (từ tháng 6 năm thứ hai). */
     var R1 = 37515 / 230000, R2 = 8741 / 230000, PT = [['t', 'Thuế, bảo hiểm', '#8C97BD'], ['h', 'Tiền nhà', '#7A55D3'], ['a', 'Ăn uống, đi lại', '#2C5BC4'], ['g', 'Gửi về nhà', '#F0A11F'], ['r', 'Còn lại', '#1E9E5A']];
     function mn(v) { return (Math.round(v * 10) / 10).toString().replace('.', ',') + ' man'; }
+    /* cách tính thuế cư trú, có một ví dụ; dữ liệu ở tax của bước net */
+    function taxH(t) {
+      if (!t) return ''; function ps(l) { return l.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join(''); }
+      return '<details class="more txr"><summary>' + esc(t.t) + '</summary>' + ps(t.p) + '<p class="txr__h">' + esc(t.h) + '</p><ul class="txr__l">' + t.rows.map(function (r) { return '<li class="' + (r[3] || '') + '"><span>' + esc(r[0]) + (r[2] ? '<small lang="ja">' + r[2] + '</small>' : '') + '</span><b>' + esc(r[1]) + '</b></li>'; }).join('') + '</ul>' + ps(t.p2) + '<p class="cap">' + esc(t.s) + src(t.src) + '</p></details>';
+    }
     K.net = {
       st: function (s) { var x = get(s), k; if (x.l == null) for (k in s.start) x[k] = s.start[k]; return x; },
       calc: function (x, y) { var t = x.l * (R1 + (y ? R2 : 0)); return { t: t, h: x.h, a: x.a, g: x.g, r: Math.round((x.l - t - x.h - x.a - x.g) * 10) / 10 }; },
@@ -69,7 +74,7 @@
       h: function (s) {
         var x = this.st(s);
         return head(s) + '<div class="seg2"><div>' + ['Năm đầu', 'Từ tháng 6 năm thứ hai'].map(function (t, i) { return '<button type="button" class="cp" data-y="' + i + '" aria-pressed="' + (+!!x.y === i) + '">' + t + '</button>'; }).join('') + '</div></div><div class="ntw" id="nb1">' + this.body(s, x) + '</div><div class="ctl">' + ['l', 'h', 'a', 'g'].map(function (k) { var r = s.l[k]; return '<label><span class="ctl__l"><b>' + esc(r[0]) + '</b><i data-l="' + k + '">' + mn(x[k]) + '</i></span><input type="range" min="' + r[1] + '" max="' + r[2] + '" step="' + (k === 'l' ? 1 : .5) + '" value="' + x[k] + '" data-k="' + k + '"></label>'; }).join('') + '</div>' +
-          (x.y2 ? shinSay('Từ tháng 6 của năm thứ hai, lương sẽ bị trừ thêm thuế cư trú. Vì vậy, dù lương không đổi thì số còn lại vẫn ít đi. Nếu định hứa với gia đình về số tiền gửi về, bạn nên tính theo năm thứ hai.', 'proud') : '<p class="lt">Bạn bấm cả nút “Từ tháng 6 năm thứ hai” ở đầu phần này, để xem số còn lại thay đổi thế nào nhé.</p>') + '<p class="cap">' + esc(s.cap) + src(s.src) + '</p>';
+          (x.y2 ? shinSay('Từ tháng 6 của năm thứ hai, lương sẽ bị trừ thêm thuế cư trú. Vì vậy, dù lương không đổi thì số còn lại vẫn ít đi. Nếu định hứa với gia đình về số tiền gửi về, bạn nên tính theo năm thứ hai.', 'proud') + taxH(s.tax) : '<p class="lt">Bạn bấm cả nút “Từ tháng 6 năm thứ hai” ở đầu phần này, để xem số còn lại thay đổi thế nào nhé.</p>') + '<p class="cap">' + esc(s.cap) + src(s.src) + '</p>';
       },
       w: function (s) {
         var x = this.st(s), me = this;
