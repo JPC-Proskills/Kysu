@@ -73,16 +73,10 @@
         '<g opacity=".4">' + ln('M85 98L55 72', '#7C86A8', 11) + '</g>' + ln('M85 97L148 74', '#C5CEE2', 11) + ci(85, 98, 12, '#C5CEE2') + ci(85, 98, 6.5, GR) +
         pa('M46 54l5 9 10-4-4 10 9 5-10 4 3 10-9-5-6 8-1-10-10-1 8-7-6-8 10 1z', RD) + F({ x: 222, y: 158, s: 1.02, c: '#5C7FC9', q: 'work', hair: 'bob', helm: YE, d: -1, m: 'open', a: [[-30, -72, -46, -82], [22, -68, 12, -56]], h: re(2, -64, 22, 16, 2, '#fff') + ln('M6-59h13M6-54h9', LINE, 2) });
     }
-    /* mặt cắt con đường ở Hadano: hồ sơ ghi có ống nước sát hố cáp; đào lên thì không có, lại gặp một ống khác nằm giữa hố. Vẽ lại theo tài liệu gốc, không đúng tỉ lệ */
-    function road(v) {
-      var box = '<rect x="150" y="62" width="92" height="92" rx="3" fill="' + (v ? 'none' : '#fff') + '" stroke="' + INK + '" stroke-width="2.500" stroke-dasharray="7 5"/>';
-      function pipe(x, y, r, c, d) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (d ? 'none' : '#fff') + '" stroke="' + c + '" stroke-width="' + (d ? 2.4 : 6) + '"' + (d ? ' stroke-dasharray="4 4"' : '') + '/>'; }
-      if (!v) return re(0, 0, 320, 176, 0, '#FFFEFA') + ln('M0 46h320', INK, 3) + ln('M0 40h70M250 40h70', LINE, 2) + box + tt(196, 104, 13, 'Hố cáp', INK) + tt(196, 121, 13, 'sắp làm', INK) + pipe(132, 122, 17, '#2C7BE5') + tt(62, 120, 13, 'Ống nước', '#1F5FB8') + tt(62, 136, 12, '(theo hồ sơ)', GR) + ln('M96 118h12', '#1F5FB8', 1.6) + tt(160, 26, 13, 'Mặt đường', GR);
-      return re(0, 0, 320, 176, 0, '#EAF0FA') + re(0, 46, 320, 130, 0, '#C79A6B') + re(0, 46, 320, 13, 0, '#6B7192') + pa('M112 46h146l-8 116H120z', '#EBD3B4') + box + pipe(136, 122, 17, '#1F5FB8', 1) + tt(136, 127, 14, '✕', '#1F5FB8') + tt(56, 104, 12.5, 'Không có', '#fff') + tt(56, 120, 12.5, 'ống nước', '#fff') + pipe(196, 108, 19, RD) + tt(196, 115, 20, '?', RD) + tt(196, 146, 12.5, 'Ống lạ', RD);
-    }
+    /* chuyện có thật: bản vẽ theo hồ sơ và bản vẽ sau khi đào thử, ảnh lấy từ báo cáo gốc */
     function real(s, r) {
-      var z = s.real, v = E.U().r || 0; if (!z) return '';
-      return '<section class="pgb" id="st1"><h2>' + esc(z.h) + '</h2><p>' + esc(z.p) + '</p><div class="stv"><div class="seg2" role="group">' + z.v.map(function (y, i) { return '<button type="button" data-r="' + i + '" aria-pressed="' + (v === i) + '">' + esc(y[0]) + '</button>'; }).join('') + '</div>' + (z.v[v][2] ? E.photo(z.v[v][2]) : svg(176, road(v), z.v[v][1])) + '<p role="status">' + esc(z.v[v][1]) + '</p></div><p class="cap">' + esc(z.made) + '</p>' +
+      var PH = window.CDKS_PHOTO, z = s.real, v = E.U().r || 0; if (!z) return '';
+      return '<section class="pgb" id="st1"><h2>' + esc(z.h) + '</h2><p>' + esc(z.p) + '</p><div class="stv"><div class="seg2" role="group">' + z.v.map(function (y, i) { return '<button type="button" data-r="' + i + '" aria-pressed="' + (v === i) + '">' + esc(y[0]) + '</button>'; }).join('') + '</div>' + '<div class="stv__i" role="img" aria-label="' + esc(PH.k[z.v[v][2]].alt) + '">' + PH.thumb(z.v[v][2]) + '</div>' + '<p role="status">' + esc(z.v[v][1]) + '</p></div><p class="cap">' + esc(z.made) + ' <a target="_blank" rel="noopener" href="' + PH.k[z.v[v][2]].u + '">Bản gốc</a></p>' +
         '</section>' + (r ? '<section class="pgb" id="st1b"><h2>' + esc(z.h2) + '</h2>' + (z.ph ? E.photo(z.ph) : '') + '<ol class="how">' + z.rows.map(function (y) { return '<li>' + A.pic(y[0], 44) + '<div><b>' + esc(y[1]) + '</b><p>' + esc(y[2]) + '</p></div></li>'; }).join('') + '</ol></section>' : '');
     }
 

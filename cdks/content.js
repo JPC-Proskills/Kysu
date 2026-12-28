@@ -11,7 +11,7 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.24.0';
+var CDKS_VER = '0.24.1';
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -304,11 +304,11 @@ var CDKS_ACTS = {
         ] },
       { k: 'site', key: 'si3', h: 'Vì sao cần ra hiện trường?', p: 'Trên máy tính, bản vẽ này không có lỗi gì. Bạn bấm “Ra hiện trường” để xem lúc lắp thật thì thế nào nhé.', need: 'Bạn ra hiện trường xem, rồi chọn một ý kiến nhé.',
         v: [['Xem trên máy', 'Con ốc nằm đúng chỗ, kích thước nào cũng đủ. Bản vẽ này nhìn rất ổn.'], ['Ra hiện trường', 'Cờ lê bị vướng vào thành máy nên không siết được con ốc. Ra tận nơi, bạn thấy ngay là phải dời con ốc ra xa hơn.']], made: 'Đây là ví dụ do khóa học đặt ra.',
-        /* v: [chữ trên nút, lời giải thích, khóa ảnh trong CDKS_PHOTO.k nếu có; không có thì dùng hình vẽ road() trong kinds-ga3.js] */
+        /* v: [chữ trên nút, lời giải thích, khóa ảnh trong CDKS_PHOTO.k] */
         real: { h: 'Chuyện có thật: đường ống nằm khác hồ sơ', p: 'Ở Hadano, tỉnh Kanagawa, người ta chuẩn bị đưa dây điện xuống lòng đường.',
-          v: [['Xem hồ sơ', 'Hồ sơ ghi có một ống nước nằm sát chỗ sắp làm hố cáp, nên phải dời ống đi.'], ['Đào lên xem', 'Không có ống nước nào ở đó. Nhưng lại có một ống khác mà hồ sơ không ghi.']],
-          made: 'Vẽ lại theo báo cáo của Cục Phát triển vùng Kanto.',
-          h2: 'Vì vậy, kỹ sư ra tận nơi xem trước khi làm', rows: [['digger', 'Đào thử một hố nhỏ', 'Thấy đường ống thật rồi mới chốt bản vẽ. Tiếng Nhật gọi việc này là 試掘 (shikutsu).'], ['doc', 'Nếu chỉ tin vào hồ sơ', 'Tháng 1/2020 ở tỉnh Shizuoka, ống nước nằm nông hơn trong hồ sơ nên máy xúc làm vỡ ống. 3 nhà mất nước 2 tiếng, công trình phải dừng 9 ngày.']] },
+          v: [['Xem hồ sơ', 'Hồ sơ ghi có một ống nước (hai vạch xanh) chạy qua chỗ sắp làm hố cáp, nên phải dời ống đi.', 'hs'], ['Đào lên xem', 'Không có ống nước nào ở đó. Nhưng lại có một ống khác và một tấm bê tông mà hồ sơ không ghi.', 'dl']],
+          made: 'Cục Phát triển vùng Kanto, thêm chữ Việt.', ph: 'dt',
+          h2: 'Vì vậy, kỹ sư ra tận nơi xem trước khi làm', rows: [['doc', 'Nếu chỉ tin vào hồ sơ', 'Tháng 1/2020 ở Shizuoka, ống nước nằm nông hơn hồ sơ ghi nên bị máy xúc làm vỡ. Công trình phải dừng 9 ngày.']] },
         h2: 'Mới vào thì ra hiện trường học việc được không?', p2: 'Với visa Kỹ sư thì được, nếu có đủ 3 điều này:', rows: [['calendar', 'Có thời hạn rõ ràng', 'Công ty nói được là mấy tháng.'], ['team', 'Người Nhật mới vào cũng làm như vậy', 'Không phải chỉ riêng người nước ngoài.'], ['cad', 'Sau đó làm đúng việc của kỹ sư', 'Học việc xong thì chuyển sang công việc đúng chuyên ngành.']],
         q: 'Theo bạn, thời gian làm việc ở hiện trường có cần thiết không? Tại sao?',
         o: [['Rất cần', 'Ra tận nơi thì bạn vẽ và tính toán sát thực tế hơn. Bạn chỉ cần hỏi thêm công ty: làm ở đó bao lâu, và sau đó mình làm việc gì nhé.'], ['Cần, nhưng có thời hạn', 'Đúng vậy, ra hiện trường là để hiểu công việc của mình hơn. Bạn hỏi công ty mấy tháng thì xong, và sau đó mình được làm đúng chuyên ngành không nhé.'], ['Không cần lắm', 'Bạn muốn làm chuyên môn ngay cũng dễ hiểu. Bạn thử đọc bài về ba chữ “hiện” ở bên dưới, xem mình có đổi ý không nhé.']], ph: 'Tại sao bạn nghĩ vậy? Bạn viết một câu, hoặc để trống cũng được.',

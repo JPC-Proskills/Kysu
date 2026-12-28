@@ -60,6 +60,10 @@
         c: 'Bên trong một nhà máy cơ khí ở Nhật, năm 2017. Lối đi được kẻ vạch trắng.', alt: 'Máy lớn màu trắng trong nhà xưởng, sàn đỏ có vạch trắng chia lối đi' },
       hop: { f: 'k3-chorei-rong.webp', w: 800, h: 489, by: 'Nesnad', lic: 'CC BY 3.0', u: 'https://commons.wikimedia.org/wiki/File:Constructionworkergroup-Tokyo-area-feb2-2013.jpg',
         c: '8 giờ 47 sáng ở một công trường vùng Tokyo. Buổi họp ngắn đầu ngày gọi là 朝礼 (chorei).', alt: 'Khoảng mười hai người đội mũ bảo hộ đứng thành vòng ở công trường giữa phố, xung quanh có máy xúc, xe tải và nhà dân' },
+      hs: { f: 'k3-ho-so.webp', w: 800, h: 430, by: 'Cục Phát triển vùng Kanto', lic: 'PDL1.0', u: 'https://www.ktr.mlit.go.jp/ktr_content/content/000916103.pdf', alt: 'Mặt cắt con đường theo hồ sơ: ống nước là hai vạch xanh chạy ngang qua chỗ sắp đào thử' },
+      dl: { f: 'k3-dao-len.webp', w: 800, h: 430, by: 'Cục Phát triển vùng Kanto', lic: 'PDL1.0', u: 'https://www.ktr.mlit.go.jp/ktr_content/content/000916103.pdf', alt: 'Mặt cắt sau khi đào thử: một hố không có gì, hố kia có một ống lạ và một tấm bê tông' },
+      dt: { f: 'k3-dao-thu.webp', w: 720, h: 480, by: 'Cục Phát triển vùng Kanto', lic: 'PDL1.0', u: 'https://www.ktr.mlit.go.jp/ktr_content/content/000916103.pdf',
+        c: 'Đào thử để thấy đường ống thật, rồi mới chốt bản vẽ. Tiếng Nhật gọi việc này là 試掘 (shikutsu).', alt: 'Hai người đội mũ bảo hộ đào đất bằng xẻng và thanh sắt cạnh đường, phía sau là máy xúc' },
       z31: { f: 'z3-1-may-anh.webp', w: 640, h: 640, by: 'Friedrich Haag', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:004_2020_05_12_Sensor.jpg', alt: 'Máy ảnh đã tháo ống kính, bên trong thấy cảm biến ảnh hình chữ nhật ánh xanh' },
       z32: { f: 'z3-2-chip.webp', w: 640, h: 640, by: 'Phiarc', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:CMOS_image_sensor_chip-scale_package_top.jpg', alt: 'Chip cảm biến ảnh nhìn từ trên xuống, phần bắt sáng là hình chữ nhật màu nâu nhạt' },
       z33: { f: 'z3-3-mep-chip.webp', w: 640, h: 640, by: 'Phiarc', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Edge_of_CMOS_image_sensor_chip-scale_package.jpg', alt: 'Góc của chip nhìn gần: lớp kính ở trên, lớp mạch màu xanh ở giữa, chân hàn ở dưới' },
@@ -145,6 +149,9 @@
     'k2-toa-thep.webp': 'UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoUAA8APxFysFAsJqSisAgBgCIJQBOgBFJ95NgDeiVkcADJ79CwdClgNM7GPY3CJ4moWQEw7QiVdh2CCugmxfQERCCFWodFvah0W80+QWeyUIez++n5moS7Y3JWA3gtVA8Y5X1nwc70wpnz2C0UhMGWXRRIAA==',
     'k2-xuong.webp': 'UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoUAA8APxFysFAsJqSisAgBgCIJaACdAB964L7injO8rv4KIAD9aUbBjIugkiZZS+8aVJJ1JZF9Q69pxoccXihoN9CzXhf9tUKIClhKtZCzIvSnoFgzeEO67iorCu6BvBy3PbZDC8Q/72uP7+x+9fdzD+F4AAAA',
     'k3-chorei-rong.webp': 'UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JQBOgMX/Q9p7vZMZ3hn0AAAD9o3SXVA5f3JoiAY3tl7fjtnYzrpzeIBQZpc80sn5BOvc8kTcLC2/kuAsPrfoBY0/SfEPNT0IxpbOX0heVGtSa1WPvCckvq3pJRPz8fKxBtG+fELXNv0VS6dt74ljeiMAAAA==',
+    'k3-ho-so.webp': 'UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JQBlAA9HQ6XQiyVv3QAD+84LNpEYWvvDbfjCZpZhPLU0SgLs7kvp/rHiU0Cw5kO8AAA==',
+    'k3-dao-len.webp': 'UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JYwAAXK93seNt+ovwAP7t3AhlTyJhutnKfC7l2ylHx2ihyRkJ3C2plG07m4YMZfbmylFIQkDwM9WAbpMRgo4RBhZWAU7G2rwWeYAA',
+    'k3-dao-thu.webp': 'UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoUAA0APu1iqU2ppaQiMAgBMB2JYgCdMoACbxTZvk7TFGqvyMAA/Ge4R7fyuE7fhUNTPP/HOuPzWu4LQchlIuK8DTJkg7EHbXrqIbidEpJsYjIZJEyPOp+AUd8fJ/2zdlrH7AYnPOQMmo4S4tdr/Smg4kDb7IzhSDKsUgqyO4iHaUQAAAA=',
     'z3-1-may-anh.webp': 'UklGRpYAAABXRUJQVlA4IIoAAADQBACdASoUABQAPu1urlIppiQiqAgBMB2JaQAAKuDjQUknkX6zef1F+UP2CWqMAAD+7uj/AVfTOU+n1G6lC5hPzJU5eYxmJacCfPEwI/74wDMr4jVdyiswWuUnzENwHyi8Kfl+6Tm0eA02g4xHOg5PMexCLan6RsSw6AoME9znBjdCJBMgK14AAAA=',
     'z3-2-chip.webp': 'UklGRogAAABXRUJQVlA4IHwAAACQBACdASoUABQAPu1qq0+ppiOiKA1RMB2JQBWGZfmBwK4tdMQTcoBdzM+c+gAA/tJ0308rdF++ek7I9r4VmSVcyu+zPf1OOg5jsCIlaQ31YQdsvFQ268ISuQZq7052NNXGbkle6M/570QBqplr7xtpK5lAgWtiuBWnAAAA',
     'z3-3-mep-chip.webp': 'UklGRqAAAABXRUJQVlA4IJQAAADQBACdASoUABQAPu1urlIppiQiqAgBMB2JZwDIXBGjpQz8gWmAaIINXZcMvWkAAADifENXDBjtbRZhd4F8yvq5FkjFguFhWlD1nwblN2RIb9upJ+cByXSz8Q6ji9GjHc3QwWKTVvu+P5XWz+0jL5EkeiLm0ePUaeCieyJr9uqZYRSj2Kf3Hud5i4Rdr90uCANcsaIA',
@@ -225,7 +232,7 @@
   /* ảnh của ga n: địa điểm, công nghệ, rồi ảnh trong các chặng */
   P.of = function (n) {
     var s = W.CDKS_TRIP.stops[n], a = (W.CDKS_ACTS || {})[n], l = []; function add(x) { if (x instanceof Array) { x.forEach(add); return; } x = get(x); if (x && x.f && l.indexOf(x.f) < 0) l.push(x.f); }
-    if (!s) return l; add(P.p[n]); add((P.q || {})[n]); (s.tech || []).forEach(function (t) { add(P.t[t.v]); if (t.zoom) t.zoom.ph.forEach(add); }); ((a && a.steps) || []).forEach(function (t) { add(t.ph); if (t.q3) add(t.q3.ph); (t.reads || []).forEach(function (r) { add(P.r[r.i]); }); }); return l;
+    if (!s) return l; add(P.p[n]); add((P.q || {})[n]); (s.tech || []).forEach(function (t) { add(P.t[t.v]); if (t.zoom) t.zoom.ph.forEach(add); }); ((a && a.steps) || []).forEach(function (t) { add(t.ph); if (t.real) { t.real.v.forEach(function (y) { add(y[2]); }); add(t.real.ph); } if (t.q3) add(t.q3.ph); (t.reads || []).forEach(function (r) { add(P.r[r.i]); }); }); return l;
   };
   /* tải trước ga n, xong mới đến ga sau; máy bật chế độ tiết kiệm dữ liệu thì chỉ tải ga n */
   P.pre = function (n) {
