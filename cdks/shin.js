@@ -15,7 +15,7 @@ function shinEyes(m,x1,x2,y,r){
   if(m==="squint") return '<path d="M'+(x1-r*.8)+' '+(y-r*.7)+'l'+(r*1.6)+' '+(r*.8)+'l'+(-r*1.6)+' '+(r*.8)+'M'+(x2+r*.8)+' '+(y-r*.7)+'l'+(-r*1.6)+' '+(r*.8)+'l'+(r*1.6)+' '+(r*.8)+'" stroke="'+K+'" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   if(m==="lookL"||m==="lookR"){ var d=m==="lookL"?-1.7:1.7; return eye(x1,r,d,.2)+eye(x2,r,d,.2); }
   if(m==="encourage"||m==="wink"||m==="tongue") return '<path d="'+arc(x1)+'" stroke="'+K+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+eye(x2,r,0,.3);
-  if(m==="surprise") return eye(x1,r*1.3,0,0,.34)+eye(x2,r*1.3,0,0,.34)+'<path d="M'+(x1-r)+' '+(y-r*2)+'q'+r+' -3 '+(2*r)+' 0M'+(x2-r)+' '+(y-r*2)+'q'+r+' -3 '+(2*r)+' 0" stroke="'+K+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  if(m==="surprise") return eye(x1,r,0,.2,.72)+eye(x2,r,0,.2,.72); /* mắt tròn đen, không dùng tròng trắng to với con ngươi nhỏ vì trông đáng sợ (28/12) */
   if(m==="sad") return eye(x1,r,0,1.4)+eye(x2,r,0,1.4)+'<path d="M'+(x1-r)+' '+(y-r-1)+'l'+(2*r)+' -2.5M'+(x2+r)+' '+(y-r-1)+'l'+(-2*r)+' -2.5" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/><path d="M'+(x2+2)+' '+(y+r+2)+'q2.4 4.5 0 7q-2.4-2.5 0-7z" fill="#7FC4FF"/>';
   if(m==="pout") return eye(x1,r,1.3,.3)+eye(x2,r,1.3,.3)+'<path d="M'+(x1-r)+' '+(y-r-3)+'l'+(2*r)+' 2.6M'+(x2+r)+' '+(y-r-3)+'l'+(-2*r)+' 2.6" stroke="'+K+'" stroke-width="2" stroke-linecap="round"/>';
   var R=m==="miss"?r*1.18:r, ox=m==="think"?1.2:0, oy=m==="think"?-1.4:.4;
