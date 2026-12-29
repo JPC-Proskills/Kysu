@@ -264,16 +264,14 @@ CDKS_ACTS[9] = {
         { l: 'ai kiểm tra?', q: 'Kiểm tra bằng cách nào?', o: [['em tự thấy là đạt', 0, 'Vậy leader dựa vào đâu để biết em đã đạt?'], ['leader đếm lại vào cuối tháng', 1]], k: 'Được, cuối tháng leader sẽ đếm cùng em.' }
       ] }, after: 'Leader không phải hỏi lại câu nào. Mục tiêu của bạn cũng cần đủ: con số, hạn, cách kiểm tra và việc làm mỗi tuần.' },
     { k: 'pace', key: 'pace', hrs: { n4: [575, 1000], n3: [950, 1700], n2: [1600, 2800] }, lv: { n4: 'Tiếng Nhật cơ bản', n3: 'Mức nhiều công ty cần', n2: 'Dễ họp với khách hơn' }, h: 'Bạn kịp thi kỳ nào?', p: 'Trước hết, bạn chọn mục tiêu nhé.', need: 'Bạn chọn cấp và kỳ thi nhé.',
-      after: 'Sang chặng 3, bạn dùng kỳ thi này để viết mục tiêu. Nếu đang học cả ngày ở trường thì bạn nhớ tính luôn giờ học trên lớp.',
       src: 'Số giờ trong biểu đồ là số giờ mà người chưa biết chữ Hán thường phải học: 575–1.000 giờ để đậu N4, 950–1.700 giờ để đậu N3, 1.600–2.800 giờ để đậu N2. Đây là số liệu do người học tự kể (2010–2015), nên mỗi người mỗi khác.',
       rd9: [{ t: 'Anh Huỳnh Tấn Sang: đậu N2 rồi được làm nhân viên chính thức', m: '40 giây', yt: 'm_Vu5Z2Gnjg', start: 205, end: 245, title: 'Anh Huỳnh Tấn Sang kể chuyện đậu N2 sau 1 năm ở Nhật', from: 'Anh Huỳnh Tấn Sang, kỹ sư ở công ty Technohama',
-        itv: { i: 'sang9', h: 'Phỏng vấn anh Sang', p: 'Xem clip xong, bạn thử hỏi anh 3 câu nhé.',
-          chat: { n: 'Anh Huỳnh Tấn Sang', r: 'Kỹ sư ở công ty Technohama', w: [['Anh Sang', { c: '#2F7D6B', q: 'shirt', hair: 'short', gl: 1 }]], l: [
+        itv: { i: 'sang9', h: 'Phỏng vấn anh Huỳnh Tấn Sang', p: 'Ba câu hỏi về năm đầu của anh ở Nhật.',
+          chat: { all: 1, n: 'Anh Huỳnh Tấn Sang', r: 'Kỹ sư ở công ty Technohama', w: [['Anh Sang', { c: '#2F7D6B', q: 'shirt', hair: 'short', gl: 1 }]], l: [
             ['Năm đầu ở Nhật, anh làm việc thế nào ạ?', ['Năm đầu, mình là nhân viên phái cử (haken).', 'Mình vừa có thời gian học công việc mới, vừa có thời gian nâng cao tiếng Nhật.'], 'Nhân viên phái cử (派遣, haken): một công ty tuyển bạn, rồi cử bạn đến làm việc ở công ty khác.'],
             ['Bao lâu thì anh đậu N2 ạ?', ['Sau khi đến Nhật 1 năm thì mình đậu N2.', 'Mình đậu xong thì công ty lập tức chuyển hợp đồng cho mình, từ nhân viên phái cử thành nhân viên chính thức.']],
-            ['Lên nhân viên chính thức rồi thì có gì khác ạ?', ['Từ đó, mình bắt đầu có tiền thưởng.', 'Mình cũng được đi sâu hơn vào thiết kế, và làm thêm một số mảng khác của công ty.']]
-          ] }, q: 'Nếu muốn đậu N2 sau 1 năm như anh Sang, mỗi ngày bạn cần học mấy giờ?' },
-        note: 'Mỗi công ty có điều kiện riêng để chuyển lên nhân viên chính thức. Bạn nhớ hỏi điều này trước khi ký hợp đồng.' }] },
+            ['Lên nhân viên chính thức rồi thì có gì khác ạ?', ['Từ đó, mình bắt đầu có tiền thưởng.', 'Mình cũng được đi sâu hơn vào thiết kế, và làm thêm một số mảng khác của công ty.'], 'Mỗi công ty có điều kiện riêng để chuyển lên nhân viên chính thức. Bạn nhớ hỏi điều này trước khi ký hợp đồng.']
+          ] }, q: 'Nếu muốn đậu N2 sau 1 năm như anh Sang, mỗi ngày bạn cần học mấy giờ?' } }] },
     { k: 'goal', key: 'goal', h: 'Mục tiêu đầu tiên', p: '', need: 'Bạn viết đủ mục tiêu, hạn, người kiểm tra và việc làm mỗi tuần nhé.', phg: 'Ví dụ: Đậu N3, được từ 95 điểm trở lên', phw: 'Ví dụ: Mỗi ngày làm 1 đề nghe và ôn 40 từ',
       /* câu gợi ý theo mốc trong kế hoạch; x: các mốc còn lại */
       eg: { ht: ['Tự làm được 5 việc ở xưởng mà không cần nhắc', 'Nhớ tên 50 dụng cụ bằng tiếng Nhật'], tu: ['Nhớ 300 từ chuyên ngành, đọc và viết được', 'Làm bài kiểm tra 100 từ, đúng từ 80 từ trở lên'], quy: ['Để dành mỗi tháng 3 man trong 6 tháng', 'Để dành đủ tiền sống 3 tháng'], x: ['Làm xong 3 lần mà không bị trả lại', 'Mỗi tuần làm 1 lần, đủ 10 lần'] },
