@@ -11,8 +11,8 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.28.3';
-var CDKS_AT = '11:55, 28/12/2026'; /* ngày giờ cập nhật, hiện ở cuối trang chính; đổi cùng lúc với CDKS_VER */
+var CDKS_VER = '0.29.0';
+var CDKS_AT = '10:09, 29/12/2026'; /* ngày giờ cập nhật, hiện ở cuối trang chính; đổi cùng lúc với CDKS_VER */
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -324,7 +324,12 @@ var CDKS_ACTS = {
             'Sơn thấy kính ngữ vẫn còn khó, nên ngày nào cũng học thêm từ dùng trong công việc. Cuối bài viết có ghi chú: sau đó Sơn đã đậu kỳ thi năng lực tiếng Nhật cấp 1.'],
             q: 'Trong ngành của bạn, 5 từ chuyên môn nào được dùng nhiều nhất? Bạn đã biết từ nào bằng tiếng Nhật?', s: ['Factory Lab, 31/3/2023: công ty Sanko Kogyo', 'https://lab-one.jp/article/t05'] },
           { t: 'Anh Long: chỉ giỏi phần mềm thôi thì chưa đủ', m: '1 phút 10 giây', yt: 'a1K8plvezAY', start: 487, end: 557, title: 'Anh Lê Xuân Long nói về chuyên môn và tiếng Nhật', from: 'Anh Lê Xuân Long, kỹ sư thiết kế máy ở Tokyo, sang Nhật cuối năm 2015',
-            gist: ['Phần mềm chỉ là công cụ để mình vẽ ra ý tưởng.', 'Nếu chuyên môn chưa chắc, bản vẽ của mình có khi xưởng không gia công được. Mà gia công được rồi thì cũng chưa chắc đã bền, chưa chắc đã lắp vừa.', 'Nếu hai bên không hiểu tiếng của nhau thì mình giỏi đến đâu cũng khó làm được việc.'],
+            itv: { i: 'long3', h: 'Phỏng vấn anh Long', p: 'Xem clip xong, bạn thử hỏi anh 3 câu nhé.',
+              chat: { n: 'Anh Lê Xuân Long', r: 'Kỹ sư thiết kế máy ở Tokyo', w: [['Anh Long', { c: '#3E7C6B', q: 'shirt', hair: 'short', gl: 1 }]], l: [
+                ['Em giỏi phần mềm thiết kế rồi thì đã đủ chưa ạ?', ['Bạn đừng nghĩ chỉ giỏi phần mềm thiết kế là đủ.', 'Phần mềm chỉ là công cụ để bạn vẽ ra ý tưởng của mình thôi.']],
+                ['Nếu chuyên môn chưa chắc thì sẽ gặp chuyện gì ạ?', ['Bản vẽ của bạn chưa chắc xưởng đã gia công được.', 'Mà gia công được rồi thì lúc dùng chưa chắc đã bền, lúc lắp chưa chắc đã trơn tru.']],
+                ['Còn tiếng Nhật thì quan trọng đến đâu ạ?', ['Mình giỏi cỡ nào mà không nói được ý tưởng của mình cho họ hiểu, rồi họ nói mình cũng không hiểu, thì mình không phát huy được năng lực.', 'Đấy là tầm quan trọng của kiến thức nền và ngôn ngữ khi sang một đất nước hoàn toàn mới.']]
+              ] }, q: 'Phần mềm, chuyên môn, tiếng Nhật: bạn thấy mình cần học thêm điều nào nhất?' },
             q: 'Phần mềm, chuyên môn, tiếng Nhật: bạn thấy mình cần học thêm điều nào nhất?' }
         ] },
       { k: 'site', key: 'si3', h: 'Vì sao cần ra hiện trường?', p: 'Trên máy tính, bản vẽ này không có lỗi gì. Bạn bấm “Ra hiện trường” để xem lúc lắp thật thì thế nào nhé.', need: 'Bạn ra hiện trường xem, rồi chọn một ý kiến nhé.',
@@ -415,7 +420,13 @@ var CDKS_ACTS = {
     t: 'Đọc một lời mời làm việc', sub: 'Tin trên báo Nhật, giấy mời làm việc, và số tiền còn lại mỗi tháng', min: 10, lv: 'Khó',
     steps: [
       { k: 'video', h: 'Cùng một loại visa mà hai công việc khác hẳn nhau', p: 'Hai người Việt trong clip đều có visa Kỹ sư. Một người được lập trình máy, còn một người làm công việc dọn vệ sinh. Bạn thử tìm xem đến lúc nào thì người thứ hai vẫn còn kịp tránh được chuyện này.', ext: 'Bạn xem từ 1:05 đến 4:01, khoảng 3 phút, rồi quay lại đây nhé.', yt: 'coHMpWAbFNY', start: 65, end: 241, title: 'Phóng sự của NHK WORLD-JAPAN', from: 'NHK WORLD-JAPAN, 17/4/2025', subs: 1,
-        gist: ['Có người được làm đúng ngành kỹ thuật và công ty rất cần họ.', 'Có người đóng nhiều tiền cho môi giới, rồi bị giao những việc không đúng ngành.', 'Đến khi mất việc, người đó không biết hỏi ai.'] },
+        itv: { i: 'nhk4', h: 'Phỏng vấn những người trong clip', p: 'Xem clip xong, bạn thử hỏi mỗi người một câu nhé.', c: 'Lời trong clip của NHK, dịch từ tiếng Anh và biên tập nhẹ cho dễ đọc. Gương mặt là hình vẽ.',
+          chat: { n: 'Bốn người trong phóng sự', r: 'NHK WORLD-JAPAN, 17/4/2025', w: [['Kỹ sư người Việt ở Nagoya', { c: '#2C5BC4', q: 'work', hair: 'short' }], ['Người đại diện công ty', { c: '#4A5275', q: 'suit', hair: 'side', hc: '#5B5F70' }], ['Anh bị mất việc', { c: '#8C97AE', q: 'tee', hair: 'curly' }], ['Nhân viên tổ chức hỗ trợ người Việt', { c: '#3E7C6B', q: 'shirt', hair: 'bob' }]], l: [
+            ['Anh đang làm việc gì ở Nhật ạ?', ['Có rất nhiều điều để học từ kỹ thuật Nhật Bản. Đây là một trải nghiệm rất đáng giá.'], 'Anh học ngành cơ khí ở Việt Nam. Bây giờ anh lập trình cho máy làm chi tiết chính xác, dùng trong thiết bị y tế và tên lửa.', 0],
+            ['Vì sao công ty tuyển kỹ sư nước ngoài ạ?', ['Nhờ tuyển người từ nhiều nước, chúng tôi hiểu thêm về thị trường nước ngoài.', 'Rồi chúng tôi dùng hiểu biết đó để đưa công ty ra thế giới.'], 'Công ty này có 12 nhân viên người nước ngoài.', 1],
+            ['Ở Nhật, điều gì khó nhất với anh ạ?', ['Khó nhất là tiếng Nhật. Người ta nói thì tôi hiểu được phần nào, nhưng tôi không tự nói được.'], 'Anh bị mất việc, và còn 3 tháng lương chưa được trả.', 2],
+            ['Có nhiều bạn gặp chuyện như vậy không ạ?', ['Tôi bất ngờ vì có rất nhiều bạn trẻ bị mất việc và phải tìm đến chúng tôi nhờ giúp.', 'Nhiều bạn không nói được tiếng Nhật, nên có công ty lợi dụng điều đó.', 'Visa này lại chưa có nơi nào hỗ trợ các bạn. Khi có chuyện xảy ra thì rất dễ thành chuyện lớn.'], 'Trong số đó có một chị sang Nhật bằng visa Kỹ sư, nhưng công ty lại giao cho chị việc dọn vệ sinh ở quán ăn và khách sạn.', 3]
+          ] }, q: 'Theo bạn, đến lúc nào thì chị ấy vẫn còn kịp tránh được chuyện này?' } },
       { k: 'news', key: 'news4', h: 'Báo Nhật nói gì về kỹ sư nước ngoài?', p: 'Đây là ba tin mới. Mỗi tin bị che mất một chỗ, bạn đoán thử trước rồi mở ra xem.', need: 'Bạn mở đủ 3 tin nhé.',
         reads: [{ t: 'Vào làm rồi, công ty đánh giá tiếng Nhật của bạn thế nào?', i: 'lop', ia: 'Lớp tiếng Nhật trong giờ làm việc, một nhân viên đang tập nghe điện thoại', m: 3, p: [
           'Fujikoso là công ty làm thiết bị tự động hóa ở tỉnh Ehime. Công ty có 73 nhân viên, khoảng một phần mười là người nước ngoài. Khi tuyển, công ty nhận người có tiếng Nhật khoảng N3.',
@@ -474,11 +485,26 @@ var CDKS_ACTS = {
           'Aurélien là người Pháp, từng làm một năm ở nhà máy điện hạt nhân bên Pháp, rồi vào công ty này năm 2023. Aurélien học tiếng Nhật qua phim, còn cuối tuần thì đi leo núi với bạn bè.'], q: 'Sang Nhật rồi, bạn vẫn muốn giữ thói quen nào của mình?', s: ['Connect Times: kỹ sư nước ngoài ở SOLIZE', 'http://media.connectiu.com/workinjapan/solize'] }] },
       { k: 'video', by: {
           ct: { h: 'Kỹ sư công trường làm những việc gì?', p: 'Hai kỹ sư của Esuhai kể về công việc ở công trường. Bạn thử đếm xem có mấy việc.', yt: 'HHQaCJMbbCQ', start: 68, end: 110, title: 'Hai kỹ sư công trường kể về công việc', from: 'Anh Nguyễn Thanh Huy và anh Huỳnh Mai Bảo Lâm, lớp KS15, sang Nhật năm 2019',
-            gist: [['Anh Huy', 'Mình quản lý trực tiếp ở công trường. Bên giao công trình gửi bản vẽ tới thì mình xử lý lại. Mình là người kết nối giữa họ và các nhà thầu bên dưới.'], ['Anh Lâm', 'Việc của mình là triển khai kế hoạch thi công theo bản vẽ. Mình làm việc với các bên công nhân để họ thi công đúng tiến độ, đúng chất lượng.'], ['Anh Lâm', 'Thứ hai, mình quản lý an toàn và vệ sinh của công trình. Thứ ba, mình quản lý ảnh và video của toàn bộ quá trình thi công.']] },
+            itv: { i: 'huylam5', h: 'Phỏng vấn anh Huy và anh Lâm', p: 'Xem clip xong, bạn thử hỏi hai anh 3 câu nhé.',
+              chat: { n: 'Anh Huy và anh Lâm', r: 'Kỹ sư công trường, sang Nhật năm 2019', w: [['Anh Huy', { c: '#2C5BC4', q: 'work', hair: 'short', helm: '#FFC93C' }], ['Anh Lâm', { c: '#E08A2E', q: 'work', hair: 'short', helm: '#FFF' }]], l: [
+                ['Anh Huy ơi, ở công trường anh làm việc gì ạ?', ['Mình quản lý trực tiếp ở công trường. Bên giao công trình gửi bản vẽ tới thì mình xử lý lại.', 'Mình là người kết nối giữa họ và các nhà thầu bên dưới.'], '', 0],
+                ['Còn anh Lâm, việc chính của anh là gì ạ?', ['Việc của mình là triển khai kế hoạch thi công theo bản vẽ.', 'Mình làm việc với các bên công nhân để họ thi công đúng tiến độ, đúng chất lượng.'], '', 1],
+                ['Ngoài ra, anh còn lo việc gì nữa ạ?', ['Thứ hai, mình quản lý an toàn và vệ sinh của công trình.', 'Thứ ba, mình quản lý ảnh và video của toàn bộ quá trình thi công.'], '', 1]
+              ] }, q: 'Bạn đếm được mấy việc? Việc nào làm bạn bất ngờ nhất?' } },
           xg: { h: 'Công ty Nhật dạy việc như thế nào?', p: 'Anh Long từng đi làm ở Việt Nam rồi mới sang Nhật. Anh so sánh cách dạy việc ở hai nước.', yt: 'a1K8plvezAY', start: 220, end: 291, title: 'Anh Lê Xuân Long kể về cách công ty Nhật dạy việc', from: 'Anh Lê Xuân Long, kỹ sư thiết kế máy ở Tokyo, sang Nhật cuối năm 2015',
-            gist: [['Anh Long', 'Ở Nhật có một điều rất hay. Khi bạn mới sang, dù có kinh nghiệm hay không, họ cũng chỉ dẫn từ cái cơ bản nhất. Họ cho bạn làm việc đơn giản trước, rồi dần dần mới giao việc khó.'], ['Anh Long', 'Mình cảm thấy điều đó khác rất nhiều so với nhiều công ty ở Việt Nam. Ngày xưa mình đi làm, hầu như nơi nào cũng yêu cầu đã vào là phải làm được việc ngay. Quy trình đào tạo thì gần như không kỹ lắm.'], ['Anh Long', 'Còn ở Nhật, người mới ra trường hay đã ra trường lâu rồi cũng đều được chỉ dẫn rất cơ bản. Nhờ vậy, mình thấy tự tin hơn khi làm việc.']] },
+            itv: { i: 'long5', h: 'Phỏng vấn anh Long', p: 'Xem clip xong, bạn thử hỏi anh 3 câu nhé.',
+              chat: { n: 'Anh Lê Xuân Long', r: 'Kỹ sư thiết kế máy ở Tokyo', w: [['Anh Long', { c: '#3E7C6B', q: 'shirt', hair: 'short', gl: 1 }]], l: [
+                ['Anh có kinh nghiệm rồi, sang Nhật có phải học lại từ đầu không ạ?', ['Ở Nhật có một điều rất hay. Khi bạn mới sang, dù có kinh nghiệm hay không, họ cũng chỉ dẫn từ cái cơ bản nhất.', 'Họ cho bạn làm việc đơn giản trước, rồi dần dần mới giao việc khó.']],
+                ['Như vậy có khác lúc anh làm ở Việt Nam không ạ?', ['Mình cảm thấy điều đó khác rất nhiều so với nhiều công ty ở Việt Nam.', 'Ngày xưa mình đi làm, hầu như nơi nào cũng yêu cầu đã vào là phải làm được việc ngay. Quy trình đào tạo thì gần như không kỹ lắm.']],
+                ['Được chỉ dẫn lại từ đầu, anh thấy thế nào ạ?', ['Người mới ra trường hay đã ra trường lâu rồi cũng đều được chỉ dẫn rất cơ bản.', 'Nhờ vậy, mình thấy tự tin hơn khi làm việc.']]
+              ] }, q: 'Nếu được chỉ lại những điều mình đã biết, bạn sẽ thấy thế nào?' } },
           vp: { h: 'Chưa biết hết mọi thứ thì có làm được không?', p: 'Một kỹ sư IT của Esuhai trả lời câu hỏi đó.', yt: 'm_Vu5Z2Gnjg', start: 142, end: 179, title: 'Kỹ sư IT ở công ty Technohama kể về công việc', from: 'Kỹ sư IT người Việt ở công ty Technohama',
-            gist: [['Kỹ sư IT ở Technohama', 'Mình từng nghĩ làm IT bên Nhật thì rất là khó. Nhưng sau khi vào công ty, mình nghĩ chỉ cần có kiến thức nền từ đại học thì cơ bản cũng làm được việc.'], ['Kỹ sư IT ở Technohama', 'Từ đó, mình vừa làm vừa học thêm kiến thức mới thì công việc sẽ trôi chảy hơn.'], ['Kỹ sư IT ở Technohama', 'Đặc biệt là tiếng Nhật của mình cũng phải tốt một chút, để có thể trao đổi công việc với mọi người.']] }
+            itv: { i: 'it5', h: 'Phỏng vấn kỹ sư IT', p: 'Xem clip xong, bạn thử hỏi Senpai 3 câu nhé.',
+              chat: { n: 'Kỹ sư IT người Việt', r: 'Công ty Technohama', w: [['Kỹ sư IT', { pic: 'laptop' }]], l: [
+                ['Senpai ơi, làm IT ở Nhật có khó không ạ?', ['Mình từng nghĩ làm IT bên Nhật thì rất là khó.', 'Nhưng sau khi vào công ty, mình nghĩ chỉ cần có kiến thức nền từ đại học thì cơ bản cũng làm được việc.']],
+                ['Những gì chưa biết thì phải làm sao ạ?', ['Mình vừa làm vừa học thêm kiến thức mới, thì công việc sẽ trôi chảy hơn.']],
+                ['Còn tiếng Nhật thì sao ạ?', ['Đặc biệt là tiếng Nhật của mình cũng phải tốt một chút, để có thể trao đổi công việc với mọi người.']]
+              ] }, q: 'Trong những môn đã học ở đại học, môn nào bạn thấy mình nắm chắc nhất?' } }
         } },
       { k: 'trade', key: 'senior', h: 'Đã ba tháng mà bạn vẫn chỉ được giao việc đo', need: 'Bạn chọn 1 cách và viết lý do nhé.', ph: 'Bạn sẽ mở lời với leader thế nào?', ql: 'Trưởng phòng có thể sẽ hỏi lại',
         /* đổi từ cho đúng nghề */

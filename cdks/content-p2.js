@@ -212,7 +212,12 @@ CDKS_ACTS[9] = {
       after: 'Sang chặng 3, bạn sẽ dùng con số này để viết mục tiêu. Nếu bạn đang học cả ngày ở trường thì nhớ tính luôn giờ học trên lớp.',
       src: 'Người chưa biết chữ Hán thường phải học 950–1.700 giờ để đậu N3, và 1.600–2.800 giờ để đậu N2. Đây là số liệu do người học tự kể (2010–2015), nên mỗi người mỗi khác.',
       reads: [{ t: 'Chị Huyền Trân: đậu N2 rồi được làm nhân viên chính thức', m: '40 giây', yt: 'm_Vu5Z2Gnjg', start: 205, end: 245, title: 'Chị Huyền Trân kể chuyện đậu N2 sau 1 năm ở Nhật', from: 'Chị Nguyễn Thị Huyền Trân, quê Tiền Giang, kỹ sư ở công ty Technohama',
-        gist: ['Năm đầu, chị là nhân viên phái cử (派遣, haken): một công ty tuyển chị, rồi cử chị đến làm việc ở công ty khác. Chị vừa học việc, vừa học tiếng Nhật.', 'Sau 1 năm ở Nhật, chị đậu N2 và được chuyển lên làm nhân viên chính thức.', 'Từ đó, chị bắt đầu có tiền thưởng và được làm sâu hơn về thiết kế.'],
+        itv: { i: 'tran9', h: 'Phỏng vấn chị Huyền Trân', p: 'Xem clip xong, bạn thử hỏi chị 3 câu nhé.',
+          chat: { n: 'Chị Nguyễn Thị Huyền Trân', r: 'Kỹ sư ở công ty Technohama', w: [['Chị Trân', { c: '#C2577E', q: 'shirt', hair: 'long' }]], l: [
+            ['Năm đầu ở Nhật, chị làm việc thế nào ạ?', ['Năm đầu, mình là nhân viên phái cử (haken).', 'Mình vừa có thời gian học công việc mới, vừa có thời gian nâng cao tiếng Nhật.'], 'Nhân viên phái cử (派遣, haken): một công ty tuyển bạn, rồi cử bạn đến làm việc ở công ty khác.'],
+            ['Bao lâu thì chị đậu N2 ạ?', ['Sau khi đến Nhật 1 năm thì mình đậu N2.', 'Mình đậu xong thì công ty lập tức chuyển hợp đồng cho mình, từ nhân viên phái cử thành nhân viên chính thức.']],
+            ['Lên nhân viên chính thức rồi thì có gì khác ạ?', ['Từ đó, mình bắt đầu có tiền thưởng.', 'Mình cũng được đi sâu hơn vào thiết kế, và làm thêm một số mảng khác của công ty.']]
+          ] }, q: 'Nếu muốn đậu N2 sau 1 năm như chị Trân, bạn phải kéo thanh “Mỗi ngày” lên đến mấy giờ?' },
         note: 'Mỗi công ty có điều kiện riêng để chuyển lên nhân viên chính thức. Bạn nhớ hỏi điều này trước khi ký hợp đồng.',
         q: 'Nếu muốn đậu N2 sau 1 năm như chị Trân, bạn phải kéo thanh “Mỗi ngày” lên đến mấy giờ?' }] },
     { k: 'goal', key: 'goal', h: 'Mục tiêu đầu tiên của bạn', p: 'Bạn chọn một mốc gần nhất trong kế hoạch 5 năm của mình. Bạn viết đến đâu, khóa học kiểm tra đến đó.', need: 'Bạn viết cho đến khi đủ 5 dấu xanh, và ghi tên người sẽ kiểm tra giúp mình nhé.', phg: 'Ví dụ: Thi N3 được từ 95 điểm trở lên, mỗi phần từ 19 điểm trở lên.', phw: 'Ví dụ: Mỗi ngày làm 1 đề thi thử và ôn 40 từ.',

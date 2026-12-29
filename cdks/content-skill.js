@@ -170,6 +170,8 @@ var CDKS_SKILL = {
   }
 };
 
+/* 0.29.0: tạm ẩn phần Trước khi đến lớp ở Đúc kết, Sổ tay và báo cáo. Đổi thành 0 thì hiện lại, bài học viên đã làm vẫn còn. */
+window.CDKS_CLASS_OFF = 1;
 /* ---------- Trước khi đến lớp: mỗi buổi học một trang, lưu được thành ảnh. k = kiểu trang trong kinds-skill.js ---------- */
 var CDKS_CLASS = {
   1: { one: 1, k: 'loi', ses: 'Buổi khai giảng', t: 'Lý do và lời hứa của mình', d: 'Hai lý do, lời nhắn đã ký và một câu để kể trước lớp', at: 'Bạn đọc câu này cho nhóm nghe, rồi nghe lý do của các bạn khác.', q: 'Nếu chỉ được nói một câu về lý do đi Nhật, bạn sẽ nói gì?', ph: 'Ví dụ: Mình muốn 5 năm nữa tự thiết kế được một dây chuyền nhỏ.' },

@@ -80,7 +80,7 @@
     /* ---------- báo cáo: các mục giống nhau ở chữ và ở ảnh ---------- */
     function rep() {
       var x = sum(), p = x.p;
-      return [{ l: 'Kết quả', t: 'Đã qua 19/19 ga, từ ' + dmy(x.t0) + ' đến ' + dmy(x.t1) + '.\nTrước khi đến lớp: đã chuẩn bị ' + x.lop[0] + '/' + x.lop[1] + ' buổi.' }, { l: 'Mục tiêu đầu tiên', t: x.goalFull || x.goal }, { l: 'Hướng đi trong 5 năm tới', t: p.dir + (p.why ? '\nVì sao: ' + p.why : '') }, { l: 'Các mốc chính', t: p.ms.join('\n') }, { l: 'Việc đang làm mỗi tuần', t: p.now }, { l: 'Thói quen đang rèn', t: x.hb.slice(-3).join('\n') }, { l: 'Điều em cần được giúp', t: p.help }, { l: 'Lời nhắn cho Thầy Cô', t: x.ask }].filter(function (b) { return has(b.t); });
+      return [{ l: 'Kết quả', t: 'Đã qua 19/19 ga, từ ' + dmy(x.t0) + ' đến ' + dmy(x.t1) + '.' + (x.lop[1] ? '\nTrước khi đến lớp: đã chuẩn bị ' + x.lop[0] + '/' + x.lop[1] + ' buổi.' : '') }, { l: 'Mục tiêu đầu tiên', t: x.goalFull || x.goal }, { l: 'Hướng đi trong 5 năm tới', t: p.dir + (p.why ? '\nVì sao: ' + p.why : '') }, { l: 'Các mốc chính', t: p.ms.join('\n') }, { l: 'Việc đang làm mỗi tuần', t: p.now }, { l: 'Thói quen đang rèn', t: x.hb.slice(-3).join('\n') }, { l: 'Điều em cần được giúp', t: p.help }, { l: 'Lời nhắn cho Thầy Cô', t: x.ask }].filter(function (b) { return has(b.t); });
     }
     function txt() { return 'BÁO CÁO HOÀN THÀNH KHÓA CAREER DESIGN CHO KỸ SƯ\nHọc viên: ' + (S().name || '') + '\n\n' + rep().map(function (b) { return b.l + ':\n' + b.t; }).join('\n\n'); }
     function repPNG(cb) { E.lopCard({ ses: 'Báo cáo gửi Thầy Cô', t: 'Hoàn thành khóa Career Design' }, rep(), cb); }

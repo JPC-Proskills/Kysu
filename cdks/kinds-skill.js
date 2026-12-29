@@ -302,7 +302,7 @@
     var TI = 0;
     return {
       card: function (c, bl, cb) { page0(c, bl, cb); }, /* vẽ một trang báo cáo cùng kiểu */
-      has: function (n) { return !!C[n]; }, ok: function (n) { var x = (d().lop || {})[n]; return !!C[n] && L[C[n].k].ok(x || {}); },
+      has: function (n) { return !W.CDKS_CLASS_OFF && !!C[n]; }, ok: function (n) { var x = (d().lop || {})[n]; return !!C[n] && L[C[n].k].ok(x || {}); },
       need: function (n) { return L[C[n].k].need || 'Bạn điền xong phần còn trống nhé.'; },
       h: function (n) {
         var c = C[n], x = box(n), l = L[c.k];
