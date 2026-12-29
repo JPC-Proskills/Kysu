@@ -322,6 +322,16 @@
       re(26, 146, 264, 8, 3, WD) + re(34, 154, 248, 36, 0, WE) + g(132, 146, 1, re(-7, -12, 14, 12, 2, OR) + '<path d="M7-9q6 0 6 3t-6 3" fill="none" stroke="' + OR + '" stroke-width="2.400"/>' + ln('M-3-16q-2-3 0-6M3-16q-2-3 0-6', LINE, 1.800)) + g(188, 146, 1, re(-7, -12, 14, 12, 2, GN) + '<path d="M-7-9q-6 0-6 3t6 3" fill="none" stroke="' + GN + '" stroke-width="2.400"/>') + pa('M146 145l6-9h26l-4 9z', '#fff');
   };
 
+  /* ga 9 · phòng phỏng vấn, nhìn từ sau lưng ứng viên: 2 = người phỏng vấn hiểu rõ, 1 = đang nghe, muốn hỏi thêm, 0 = lo */
+  function hoi(v) {
+    var e = v === 2 ? bub(236, 20, 46, 40, 244) + g(259, 40, 1, ci(0, -3, 10, YE) + re(-4.500, 7, 9, 6, 2, GR) + ln('M-16-3h-3M16-3h3M0-19v-1', OR, 2.400)) : v === 1 ? bub(236, 20, 46, 40, 244) + tt(259, 49, 25, '?', BM) : bub(236, 20, 50, 34, 244) + [0, 1, 2].map(function (i) { return ci(249 + i * 12, 38, 3.600, '#8C96B8'); }).join('');
+    return room('#EEF3FB', '#D3DDF0') + win(18, 22, 92, 66, re(0, 0, 92, 66, 0, '#CFE6FB') + re(6, 24, 18, 42, 1, '#A8BEE6') + re(28, 34, 16, 32, 1, '#C0D0EE') + re(66, 20, 20, 46, 1, '#A8BEE6') + pa('M44 66V46h20v20z', '#fff') + pa('M40 47l14-11 14 11z', '#3D7A74') + pa('M47 36l7-9 7 9z', '#3D7A74') + re(50, 34, 8, 5, 0, '#fff')) + plant(296, 158, .9) +
+      fig({ x: 194, y: 214, s: 1.2, c: '#3B4668', q: 'suit', tie: BM, hair: 'side', hc: '#4C5060', half: 1, d: -1, m: v === 2 ? 'big' : v === 1 ? 'smile' : 'flat', a: v === 2 ? [[-24, -66, -14, -54], [24, -66, 12, -54]] : v === 1 ? [[-22, -66, -10, -52], [26, -74, 12, -98]] : [[-22, -66, -6, -54], [22, -66, 6, -54]] }) + e +
+      re(118, 142, 190, 8, 3, WD) + re(126, 150, 174, 40, 0, WE) + pa('M206 141l7-9h28l-4 9z', '#fff') + ln('M214 136h19', LINE, 1.800) + re(150, 130, 32, 11, 2, '#fff') + tt(166, 139, 8.500, '面接', BD) +
+      fig({ x: 74, y: 226, s: 1.3, c: '#2B3A6B', q: 'suit', hair: 'short', back: 1, half: 1, a: [[-22, -66, -20, -44], [22, -66, 20, -44]] });
+  }
+  ST.hoi0 = function () { return hoi(0); }; ST.hoi1 = function () { return hoi(1); }; ST.hoi2 = function () { return hoi(2); };
+
   A.STORY = ST;
   /* ảnh thẻ trên hồ sơ và thẻ ứng viên: chỉ vẽ từ vai trở lên. o như fig, thêm bg = màu nền */
   A.face = function (o) { return '<svg class="fce" viewBox="0 0 56 64" aria-hidden="true">' + re(0, 0, 56, 64, 0, o.bg || '#DCE8FB') + fig({ x: 28, y: 169, s: 1.24, c: o.c, q: o.q, hair: o.hair, hc: o.hc, k: o.k, gl: o.gl, tie: o.tie, m: 'smile', half: 1, a: [[-19, -66, -19, -40], [19, -66, 19, -40]] }) + '</svg>'; };

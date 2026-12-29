@@ -247,37 +247,62 @@ CDKS_ACTS[8] = {
 
 /* ===================== 9 · Khó ===================== */
 CDKS_ACTS[9] = {
-  t: 'Viết mục tiêu cho rõ ràng', sub: 'Viết sao cho ba người đọc đều hiểu giống nhau', min: 9, lv: 'Khó',
+  t: 'Viết mục tiêu cho rõ ràng', sub: 'Viết sao cho ai đọc cũng hiểu, rồi dùng nó để trả lời phỏng vấn', min: 14, lv: 'Khó',
   steps: [
-    { k: 'judge', key: 'judge', h: 'Vậy là đạt hay chưa đạt?', p: 'Ba người cùng đọc một mục tiêu, cùng xem một kết quả, nhưng mỗi người lại nói một kiểu.', need: 'Bạn sửa mục tiêu cho đến khi cả ba người nói giống nhau nhé.', who: [['Bạn', 'cap'], ['Trưởng phòng', 'office'], ['Giáo viên', 'board']],
+    { k: 'clear9', key: 'clear9', h: 'Mục tiêu nào rõ ràng?', p: 'Câu rõ ràng là câu mà ba người đọc đều hiểu giống nhau.', need: 'Bạn chọn đủ 4 cặp, rồi chữa giúp Minh một câu nhé.',
+      /* o: hai câu, phần trong ngoặc nhọn được tô đậm sau khi bấm · a: câu rõ hơn · h: ba người hiểu câu kia ra sao */
       items: [
-        { v: 'Mình sẽ vẽ nhanh hơn và ít lỗi hơn.', pic: 'blueprint', rec: ['Tháng 1: vẽ 12 bản, 5 bản bị trả lại.', 'Tháng 6: vẽ 20 bản, 6 bản bị trả lại.'], good: 'Trong tháng 6, số bản vẽ bị trả lại dưới 25%, đếm theo phiếu trả lại.',
-          first: [['y', 'Mình vẽ được 20 bản. Nhanh hơn hẳn luôn!'], ['n', 'Nhưng bị trả lại 6 bản, nhiều hơn cả tháng 1.'], ['q', 'Có hai con số mà lại cho ra hai kết luận ngược nhau.']],
-          slots: [
-            { l: '1. Con số', o: [{ t: 'số bản bị trả lại giảm xuống', v: 'n', s: 'Từ 5 bản tăng lên 6 bản. Nhưng mình vẽ nhiều hơn mà, tính như vậy có đúng không?' }, { t: 'vẽ được ít nhất 20 bản', v: 'y', s: 'Đủ 20 bản, vậy là đạt! Nhưng còn 6 bản bị trả lại thì sao?' }, { t: 'dưới 25% số bản bị trả lại', ok: 1 }] },
-            { l: '2. Hạn', o: [{ t: 'tính riêng tháng 6', ok: 1 }, { t: 'sau 6 tháng', v: 'q', s: 'Là tính gộp cả 6 tháng, hay chỉ tính tháng cuối? Hai cách tính sẽ ra hai con số khác nhau.' }, { t: 'khi nào em quen việc', v: 'q', s: 'Theo em, thế nào là quen việc?' }] },
-            { l: '3. Cách kiểm tra', o: [{ t: 'hỏi đồng nghiệp xem mình có tiến bộ không', v: 'q', s: 'Đồng nghiệp thường khen cho vui thôi, nên khó dựa vào đó để kết luận.' }, { t: 'đếm phiếu trả lại', ok: 1 }, { t: 'mình tự ghi khi nào nhớ ra', v: 'q', s: 'Lúc bận, em sẽ quên ghi và số liệu sẽ bị thiếu.' }] }
-          ],
-          end: ['n', ['6/20 bản là 30%. Chưa xuống được dưới 25%.', '30%. Chưa đạt, nhưng hồi tháng 1 là tận 42%.', '30%, giảm từ 42%. Chưa đạt, nhưng đang tốt dần lên.']], done: 'Nhờ mục tiêu có con số, bạn thấy được cả hai điều: mình chưa đạt, nhưng đang đi đúng hướng.' }
-      ], after: 'Khi viết mục tiêu, bạn tự hỏi: đọc xong, người khác có biết được là mình đã đạt chưa?' },
-    { k: 'pace', key: 'pace', hrs: { n3: [950, 1700], n2: [1600, 2800] }, h: 'Bạn kịp thi kỳ nào?', p: 'Đã chọn kỳ thi thì phải học đủ giờ. Bạn kéo 3 thanh để xem đến ngày thi mình học được bao nhiêu giờ.', need: 'Bạn kéo cho đến khi kịp thi, rồi bấm Chọn giờ học này nhé.',
-      after: 'Sang chặng 3, bạn sẽ dùng con số này để viết mục tiêu. Nếu bạn đang học cả ngày ở trường thì nhớ tính luôn giờ học trên lớp.',
-      src: 'Người chưa biết chữ Hán thường phải học 950–1.700 giờ để đậu N3, và 1.600–2.800 giờ để đậu N2. Đây là số liệu do người học tự kể (2010–2015), nên mỗi người mỗi khác.',
-      reads: [{ t: 'Chị Huyền Trân: đậu N2 rồi được làm nhân viên chính thức', m: '40 giây', yt: 'm_Vu5Z2Gnjg', start: 205, end: 245, title: 'Chị Huyền Trân kể chuyện đậu N2 sau 1 năm ở Nhật', from: 'Chị Nguyễn Thị Huyền Trân, quê Tiền Giang, kỹ sư ở công ty Technohama',
-        itv: { i: 'tran9', h: 'Phỏng vấn chị Huyền Trân', p: 'Xem clip xong, bạn thử hỏi chị 3 câu nhé.',
-          chat: { n: 'Chị Nguyễn Thị Huyền Trân', r: 'Kỹ sư ở công ty Technohama', w: [['Chị Trân', { c: '#C2577E', q: 'shirt', hair: 'long' }]], l: [
-            ['Năm đầu ở Nhật, chị làm việc thế nào ạ?', ['Năm đầu, mình là nhân viên phái cử (haken).', 'Mình vừa có thời gian học công việc mới, vừa có thời gian nâng cao tiếng Nhật.'], 'Nhân viên phái cử (派遣, haken): một công ty tuyển bạn, rồi cử bạn đến làm việc ở công ty khác.'],
-            ['Bao lâu thì chị đậu N2 ạ?', ['Sau khi đến Nhật 1 năm thì mình đậu N2.', 'Mình đậu xong thì công ty lập tức chuyển hợp đồng cho mình, từ nhân viên phái cử thành nhân viên chính thức.']],
+        { o: ['Mình sẽ học tiếng Nhật chăm hơn.', 'Mình học {20 từ mới} mỗi ngày.'], a: 1, h: ['Mỗi ngày 30 phút?', 'Mỗi ngày 3 giờ?', 'Học từ hay luyện nghe?'], w: 'Có con số thì cuối ngày ai cũng đếm được.' },
+        { o: ['Mình để dành được 5 triệu đồng {trước ngày 31/12}.', 'Mình sẽ sớm để dành được 5 triệu đồng.'], a: 0, h: ['Tháng sau?', 'Cuối năm?', 'Hai năm nữa?'], w: 'Có hạn thì mới biết lúc nào phải xong.' },
+        { o: ['Tháng 7, tiếng Nhật của mình giỏi ngang N3.', 'Tháng 7, mình {làm đề thi thử N3} được từ 95 điểm.'], a: 1, h: ['Đọc được truyện tranh?', 'Họp được với khách hàng?', 'Đậu kỳ thi N3?'], w: 'Có bài thi chấm điểm thì người khác cũng kiểm tra được, không phải mình tự thấy là giỏi.' },
+        { o: ['Tháng 7, mình đậu N3. {Mỗi tuần, mình làm 1 đề thi thử.}', 'Tháng 7, mình đậu N3. Mình sẽ cố gắng hết sức.'], a: 0, h: ['Tuần này làm gì?', 'Bắt đầu từ đâu?', 'Lúc nào thì học?'], w: 'Có việc làm mỗi tuần thì hôm nay bạn đã bắt đầu được rồi.' }
+      ],
+      /* b: ba chỗ trống. o: [chữ, 1 = rõ, leader hỏi lại gì nếu chưa rõ] · k: leader nói gì khi đã rõ */
+      fix: { h: 'Bạn chữa câu này giúp Minh nhé', v: 'Em sẽ viết báo cáo nhanh hơn và ít lỗi hơn.', t: '{0}, em viết 20 báo cáo, {1}, và {2}.', b: [
+        { l: 'khi nào?', q: 'Khi nào?', o: [['Khi nào em quen việc', 0, 'Thế nào là quen việc? Không biết lúc nào thì hỏi em được.'], ['Trong tháng 6', 1]], k: 'Tháng 6 à, vậy cuối tháng mình cùng xem nhé.' },
+        { l: 'ít lỗi là mấy?', q: 'Ít lỗi là mấy lỗi?', o: [['dưới 5 báo cáo bị trả lại', 1], ['ít báo cáo bị trả lại hơn', 0, 'Ít hơn là mấy báo cáo? Tháng trước em bị trả lại mấy cái?']], k: 'Dưới 5 cái, rõ rồi.' },
+        { l: 'ai kiểm tra?', q: 'Kiểm tra bằng cách nào?', o: [['em tự thấy là đạt', 0, 'Vậy leader dựa vào đâu để biết em đã đạt?'], ['leader đếm lại vào cuối tháng', 1]], k: 'Được, cuối tháng leader sẽ đếm cùng em.' }
+      ] }, after: 'Leader không phải hỏi lại câu nào. Mục tiêu của bạn cũng cần đủ: con số, hạn, cách kiểm tra và việc làm mỗi tuần.' },
+    { k: 'pace', key: 'pace', hrs: { n4: [575, 1000], n3: [950, 1700], n2: [1600, 2800] }, lv: { n4: 'Tiếng Nhật cơ bản', n3: 'Mức nhiều công ty cần', n2: 'Dễ họp với khách hơn' }, h: 'Bạn kịp thi kỳ nào?', p: 'Trước hết, bạn chọn mục tiêu nhé.', need: 'Bạn chọn cấp và kỳ thi nhé.',
+      after: 'Sang chặng 3, bạn dùng kỳ thi này để viết mục tiêu. Nếu đang học cả ngày ở trường thì bạn nhớ tính luôn giờ học trên lớp.',
+      src: 'Số giờ trong biểu đồ là số giờ mà người chưa biết chữ Hán thường phải học: 575–1.000 giờ để đậu N4, 950–1.700 giờ để đậu N3, 1.600–2.800 giờ để đậu N2. Đây là số liệu do người học tự kể (2010–2015), nên mỗi người mỗi khác.',
+      rd9: [{ t: 'Anh Huỳnh Tấn Sang: đậu N2 rồi được làm nhân viên chính thức', m: '40 giây', yt: 'm_Vu5Z2Gnjg', start: 205, end: 245, title: 'Anh Huỳnh Tấn Sang kể chuyện đậu N2 sau 1 năm ở Nhật', from: 'Anh Huỳnh Tấn Sang, kỹ sư ở công ty Technohama',
+        itv: { i: 'sang9', h: 'Phỏng vấn anh Sang', p: 'Xem clip xong, bạn thử hỏi anh 3 câu nhé.',
+          chat: { n: 'Anh Huỳnh Tấn Sang', r: 'Kỹ sư ở công ty Technohama', w: [['Anh Sang', { c: '#2F7D6B', q: 'shirt', hair: 'short', gl: 1 }]], l: [
+            ['Năm đầu ở Nhật, anh làm việc thế nào ạ?', ['Năm đầu, mình là nhân viên phái cử (haken).', 'Mình vừa có thời gian học công việc mới, vừa có thời gian nâng cao tiếng Nhật.'], 'Nhân viên phái cử (派遣, haken): một công ty tuyển bạn, rồi cử bạn đến làm việc ở công ty khác.'],
+            ['Bao lâu thì anh đậu N2 ạ?', ['Sau khi đến Nhật 1 năm thì mình đậu N2.', 'Mình đậu xong thì công ty lập tức chuyển hợp đồng cho mình, từ nhân viên phái cử thành nhân viên chính thức.']],
             ['Lên nhân viên chính thức rồi thì có gì khác ạ?', ['Từ đó, mình bắt đầu có tiền thưởng.', 'Mình cũng được đi sâu hơn vào thiết kế, và làm thêm một số mảng khác của công ty.']]
-          ] }, q: 'Nếu muốn đậu N2 sau 1 năm như chị Trân, bạn phải kéo thanh “Mỗi ngày” lên đến mấy giờ?' },
-        note: 'Mỗi công ty có điều kiện riêng để chuyển lên nhân viên chính thức. Bạn nhớ hỏi điều này trước khi ký hợp đồng.',
-        q: 'Nếu muốn đậu N2 sau 1 năm như chị Trân, bạn phải kéo thanh “Mỗi ngày” lên đến mấy giờ?' }] },
-    { k: 'goal', key: 'goal', h: 'Mục tiêu đầu tiên của bạn', p: 'Bạn chọn một mốc gần nhất trong kế hoạch 5 năm của mình. Bạn viết đến đâu, khóa học kiểm tra đến đó.', need: 'Bạn viết cho đến khi đủ 5 dấu xanh, và ghi tên người sẽ kiểm tra giúp mình nhé.', phg: 'Ví dụ: Thi N3 được từ 95 điểm trở lên, mỗi phần từ 19 điểm trở lên.', phw: 'Ví dụ: Mỗi ngày làm 1 đề thi thử và ôn 40 từ.',
+          ] }, q: 'Nếu muốn đậu N2 sau 1 năm như anh Sang, mỗi ngày bạn cần học mấy giờ?' },
+        note: 'Mỗi công ty có điều kiện riêng để chuyển lên nhân viên chính thức. Bạn nhớ hỏi điều này trước khi ký hợp đồng.' }] },
+    { k: 'goal', key: 'goal', h: 'Mục tiêu đầu tiên', p: '', need: 'Bạn viết đủ mục tiêu, hạn, người kiểm tra và việc làm mỗi tuần nhé.', phg: 'Ví dụ: Đậu N3, được từ 95 điểm trở lên', phw: 'Ví dụ: Mỗi ngày làm 1 đề nghe và ôn 40 từ',
+      /* câu gợi ý theo mốc trong kế hoạch; x: các mốc còn lại */
+      eg: { ht: ['Tự làm được 5 việc ở xưởng mà không cần nhắc', 'Nhớ tên 50 dụng cụ bằng tiếng Nhật'], tu: ['Nhớ 300 từ chuyên ngành, đọc và viết được', 'Làm bài kiểm tra 100 từ, đúng từ 80 từ trở lên'], quy: ['Để dành mỗi tháng 3 man trong 6 tháng', 'Để dành đủ tiền sống 3 tháng'], x: ['Làm xong 3 lần mà không bị trả lại', 'Mỗi tuần làm 1 lần, đủ 10 lần'] },
+      egw: ['Mỗi tuần làm 3 buổi, mỗi buổi 1 giờ', 'Mỗi tối ghi lại 1 việc đã làm được'],
       how: [{ v: 'giay', t: 'Giấy báo điểm hoặc chứng chỉ' }, { v: 'thu', t: 'Bài thi thử có chấm điểm' }, { v: 'ky', t: 'Thầy Cô hoặc cấp trên xác nhận' }, { v: 'thay', t: 'Mình tự thấy là đã đạt', no: 1 }],
-      word: { ja: '目標', yomi: 'もくひょう', vi: 'mục tiêu', note: 'Bạn tập nói: “Tháng 7, em sẽ thi đậu N3.” (7月に N3に 合格します。)' } }
+      word: { ja: '目標', yomi: 'もくひょう', vi: 'mục tiêu', note: 'Bạn tập nói: “Tháng 7, em sẽ thi đậu N3.” (7月に N3に 合格します。)' } },
+    { k: 'ask9', key: 'ask9', h: 'Công ty hỏi về mục tiêu', p: '', need: 'Bạn trả lời đủ 3 câu, rồi viết câu trả lời của mình nhé.',
+      /* o: [câu trả lời, 2 = hiểu rõ · 1 = muốn hỏi thêm · 0 = lo, người phỏng vấn nghĩ gì] */
+      items: [
+        { q: 'Em muốn làm gì ở Nhật?', ja: '日本で 何を したいですか。', yo: 'にほんで なにを したいですか。', o: [
+          ['Công ty giao gì em làm nấy ạ.', 1, 'Nghe chăm chỉ đấy. Nhưng chưa biết em ấy thích việc gì để xếp cho đúng chỗ.'],
+          ['Em muốn học việc thật chắc trước, rồi {a} ạ.', 2, 'Việc này công ty mình đang có. Em ấy biết mình cần bắt đầu từ đâu.'],
+          ['Em muốn kiếm thật nhiều tiền gửi về nhà ạ.', 1, 'Lo cho gia đình là điều tốt. Nhưng em ấy muốn làm công việc gì ở đây?']] },
+        { q: '5 năm nữa, em muốn mình như thế nào?', ja: '5年後、どう なりたいですか。', yo: 'ごねんご、どう なりたいですか。', o: [
+          ['Em muốn {b}, và hướng dẫn được kỹ sư mới ạ.', 2, 'Có hướng đi rõ ràng, lại làm được ngay ở công ty mình. Bạn này có thể gắn bó lâu dài.'],
+          ['Em muốn về nước mở công ty riêng ạ.', 0, 'Vậy là học xong việc thì em ấy sẽ nghỉ à? Có nên đào tạo lâu dài không nhỉ?'],
+          ['Em chưa nghĩ tới ạ, nhưng em sẽ cố gắng.', 1, 'Thật thà đấy. Nhưng chưa biết em ấy có định làm lâu dài hay không.']] },
+        { q: 'Để làm được điều đó, bây giờ em đang làm gì?', ja: 'そのために、今 何を していますか。', yo: 'そのために、いま なにを していますか。', o: [
+          ['Em đang cố gắng học tiếng Nhật ạ.', 1, 'Cố gắng là mỗi ngày học bao nhiêu? Phải hỏi thêm một câu nữa mới rõ.'],
+          ['Khi nào sang Nhật thì em bắt đầu ạ.', 0, 'Bây giờ chưa làm gì thì sang Nhật liệu có làm không?'],
+          ['{m}, em thi {n} ạ. Mỗi ngày em học {d} giờ, mỗi tuần làm 1 đề thi thử.', 2, 'Có hạn, có con số. Em ấy đang làm thật, chứ không chỉ nói.']] }
+      ],
+      why: [['wrench', 'Việc bạn muốn làm có ở công ty họ không?', 'Không có thì bạn vào làm rồi cũng dễ thất vọng.'], ['calendar', 'Bạn có nghĩ đến chuyện lâu dài không?', 'Công ty mất nhiều thời gian để đào tạo một kỹ sư, nên họ mong bạn gắn bó.'], ['blueprint', 'Bạn đã có kế hoạch cụ thể chưa?', 'Có hạn và có việc đang làm thì họ tin là bạn sẽ làm được.']],
+      src9: ['JAC Recruitment: khi nhà tuyển dụng hỏi về kế hoạch nghề nghiệp, 24/8/2026 (tiếng Nhật)', 'https://www.jac-recruitment.jp/market/knowhow/interview/interview-career-plan/'],
+      f: [['y', 'Sau 5 năm, em muốn…', 'Ví dụ: phụ trách một dự án nhỏ'], ['g', 'Trước mắt, mục tiêu của em là…', 'Ví dụ: đậu N3 vào tháng 7'], ['w', 'Hiện giờ, em…', 'Ví dụ: mỗi tuần làm 1 đề thi thử']],
+      after: 'Đến ga 13, bạn sẽ có thêm bài giới thiệu 60 giây. Bạn giữ câu trả lời này để dùng cùng nhé.' }
   ],
-  saved: [['pace', 'Kỳ thi và giờ học'], ['goal', 'Mục tiêu đầu tiên']],
-  src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['Esutech: phỏng vấn kỹ sư ở công ty Technohama', 'https://www.youtube.com/watch?v=m_Vu5Z2Gnjg']]
+  saved: [['pace', 'Kỳ thi và giờ học'], ['goal', 'Mục tiêu đầu tiên'], ['ask9', 'Câu trả lời khi được hỏi về mục tiêu']],
+  src: [['Wikipedia: số giờ học cho từng cấp JLPT', 'https://en.wikipedia.org/wiki/JLPT'], ['Esutech: phỏng vấn kỹ sư ở công ty Technohama', 'https://www.youtube.com/watch?v=m_Vu5Z2Gnjg'], ['JAC Recruitment: khi nhà tuyển dụng hỏi về kế hoạch nghề nghiệp, 24/8/2026 (tiếng Nhật)', 'https://www.jac-recruitment.jp/market/knowhow/interview/interview-career-plan/']]
 };
 
 (function () {
@@ -289,7 +314,7 @@ CDKS_ACTS[9] = {
   G.parts[6] = [['Ba vòng tròn của công việc tốt', 'Chọn 5 lần để biết mình đang ưu tiên điều gì', 1, 1, 4], ['Phải làm thì mới biết', '12 tháng đầu đi làm, và cách để thu nhập tăng', 2, 3, 5], ['Chọn công ty và cam kết', 'Nên xem thông tin nào, hỏi câu gì, và bạn sẽ làm gì', 4, 5, 3]];
   G.parts[7] = [['Bốn kỹ sư, bốn kết quả', 'Ghép mỗi người với công việc của họ nhiều năm sau', 1, 1, 3], ['Trang bìa tạp chí về bạn', 'Tự làm, lưu thành ảnh, trả lời phóng viên', 2, 3, 4]];
   G.parts[8] = [['Xếp kế hoạch cho Minh', 'Kéo 5 thẻ vào đúng năm', 1, 1, 3], ['Kế hoạch của bạn', 'Mỗi trang một năm, tự viết việc mình muốn làm', 2, 2, 5], ['Nếu một mốc bị trễ', 'Tìm mốc phải giữ đúng hạn, và chọn việc cần làm', 3, 3, 3]];
-  G.parts[9] = [['Đạt hay chưa đạt?', 'Sửa một mục tiêu để cả ba người nói giống nhau', 1, 1, 3], ['Tính giờ học', 'Bạn kịp thi kỳ nào?', 2, 2, 2], ['Mục tiêu đầu tiên', 'Viết, kiểm tra, rồi lưu thành ảnh', 3, 3, 4]];
+  G.parts[9] = [['Mục tiêu nào rõ ràng?', 'Chọn câu rõ hơn, rồi chữa một câu giúp Minh', 1, 1, 3], ['Bạn kịp thi kỳ nào?', 'Chọn kỳ thi, rồi xem mỗi ngày cần học mấy giờ', 2, 2, 3], ['Mục tiêu đầu tiên', 'Viết từng phần, rồi lưu thành ảnh', 3, 3, 4], ['Công ty hỏi về mục tiêu', 'Chọn cách trả lời, rồi nói câu của mình', 4, 4, 4, 0, 1]];
   G.keep[6] = { k: ['Một công việc tốt có niềm vui, đúng điểm mạnh, và có cơ hội phát triển thu nhập. Ở công việc đầu tiên, bạn được phép ưu tiên một điều trước.', 'Phải làm thì mới biết khả năng của mình. Sau 6 đến 12 tháng, bạn mới thấy rõ mình làm tốt cái gì.', 'Khi hỏi về thu nhập, bạn hãy hỏi cả cơ hội phát triển trong tương lai, chứ không chỉ mức lương năm đầu.'], do: 'Hỏi một người đang đi làm: “Sau năm đầu đi làm, anh chị mới biết mình làm tốt việc gì?”', eng: 'Nhiều hãng xe đã bỏ động cơ quay vì thành bên trong bị mòn. Mazda thì chọn đúng lỗi đó để giải quyết trước, và đến năm 1967 đã bán được xe.' };
   G.keep[7] = { k: ['Công việc của 10 năm sau thường khác lúc đầu. Nhưng những gì bạn học được ở công việc đầu tiên thì vẫn dùng được.', 'Lên làm quản lý và làm chuyên gia giỏi là hai hướng khác nhau. Bạn chọn hướng nào cũng được.', 'Muốn có được trang bìa đó, bạn sẽ phải bỏ qua một số điều, và sẽ cần người giúp mình.'], do: 'Cho một người thân xem trang bìa, rồi hỏi: “Trong này, phần nào giống con nhất?”', eng: 'Ông Nakamura vào làm năm 1979, và đến năm 1993 mới làm ra đèn LED xanh dương đủ sáng để bán. Tức là mất 14 năm.' };
   G.keep[8] = { k: ['Mốc nào cũng có điều kiện đi kèm. Trước khi đặt một mốc, bạn hãy hỏi xem mình cần có gì trước.', 'Có những mốc mà chỉ trễ một năm là kéo theo nhiều mốc khác. Bạn hãy bắt đầu làm những mốc đó sớm nhất.', 'Đây mới là bản đầu tiên. Đến ga 18, bạn sẽ xem lại và sửa thêm.'], do: 'Hỏi Thầy Cô hoặc một người đang ở Nhật: “Trong kế hoạch này của em, chỗ nào khó làm được nhất ạ?”', eng: 'Trận động đất năm 1995 làm hai tháp cầu Akashi cách xa nhau thêm khoảng 1 m. Các kỹ sư tính toán lại phần còn thiếu, và cây cầu vẫn khánh thành vào năm 1998.' };

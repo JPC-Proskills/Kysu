@@ -2,7 +2,7 @@
    CDKS · CÁC KIỂU MÀN CỦA PHẦN 2 (kinds-p2.js), ga 6 đến 9 — ES5, nạp trước engine.js.
    engine.js gọi CDKS_MORE(E) và nhận thêm kiểu màn; E là các hàm dùng chung của bộ máy.
    Mỗi kiểu: { h: vẽ, w: gắn thao tác, ok: đã làm xong chưa, val: chữ để hiện trong Sổ }.
-   Bài lưu: top (ba vòng tròn: r = 5 lần chọn, o = thứ tự ưu tiên) · grow6 · thu6 · sign6 · cam6 · match, q72 · cover · clash · plan (mốc → năm) · slip, guard8 · judge · pace · goal.
+   Bài lưu: top (ba vòng tròn: r = 5 lần chọn, o = thứ tự ưu tiên) · grow6 · thu6 · sign6 · cam6 · match, q72 · cover · clash · plan (mốc → năm) · slip, guard8 · clear9 · pace · goal · ask9.
    ========================================================= */
 (function (W) {
   'use strict';
@@ -415,82 +415,139 @@
       val: function (s) { var c = this.cs(), x = d()[s.key] || {}, a = ((d()[s.gk] || {}).a || '').trim(); return (x.c && c.p[x.c] != null ? stone(x.c).t : c.l[0] ? stone(c.l[0]).t : '') + (a ? '\nTrong 3 tháng tới: ' + a : ''); }
     };
 
-    /* ================= ga 9 ================= */
-    /* ba người đọc cùng một mục tiêu và cùng một kết quả: khi nào họ nói giống nhau? */
-    K.judge = {
-      h: function (s) {
-        var x = get(s), n = x.n || 0, it = s.items[Math.min(n, s.items.length - 1)], u = E.U(), fin = n >= s.items.length, rt = it.slots.map(function (z) { return z.o.map(function (o) { return !!o.ok; }).indexOf(true); }), c = fin ? (u.r = rt) : u.c || (u.c = []), ok = u.r && u.r.every(function (r, i) { return it.slots[i].o[r].ok; }), nm = { y: 'Đạt', n: 'Chưa đạt', q: 'Không rõ' };
-        return head(s) + '<div class="jg"><small>' + (ok ? 'Mục tiêu sau khi sửa' : 'Mục tiêu') + '</small><h2>“' + esc(ok ? it.good : it.v) + '”</h2><div class="jg__r">' + A.pic(it.pic, 46) + '<div><small>Kết quả thật</small>' + it.rec.map(function (z) { return '<p>' + esc(z) + '</p>'; }).join('') + '</div></div></div>' +
-          '<div class="jg__w">' + s.who.map(function (w, i) { var o = u.r && it.slots[i].o[u.r[i]], v = ok ? it.end[0] : o ? (o.ok ? it.end[0] : o.v) : it.first[i][0]; return '<div class="v-' + v + '">' + A.pic(w[1], 38) + '<b>' + esc(w[0]) + '</b><em>' + nm[v] + '</em><p>' + esc(ok ? it.end[1][i] : o ? (o.ok ? it.end[1][i] : o.s) : it.first[i][1]) + '</p></div>'; }).join('') + '</div>' +
-          (ok ? shinSay(it.done + ' ' + s.after, 'proud') + btn('ra', 'Làm lại', 'btn--link') : '<p class="lt">Bạn sửa mục tiêu sao cho cả ba người đều trả lời giống nhau</p>' + it.slots.map(function (z, k) { return '<fieldset class="jg__s"><legend>' + esc(z.l) + '</legend>' + z.o.map(function (o, i) { return '<button type="button" class="pc" data-k="' + k + '" data-i="' + i + '" aria-pressed="' + (c[k] === i) + '">' + esc(o.t) + '</button>'; }).join('') + '</fieldset>'; }).join('') + btn('as', 'Hỏi lại ba người này', 'btn--soft'));
+    /* ================= ga 9 (0.35.0) ================= */
+    function mark(t) { return esc(t).replace(/\{([^}]*)\}/g, '<mark>$1</mark>'); }
+    function plain(t) { return t.replace(/[{}]/g, ''); }
+    /* chữ đầu câu thành chữ thường khi ghép vào giữa câu, trừ tên như N3, CAD */
+    function lo(t) { t = (t || '').trim().replace(/[.!\s]+$/, ''); return /^\S?[A-ZĐ0-9]/.test(t.slice(1)) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+    var F9 = [['Bạn', { c: '#2C5BC4', q: 'shirt', hair: 'short' }], ['Leader', { c: '#4A5275', q: 'suit', hair: 'side', hc: '#5E6272' }], ['Thầy Cô', { c: '#1E8A5A', q: 'shirt', hair: 'bob' }]];
+
+    /* chặng 1: 4 cặp câu, bấm câu nào cũng thấy ngay ba người hiểu giống hay khác nhau, rồi chữa một câu cho Minh. Không có chỗ nào chặn lại khi chọn sai. Lưu clear9 = { a: lựa chọn từng cặp, f: lựa chọn của ba chỗ trống } */
+    K.clear9 = {
+      st: function (s) { var x = get(s); if (!x.a) x.a = []; if (!x.f) x.f = []; return x; },
+      pair: function (s, x, r, i) {
+        var a = x.a[i], up = E.U().up === i;
+        return '<section class="pgb c9" id="cl' + i + '"><h2>' + (i + 1) + '. Câu nào rõ ràng hơn?</h2><div class="c9__o' + (up ? ' in' : '') + '">' + r.o.map(function (t, k) {
+          var z = a == null ? '' : k === r.a ? ' ok' : ' no';
+          return '<button type="button" class="c9__b' + z + '" data-c="' + i + '" data-i="' + k + '" aria-pressed="' + (a === k) + '"><span>' + (a == null ? esc(plain(t)) : mark(t)) + '</span></button>' + (z === ' no' ? '<ul class="c9__h">' + r.h.map(function (h, n) { return '<li>' + A.face(F9[n][1]) + '<p>' + esc(h) + '</p></li>'; }).join('') + '</ul>' : '');
+        }).join('') + '</div>' + (a == null ? '' : note((a === r.a ? 'Đúng rồi. ' : 'Câu kia rõ hơn. ') + r.w, a === r.a ? 'ok' : 'wa')) + '</section>';
       },
+      fix: function (s, x) {
+        var z = s.fix, up = E.U().up, cur = z.b.map(function (b, i) { return x.f[i] == null; }).indexOf(true), n = z.b.filter(function (b, i) { return x.f[i] != null && !b.o[x.f[i]][1]; }).length, last = E.U().fx;
+        if (E.U().ed != null) cur = E.U().ed;
+        return '<section class="pgb c9" id="clf"><h2>' + esc(z.h) + '</h2><p class="cap">Câu của Minh: “' + esc(z.v) + '”</p><p class="c9__s">' + z.t.split(/\{(\d)\}/).map(function (t, k) { var o; if (k % 2 === 0) return esc(t); o = z.b[+t].o[x.f[+t]]; return '<button type="button" data-e="' + t + '" class="' + (o ? o[1] ? 'ok' : 'wa' : 'nil') + (cur === +t ? ' on' : '') + '">' + (o ? esc(o[0]) : esc(z.b[+t].l)) + '</button>'; }).join('') + '</p>' +
+          (cur >= 0 ? '<p class="lt">' + esc(z.b[cur].q) + '</p><div class="opts opts--1">' + z.b[cur].o.map(function (o, i) { return '<button type="button" class="opt" data-f="' + cur + '" data-i="' + i + '" aria-pressed="' + (x.f[cur] === i) + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>' : '') +
+          (last != null && x.f[last] != null ? '<div class="c9__l">' + A.face(F9[1][1]) + '<p><b>Leader của Minh</b>' + esc(z.b[last].o[x.f[last]][1] ? z.b[last].k : z.b[last].o[x.f[last]][2]) + '</p></div>' : '') +
+          (cur < 0 ? note(n ? 'Còn ' + n + ' chỗ leader phải hỏi lại. Bạn có thể bấm vào chỗ màu vàng để đổi, hoặc đi tiếp cũng được.' : s.after, n ? 'wa' : 'ok') : '') + '</section>';
+      },
+      h: function (s) { var x = this.st(s), me = this; return head(s) + s.items.map(function (r, i) { return me.pair(s, x, r, i).replace('pgb', i ? 'pgb' : 'pgj'); }).join('') + this.fix(s, x); },
       w: function (s) {
-        var x = get(s), u = E.U();
-        each('.pc', 'click', function (b) { var k = b.getAttribute('data-k'); u.c[k] = +b.getAttribute('data-i'); qa('.pc[data-k="' + k + '"]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); });
-        on(q('#as'), 'click', function () { if ([0, 1, 2].some(function (k) { return u.c[k] == null; })) { E.say('Bạn chọn đủ cả 3 phần nhé.'); return; } u.r = u.c.slice(); if (u.r.every(function (v, k) { return s.items[x.n || 0].slots[k].o[v].ok; })) { x.n = (x.n || 0) + 1; E.save(); } E.draw(1); E.into(q('.jg__w'), { block: 'start', behavior: 'smooth' }); });
-        on(q('#ra'), 'click', function () { x.n = 0; u.c = []; u.r = null; E.save(); E.draw(); });
+        var x = this.st(s), u = E.U();
+        each('.c9__b', 'click', function (b) { var i = +b.getAttribute('data-c'), k = +b.getAttribute('data-i'), f = x.a[i] == null; x.a[i] = k; u.up = f ? i : null; if (f) E.snd(k === s.items[i].a ? 'ting' : 'tick'); redo(); u.up = null; E.show('#cl' + i + ' .y8m'); });
+        each('[data-f]', 'click', function (b) { var i = +b.getAttribute('data-f'), k = +b.getAttribute('data-i'); x.f[i] = k; u.fx = i; u.ed = null; E.snd(s.fix.b[i].o[k][1] ? 'ting' : 'tick'); redo(); E.show('#clf > :last-child'); });
+        each('[data-e]', 'click', function (b) { u.ed = +b.getAttribute('data-e'); redo(); });
       },
-      ok: function (s) { return (get(s).n || 0) >= s.items.length; }
+      hold: function (s) { var x = this.st(s); return s.items.map(function (r, i) { return ['#cl' + i, x.a[i] != null, 'Bạn chọn một câu nhé.', 0]; }).concat([['#clf', this.full(s, x), 'Bạn điền đủ 3 chỗ trống nhé.', 0]]); },
+      full: function (s, x) { return s.fix.b.every(function (b, i) { return x.f[i] != null; }); },
+      ok: function (s) { var x = this.st(s); return s.items.every(function (r, i) { return x.a[i] != null; }) && this.full(s, x); }
     };
 
-    /* tính giờ học đến kỳ thi JLPT: chủ nhật đầu tiên của tháng 7 và tháng 12 */
+    /* chặng 2: trang 1 chọn cấp và kỳ thi, trang 2 kéo 3 thanh, các cột giờ học chạy theo. Kỳ thi JLPT: Chủ nhật đầu tiên của tháng 7 và tháng 12.
+       pace = { h: giờ đã học, d: giờ mỗi ngày, w: ngày mỗi tuần, g: cấp, t: ngày thi, set: bản đã chọn (ga 13, 18 dùng) } */
     function nf(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.'); }
     function exams() { var l = [], n = new Date(), y = n.getFullYear(), i, t; for (i = 0; l.length < 4; i++) { t = new Date(y + Math.floor(i / 2), i % 2 ? 11 : 6, 1); t.setDate(1 + (7 - t.getDay()) % 7); if (t - n > 14 * 864e5) l.push(t); } return l; }
+    function dt(e) { return e.getDate() + '/' + (e.getMonth() + 1) + '/' + e.getFullYear(); }
+    function weeks(e) { return Math.floor((e - new Date()) / 6048e5); }
     K.pace = {
-      st: function (s) { var x = get(s); if (x.h == null) { x.h = 400; x.g = 'n3'; x.e = 0; x.d = 2; x.w = 5; } return x; },
-      calc: function (s, x) {
-        var e = exams()[x.e], wk = Math.floor((e - new Date()) / 6048e5), b = s.hrs[x.g], t = Math.round(x.h + x.d * x.w * wk), pw = x.d * x.w, k = t < b[0] ? 'no' : t < b[0] * 1.15 || pw > 50 ? 'wa' : 'ok', m;
-        m = k === 'no' ? 'Bạn còn thiếu khoảng ' + nf(b[0] - t) + ' giờ nữa mới đến mức thấp nhất. Bạn có thể tăng giờ học, hoặc chọn kỳ thi sau.' : pw > 50 ? 'Mỗi tuần ' + pw + ' giờ là rất nhiều. Bạn kiểm tra xem lịch của mình có còn đủ giờ ngủ và giờ ôn bài cũ không nhé.' : k === 'wa' ? 'Bạn vừa đủ mức thấp nhất, nên chỉ cần ốm một tuần là thiếu. Bạn nên học thêm ít nhất 15% nữa cho chắc.' : 'Bạn đã qua mức thấp nhất. Học đủ giờ chưa chắc đã đậu, nhưng đây là một mốc hợp lý để bắt đầu.';
-        return { wk: wk, t: t, b: b, k: k, m: m, e: e, pw: pw };
+      st: function (s) {
+        var x = get(s); if (x.h == null) { x.h = 400; x.d = 2; x.w = 5; }
+        if (x.e != null) { if (x.set) { x.t = x.set.t; x.g = x.set.g; } else x.g = null; delete x.e; } /* bài làm trước bản 0.35.0 lưu số thứ tự của kỳ thi */
+        return x;
+      },
+      ex: function (x) { return exams().filter(function (e) { return dt(e) === x.t; })[0]; },
+      calc: function (s, x, e) {
+        var wk = weeks(e), b = s.hrs[x.g], pw = x.d * x.w, t = Math.round(x.h + pw * wk), wn = Math.max(0, (b[0] - x.h) / pw);
+        return { wk: wk, b: b, pw: pw, t: t, k: t < b[0] ? 'no' : t < b[0] * 1.1 || pw > 45 ? 'wa' : 'ok', at: new Date(Date.now() + wn * 6048e5), be: Math.floor((wk - wn) / 4.35) };
       },
       lv: function (h) { return h < 325 ? 'dưới mức N5' : h < 575 ? 'khoảng N5' : h < 950 ? 'khoảng N4' : 'khoảng N3'; },
-      dt: function (e) { return e.getDate() + '/' + (e.getMonth() + 1) + '/' + e.getFullYear(); },
-      body: function (s, x) {
-        var c = this.calc(s, x), mx = Math.max(c.b[1] * 1.08, c.t * 1.25), Y = function (h) { return (150 - h / mx * 132).toFixed(1); }, y1 = Y(c.t), col = { no: '#C2402C', wa: '#D99A0B', ok: '#1E9E5A' }[c.k];
-        return '<svg class="pcg" viewBox="0 0 320 178" role="img" aria-label="Đến kỳ thi bạn học được khoảng ' + c.t + ' giờ"><rect x="34" y="' + Y(c.b[1]) + '" width="276" height="' + (Y(c.b[0]) - Y(c.b[1])).toFixed(1) + '" fill="#E3F5EA"/><path d="M34 ' + Y(c.b[0]) + 'h276" stroke="#1E9E5A" stroke-width="2" stroke-dasharray="6 5"/><path d="M34 12v138h276" fill="none" stroke="#A9B8DA" stroke-width="2"/><text x="40" y="' + (Y(c.b[0]) - 6) + '" font-size="13" font-weight="600" fill="#0F6237">' + x.g.toUpperCase() + ': từ ' + nf(c.b[0]) + ' giờ</text><path d="M34 ' + Y(x.h) + 'L286 ' + y1 + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="' + Y(x.h) + '" r="6" fill="#2C5BC4"/><circle cx="286" cy="' + y1 + '" r="8" fill="' + col + '" stroke="#fff" stroke-width="3"/><text x="290" y="' + (y1 - 13) + '" font-size="14" font-weight="800" fill="#18203F" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="end">' + nf(c.t) + ' giờ</text><text x="34" y="168" font-size="13" fill="#4A5275">Hôm nay</text><text x="310" y="168" font-size="13" fill="#4A5275" text-anchor="end">' + this.dt(c.e) + ', còn ' + c.wk + ' tuần</text></svg><div class="lamp lamp--' + c.k + '"><i></i><b>' + ({ no: 'Không kịp', wa: 'Vừa sát giờ', ok: 'Kịp' })[c.k] + '</b><span>' + esc(c.m) + '</span></div>';
-      },
-      h: function (s) {
-        var x = this.st(s), ex = exams(), me = this;
-        return head(s) + '<div class="seg2"><div>' + ['n3', 'n2'].map(function (g) { return '<button type="button" class="cp" data-g="' + g + '" aria-pressed="' + (x.g === g) + '">' + g.toUpperCase() + '</button>'; }).join('') + '</div><div>' + ex.map(function (e, i) { return '<button type="button" class="cp" data-e="' + i + '" aria-pressed="' + (x.e === i) + '">' + (e.getMonth() + 1) + '/' + e.getFullYear() + '</button>'; }).join('') + '</div></div><div class="pcb" id="pcb">' + this.body(s, x) + '</div><div class="ctl">' +
-          [['h', 'Đã học', 0, 1500, 25], ['d', 'Mỗi ngày', .5, 9, .5], ['w', 'Mỗi tuần', 2, 7, 1]].map(function (r) { return '<label><span class="ctl__l"><b>' + r[1] + '</b><i data-l="' + r[0] + '">' + me.lab(r[0], x) + '</i></span><input type="range" min="' + r[2] + '" max="' + r[3] + '" step="' + r[4] + '" value="' + x[r[0]] + '" data-k="' + r[0] + '"></label>'; }).join('') + '</div><p class="cap">' + esc(s.src) + '</p>' +
-          (x.set ? '<p class="picked" id="pk1">' + A.ic('check', 20) + esc(me.val(s, x)) + '</p>' : '') + btn('st', x.set ? 'Đổi sang giờ học đang chọn' : 'Chọn giờ học này', 'btn--soft') + (x.set ? shinSay(s.after, 'proud') : '');
-      },
       lab: function (k, x) { return k === 'h' ? nf(x.h) + ' giờ, ' + this.lv(x.h) : k === 'd' ? String(x.d).replace('.', ',') + ' giờ' : x.w + ' ngày'; },
-      w: function (s) {
-        var x = this.st(s), me = this;
-        each('[data-g]', 'click', function (b) { x.g = b.getAttribute('data-g'); redo(); }); each('[data-e]', 'click', function (b) { x.e = +b.getAttribute('data-e'); redo(); });
-        each('.ctl input', 'input', function (b) { var k = b.getAttribute('data-k'); x[k] = +b.value; q('[data-l="' + k + '"]').textContent = me.lab(k, x); q('#pcb').innerHTML = me.body(s, x); E.save(); });
-        on(q('#st'), 'click', function () { var c = me.calc(s, x); if (c.k === 'no') { E.say('Với giờ học này thì bạn chưa kịp. Bạn chỉnh thêm nhé.'); return; } x.set = { g: x.g, t: me.dt(c.e), d: x.d, w: x.w }; redo(); E.show('#pk1'); });
+      say: function (s, x, c) {
+        return c.k === 'no' ? 'Bạn còn thiếu khoảng ' + nf(c.b[0] - c.t) + ' giờ. Bạn thử một trong các cách này nhé.' : c.pw > 45 ? 'Mỗi tuần ' + String(c.pw).replace('.', ',') + ' giờ là rất nhiều. Bạn xem lại mình có còn đủ giờ ngủ không nhé.' : c.k === 'wa' ? 'Vừa đủ thôi, nên chỉ cần ốm một hai tuần là thiếu giờ. Bạn học thêm một chút cho chắc nhé.' : x.h >= c.b[0] ? 'Bạn đã học đủ số giờ tối thiểu rồi. Từ giờ, bạn làm đề thi thử nhiều hơn nhé.' : 'Khoảng tháng ' + (c.at.getMonth() + 1) + '/' + c.at.getFullYear() + ' là bạn đủ giờ' + (c.be > 0 ? ', trước ngày thi ' + c.be + ' tháng. Thời gian còn lại, bạn làm đề thi thử nhé.' : '. Thời gian còn lại, bạn làm đề thi thử nhé.');
       },
-      ok: function (s) { return get(s).set; },
+      /* những cách để kịp giờ khi đang thiếu */
+      ways: function (s, x, c) {
+        var l = [], me = this, d, z = {}, k, e; if (c.k !== 'no') return l; for (k in x) z[k] = x[k];
+        for (d = x.d + .5; d <= 6; d += .5) { z.d = d; if (me.calc(s, z, me.ex(x)).k === 'ok') { l.push(['d', d, 'Học ' + String(d).replace('.', ',') + ' giờ mỗi ngày']); break; } } z.d = x.d;
+        exams().some(function (n) { if (n <= me.ex(x)) return 0; if (me.calc(s, z, n).t >= s.hrs[x.g][0]) { l.push(['t', dt(n), 'Thi kỳ ' + (n.getMonth() + 1) + '/' + n.getFullYear()]); return 1; } return 0; });
+        if (!l.length || (l.length < 2 && x.g !== 'n4')) { k = { n2: 'n3', n3: 'n4' }[x.g]; if (k) l.push(['g', k, 'Thi ' + k.toUpperCase() + ' trước']); } return l;
+      },
+      cols: function (s, x, c) { var n = Math.max(3, Math.min(24, Math.round(c.wk / 4.35))), mx = c.b[0] * 1.65, l = [], i, v; for (i = 0; i <= n; i++) { v = x.h + c.pw * c.wk * i / n; l.push([Math.min(100, v / mx * 100), v >= c.b[0]]); } return { l: l, y: 100 / 1.65 }; },
+      txt: function (s, x, c) { return { no: 'Chưa kịp', wa: c.pw > 45 ? 'Kịp, nhưng hơi nhiều' : 'Vừa sát giờ', ok: 'Kịp' }[c.k] + (c.k === 'wa' && c.pw > 45 ? ': ' : '. Đến ngày thi có ') + '<b>' + nf(c.t) + ' giờ</b>'; },
+      foot: function (s, x, c) { return note(this.say(s, x, c), c.k) + this.ways(s, x, c).map(function (z) { return '<button type="button" class="pcw" data-w="' + z[0] + '" data-v="' + z[1] + '">' + esc(z[2]) + '</button>'; }).join(''); },
+      keep: function (x) { if (x.g && x.t) x.set = { g: x.g, t: x.t, d: x.d, w: x.w }; E.save(); },
+      h: function (s) {
+        var x = this.st(s), me = this, ex = exams(), e = me.ex(x), c, C;
+        if (!x.set && x.t && !e) x.t = null; if (e && x.g) { c = me.calc(s, x, e); C = me.cols(s, x, c); }
+        return head(s) + '<section class="pgj" id="pc1"><p class="lt">Bạn muốn đậu cấp nào?</p><div class="pcl">' + Object.keys(s.hrs).map(function (g) { return '<button type="button" class="cp" data-g="' + g + '" aria-pressed="' + (x.g === g) + '"><b>' + g.toUpperCase() + '</b><small>' + esc(s.lv[g]) + '</small></button>'; }).join('') + '</div><p class="lt">Bạn thi vào kỳ nào?</p><div class="pce">' + ex.map(function (z) { return '<button type="button" class="cp" data-t="' + dt(z) + '" aria-pressed="' + (x.t === dt(z)) + '"><b>Tháng ' + (z.getMonth() + 1) + '/' + z.getFullYear() + '</b><small>' + dt(z).replace(/\/\d+$/, '') + ', còn ' + weeks(z) + ' tuần</small></button>'; }).join('') + '</div>' +
+          (c ? '<div class="pct' + (E.U().up ? ' in' : '') + '"><b>' + x.g.toUpperCase() + '</b><p><small>Mục tiêu của ' + esc(E.S().name || 'bạn') + '</small>Đậu ' + x.g.toUpperCase() + ', ngày ' + dt(e) + '</p></div>' : '') + '</section>' +
+          (!c ? '<section class="pgb dqx">&nbsp;</section>' : '<section class="pgb" id="pc2"><h2>Bạn học bao nhiêu thì kịp?</h2><p class="cap">Đậu ' + x.g.toUpperCase() + ', ngày ' + dt(e) + '. Bạn kéo 3 thanh nhé.</p><div class="ctl">' + [['h', 'Đã học', 0, 1500, 25], ['d', 'Mỗi ngày', .5, 8, .5], ['w', 'Mỗi tuần', 1, 7, 1]].map(function (r) { return '<label><span class="ctl__l"><b>' + r[1] + '</b><i data-l="' + r[0] + '">' + me.lab(r[0], x) + '</i></span><input type="range" min="' + r[2] + '" max="' + r[3] + '" step="' + r[4] + '" value="' + x[r[0]] + '" data-k="' + r[0] + '"></label>'; }).join('') + '</div><div class="pcb pcb--' + c.k + '" id="pcb"><p id="pcv">' + me.txt(s, x, c) + '</p><div class="hcx" role="img" aria-label="Số giờ học tăng dần từ hôm nay đến ngày thi"><u style="bottom:' + C.y.toFixed(1) + '%"><b>' + x.g.toUpperCase() + ' cần từ ' + nf(c.b[0]) + ' giờ</b></u>' + C.l.map(function (z) { return '<i class="' + (z[1] ? 'on' : '') + '" style="height:' + z[0].toFixed(1) + '%"></i>'; }).join('') + '</div><footer><span>Hôm nay</span><span>Ngày thi</span></footer></div><div id="pcf">' + me.foot(s, x, c) + '</div></section>') +
+          '<section class="pgb" id="pc3"><h2>Một người đã đậu N2 sau 1 năm ở Nhật</h2>' + E.reads(s.rd9) + '<p class="cap">' + esc(s.src) + '</p>' + shinSay(s.after, 'proud') + '</section>';
+      },
+      w: function (s) {
+        var x = this.st(s), me = this, u = E.U();
+        function pick(k, v) { var f = !(x.g && x.t); x[k] = v; me.keep(x); u.up = f && x.g && x.t; E.snd('tick'); redo(); u.up = 0; }
+        function ref() { var e = me.ex(x), c = me.calc(s, x, e), C = me.cols(s, x, c); q('#pcb').className = 'pcb pcb--' + c.k; q('#pcv').innerHTML = me.txt(s, x, c); qa('.hcx i').forEach(function (i, n) { i.style.height = C.l[n][0].toFixed(1) + '%'; i.className = C.l[n][1] ? 'on' : ''; }); q('#pcf').innerHTML = me.foot(s, x, c); ways(); }
+        function ways() { each('[data-w]', 'click', function (b) { var k = b.getAttribute('data-w'), v = b.getAttribute('data-v'); x[k] = k === 'd' ? +v : v; me.keep(x); if (k === 'd') { q('.ctl [data-k="d"]').value = x.d; q('[data-l="d"]').textContent = me.lab('d', x); ref(); } else redo(); }); }
+        each('[data-g]', 'click', function (b) { pick('g', b.getAttribute('data-g')); if (x.t) E.show('.pct'); }); each('.pce [data-t]', 'click', function (b) { pick('t', b.getAttribute('data-t')); if (x.g) E.show('.pct'); });
+        each('.ctl input', 'input', function (b) { var k = b.getAttribute('data-k'); x[k] = +b.value; q('[data-l="' + k + '"]').textContent = me.lab(k, x); me.keep(x); ref(); }); ways();
+      },
+      hold: function (s) { var x = this.st(s); return [['#pc1', !!(x.g && x.t), x.g ? 'Bạn chọn kỳ thi nhé.' : 'Bạn chọn cấp muốn đậu nhé.', 0]]; },
+      ok: function (s) { return !!get(s).set; },
       val: function (s, x) { var z = x.set; return z ? 'Thi ' + z.g.toUpperCase() + ' ngày ' + z.t + ', học ' + String(z.d).replace('.', ',') + ' giờ mỗi ngày, ' + z.w + ' ngày mỗi tuần' : ''; }
     };
 
-    /* viết mục tiêu, máy kiểm tra từng phần khi đang gõ */
+    /* chặng 3: viết mục tiêu, mỗi trang một phần. Shin nhắc ngay khi đang gõ, nhưng chưa đủ dấu xanh vẫn đi tiếp được */
     K.goal = {
       months: function () { var l = [], n = new Date(), i, t; for (i = 1; i <= 14; i++) { t = new Date(n.getFullYear(), n.getMonth() + i, 1); l.push((t.getMonth() + 1) + '/' + t.getFullYear()); } return l; },
-      from: function () { var p = (d().plan || {}).p || {}, l = Object.keys(p).filter(function (k) { return p[k] <= 1; }); return l.length ? l : ['n3', 'ht', 'quy']; },
+      set: function () { return (d().pace || {}).set; },
+      /* mốc để bắt đầu: kỳ thi vừa chọn ở chặng 2, rồi đến các mốc của năm đầu trong kế hoạch */
+      from: function () { var z = this.set(), p = (d().plan || {}).p || {}, l = Object.keys(p).filter(function (k) { return p[k] <= 1 && stone(k).t && !/^n[234]$/.test(k); }).slice(0, 3); l.unshift(z ? z.g : 'n3'); return l.length > 1 ? l : l.concat(['ht', 'quy']); },
+      eg: function (s, x) { var m = /^n[234]$/.test(x.m || ''), z = m && x.m.toUpperCase(); return m ? ['Đậu ' + z + ', được từ ' + { n4: 90, n3: 95, n2: 90 }[x.m] + ' điểm trở lên', 'Làm đề thi thử ' + z + ' được từ ' + { n4: 110, n3: 115, n2: 110 }[x.m] + ' điểm trở lên'] : s.eg[x.m] || s.eg.x; },
+      egw: function (s, x) { var z = this.set(); return /^n[234]$/.test(x.m || '') ? [z ? 'Học ' + String(z.d).replace('.', ',') + ' giờ mỗi ngày, ' + z.w + ' ngày mỗi tuần' : 'Học 2 giờ mỗi ngày, 5 ngày mỗi tuần', 'Mỗi ngày học 20 từ, mỗi tuần làm 1 đề thi thử'] : s.egw; },
       test: function (s, x) {
         var g = (x.g || '').trim(), n = g.replace(/N[1-5]/gi, ''), v = g.match(/giỏi hơn|tốt hơn|nhiều hơn|cố gắng|chăm hơn|cải thiện|sớm nhất|thành thạo/i), i = this.months().indexOf(x.dl), how = E.find(s.how, x.how);
-        return [[/\d/.test(n), /\d/.test(n) ? 'Có con số' : n !== g ? 'N3, N2 chỉ là tên kỳ thi. Bạn thêm một con số nữa nhé, ví dụ 95 điểm.' : 'Chưa có con số. Bạn viết thêm nhé, ví dụ số điểm, số giờ hoặc số lần.'], [g && !v, v ? 'Chữ “' + v[0] + '” thì mỗi người hiểu một kiểu. Bạn thay bằng một con số nhé.' : 'Không có từ nào dễ bị hiểu sai'], [i >= 0 && i < 12, i < 0 ? 'Chưa có hạn' : i < 12 ? 'Hạn trong 12 tháng' : 'Hạn còn hơn 12 tháng thì dễ để đó rồi quên. Bạn chọn một mốc gần hơn nhé.'], [how && !how.no, how && how.no ? 'Nếu chỉ có mình tự thấy thì người khác không kiểm tra giúp được.' : how ? 'Người khác kiểm tra được' : 'Chưa có cách kiểm tra'], [/\d/.test(x.wk || ''), /\d/.test(x.wk || '') ? 'Việc mỗi tuần đếm được' : 'Việc mỗi tuần cần có số lần hoặc số giờ']];
+        return [[/\d/.test(n), /\d/.test(n) ? 'Có con số' : n !== g ? 'N3, N2 chỉ là tên kỳ thi. Bạn thêm một con số nữa nhé, ví dụ 95 điểm.' : 'Bạn thêm một con số nhé, ví dụ số điểm, số giờ hoặc số lần.'], [g && !v, v ? 'Chữ “' + v[0] + '” thì mỗi người hiểu một kiểu. Bạn thay bằng một con số nhé.' : 'Không có từ nào dễ bị hiểu sai'], [i >= 0 && i < 12, i < 0 ? 'Chưa có hạn' : i < 12 ? 'Hạn trong 12 tháng' : 'Hạn còn hơn 12 tháng thì dễ để đó rồi quên. Bạn chọn một mốc gần hơn nhé.'], [how && !how.no, how && how.no ? 'Nếu chỉ có mình tự thấy thì người khác không kiểm tra giúp được.' : how ? 'Người khác kiểm tra được' : 'Chưa có cách kiểm tra'], [/\d/.test(x.wk || ''), /\d/.test(x.wk || '') ? 'Việc mỗi tuần đếm được' : 'Việc mỗi tuần nên có số lần hoặc số giờ.']];
       },
-      more: function (x) { return '<div class="qbox"><small>Việc làm mỗi tuần</small><p>' + esc((x.wk || '').trim()) + '</p>' + E.tkBtn((x.wk || '').trim(), 9) + '</div>' + btn('im', 'Tạo ảnh để dán ở bàn học', 'btn--soft'); },
-      chk: function (s, x) { return this.test(s, x).map(function (z) { return '<li class="' + (z[0] ? 'on' : '') + '">' + esc(z[1]) + '</li>'; }).join(''); },
+      /* lời Shin ở từng trang: a = các dấu cần xem, e = trang này đã có gì chưa, h = lời mời lúc còn trống, k = lời khen */
+      tip: function (s, x, a, e, h, k) { var t = this.test(s, x), b = a.filter(function (i) { return !t[i][0]; })[0]; return e ? b == null ? note(k, 'ok') : note(t[b][1], 'wa') : note(h); },
+      t1: function (s, x) { return this.tip(s, x, [0, 1], (x.g || '').trim(), 'Bạn viết sao cho người khác đọc xong là biết khi nào thì đạt nhé.', 'Rõ rồi. Người khác đọc là hiểu ngay.'); },
+      t2: function (s, x) { return this.tip(s, x, [2, 3], x.dl && x.how, 'Có hạn và cách kiểm tra thì bạn mới biết mình đã làm xong hay chưa.', 'Vậy là đến hạn, ai cũng kiểm tra được.'); },
+      t3: function (s, x) { return this.tip(s, x, [4], (x.wk || '').trim(), 'Đây là phần quan trọng nhất, vì tuần này bạn làm được ngay.', 'Việc này đếm được, nên cuối tuần bạn biết mình đã làm đủ chưa.'); },
+      full: function (x) { return ['g', 'dl', 'by', 'how', 'wk'].every(function (k) { return (x[k] || '').trim(); }); },
+      card: function (s, x) {
+        var t = this.test(s, x), n = t.filter(function (z) { return z[0]; }).length;
+        return '<div class="gc9"><small>Mục tiêu của ' + esc(E.S().name || 'mình') + '</small><h2>' + esc(x.g.trim()) + '</h2><dl><dt>Hạn</dt><dd>Tháng ' + esc(x.dl) + '</dd><dt>Kiểm tra</dt><dd>' + esc(E.find(s.how, x.how).t) + '</dd><dt>Người giúp</dt><dd>' + esc(x.by.trim()) + '</dd><dt>Mỗi tuần</dt><dd>' + esc(x.wk.trim()) + '</dd></dl></div>' + (n < 5 ? '<ul class="req req--v">' + t.filter(function (z) { return !z[0]; }).map(function (z) { return '<li>' + esc(z[1]) + '</li>'; }).join('') + '</ul>' : '') + note(n < 5 ? 'Mục tiêu này dùng được rồi. Sửa thêm chỗ ở trên thì người khác sẽ dễ giúp bạn hơn.' : 'Mục tiêu của bạn có đủ con số, hạn, cách kiểm tra và việc làm mỗi tuần.', n < 5 ? 'wa' : 'ok') + E.tkBtn(x.wk.trim(), 9) + btn('im', 'Tạo ảnh để dán ở bàn học', 'btn--soft') + '<div id="io"></div>';
+      },
       h: function (s) {
-        var x = get(s), me = this, all = this.ok(s);
-        return head(s) + '<p class="lt">Bạn muốn bắt đầu từ mốc nào?</p><div class="sug sug--u">' + this.from().map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="' + (x.m === k) + '">' + esc(stone(k).t) + '</button>'; }).join('') + '</div>' + area('Mục tiêu của bạn', x.g, s.phg, 'g') + '<div class="row"><label class="fl">Hạn<select data-s="dl"><option value="">Chọn tháng</option>' + this.months().map(function (m) { return '<option' + (x.dl === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label><label class="fl">Ai kiểm tra giúp?<input type="text" maxlength="30" data-t="by" value="' + esc(x.by) + '" placeholder="Tên một người"></label></div><p class="lt">Sẽ kiểm tra bằng gì?</p><div class="opts">' + s.how.map(function (o) { return '<button type="button" class="opt" data-hw="' + o.v + '" aria-pressed="' + (x.how === o.v) + '">' + esc(o.t) + '</button>'; }).join('') + '</div>' + area('Việc bạn làm mỗi tuần', x.wk, s.phw, 'wk') + '<ul class="req req--v" id="rq">' + me.chk(s, x) + '</ul><div id="gi">' + (all ? me.more(x) : '') + '</div><div id="io"></div>';
+        var x = get(s), me = this; if (!x.m) x.m = this.from()[0];
+        function sg(k, l) { return '<p class="y8s">Gợi ý</p><div class="sug g9s">' + l.map(function (t) { return '<button type="button" data-sg="' + k + '">' + esc(t) + '</button>'; }).join('') + '</div>'; }
+        return head(s) + '<section class="pgj" id="go1"><p class="lt">Bạn muốn bắt đầu từ mốc nào?</p><div class="sug sug--u">' + this.from().map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="' + (x.m === k) + '">' + esc(stone(k).t) + '</button>'; }).join('') + '</div>' + area('Mục tiêu của bạn', x.g, s.phg, 'g') + '<div id="gt1">' + me.t1(s, x) + '</div>' + sg('g', me.eg(s, x)) + '</section>' +
+          '<section class="pgb" id="go2"><h2>Khi nào xong, và kiểm tra bằng gì?</h2><div class="row"><label class="fl">Hạn<select data-s="dl"><option value="">Chọn tháng</option>' + this.months().map(function (m) { return '<option value="' + m + '"' + (x.dl === m ? ' selected' : '') + '>Tháng ' + m + '</option>'; }).join('') + '</select></label><label class="fl">Ai kiểm tra giúp?<input type="text" maxlength="30" data-t="by" value="' + esc(x.by) + '" placeholder="Tên một người"></label></div><p class="lt">Kiểm tra bằng gì?</p><div class="opts opts--1">' + s.how.map(function (o) { return '<button type="button" class="opt" data-hw="' + o.v + '" aria-pressed="' + (x.how === o.v) + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div id="gt2">' + me.t2(s, x) + '</div></section>' +
+          '<section class="pgb" id="go3"><h2>Mỗi tuần, bạn làm gì để đạt được?</h2>' + area('Việc bạn làm mỗi tuần', x.wk, s.phw, 'wk') + '<div id="gt3">' + me.t3(s, x) + '</div>' + sg('wk', me.egw(s, x)) + '</section>' +
+          '<section class="pgb" id="go4">' + (me.full(x) ? me.card(s, x) : '&nbsp;') + '</section>';
       },
       w: function (s) {
         var x = get(s), me = this;
-        function rf() { E.save(); q('#rq').innerHTML = me.chk(s, x); if (me.ok(s) || q('#im')) { q('#gi').innerHTML = me.ok(s) ? me.more(x) : ''; img(); } q('#io').innerHTML = ''; E.nav(); }
+        function rf() { E.save(); q('#gt1').innerHTML = me.t1(s, x); q('#gt2').innerHTML = me.t2(s, x); q('#gt3').innerHTML = me.t3(s, x); q('#go4').innerHTML = me.full(x) ? me.card(s, x) : '&nbsp;'; img(); E.nav(); }
         function img() { E.tkW(); on(q('#im'), 'click', function () { var p = me.png(s, x); q('#io').innerHTML = '<img class="cardimg" alt="Mục tiêu của bạn" src="' + p + '"><a class="btn btn--soft" download="muc-tieu.png" href="' + p + '">Lưu ảnh vào máy</a><p class="cap">Trên iPhone, bạn nhấn giữ vào ảnh rồi chọn Lưu vào Ảnh.</p>'; E.show('#io'); }); }
-        each('[data-m]', 'click', function (b) { x.m = b.getAttribute('data-m'); if (!(x.g || '').trim()) x.g = stone(x.m).t + ' '; redo(); });
+        each('[data-m]', 'click', function (b) { x.m = b.getAttribute('data-m'); redo(); });
+        each('[data-sg]', 'click', function (b) { var k = b.getAttribute('data-sg'), z = me.set(), m; x[k] = b.textContent; if (k === 'g' && /^n[234]$/.test(x.m)) { m = z && z.g === x.m && z.t.split('/').slice(1).join('/'); if (!x.dl && m && me.months().indexOf(m) >= 0) x.dl = m; if (!x.how) x.how = /thi thử/.test(x.g) ? 'thu' : 'giay'; } E.snd('tick'); redo(); });
         each('textarea,[data-t]', 'input', function (b) { x[b.getAttribute('data-k') || b.getAttribute('data-t')] = b.value; rf(); });
         each('[data-s]', 'change', function (b) { x.dl = b.value; rf(); });
         each('[data-hw]', 'click', function (b) { x.how = b.getAttribute('data-hw'); qa('[data-hw]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); rf(); }); img();
       },
-      hold: function (s) { var x = get(s); function t(k) { return (x[k] || '').trim(); } return [['textarea[data-k="g"]', t('g'), 'Bạn viết mục tiêu của mình nhé.'], ['[data-s]', x.dl, 'Bạn chọn hạn nhé.'], ['[data-t="by"]', t('by'), 'Bạn viết tên người kiểm tra giúp nhé.'], ['.opts', x.how, 'Bạn chọn cách kiểm tra nhé.'], ['textarea[data-k="wk"]', t('wk'), 'Bạn viết việc sẽ làm mỗi tuần nhé.']]; },
-      ok: function (s) { var x = get(s); return !!(x.by || '').trim() && this.test(s, x).every(function (z) { return z[0]; }); },
+      hold: function (s) { var x = get(s); function t(k) { return (x[k] || '').trim(); } return [['#go1', !!t('g'), 'Bạn viết mục tiêu của mình nhé.', 0], ['#go2', !!(x.dl && t('by') && x.how), !x.dl ? 'Bạn chọn hạn nhé.' : !t('by') ? 'Bạn viết tên người kiểm tra giúp nhé.' : 'Bạn chọn cách kiểm tra nhé.', 0], ['#go3', !!t('wk'), 'Bạn viết việc sẽ làm mỗi tuần nhé.', 0]]; },
+      ok: function (s) { return this.full(get(s)); },
       png: function (s, x) {
         var c = document.createElement('canvas'), g = c.getContext('2d'), y = 150; c.width = 900; c.height = 1000;
         g.fillStyle = '#2149A6'; g.fillRect(0, 0, 900, 1000); g.fillStyle = '#fff'; g.fillRect(40, 40, 820, 920); g.fillStyle = '#FFC93C'; g.fillRect(40, 40, 820, 22);
@@ -499,6 +556,40 @@
         g.fillStyle = '#4A5275'; g.font = '600 24px ' + I; g.fillText('Career Design cho Kỹ sư', 90, 920); return c.toDataURL('image/png');
       },
       val: function (s, x) { return x.g ? [x.g.trim(), x.dl && 'Hạn: ' + String(x.dl).replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$3/$2/$1'), x.how && 'Kiểm tra bằng: ' + E.find(s.how, x.how).t, x.wk && 'Mỗi tuần: ' + x.wk, x.by && 'Người kiểm tra giúp: ' + x.by].filter(Boolean).join('\n') : ''; }
+    };
+
+    /* chặng 4: người phỏng vấn hỏi về mục tiêu. Bấm câu nào cũng nghe được người phỏng vấn nghĩ gì, thử lại thoải mái. Lưu ask9 = { a: lựa chọn từng câu, y, g, w: ba phần của câu trả lời tự viết } */
+    K.ask9 = {
+      st: function (s) {
+        var x = get(s), g = d().goal || {}, p = (d().plan || {}).p || {}, k; if (!x.a) x.a = [];
+        if (x.y == null) { k = ['b', 'khach', 'kem', 'cc1', 'a'].filter(function (z) { return p[z] >= 2 && stone(z).t; }).sort(function (a, b) { return p[b] - p[a]; })[0]; x.y = k ? lo(stone(k).t.replace(/ \([^)]*\)/, '')) : ''; }
+        if (x.g == null && g.g) x.g = lo(g.g); if (x.w == null && g.wk) x.w = lo(g.wk); return x;
+      },
+      f: function (t) { var z = (d().pace || {}).set || { g: 'n3', t: '', d: 2 }, m = z.t.split('/'), f = P2.field[fld()]; return t.replace('{a}', lo(f[0])).replace('{b}', lo(f[1])).replace('{n}', z.g.toUpperCase()).replace('{m}', m[1] ? 'Tháng ' + m[1] + '/' + m[2] : 'Tháng 7 tới').replace('{d}', String(z.d).replace('.', ',')); },
+      q: function (s, x, r, i) {
+        var a = x.a[i], o = a != null && r.o[a], me = this, up = E.U().up === i;
+        return '<section class="' + (i ? 'pgb' : 'pgj') + ' a9' + (o ? ' a9--r' : '') + '" id="as' + i + '"><div class="a9__s' + (up ? ' in' : '') + '">' + A.story('hoi' + (o ? o[1] : 1), 'Người phỏng vấn ngồi đối diện bạn').replace('0 0 320 190', '0 22 320 124') + '<p>“' + esc(r.q) + '”' + E.jl(r.ja, r.yo) + '</p></div>' + (o ? '<div class="a9__t a9__t--' + o[1] + '"><b>Người phỏng vấn nghĩ</b><p>' + esc(me.f(o[2])) + '</p></div>' : '<p class="lt">Bạn sẽ trả lời câu nào?</p>') + '<div class="opts opts--1">' + r.o.map(function (z, k) { return '<button type="button" class="opt a9__o' + (a === k ? ' a9__o--' + z[1] : '') + '" data-q="' + i + '" data-i="' + k + '" aria-pressed="' + (a === k) + '">' + esc(me.f(z[0])) + '</button>'; }).join('') + '</div>' + (o ? '<p class="cap a9__c">' + (o[1] === 2 ? 'Bạn bấm thử cả hai câu còn lại nhé.' : 'Bạn bấm câu khác để thử lại nhé.') + '</p>' : '') + '</section>';
+      },
+      txt: function (x) { var y = lo(x.y), g = lo(x.g), w = lo(x.w); return 'Sau 5 năm, em muốn ' + (y || '…') + '. Trước mắt, mục tiêu của em là ' + (g || '…') + '. Hiện giờ, em ' + (w || '…') + ' ạ.'; },
+      tip: function (x) {
+        var y = x.y || ''; return /(về nước|về việt nam)|mở (công ty|xưởng|quán)|khởi nghiệp|kinh doanh riêng/i.test(y) ? note('Bạn nghĩ như vậy cũng được. Nhưng công ty sẽ muốn biết trong 5 năm đó, bạn làm được gì ở chỗ họ. Bạn viết thêm nhé.', 'wa') : /(đổi|chuyển|nhảy) (việc|công ty)|kiếm (thật )?nhiều tiền/i.test(y) ? note('Nghe câu này, công ty sẽ lo bạn không gắn bó lâu. Bạn thử nói về công việc mình muốn làm nhé.', 'wa') : this.has(x) ? note('Câu trả lời có đủ ba phần rồi. Bạn đọc to thử một lần nhé.', 'ok') : note('Bạn viết ngắn thôi, mỗi ô một ý.');
+      },
+      has: function (x) { return ['y', 'g', 'w'].every(function (k) { return (x[k] || '').trim(); }); },
+      h: function (s) {
+        var x = this.st(s), me = this, n = E.S().name;
+        return head(s) + s.items.map(function (r, i) { return me.q(s, x, r, i); }).join('') + '<section class="pgb" id="asw"><h2>Vì sao công ty hỏi về mục tiêu?</h2><ul class="a9__w">' + s.why.map(function (z) { return '<li>' + A.pic(z[0], 40) + '<p><b>' + esc(z[1]) + '</b>' + esc(z[2]) + '</p></li>'; }).join('') + '</ul><p class="cap">Nguồn: <a target="_blank" rel="noopener" href="' + s.src9[1] + '">' + esc(s.src9[0]) + '</a></p></section>' +
+          '<section class="pgb" id="asm"><h2>Đến lượt bạn: “5 năm nữa, em muốn mình như thế nào?”</h2>' + s.f.map(function (z) { return '<label class="fl">' + esc(z[1]) + '<textarea rows="2" maxlength="140" data-k="' + z[0] + '" placeholder="' + esc(z[2]) + '">' + esc(x[z[0]]) + '</textarea></label>'; }).join('') + '<div id="ast">' + me.tip(x) + '</div></section>' +
+          '<section class="pgb" id="asn"><h2>' + (n ? esc(n) + ' nói thử nhé' : 'Bạn nói thử nhé') + '</h2><div class="a9__s">' + A.story('hoi2', '').replace('0 0 320 190', '0 22 320 124') + '</div><p class="a9__q" id="asq">“' + esc(me.txt(x)) + '”</p><div class="a9__r" id="asr"><i></i></div>' + btn('asb', 'Bắt đầu nói, 20 giây', 'btn--soft') + '<div class="a9__e">' + note(s.after, 'ok') + '</div>' + '</section>';
+      },
+      w: function (s) {
+        var x = this.st(s), me = this, u = E.U();
+        each('.a9__o', 'click', function (b) { var i = +b.getAttribute('data-q'), k = +b.getAttribute('data-i'); x.a[i] = k; u.up = i; E.snd(s.items[i].o[k][1] === 2 ? 'ting' : 'tick'); redo(); u.up = null; });
+        each('#asm textarea', 'input', function (b) { x[b.getAttribute('data-k')] = b.value; E.save(); q('#ast').innerHTML = me.tip(x); q('#asq').textContent = '“' + me.txt(x) + '”'; E.nav(); });
+        on(q('#asb'), 'click', function () { var b = this, r = q('#asr'); if (r.className.indexOf('go') >= 0) return; r.className = 'a9__r go'; b.textContent = 'Bạn đang nói…'; W.setTimeout(function () { if (!r.parentNode || !W.document.body.contains(r)) return; r.className = 'a9__r'; b.textContent = 'Nói lại lần nữa'; E.say('Hết 20 giây rồi. Nếu chưa nói xong, bạn bỏ bớt một ý rồi thử lại nhé.'); }, 20000); });
+      },
+      hold: function (s) { var x = this.st(s); return s.items.map(function (r, i) { return ['#as' + i, x.a[i] != null, 'Bạn chọn một câu trả lời nhé.', 0]; }).concat([['#asm', this.has(x), 'Bạn viết đủ cả 3 ô nhé.', 0]]); },
+      ok: function (s) { var x = this.st(s); return s.items.every(function (r, i) { return x.a[i] != null; }) && this.has(x); },
+      val: function (s, x) { return this.has(x) ? this.txt(x) : ''; }
     };
     return K;
   };

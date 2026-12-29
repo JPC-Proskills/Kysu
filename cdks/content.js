@@ -11,8 +11,8 @@
    reads = bài đọc thêm, bấm mới mở. voice = lời thật của lãnh đạo công ty Nhật, luôn ghi nguồn và ngày.
    ext = lời dặn khi chủ clip không cho nhúng: màn sẽ hiện nút mở YouTube thay cho khung clip.
    ========================================================= */
-var CDKS_VER = '0.34.0';
-var CDKS_AT = '12:05, 29/12/2026'; /* ngày giờ cập nhật, hiện ở cuối trang chính; đổi cùng lúc với CDKS_VER */
+var CDKS_VER = '0.35.0';
+var CDKS_AT = '17:00, 29/12/2026'; /* ngày giờ cập nhật, hiện ở cuối trang chính; đổi cùng lúc với CDKS_VER */
 
 var CDKS_PARTS = [
   { t: 'Mở đầu', acts: [1] },
@@ -441,7 +441,7 @@ var CDKS_ACTS = {
           { l: 'Nơi làm việc', v: 'Theo sự sắp xếp của công ty', hot: 1, w: 'Chưa có địa chỉ thì bạn chưa biết mình sẽ làm việc gì, ở đâu. Hãy hỏi tên nhà máy, và hỏi xem sau này có bị chuyển đi nơi khác không.' },
           { l: 'Công việc', v: 'Kỹ sư cơ khí và các công việc liên quan', hot: 1, w: 'Cụm “các công việc liên quan” rộng quá, việc gì cũng có thể tính vào. Bạn hãy xin công ty ghi rõ hằng ngày làm những việc gì, mỗi việc chiếm bao nhiêu phần thời gian.' },
           { l: 'Lương tháng', v: '230.000 yên, đã gồm 40 giờ làm thêm', hot: 1, w: 'Ở Nhật có cách trả lương này. Nhưng như vậy nghĩa là lương cơ bản thấp hơn con số 230.000 yên khá nhiều. Bạn hãy hỏi lương cơ bản là bao nhiêu, và nếu làm thêm quá 40 giờ thì tính thế nào.' },
-          { l: 'Loại hợp đồng', v: '1 năm, có xét gia hạn', hot: 1, w: 'Hợp đồng có thời hạn thì bạn nên hỏi thêm: cần những gì để được gia hạn, và khi nào thì được làm nhân viên chính thức (正社員)? Đến ga 9, chị Huyền Trân sẽ kể chị đã được chuyển thành nhân viên chính thức như thế nào.' },
+          { l: 'Loại hợp đồng', v: '1 năm, có xét gia hạn', hot: 1, w: 'Hợp đồng có thời hạn thì bạn nên hỏi thêm: cần những gì để được gia hạn, và khi nào thì được làm nhân viên chính thức (正社員)? Đến ga 9, anh Huỳnh Tấn Sang sẽ kể anh đã được chuyển thành nhân viên chính thức như thế nào.' },
           { l: 'Các khoản bị trừ', v: 'Thuế, bảo hiểm, tiền nhà 35.000 yên', hot: 0, w: 'Đây là những khoản thường gặp. Nhưng bạn vẫn nên hỏi xem mỗi tháng mình còn nhận được bao nhiêu.' },
           { l: 'Khoản khác', v: 'Đặt cọc 3.000 USD, trả lại sau 2 năm', hot: 1, bad: 'Sai luật', w: 'Bạn đừng đóng khoản này. Luật Việt Nam không cho thu tiền ký quỹ của người sang Nhật làm việc, dù là ngành nào. Luật Nhật cũng cấm công ty bắt nhân viên chịu tiền phạt khi nghỉ việc giữa chừng. Nếu có ai đòi tiền cọc, bạn báo cho Thầy Cô ngay nhé.' },
           { l: 'Đào tạo', v: '6 tháng ở xưởng cùng nhân viên mới người Nhật', hot: 0, w: 'Có thời hạn rõ ràng, và người Nhật cũng làm như vậy. Đúng với điều kiện bạn đã học ở ga 3.' }

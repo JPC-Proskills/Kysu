@@ -286,7 +286,7 @@
     /* kỳ thi đã chọn ở ga 9; chưa chọn thì là N3 tháng 7 */
     function exam(t) {
       var z = (d().pace || {}).set || {}, q = String(z.t || '').split('/'), m = +q[1] === 12, n2 = z.g === 'n2';
-      return t.replace('{m}', m ? '12月' : '7月').replace('{mk}', m ? 'じゅうにがつ' : 'しちがつ').replace('{mv}', 'Tháng ' + (m ? 12 : 7) + (q[2] ? '/' + q[2] : ' này')).replace('{gk}', n2 ? 'エヌに' : 'エヌさん').replace('{g}', n2 ? 'N2' : 'N3');
+      return t.replace('{m}', m ? '12月' : '7月').replace('{mk}', m ? 'じゅうにがつ' : 'しちがつ').replace('{mv}', 'Tháng ' + (m ? 12 : 7) + (q[2] ? '/' + q[2] : ' này')).replace('{gk}', n2 ? 'エヌに' : z.g === 'n4' ? 'エヌよん' : 'エヌさん').replace('{g}', n2 ? 'N2' : z.g === 'n4' ? 'N4' : 'N3');
     }
     /* chuyên ngành đã chọn ở bài giới thiệu; phần tử thứ tư là ngành để lấy câu mẫu */
     function major(s) { var f = s.field[fld()], x = d()[s.key] || {}; return f[3] ? f[3][x.m] || f[3][0] : f; }

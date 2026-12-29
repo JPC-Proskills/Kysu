@@ -94,7 +94,7 @@
     f.removeChild(b); f.classList.remove('voice--c'); f.classList.add('voice--on'); f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); snd('tick');
   });
   /* bài đọc dạng trò chuyện (0.21.0): học viên bấm câu hỏi, câu trả lời hiện ra. S.d.tc[bài] = số câu đã hỏi */
-  function tcOf(i) { var r, n; for (n in ACTS) (ACTS[n].steps || []).forEach(function (s) { (s.reads || []).concat(s.itv || [], s.by ? Object.keys(s.by).map(function (k) { return s.by[k]; }) : []).forEach(function (x) { x = x.itv || x; if (x.i === i && x.chat) r = x; }); }); return r; }
+  function tcOf(i) { var r, n; for (n in ACTS) (ACTS[n].steps || []).forEach(function (s) { (s.reads || s.rd9 || []).concat(s.itv || [], s.by ? Object.keys(s.by).map(function (k) { return s.by[k]; }) : []).forEach(function (x) { x = x.itv || x; if (x.i === i && x.chat) r = x; }); }); return r; }
   /* chat.w = [[tên, gương mặt A.face]]: nhiều người cùng trả lời thì câu trả lời thứ tư (x[3]) là số thứ tự người nói */
   function tcW(r, x) { var w = r.chat.w[(x && x[3]) || 0]; return '<i class="tc__a">' + (w[1].pic ? A.pic(w[1].pic, 40) : A.face(w[1]).replace('0 0 56 64', '4 3 48 48')) + '</i>'; }
   function tcA(r, x) { return r.chat.w ? tcW(r, x) : '<i class="tc__a">' + (r.i === 'waka' ? A.waka() : PH.r[r.i] ? photo(PH.r[r.i]) : A.story(r.i, '').replace('0 0 320 190', r.chat.av).replace(' role="img" aria-label=""', ' aria-hidden="true"')) + '</i>'; }
@@ -565,7 +565,7 @@
   function partsOf(n) { return GA.parts[n] || []; }
   function partAt(n, s) { var l = partsOf(n), i; for (i = 0; i < l.length; i++) if (s <= l[i][3]) return i; return 0; }
   /* p[5] = 1: chặng Góc kỹ năng thêm ở bản 0.17.0; ga đã đóng dấu từ trước thì chặng này vẫn hiện là chưa làm */
-  function ptDone(n, i) { return !!((S.d.pt[n] || {})[i] || (S.done[n] && !partsOf(n)[i][5])); }
+  function ptDone(n, i) { return !!((S.d.pt[n] || {})[i] || (S.done[n] && !partsOf(n)[i][5] && !partsOf(n)[i][6])); } /* p[6] = 1: chặng thường thêm sau, cũng hiện là chưa làm */
   function ptCount(n) { return partsOf(n).filter(function (x, i) { return ptDone(n, i); }).length; }
   function ptHref(n, i) { var p = partsOf(n)[i], s = S.pos[n] || 1; return '#/' + n + '/' + (!ptDone(n, i) && s >= p[2] && s <= p[3] ? s : p[2]); }
   function canKeep(n) { return !!GA.keep[n] && (S.done[n] || demo() || ptCount(n) === partsOf(n).length); }
@@ -969,7 +969,7 @@
     var lp = lopBook(), c = EH.lopN(), a = 0, b = 0; for (i = 1; i <= TOTAL; i++) { if (S.done[i]) a++; if ((S.d.nt || {})[i]) b++; }
     return sec(esc(X.stamps), a + '/' + TOTAL + ' ga', '<div class="sts">' + stampsH() + '</div>', 1) + sec('Trước khi đến lớp', 'Đã chuẩn bị ' + c[0] + '/' + c[1] + ' buổi', lp) + sec('Bài làm theo ga', 'Những gì bạn đã chọn và viết', t) + sec('Ghi chú của bạn', b + ' ghi chú', nt) + sec('Shin lớn cùng bạn', esc(SH.names[SH.stage(a)]), growH());
   }
-  function bookRead() { var rd = '', i; for (i = 1; i <= TOTAL; i++) if (S.done[i]) rd += ACTS[i].steps.map(function (z) { return readsH((z.reads || []).concat((z.who || []).map ? (z.who || []).map(function (w) { return w.rd; }).filter(Boolean) : [])); }).join(''); return lineH() + (rd ? '<h2>Bài đọc thêm</h2>' + rd : shinSay('Mỗi ga có một bài đọc thêm. Bạn qua ga nào thì bài của ga đó sẽ nằm ở đây.')); }
+  function bookRead() { var rd = '', i; for (i = 1; i <= TOTAL; i++) if (S.done[i]) rd += ACTS[i].steps.map(function (z) { return readsH((z.reads || z.rd9 || []).concat((z.who || []).map ? (z.who || []).map(function (w) { return w.rd; }).filter(Boolean) : [])); }).join(''); return lineH() + (rd ? '<h2>Bài đọc thêm</h2>' + rd : shinSay('Mỗi ga có một bài đọc thêm. Bạn qua ga nào thì bài của ga đó sẽ nằm ở đây.')); }
   function bookSet() {
     return '<label class="set"><span><b>Âm thanh</b><small>Tiếng tàu vào ga và tiếng đóng dấu</small></span><input type="checkbox" id="snd"' + (S.d.snd === 0 ? '' : ' checked') + '></label>' + insH(1) + '<div class="set set--b"><span><b>Hướng dẫn học</b><small>Xem lại cách học khóa này</small></span>' + btn('trg', 'Xem', 'btn--soft btn--s') + '</div><p class="cap">Bài làm của bạn chỉ được lưu trên máy này.</p><div class="danger">' + btn('wipe', U.w ? 'Bấm lần nữa để xóa hết' : 'Xóa bài làm và học lại từ đầu', 'btn--link') + '</div><p class="foot">Bản ' + W.CDKS_VER + ' cập nhật lúc ' + W.CDKS_AT + '</p>';
   }
