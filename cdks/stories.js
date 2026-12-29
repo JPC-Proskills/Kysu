@@ -208,6 +208,31 @@
       re(14, 160, 36, 17, 2, WD) + g(8, 112, .75, P.flask) + fig({ x: 84, y: 152, s: .68, c: GN, q: 'shirt', hair: 'side', k: S2, d: 1, a: [[-20, -68, -19, -48], [26, -84, 38, -96]] }) + fig({ x: 146, y: 132, s: .68, c: BL, q: 'shirt', hair: 'bob', d: 1, m: 'smile', a: [[-21, -68, -10, -56], [21, -68, 10, -58]], h: re(-13, -68, 26, 17, 2, BD) + re(-10, -65, 20, 11, 1, PALE) });
   };
 
+  /* ga 7 · làm thử ba bộ phận rồi mới quản lý cả nhà máy */
+  ST.phongban = function () {
+    var t = re(0, 0, 320, 190, 0, '#E3EFFC') + cloud(40, 26, .8) + cloud(250, 20, .7) + re(0, 160, 320, 30, 0, '#C6D3EA'), L = [['coins', 'Tài chính'], ['team', 'Tổng vụ'], ['doc', 'Hành chính']], i, x;
+    for (i = 0; i < 3; i++) { x = 10 + i * 58; t += box(x, 52, 50, 62, 7, '#fff', LINE) + pic(L[i][0], x + 11, 57, .44) + tt(x + 25, 105, 8, L[i][1], INK) + (i < 2 ? ln('M' + (x + 51) + ' 82h6', OR, 3) : ''); }
+    t += ln('M178 82h14m-6-6l7 6-7 6', OR, 3) + g(196, 40, 1.85, P.factory);
+    return t + '<path d="M35 122v26h140" fill="none" stroke="' + OR + '" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" stroke-linejoin="round"/>' + fig({ x: 204, y: 184, s: .66, c: '#2B3A6B', q: 'suit', tie: BM, hair: 'short', d: 1, m: 'smile', a: [[-21, -68, -19, -48], [25, -84, 34, -98]] });
+  };
+
+  /* ga 7 · dựng khung thép của nhà máy bằng mô hình 3D */
+  ST.khung3d = function () {
+    var t = '', i, X = [18, 50, 82, 114];
+    for (i = 0; i < 4; i++) t += ln('M' + X[i] + ' 78V32M' + (X[i] + 22) + ' 64V18M' + X[i] + ' 32l22-14M' + X[i] + ' 55l22-14M' + X[i] + ' 78l22-14', i === 3 ? OR : BM, 2.4);
+    t += ln('M18 32h96M18 55h96M18 78h96M40 18h96M40 41h96', BD, 2.4) + ln('M18 78l32-23M50 78l32-23M82 78l32-23', '#8FA6D6', 1.6);
+    return room('#EAF1FC') + mon(84, 20, 152, 92, t) + re(20, 132, 280, 8, 3, WD) + re(28, 140, 8, 50, 0, WE) + re(284, 140, 8, 50, 0, WE) + re(250, 104, 12, 28, 1, RD) + re(263, 100, 11, 32, 1, GN) + re(275, 106, 13, 26, 1, YE) + re(44, 118, 26, 14, 3, '#fff') + ln('M70 121q7 0 7 5t-7 5', LINE, 2.4) +
+      fig({ x: 160, y: 236, s: 1.12, c: '#5C7FC9', q: 'shirt', hair: 'short', back: 1, half: 1, a: [[-27, -70, -30, -90], [27, -70, 30, -90]] });
+  };
+
+  /* ga 7 · quản lý cho nhân viên xem hình, bên cạnh máy đóng thuốc */
+  ST.chiviec = function () {
+    var i, t = room('#EAF1FC', '#D3DEF2') + re(14, 62, 112, 96, 6, BM) + re(22, 70, 96, 40, 4, '#DCEBFF') + re(22, 118, 40, 30, 3, INK) + ln('M27 126h20M27 133h28M27 140h14', '#7FE0B0', 2.4) + ci(80, 126, 5, GN) + ci(96, 126, 5, YE) + ci(112, 126, 5, RD) + re(72, 138, 46, 7, 2, BD) + re(22, 102, 96, 6, 0, GR);
+    for (i = 0; i < 5; i++) t += re(29 + i * 18, 84, 10, 18, 2, '#fff') + re(29 + i * 18, 92, 10, 10, 1, '#8FC4F5') + re(31 + i * 18, 79, 6, 5, 1, GR);
+    return t + fig({ x: 172, y: 184, s: .98, c: '#fff', ac: '#E6EDF9', q: 'work', hair: 'side', helm: BL, d: 1, m: 'open', a: [[-20, -68, -4, -58], [24, -76, 30, -80]], h: '' }) + g(0, 0, 1, box(194, 82, 34, 25, 3, '#fff', INK, 2.5) + pa('M206 88l12 6.500-12 6.500z', OR)) +
+      fig({ x: 252, y: 184, s: .9, c: '#8FC1A9', q: 'work', hair: 'bob', helm: '#fff', d: -1, m: 'smile' }) + fig({ x: 292, y: 184, s: .9, c: '#8FC1A9', q: 'work', hair: 'short', helm: '#fff', k: S2, d: -1, m: 'smile' });
+  };
+
   /* ga 7 · nhóm kỹ sư ở Đà Nẵng */
   ST.danang = function () {
     return room('#EEF3FC', '#D8E2F4') + win(50, 12, 220, 92, re(0, 0, 220, 120, 0, '#CFE6FB') + g(0, 0, 1.1, '' + ci(168, 20, 9, YE) + cloud(22, 20, .6) + pa('M0 46l30-14 28 12 36-18 34 16 40-14 32 14v40H0z', '#A9CBA9') + re(0, 58, 200, 24, 0, '#7FB0EC') + re(0, 54, 200, 5, 0, GR) + ln('M14 56V48q22-30 44 0 22 24 44 0 22-30 44 0 14 14 30-4', '#F2B632', 7) + pa('M172 42q4-12 16-12l8-6-1 9 5 5-10 5q-8 6-16 4z', '#F2B632') + ci(188, 34, 1.500, INK) + ln('M30 59v10M80 59v10M130 59v10M176 59v10', GR, 4))) +
