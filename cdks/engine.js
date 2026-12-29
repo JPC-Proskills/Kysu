@@ -130,17 +130,20 @@
   }
   /* kéo một phần tử; done(x, y) trả về true nếu thả đúng chỗ. Không kéo mà chỉ bấm thì gọi tap(). */
   function drag(el, o) {
-    var hd = o.h || el; /* o.h = tay nắm: chỉ kéo được từ đó, chỗ khác vẫn cuộn trang */
+    var hd = o.h || el, act = 1, tm; /* o.h = tay nắm: chỉ kéo được từ đó, chỗ khác vẫn cuộn trang. o.hold = kéo cả phần tử: trên điện thoại giữ yên một chút rồi kéo, vuốt nhanh thì vẫn cuộn trang */
+    if (o.hold) hd.addEventListener('touchmove', function (e) { if (act && el._hd && e.cancelable) e.preventDefault(); }, { passive: false });
     on(hd, 'pointerdown', function (e) {
       if (e.button) return; var x0 = e.clientX, y0 = e.clientY, mv = 0;
-      try { hd.setPointerCapture(e.pointerId); } catch (er) {}
-      function m(v) { var dx = v.clientX - x0, dy = v.clientY - y0; if (!mv && Math.abs(dx) + Math.abs(dy) < 7) return; mv = 1; el.classList.add('drag'); el.style.transform = 'translate(' + dx + 'px,' + (o.lockY ? 0 : dy) + 'px)'; if (o.move) o.move(v.clientX, v.clientY, dx, dy); }
+      act = !(o.hold && e.pointerType === 'touch'); el._hd = 1; clearTimeout(tm);
+      if (act) try { hd.setPointerCapture(e.pointerId); } catch (er) {} else tm = setTimeout(function () { act = 1; el.classList.add('lift'); }, 180);
+      function m(v) { var dx = v.clientX - x0, dy = v.clientY - y0; if (!act) { if (Math.abs(dx) + Math.abs(dy) > 9) clearTimeout(tm); return; } if (!mv && Math.abs(dx) + Math.abs(dy) < 7) return; mv = 1; el.classList.add('drag'); el.style.transform = 'translate(' + dx + 'px,' + (o.lockY ? 0 : dy) + 'px)'; if (o.move) o.move(v.clientX, v.clientY, dx, dy); }
       function u(v) {
         hd.removeEventListener('pointermove', m); hd.removeEventListener('pointerup', u); hd.removeEventListener('pointercancel', c);
-        el.classList.remove('drag'); if (!mv) return; el._mv = 1; setTimeout(function () { el._mv = 0; }, 60);
+        end(); if (!mv) return; el._mv = 1; setTimeout(function () { el._mv = 0; }, 60);
         if (!o.done(v.clientX, v.clientY, v.clientX - x0, v.clientY - y0)) el.style.transform = '';
       }
-      function c() { hd.removeEventListener('pointermove', m); hd.removeEventListener('pointerup', u); hd.removeEventListener('pointercancel', c); el.classList.remove('drag'); el.style.transform = ''; }
+      function c() { hd.removeEventListener('pointermove', m); hd.removeEventListener('pointerup', u); hd.removeEventListener('pointercancel', c); end(); el.style.transform = ''; }
+      function end() { clearTimeout(tm); el._hd = 0; el.classList.remove('drag', 'lift'); }
       hd.addEventListener('pointermove', m); hd.addEventListener('pointerup', u); hd.addEventListener('pointercancel', c);
     });
     if (o.tap) on(el, 'click', function () { if (!el._mv) o.tap(); });

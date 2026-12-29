@@ -19,7 +19,7 @@
     /* ================= ga 6 (0.30.0): ba vòng tròn ================= */
     /* hình ba vòng tròn giao nhau, mỗi vòng một màu, phần chung ở giữa màu vàng nhạt có ngôi sao. z = {vui, manh, thu}: độ lớn từ 98 (vừa chạm nhau) đến 176.
        o.s: bản nhỏ chỉ có hình · o.b: mỗi vòng là một nút, data-c · o.on: vòng đang chọn · o.off: vòng đang thiếu (nét đứt, phần chung mất đi) · o.up: các vòng vừa lớn lên · o.mid: dòng chú thích có ngôi sao ở dưới hình */
-    var C3 = ['vui', 'manh', 'thu'], VX = { vui: [150, 90], manh: [96, 178], thu: [204, 178] }, VC = { vui: ['#FFC078', '#E07B00'], manh: ['#A9C4FA', '#2F62CF'], thu: ['#A5DFB4', '#178246'] }, VL = [['vui', 'manh', '#DCC3E8'], ['vui', 'thu', '#E3E08A'], ['manh', 'thu', '#8CD3D8']], VO = { vui: [0, -.36], manh: [-.06, .06], thu: [.2, .02] }, VN = 0, VS = 'M0-12l3.6 7.600 8.300 1-6.100 5.700 1.600 8.200L0 6.500l-7.400 4 1.600-8.200-6.100-5.700 8.300-1z'; /* VX tâm, VC màu nền và viền, VL màu phần chung của hai vòng, VO chữ lệch ra phía ngoài */
+    var C3 = ['vui', 'manh', 'thu'], VX = { vui: [150, 90], manh: [96, 178], thu: [204, 178] }, VC = { vui: ['#FFC078', '#F2A654'], manh: ['#A9C4FA', '#86A9F0'], thu: ['#A5DFB4', '#74C48D'] }, VL = [['vui', 'manh', '#DCC3E8'], ['vui', 'thu', '#E3E08A'], ['manh', 'thu', '#8CD3D8']], VO = { vui: [0, -.36], manh: [-.06, .06], thu: [.2, .02] }, VN = 0, VS = 'M0-12l3.6 7.600 8.300 1-6.100 5.700 1.600 8.200L0 6.500l-7.400 4 1.600-8.200-6.100-5.700 8.300-1z'; /* VX tâm, VC màu nền và viền, VL màu phần chung của hai vòng, VO chữ lệch ra phía ngoài */
     function ven(z, o) {
       o = o || {}; var up = o.up || [], id = 'vn' + (++VN), R = {}, off = o.off;
       C3.forEach(function (c) { R[c] = 53 + (z[c] - 98) * .44; });
@@ -28,7 +28,7 @@
       return '<div class="vn' + (o.s ? ' vn--s' : '') + '"' + (o.s ? ' aria-hidden="true"' : '') + '><svg viewBox="0 0 300 268" aria-hidden="true"><defs>' + C3.map(function (c) { return '<clipPath id="' + id + c + '">' + ci(c) + '</clipPath>'; }).join('') + '</defs>' +
         C3.map(function (c) { return ci(c, (up.indexOf(c) >= 0 ? ' class="vup"' : '') + (off === c ? ' fill="#fff"' : ' fill="' + VC[c][0] + '"')); }).join('') +
         '<g' + (up.length ? ' class="vln"' : '') + '>' + VL.map(function (l) { return off === l[0] || off === l[1] ? '' : cl(l[0], ci(l[1], ' fill="' + l[2] + '"')); }).join('') + (off ? '' : cl('vui', cl('manh', ci('thu', ' fill="#FFF4CC"')))) +
-        C3.map(function (c) { return ci(c, ' fill="none" stroke="' + VC[c][1] + '" stroke-width="' + (o.s ? 6 : 2.5) + '"' + (off === c ? ' stroke-dasharray="7 6"' : '')); }).join('') + '</g>' +
+        C3.map(function (c) { return ci(c, ' fill="none" stroke="' + VC[c][1] + '" stroke-width="' + (o.s ? 3 : 1.3) + '"' + (off === c ? ' stroke-dasharray="7 6"' : '')); }).join('') + '</g>' +
         (o.s || off ? '' : '<path transform="translate(150 151)" d="' + VS + '" fill="#F2A516"/>') + '</svg>' +
         (o.b ? C3.map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (o.on === c) + '" aria-label="' + esc(V(c).t) + '" class="vn__c" style="left:' + (VX[c][0] / 3).toFixed(1) + '%;top:' + (VX[c][1] / 2.68).toFixed(1) + '%;width:' + (R[c] / 1.5).toFixed(1) + '%"></button>'; }).join('') : '') +
         C3.map(function (c) { return '<span class="vn__t' + (off === c ? ' off' : '') + '" style="left:' + ((VX[c][0] + VO[c][0] * R[c]) / 3).toFixed(1) + '%;top:' + ((VX[c][1] + VO[c][1] * R[c]) / 2.68).toFixed(1) + '%">' + A.pic(V(c).pic, o.s ? 26 : 36) + (o.s ? '' : '<b>' + esc(V(c).t).replace('Điểm mạnh', 'Điểm<br>mạnh').replace('Cơ hội phát triển ', 'Cơ hội<br>phát triển<br>') + '</b>') + '</span>'; }).join('') + '</div>' + (o.mid ? '<p class="vn__m"><svg viewBox="-9 -13 18 24" width="17" height="20" aria-hidden="true"><path d="' + VS + '" fill="#F2A516"/></svg>' + esc(o.mid) + '</p>' : '');
@@ -229,35 +229,43 @@
     };
 
     /* ================= ga 8 ================= */
-    /* bảng năm: mỗi năm một hàng; thẻ kéo bằng tay nắm, hoặc bấm thẻ rồi bấm năm */
+    /* bảng năm (ga 18 dùng): mỗi năm một hàng; kéo cả thẻ (trên điện thoại thì giữ thẻ một chút rồi kéo), hoặc bấm thẻ rồi bấm năm */
     function chip(m, id, sel, cl) { return '<div class="mc' + (sel === id ? ' sel' : '') + (cl || '') + '" data-m="' + id + '"><button type="button" class="mc__b">' + A.pic(m.pic, 26) + '<b>' + esc(m.t) + '</b></button><i class="mc__g" aria-hidden="true"></i></div>'; }
     function lanesH(ls, pos, name, sel, cl) { return '<div class="yb' + (sel ? ' pick1' : '') + '">' + ls.map(function (l) { var in_ = Object.keys(pos).filter(function (k) { return pos[k] === l[0]; }); return '<div class="yl" data-y="' + l[0] + '"><button type="button" class="yl__n"' + (sel ? '' : ' tabindex="-1"') + '>' + esc(l[1]) + '</button><div class="yl__c">' + in_.map(function (k) { return chip(name(k), k, sel, cl ? cl(k) : ''); }).join('') + '</div></div>'; }).join('') + '</div>'; }
     function lanesW(put) {
       var u = E.U();
       each('.mc', 'click', function (el, e) { e.stopPropagation(); if (el._mv) return; var k = el.getAttribute('data-m'); u.m = u.m === k ? null : k; E.draw(1); });
       each('.yl', 'click', function (el) { if (u.m) put(u.m, +el.getAttribute('data-y')); });
-      qa('.mc').forEach(function (el) { E.drag(el, { h: q('.mc__g', el), move: function (x, y) { qa('.yl').forEach(function (l) { l.classList.toggle('over', E.inside(l, x, y)); }); }, done: function (x, y) { var l = qa('.yl').filter(function (z) { z.classList.remove('over'); return E.inside(z, x, y); })[0]; if (l) { put(el.getAttribute('data-m'), +l.getAttribute('data-y')); return 1; } } }); });
+      qa('.mc').forEach(function (el) { E.drag(el, { hold: 1, move: function (x, y) { qa('.yl').forEach(function (l) { l.classList.toggle('over', E.inside(l, x, y)); }); }, done: function (x, y) { var l = qa('.yl').filter(function (z) { z.classList.remove('over'); return E.inside(z, x, y); })[0]; if (l) { put(el.getAttribute('data-m'), +l.getAttribute('data-y')); return 1; } } }); });
     }
 
-    /* kế hoạch của người khác có 4 mốc đặt sai năm: tìm và chuyển */
+    /* timeline dọc dùng ở ga 8: ls = [[năm, tên]] · cards(năm) = các thẻ · go = bấm được vào từng năm */
+    function t8(ls, cards, go) { return '<ol class="t8">' + ls.map(function (l) { var c = cards(l[0]); return '<li class="t8__y' + (c ? '' : ' nil') + '" data-y="' + l[0] + '">' + (go ? '<button type="button" class="t8__n">' + esc(l[1]) + '</button>' : '<b class="t8__n">' + esc(l[1]) + '</b>') + '<div class="t8__c">' + c + '</div></li>'; }).join('') + '</ol>'; }
+    function t8c(m, cl) { return '<span class="t8c' + (cl || '') + '">' + A.pic(m.pic, 22) + '<b>' + esc((m.st || m.t).replace(/ \([^)]*\)/, '')) + '</b>' + (/ok/.test(cl) ? A.ic('check', 15) : '') + '</span>'; }
+    /* lời Shin nằm gọn trong một khung: st = ok, no, wa, hoặc trống */
+    function note(t, st, id) { return '<div class="y8m' + (st ? ' y8m--' + st : '') + '"' + (id ? ' id="' + id + '"' : '') + ' role="status">' + A.shin(st === 'ok' ? 'proud' : st ? 'think' : 'hi') + '<p>' + esc(t) + '</p></div>'; }
+
+    /* chặng 1: xếp kế hoạch cho Minh. 4 mốc có sẵn, 5 thẻ còn lại hiện lần lượt từng thẻ: kéo vào timeline hoặc bấm vào năm. Lưu clash = { z: { mốc: năm } } */
     K.clash = {
-      pos: function (s) { var x = get(s); if (!x.p) { x.p = {}; s.items.forEach(function (m) { x.p[m.id] = m.at; }); x.f = []; x.e = 0; } return x; },
+      st: function (s) { var x = get(s); if (!x.z) { x.z = {}; if ((x.f || []).length > 3 && x.p) s.items.forEach(function (m) { if (m.fix) x.z[m.id] = x.p[m.id]; }); } return x; }, /* bài làm trước bản 0.33.0 vẫn được tính */
+      left: function (s) { var x = this.st(s); return s.items.filter(function (m) { return m.fix && x.z[m.id] == null; }); },
       h: function (s) {
-        var x = this.pos(s), u = E.U(), left = s.items.filter(function (m) { return m.fix && x.f.indexOf(m.id) < 0; }).length, it = {}; s.items.forEach(function (m) { it[m.id] = m; });
-        return head(s) + '<div class="who">' + A.pic('cap', 40) + '<p>' + esc(s.who) + '</p><b>' + (left ? 'Còn ' + left + ' lỗi' : 'Hết lỗi') + '</b></div><p class="cap">' + esc(s.note) + '</p>' + lanesH(s.lanes, x.p, function (k) { return it[k]; }, u.m, function (k) { return x.f.indexOf(k) >= 0 ? ' ok' : ''; }) +
-          '<div id="cm">' + (u.n ? '<div class="qbox' + (u.n[0] ? '' : ' qbox--n') + '"><p>' + esc(u.n[1]) + '</p></div>' : left ? '<p class="cap">' + (u.m ? 'Bạn bấm vào năm mà mình muốn chuyển đến.' : 'Bạn bấm vào một mốc, rồi bấm vào năm mới. Bạn cũng có thể giữ vào các chấm nhỏ bên phải để kéo mốc.') + '</p>' : '') + '</div>' + (left && x.e >= 3 ? btn('hn', 'Cho mình một gợi ý', 'btn--link') : '') + (left ? '' : shinSay(s.after, 'proud'));
+        var x = this.st(s), u = E.U(), l = this.left(s), m = l[0], all = s.items.filter(function (z) { return z.fix; }).length;
+        return head(s) + '<section class="c8" id="c8"><div class="' + (m ? 'c8__t' : 'c8__e') + '">' + (u.n || m ? note(u.n ? u.n[1] : s.tip, u.n ? (u.n[0] ? 'ok' : 'no') : '', 'cm') : '') + (m ? '' : note(s.after, '')) +
+          (m ? '<div class="c8__k' + (u.n && !u.n[0] ? ' shk' : ' in') + '" id="c8k">' + A.pic(m.pic, 34) + '<p><small>Thẻ ' + (all - l.length + 1) + '/' + all + '</small><b>' + esc(m.t) + '</b></p><i class="d3" aria-hidden="true"></i></div>' : '') + '</div>' +
+          t8(s.lanes, function (y) { return s.items.filter(function (z) { return z.fix ? x.z[z.id] === y : z.at === y; }).map(function (z) { return t8c(z, z.fix ? ' ok' + (u.go === z.id ? ' in' : '') : ''); }).join(''); }, !!m) + '</section>';
       },
       w: function (s) {
-        var x = this.pos(s), u = E.U();
-        lanesW(function (id, y) {
-          var m = E.find(s.items.map(function (z) { z.v = z.id; return z; }), id); u.m = null; if (x.p[id] === y) { E.draw(1); return; }
-          if (!m.fix || x.f.indexOf(id) >= 0) { if (!m.fix) x.e++; u.n = [0, m.fix ? 'Mốc này bạn đã sửa xong rồi.' : 'Mốc này không có gì sai. ' + m.why]; }
-          else if (m.fix.indexOf(y) >= 0) { x.p[id] = y; x.f.push(id); u.n = [1, m.why]; } else { x.e++; u.n = [0, 'Đúng là mốc này có vấn đề, nhưng chuyển đến đây thì vẫn chưa được. ' + m.hint]; }
-          redo(); E.show('#cm');
-        });
-        on(q('#hn'), 'click', function () { var m = s.items.filter(function (z) { return z.fix && x.f.indexOf(z.id) < 0; })[0]; u.n = [1, 'Bạn thử xem lại mốc “' + m.t + '”. ' + m.hint]; x.e = 0; redo(); });
+        var x = this.st(s), u = E.U(), m = this.left(s)[0], k = q('#c8k'), me = this, ls = qa('.t8__y'); if (!m) return;
+        function put(y) {
+          var ok = m.fix.indexOf(y) >= 0 && !(m.aft && y < x.z[m.aft[0]] + m.aft[1]);
+          if (ok) { x.z[m.id] = y; u.n = [1, m.why]; u.go = m.id; E.snd(me.left(s).length ? 'ting' : 'tada'); } else u.n = [0, m.hint];
+          redo(); u.go = null; if (!me.left(s).length) W.scrollTo(0, 0);
+        }
+        each('.t8__y', 'click', function (e) { put(+e.getAttribute('data-y')); });
+        E.drag(k, { move: function (a, b) { ls.forEach(function (e) { e.classList.toggle('over', E.inside(e, a, b)); }); if (b > W.innerHeight - 120) W.scrollBy(0, 8); }, done: function (a, b) { var e = ls.filter(function (z) { z.classList.remove('over'); return E.inside(z, a, b); })[0]; if (e) { put(+e.getAttribute('data-y')); return 1; } } });
       },
-      ok: function (s) { var x = this.pos(s); return s.items.every(function (m) { return !m.fix || x.f.indexOf(m.id) >= 0; }); }
+      ok: function (s) { return !this.left(s).length; }
     };
 
     /* kế hoạch của mình */
@@ -272,53 +280,104 @@
       });
       for (y = 1; y <= 5; y++) { n = Object.keys(p).filter(function (z) { return p[z] === y; }).length; if (n > 3) wa.push([null, 'Năm ' + y + ' có ' + n + ' mốc. Vì bạn còn đi làm cả tuần, nên mỗi năm bạn chỉ giữ 3 mốc thôi nhé.']); } return { no: no, wa: wa };
     }
+    function low1(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
     function gaps(p) { var l = [], y; for (y = 1; y <= 5; y++) if (!Object.keys(p).some(function (k) { return p[k] === y; })) l.push(y); return l; }
     function planVal(s, x) { var p = (x || d().plan || {}).p || {}, h = [], y; for (y = 0; y <= 5; y++) { var l = Object.keys(p).filter(function (k) { return p[k] === y; }).map(function (k) { return stone(k).t; }); if (l.length) h.push((y ? 'Năm ' + y : 'Trước khi bay') + ': ' + l.join('; ')); } return h.join('\n'); }
     W.CDKS_PLAN = { stone: stone, kset: kset, scan: scan, gaps: gaps, chip: chip, lanesH: lanesH, lanesW: lanesW, val: planVal, cat: function (k) { return (MS[k] || {}).c; } }; /* ga 18 và 19 dùng lại */
+    /* chặng 2: mỗi năm một trang. Chạm vào thẻ thì thẻ bay vào năm đó. Mốc chưa hợp lý thì thẻ ở lại và Shin nói vì sao; mốc nên xem lại thì vẫn vào, Shin nhắc. Trang cuối là cả kế hoạch */
+    var TY = { n3: 0, ht: 1, quy: 1, cc1: 1.2, a: 2, gui: 2, tham: 2.2, n2: 2.4, vs: 2.6, kem: 3.5, b: 4, khach: 4, qd: 4.2, gd: 5, cc2: 5 }, YN = ['Trước khi bay', 'Năm 1', 'Năm 2', 'Năm 3', 'Năm 4', 'Năm 5']; /* TY: năm thường gặp, để thẻ gần nhất hiện trước */
     K.plan5 = {
       /* các mốc xếp theo năm, dùng ở phần Trước khi đến lớp: [{ n: năm, t: tên, l: [mốc] }] */
-      list: function () { var p = (d().plan || {}).p || {}; return [0, 1, 2, 3, 4, 5].map(function (n) { return { n: n, t: n ? 'Năm ' + n : 'Trước khi bay', l: Object.keys(p).filter(function (k) { return p[k] === n; }).map(function (k) { return stone(k).t; }) }; }).filter(function (y) { return y.l.length; }); },
+      list: function () { var p = (d().plan || {}).p || {}; return [0, 1, 2, 3, 4, 5].map(function (n) { return { n: n, t: YN[n], l: Object.keys(p).filter(function (k) { return p[k] === n; }).map(function (k) { return stone(k).t; }) }; }).filter(function (y) { return y.l.length; }); },
       st: function (s) { var x = get(s); if (!x.p) x.p = {}; if (!x.own) x.own = {}; return x; },
+      of: function (x, y) { return Object.keys(x.p).filter(function (k) { return x.p[k] === y && stone(k).t; }); }, /* đổi ngành thì có mốc không còn chữ */
       h: function (s) {
-        var x = this.st(s), u = E.U(), t = u.t || 'ng', c = scan(x.p), n = Object.keys(x.p).length, g = gaps(x.p), bad = {}, tray; c.wa.forEach(function (z) { bad[z[0]] = ' wa'; }); c.no.forEach(function (z) { bad[z[0]] = ' no'; });
-        tray = (t === 'own' ? ['own1', 'own2', 'own3'].filter(function (k) { return x.own[k] != null; }) : kset().filter(function (k) { return MS[k].c === t; })).filter(function (k) { return x.p[k] == null; });
-        return head(s) + '<div class="try"><div class="try__t">' + s.tabs.map(function (z) { return '<button type="button" data-tb="' + z[0] + '" aria-pressed="' + (t === z[0]) + '">' + esc(z[1]) + '</button>'; }).join('') + '</div><div class="try__c">' + (tray.map(function (k) { return chip(stone(k), k, u.m); }).join('') || (t === 'own' ? '' : '<p class="cap">Các mốc trong nhóm này, bạn đã xếp hết rồi.</p>')) + (t === 'own' && Object.keys(x.own).length < 3 ? '<form id="of"><input type="text" id="oi" maxlength="44" placeholder="Viết một mốc của riêng bạn" aria-label="Mốc tự viết"><button type="submit" class="btn btn--s">Thêm</button></form>' : '') + '</div></div>' +
-          (u.m ? '<div class="tip1 on"><b>' + esc(stone(u.m).t) + '</b><span>Bạn bấm vào một năm để đặt mốc này.</span>' + (x.p[u.m] != null ? '<button type="button" id="rm">Bỏ khỏi kế hoạch</button>' : '') + '</div>' : '') +
-          lanesH([[0, 'Trước khi bay'], [1, 'Năm 1'], [2, 'Năm 2'], [3, 'Năm 3'], [4, 'Năm 4'], [5, 'Năm 5']], x.p, stone, u.m, function (k) { return bad[k] || ''; }) +
-          '<div class="chk" id="ck1">' + c.no.map(function (z) { return '<p class="no">' + esc(z[1]) + '</p>'; }).join('') + c.wa.map(function (z) { return '<p class="wa">' + esc(z[1]) + '</p>'; }).join('') + (u.i ? '<p class="in">' + esc(u.i) + '</p>' : '') + '</div>' +
-          '<ul class="req"><li class="' + (n >= s.min ? 'on' : '') + '">' + (n >= s.min ? 'Đã có ' + n : n + '/' + s.min) + ' mốc</li><li class="' + (g.length ? '' : 'on') + '">' + (g.length ? 'Bạn chưa có mốc cho năm ' + g.join(', ') : 'Năm nào cũng đã có mốc') + '</li><li class="' + (n && !c.no.length ? 'on' : '') + '">' + (c.no.length ? c.no.length + ' chỗ cần sửa' : 'Các mốc không mâu thuẫn với nhau') + '</li></ul>' + (this.ok(s) ? shinSay(c.wa.length ? 'Kế hoạch này làm được. Vẫn còn ' + c.wa.length + ' chỗ màu vàng. Nếu có lý do thì bạn cứ giữ như vậy cũng được.' : 'Bạn đã xong bản kế hoạch đầu tiên. Ở chặng 3, mình cùng xem mốc nào không được trễ nhé.', 'proud') : '');
+        var x = this.st(s), u = E.U(), me = this, c = scan(x.p), ow = Object.keys(x.own).length, bad = {};
+        c.wa.forEach(function (z) { bad[z[0]] = ' wa'; }); c.no.forEach(function (z) { bad[z[0]] = ' no'; });
+        return head(s) + YN.map(function (t, y) {
+          var l = me.of(x, y), n = u.n && u.n[0] === y ? u.n : null, r = kset().filter(function (k) { return x.p[k] == null; }).sort(function (a, b) { return Math.abs(TY[a] - y) - Math.abs(TY[b] - y); }), all = u.all === y, m = all ? r : r.slice(0, 6);
+          return '<section class="y8 ' + (y ? 'pgb' : 'pgj') + '" id="yr' + y + '"><h2>' + t + '</h2><p class="cap">' + esc(s.yr[y]) + '</p><div class="y8b">' + l.map(function (k) { return '<button type="button" class="y8c' + (bad[k] || '') + (u.go === k ? ' in' : '') + '" data-out="' + k + '" aria-label="Bỏ thẻ ' + esc(stone(k).t) + '">' + A.pic(stone(k).pic, 26) + '<b>' + esc(stone(k).t) + '</b><i aria-hidden="true"></i></button>'; }).join('') + (l.length ? '' : '<p class="y8n">Bạn chạm vào một thẻ ở dưới, thẻ sẽ vào đây.</p>') + '</div>' +
+            note(n ? n[2] : l.length ? 'Bạn có thể chọn thêm thẻ. Muốn bỏ thẻ nào thì bạn chạm vào thẻ đó.' : 'Bạn chọn từ 1 đến 3 thẻ nhé.', n ? n[1] : '') +
+            '<div class="y8g">' + m.map(function (k) { return '<button type="button" class="y8t' + (n && n[3] === k ? ' shk' : '') + '" data-in="' + k + '" data-y="' + y + '">' + A.pic(stone(k).pic, 26) + '<b>' + esc(stone(k).t) + '</b></button>'; }).join('') + '</div>' +
+            (u.ow === y ? '<form class="y8f" data-y="' + y + '"><input type="text" maxlength="44" placeholder="Viết một mốc của riêng bạn" aria-label="Mốc tự viết"><button type="submit" class="btn btn--s">Thêm</button></form>' : '<div class="y8l">' + (r.length > 6 ? '<button type="button" data-all="' + (all ? -1 : y) + '">' + (all ? 'Thu gọn' : 'Xem thêm ' + (r.length - 6) + ' thẻ') + '</button>' : '') + (ow < 3 ? '<button type="button" data-ow="' + y + '">Tự viết một mốc</button>' : '') + '</div>') + '</section>';
+        }).join('') + '<section class="pgb" id="yrz"><h2>Kế hoạch 5 năm của bạn</h2><p class="cap">Muốn sửa năm nào thì bạn chạm vào năm đó.</p>' + t8(YN.map(function (t, y) { return [y, t]; }), function (y) { return me.of(x, y).map(function (k) { return t8c(stone(k), bad[k] || ''); }).join(''); }, 1) +
+          (c.no.length || c.wa.length ? '<div class="chk" id="ck1">' + c.no.map(function (z) { return '<p class="no">' + esc(z[1]) + '</p>'; }).join('') + c.wa.map(function (z) { return '<p class="wa">' + (z[0] ? '<b>' + esc(stone(z[0]).t) + '.</b> ' : '') + esc(z[1]) + '</p>'; }).join('') + '</div>' : '') +
+          (this.ok(s) ? shinSay(c.wa.length ? 'Kế hoạch này làm được. Chỗ màu vàng là chỗ bạn nên xem lại. Nếu có lý do thì bạn cứ giữ nhé.' : 'Bạn đã xong bản kế hoạch đầu tiên. Ở chặng 3, mình cùng xem mốc nào không được trễ nhé.', 'proud') : '') + '</section>';
       },
       w: function (s) {
-        var x = this.st(s), u = E.U();
-        each('[data-tb]', 'click', function (b) { u.t = b.getAttribute('data-tb'); u.m = null; E.draw(1); });
-        lanesW(function (k, y) { x.p[k] = y; u.m = null; u.i = k === 'cc1' ? P2.cert[fld()] || '' : (MS[k] || {}).i || ''; d().slip = null; redo(); });
-        on(q('#rm'), 'click', function () { delete x.p[u.m]; if (/^own/.test(u.m)) delete x.own[u.m]; u.m = null; d().slip = null; redo(); });
-        on(q('#of'), 'submit', function (e) { e.preventDefault(); var t = q('#oi').value.trim(), i; if (!t) return; for (i = 1; i < 4; i++) if (x.own['own' + i] == null) { x.own['own' + i] = t; u.m = 'own' + i; break; } redo(); });
+        var x = this.st(s), u = E.U(), me = this;
+        function done(k, y, st, t, sh) { u.n = [y, st, t, sh]; u.go = st === 'no' ? null : k; d().slip = null; redo(); u.go = null; }
+        function put(k, y) {
+          var a = scan(x.p), z = {}, b, i, nw, l = me.of(x, y).length; function dif(p, q) { return q.filter(function (e) { return !p.some(function (f) { return f[0] === e[0] && f[1] === e[1]; }); })[0]; }
+          if (y && l >= 3) return done(k, y, 'no', YN[y] + ' đã có ' + l + ' thẻ rồi. Bạn còn đi làm cả tuần, nên mỗi năm chỉ giữ 3 thẻ thôi nhé. Muốn đổi thì bạn chạm vào một thẻ ở trên để bỏ ra.', k);
+          for (i in x.p) z[i] = x.p[i]; z[k] = y; b = scan(z); nw = dif(a.no, b.no);
+          if (nw) return done(k, y, 'no', (nw[0] === k || nw[0] == null ? '' : 'Bạn đã đặt “' + stone(nw[0]).t + '” ở ' + low1(YN[z[nw[0]]]) + '. ') + nw[1], k);
+          x.p[k] = y; E.snd('ting'); nw = dif(a.wa, b.wa); i = k === 'cc1' ? P2.cert[fld()] || '' : (MS[k] || {}).i || '';
+          if (nw) done(k, y, 'wa', nw[1] + (nw[1].length < 110 ? ' Nếu có lý do thì bạn cứ giữ thẻ này.' : '')); else done(k, y, i ? 'in' : 'ok', i || 'Hợp lý. ' + (l < 2 || !y ? 'Bạn có thể chọn thêm, hoặc bấm Tiếp.' : 'Năm này đủ 3 thẻ rồi, bạn bấm Tiếp nhé.'));
+        }
+        function out(k) {
+          var y = x.p[k], g = [], t = stone(k).t, b; function del(k) { delete x.p[k]; if (/^own/.test(k)) delete x.own[k]; }
+          b = scan(x.p).no.map(function (z) { return z[0]; }); del(k); scan(x.p).no.forEach(function (z) { if (z[0] && b.indexOf(z[0]) < 0 && x.p[z[0]] != null) { g.push(stone(z[0]).t); del(z[0]); } });
+          done(null, y, g.length ? 'wa' : '', g.length ? '“' + g.join('”, “') + '” cần có “' + t + '” trước, nên mình cũng bỏ ra luôn.' : 'Mình đã bỏ thẻ “' + t + '” ra.');
+        }
+        /* thẻ bay từ chỗ đang nằm vào ô của năm */
+        function fly(b, f) {
+          var a = b.getBoundingClientRect(), t = b.closest('.y8').querySelector('.y8b').getBoundingClientRect(), c; if (E.RM || !b.animate) return f();
+          c = b.cloneNode(true); c.classList.add('y8fly'); c.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px'; b.closest('.scr').appendChild(c); b.style.visibility = 'hidden';
+          c.animate([{ transform: 'none' }, { transform: 'translate(' + (t.left + 10 - a.left) + 'px,' + (t.bottom - a.height - 6 - a.top) + 'px)' }], { duration: 260, easing: 'cubic-bezier(.3,.7,.3,1)' }).onfinish = function () { if (c.parentNode) c.parentNode.removeChild(c); f(); };
+        }
+        each('[data-in]', 'click', function (b) { if (u.fl) return; u.fl = 1; fly(b, function () { u.fl = 0; put(b.getAttribute('data-in'), +b.getAttribute('data-y')); }); });
+        each('[data-out]', 'click', function (b) { out(b.getAttribute('data-out')); });
+        each('[data-all]', 'click', function (b) { u.all = +b.getAttribute('data-all'); E.draw(1); });
+        each('[data-ow]', 'click', function (b) { u.ow = +b.getAttribute('data-ow'); E.draw(1); var i = q('.y8f input'); if (i) i.focus({ preventScroll: true }); });
+        each('.y8f', 'submit', function (f, e) { e.preventDefault(); var t = q('input', f).value.trim(), i, y = +f.getAttribute('data-y'); if (!t) return; u.ow = null; for (i = 1; i < 4; i++) if (x.own['own' + i] == null) { if (y && me.of(x, y).length >= 3) return put('own' + i, y); x.own['own' + i] = t; put('own' + i, y); break; } });
+        each('#yrz .t8__y', 'click', function (b) { E.open('#yr' + b.getAttribute('data-y')); });
       },
-      hold: function (s) {
-        var x = this.st(s), n = Object.keys(x.p).length, g = gaps(x.p);
-        return [['.try', n, 'Bạn bấm vào một mốc, rồi bấm vào năm để đặt mốc đó nhé.'], ['.try', n >= s.min, 'Bạn mới đặt ' + n + ' mốc. Bạn đặt ít nhất ' + s.min + ' mốc nhé.'], ['.try', !g.length, 'Bạn chưa có mốc cho năm ' + g.join(', ') + '. Bạn đặt thêm nhé.']];
-      },
-      ok: function (s) { var x = this.st(s); return Object.keys(x.p).length >= s.min && !gaps(x.p).length && !scan(x.p).no.length; },
+      hold: function (s) { var x = this.st(s), me = this; return YN.map(function (t, y) { return ['#yr' + y + ' .y8b', me.of(x, y).length, 'Bạn chọn ít nhất một thẻ cho trang này nhé.', 0]; }); },
+      ok: function (s) { var x = this.st(s); return !gaps(x.p).length && !scan(x.p).no.length; },
       val: planVal
     };
 
-    /* cho một mốc trễ 1 năm, xem mốc nào trễ theo */
+    /* chặng 3 (0.33.0): mỗi trang một câu “mốc này trễ thì mốc khác có phải dời theo không?”, trả lời xong thì các chấm tự dời. Sau đó chọn mốc phải giữ đúng hạn, rồi viết việc của 3 tháng tới.
+       Lưu slip = { q: { mốc: 1 có, 0 không }, c: mốc đã chọn } và guard8 */
     function delay(p, k, by) { var z = {}, ch = 1, m; for (m in p) z[m] = p[m]; z[k] += by || 1; while (ch) { ch = 0; for (m in z) ((MS[m] || {}).r || []).forEach(function (r) { if (z[r[0]] != null && r[0] !== 'min' && r[0] !== 'max' && !(z[m] === 0 && z[r[0]] === 0) && z[m] < z[r[0]] + r[1]) { z[m] = z[r[0]] + r[1]; ch = 1; } }); } return { p: z, mv: Object.keys(p).filter(function (m) { return m !== k && z[m] !== p[m]; }) }; }
     K.slip = {
       best: function (p, by) { var b = 0; Object.keys(p).forEach(function (k) { b = Math.max(b, delay(p, k, by).mv.length); }); return b; },
-      room: function (p, k) { var i; for (i = 1; i <= 5; i++) if (delay(p, k, i).mv.length) return i - 1; return -1; }, /* trễ được mấy năm mà chưa ảnh hưởng mốc khác; -1 là không mốc nào phụ thuộc */
-      h: function (s) {
-        var p = (d().plan || {}).p || {}, x = get(s), u = E.U(), ks = Object.keys(p).filter(function (k) { return p[k] < 5; }), g = x.g, r, by = x.by || 1, b = this.best(p, by), hit, rm;
-        if (ks.length < 3) return head(s) + shinSay('Bạn xếp kế hoạch ở chặng 2 trước nhé.') + '<a class="btn btn--soft" href="#/8/2">Đi đến kế hoạch của bạn</a>';
-        r = u.k ? delay(p, u.k, by) : null; hit = g && delay(p, g, by).mv.length === b; rm = u.k ? this.room(p, u.k) : 0;
-        return head(g ? { h: s.h2, p: s.p2 } : s) + (g ? '<div class="seg2"><div>' + [1, 2].map(function (z) { return '<button type="button" class="cp" data-by="' + z + '" aria-pressed="' + (by === z) + '">Trễ ' + z + ' năm</button>'; }).join('') + '</div></div>' : '') + '<div class="sl">' + ks.sort(function (a, c) { return p[a] - p[c]; }).map(function (k) { var n = g ? delay(p, k, by).mv.length : 0; return '<button type="button" data-k="' + k + '" aria-pressed="' + ((u.k || g) === k) + '">' + A.pic(stone(k).pic, 30) + '<b>' + esc(stone(k).t) + '</b><small>' + (p[k] ? 'Năm ' + p[k] : 'Trước khi bay') + '</small>' + (g && (x.s || []).indexOf(k) >= 0 ? '<em class="' + (n ? 'hv' : '') + '">' + (n ? 'Kéo theo ' + n + ' mốc khác' : 'Không ảnh hưởng') + '</em>' : '') + '</button>'; }).join('') + '</div>' +
-          (r ? '<div class="slr" id="slr"><b>Nếu “' + esc(stone(u.k).t) + '” trễ ' + by + ' năm</b><ul>' + [u.k].concat(r.mv).map(function (m) { return '<li' + (r.p[m] > 5 ? ' class="out"' : '') + '><span>' + esc(stone(m).t) + '</span><i>' + (p[m] ? 'Năm ' + p[m] : 'Trước khi bay') + ' → ' + (r.p[m] > 5 ? 'sau năm 5' : 'năm ' + r.p[m]) + '</i></li>'; }).join('') + '</ul>' + '<p>' + (rm < 0 ? 'Không có mốc nào phụ thuộc vào mốc này, nên phần còn lại của kế hoạch vẫn giữ được.' : rm ? 'Mốc này có thể trễ tối đa ' + rm + ' năm mà chưa ảnh hưởng đến mốc khác.' : 'Mốc này không được trễ. Chỉ cần trễ 1 năm là mốc sau phải dời theo.') + '</p>' + '</div>' : '') +
-          (g && (x.s || []).length >= Math.min(3, ks.length) ? shinSay(!b ? (by === 1 ? 'Nếu trễ 1 năm thì chưa có mốc nào phải dời theo. Bạn đã chừa thời gian khá tốt. Bạn bấm thử Trễ 2 năm xem sao nhé.' : 'Trễ đến 2 năm mà vẫn không có mốc nào phải dời theo. Các mốc của bạn gần như không phụ thuộc vào nhau.') : (hit ? 'Bạn đoán đúng ngay từ đầu. ' : '') + (function (l) { return l.length > 1 ? 'Những mốc kéo theo nhiều mốc khác nhất là: “' + l.join('”, “') + '”. Bạn nên bắt đầu các mốc này sớm nhất.' : 'Mốc kéo theo nhiều mốc khác nhất là: “' + l[0] + '”. Bạn nên bắt đầu mốc này sớm nhất.'; })(ks.filter(function (k) { return delay(p, k, by).mv.length === b; }).map(function (k) { return stone(k).t; })), 'proud') + area(s.gl, (d()[s.gk] || {}).a, s.gp, 'a') : '');
+      /* ba mốc để hỏi: mốc kéo theo nhiều nhất, một mốc không kéo theo gì, và một mốc nữa */
+      cs: function () {
+        var o = (d().plan || {}).p || {}, p = {}, by, l; Object.keys(o).forEach(function (k) { if (stone(k).t) p[k] = o[k]; }); by = this.best(p, 1) ? 1 : 2; l = Object.keys(p).filter(function (k) { return p[k] < 5; }).map(function (k) { return [k, delay(p, k, by).mv.length]; }).sort(function (a, b) { return b[1] - a[1] || p[a[0]] - p[b[0]]; }); var z = l.filter(function (e) { return !e[1]; }), a = l[0], b, c;
+        b = z.filter(function (e) { return e !== a && ['tham', 'gui', 'vs', 'qd'].indexOf(e[0]) >= 0; })[0] || z.filter(function (e) { return e !== a; })[0] || l[l.length - 1]; c = l.filter(function (e) { return e !== a && e !== b; })[0];
+        return { p: p, by: by, b: a ? a[1] : 0, l: [a, b, c].filter(function (e, i, r) { return e && r.indexOf(e) === i; }).map(function (e) { return e[0]; }) };
       },
-      w: function (s) { var x = get(s), u = E.U(), g8 = d()[s.gk] || (d()[s.gk] = {}); typing(g8, 'a'); each('[data-by]', 'click', function (b) { x.by = +b.getAttribute('data-by'); redo(); }); each('.sl button', 'click', function (b) { var k = b.getAttribute('data-k'); if (!x.g) { x.g = k; x.s = []; } if (x.s.indexOf(k) < 0) x.s.push(k); u.k = k; redo(); E.show('#slr'); }); },
-      ok: function (s) { var x = d()[s.key] || {}; return x.g && x.s.length >= 3 && ((d()[s.gk] || {}).a || '').trim(); },
-      val: function (s, x) { var p = (d().plan || {}).p || {}, by = this.best(p, 1) ? 1 : 2, b = this.best(p, by); return (b ? Object.keys(p).filter(function (k) { return p[k] < 5 && delay(p, k, by).mv.length === b; }).map(function (k) { return stone(k).t; }).join('\n') : '') + (((d()[s.gk] || {}).a || '').trim() ? '\nTrong 3 tháng tới: ' + d()[s.gk].a.trim() : ''); }
+      st: function (s) { var x = get(s), c; if (!x.q) { x.q = {}; if (x.g && (x.s || []).length > 2) { c = this.cs(); c.l.forEach(function (k) { x.q[k] = delay(c.p, k, c.by).mv.length ? 1 : 0; }); x.c = c.l[0]; } } return x; }, /* bài làm trước bản 0.33.0 vẫn được tính */
+      /* mỗi mốc một hàng, chấm nằm ở năm của mốc; on = đã trả lời thì chấm trượt sang năm mới */
+      gan: function (c, k, on, go) {
+        var r = delay(c.p, k, c.by), rs = [k].concat(r.mv), o = Object.keys(c.p).filter(function (m) { return rs.indexOf(m) < 0 && stone(m).t; }).sort(function (a, b) { return c.p[a] - c.p[b]; }); rs = rs.concat(o.slice(0, Math.max(1, 4 - rs.length))).sort(function (a, b) { return a === k ? -1 : b === k ? 1 : c.p[a] - c.p[b]; });
+        function at(y) { return ((Math.min(y, 6) + .5) / 7 * 100).toFixed(2) + '%'; }
+        return '<div class="g8"><div class="g8__h" aria-hidden="true">' + ['Bay', '1', '2', '3', '4', '5', '6+'].map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' + rs.map(function (m) { var a = c.p[m], b = m === k || on ? r.p[m] : a, mv = b !== a; return '<div class="g8__r' + (m === k ? ' me' : mv ? ' mv' : '') + '"><b>' + esc(stone(m).t) + '</b>' + (mv ? '<small>' + (b > 5 ? 'sau năm 5' : 'năm ' + b) + '</small>' : '') + '<p>' + (mv ? '<i class="g8__o" style="left:' + at(a) + '"></i><u style="left:' + at(a) + ';width:' + ((Math.min(b, 6) - a) / 7 * 100).toFixed(2) + '%"></u>' : '') + '<i class="g8__d' + (mv && go ? ' go' : '') + '" style="left:' + at(b) + ';--a:' + at(a) + '"></i></p></div>'; }).join('') + '</div>';
+      },
+      h: function (s) {
+        var c = this.cs(), x = this.st(s), u = E.U(), me = this, n = c.l.filter(function (k) { return x.q[k] != null; }).length, by = c.by + ' năm', g = (d()[s.gk] || {}).a, t;
+        if (c.l.length < 3) return head(s) + shinSay('Bạn xếp kế hoạch ở chặng 2 trước nhé.') + '<a class="btn btn--soft" href="#/8/2">Đi đến kế hoạch của bạn</a>';
+        return head(s) + c.l.map(function (k, i) {
+          var r = delay(c.p, k, c.by), v = x.q[k], y = r.mv.length;
+          return '<section class="' + (i ? 'pgb' : 'pgj') + '" id="sp' + i + '"><h2>“' + esc(stone(k).t) + '” trễ ' + by + ' thì có mốc nào phải dời theo không?</h2>' + me.gan(c, k, v != null, u.go === k) + (v == null ? '<div class="s8o"><button type="button" class="opt" data-k="' + k + '" data-v="1"><b>Có, phải dời theo</b></button><button type="button" class="opt" data-k="' + k + '" data-v="0"><b>Không, vẫn giữ được</b></button></div>' :
+            note((v === (y ? 1 : 0) ? 'Đúng rồi. ' : 'Chưa đúng. ') + (y ? 'Có ' + y + ' mốc phải dời theo, vì phải xong “' + stone(k).t + '” trước thì mới làm được.' : 'Các mốc khác vẫn giữ được đúng năm, vì ' + (Object.keys(c.p).some(function (m) { return ((MS[m] || {}).r || []).some(function (e) { return e[0] === k; }); }) ? 'bạn đã chừa sẵn thời gian.' : 'không mốc nào phải chờ mốc này.')), v === (y ? 1 : 0) ? 'ok' : 'wa')) + '</section>';
+        }).join('') + '<section class="pgb" id="sp9"><h2>' + esc(s.h2) + '</h2><div class="opts opts--1">' + c.l.map(function (k) { var y = delay(c.p, k, c.by).mv.length, on = x.c === k, ok = y === c.b; return '<button type="button" class="opt" data-c="' + k + '" aria-pressed="' + on + '">' + A.pic(stone(k).pic, 30) + '<b>' + esc(stone(k).t) + '</b></button>'; }).join('') + '</div>' +
+          (x.c ? note((t = delay(c.p, x.c, c.by).mv.length) === c.b ? (c.b ? 'Đúng rồi. Mốc này trễ thì kéo theo ' + c.b + ' mốc khác, nên bạn hãy bắt đầu sớm nhất.' : 'Các mốc của bạn không phụ thuộc vào nhau, nên bạn giữ mốc nào mà mình thấy quan trọng nhất là được.') : (t ? 'Mốc này chỉ kéo theo ' + t + ' mốc.' : 'Mốc này trễ thì các mốc khác vẫn giữ được.') + ' Có một mốc kéo theo nhiều hơn, bạn chọn lại nhé.', t === c.b ? 'ok' : 'no') : '') + '</section>' +
+          '<section class="pgb" id="sp10"><h2>' + esc(s.gl) + '</h2><p class="cap">Bạn chọn một câu, rồi sửa lại theo ý mình cũng được.</p><div class="s8s">' + this.act(s, x.c || c.l[0]).map(function (z) { return '<button type="button" class="cp" data-a="' + esc(z) + '" aria-pressed="' + (g === z) + '">' + esc(z) + '</button>'; }).join('') + '</div>' + area('Việc bạn sẽ làm', g, s.gp, 'a') + '</section>';
+      },
+      act: function (s, k) { return s.act[k === 'n3' || k === 'n2' ? 'jp' : /^cc/.test(k) ? 'cc' : (MS[k] || {}).c || 'ts']; },
+      w: function (s) {
+        var x = this.st(s), u = E.U(), g8 = d()[s.gk] || (d()[s.gk] = {}), c = this.cs(); typing(g8, 'a');
+        each('[data-v]', 'click', function (b) { var k = b.getAttribute('data-k'), i = c.l.indexOf(k); x.q[k] = +b.getAttribute('data-v'); E.snd('ting'); u.go = k; redo(); u.go = null; E.show('#sp' + i + ' .y8m'); });
+        each('[data-c]', 'click', function (b) { x.c = b.getAttribute('data-c'); redo(); E.show('#sp9 .y8m'); });
+        each('[data-a]', 'click', function (b) { g8.a = b.getAttribute('data-a'); redo(); });
+      },
+      right: function (s) { var x = this.st(s), c = this.cs(); return !!x.c && c.p[x.c] != null && delay(c.p, x.c, c.by).mv.length === c.b; },
+      hold: function (s) { var x = this.st(s); return this.cs().l.map(function (k, i) { return ['#sp' + i, x.q[k] != null, 'Bạn chọn Có hoặc Không nhé.', 0]; }).concat([['#sp9', this.right(s), 'Bạn chọn mốc kéo theo nhiều mốc khác nhất nhé.', 0]]); },
+      ok: function (s) { var x = this.st(s), c = this.cs(); return c.l.length > 2 && c.l.every(function (k) { return x.q[k] != null; }) && this.right(s) && !!((d()[s.gk] || {}).a || '').trim(); },
+      val: function (s) { var c = this.cs(), x = d()[s.key] || {}, a = ((d()[s.gk] || {}).a || '').trim(); return (x.c && c.p[x.c] != null ? stone(x.c).t : c.l[0] ? stone(c.l[0]).t : '') + (a ? '\nTrong 3 tháng tới: ' + a : ''); }
     };
 
     /* ================= ga 9 ================= */
