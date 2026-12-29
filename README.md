@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản 0.31.0.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản 0.32.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 

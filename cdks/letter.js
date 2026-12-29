@@ -1,12 +1,12 @@
 /* =========================================================
    CDKS · CẤT LỜI NHẮN (letter.js): ga 1, sau khi học viên viết và ký tên.
-   Cảnh chạy chậm khoảng 11 giây: lá thư hiện ra → gấp làm ba → vào phong thư → đóng nắp → đóng dấu sáp.
+   Cảnh chạy khoảng 6 giây (0.32.0 nhanh hơn, trước là 11 giây): lá thư hiện ra → gấp làm ba → vào phong thư → đóng nắp → đóng dấu sáp.
    Mốc giờ của từng đoạn nằm ở cdks.css, phần "cất lời nhắn". Máy tắt chuyển động thì hiện ngay phong thư đã đóng.
    open({ text, sign, name, snd, done }): done chạy khi học viên bấm nút ở cuối.
    ========================================================= */
 var CDKS_LETTER = function (E) {
   'use strict';
-  var T_FOLD = 3400, T_SEAL = 9500, T_END = 10700;
+  var T_FOLD = 1900, T_SEAL = 5250, T_END = 5900;
   /* ba phần của lá thư cùng chứa một nội dung, mỗi phần chỉ cho thấy đoạn của mình */
   function part(c, o) {
     return '<div class="lmg__p lmg__p--' + c + '"><div class="lmg__f"><div class="lmg__c"><b>Gửi mình,</b><p>' + E.esc(o.text) + '</p>' + (o.sign ? '<img alt="" src="' + o.sign + '">' : '') + '</div></div><div class="lmg__k"></div></div>';
@@ -27,7 +27,7 @@ var CDKS_LETTER = function (E) {
       function end() { tm.forEach(clearTimeout); d.classList.add('lmg--end'); }
       function cap(t) { var c = d.querySelector('#ltc'); if (c) c.textContent = t; }
       if (!E.RM) {
-        tm.push(setTimeout(function () { cap('Gấp lại thật cẩn thận'); }, T_FOLD), setTimeout(function () { cap('Cất vào phong thư'); }, 5600), setTimeout(function () { o.snd('stamp'); }, T_SEAL), setTimeout(end, T_END));
+        tm.push(setTimeout(function () { cap('Gấp lại thật cẩn thận'); }, T_FOLD), setTimeout(function () { cap('Cất vào phong thư'); }, 3080), setTimeout(function () { o.snd('stamp'); }, T_SEAL), setTimeout(end, T_END));
       }
       d.querySelector('#lts').addEventListener('click', end);
       d.querySelector('#lte').addEventListener('click', o.done);

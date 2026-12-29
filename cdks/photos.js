@@ -129,8 +129,8 @@
     q: {
       5: { f: '05-vinh-dokai.webp', w: 640, h: 427, by: 'そらみみ', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Dokai_Bay_and_Tobata,_Kitakyushu.jpg',
         c: 'Vịnh Dokai ở Kitakyushu, năm 2016.', alt: 'Mặt nước vịnh Dokai, phía xa là thành phố' },
-      9: { f: '09-dieu-hoa-ga.webp', w: 640, h: 427, by: 'MASA', lic: 'CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Daikin_air_conditioner_at_Tennoji_Station_20060626.jpg',
-        c: 'Máy điều hòa Daikin trên sân ga Tennoji ở Osaka, năm 2006.', alt: 'Máy điều hòa lớn có biển ダイキンエアコン trên sân ga, hai bên là tàu và bảng giờ tàu' },
+      9: { f: '09-toa-nha-daikin.webp', w: 640, h: 320, by: 'Tokumeigakarinoaoshima', lic: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:OSAKA_UMEDA_TWIN_TOWERS_SOUTH.jpg',
+        c: 'Tòa nhà Osaka Umeda Twin Towers South ở Osaka. Trụ sở của Daikin nằm trong tòa nhà này.', alt: 'Tòa nhà cao tầng màu tối ở khu Umeda, Osaka, phía dưới là cầu đi bộ và đường phố' },
       13: { f: '13-ma-qr.webp', w: 640, h: 427, by: 'Κωνσταντίνος13', lic: 'CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Qr_code_scan.JPG',
         c: 'Quét mã QR bằng điện thoại, năm 2013.', alt: 'Điện thoại đang quét một mã QR' },
       16: { f: '16-skytree.webp', w: 640, h: 427, by: 'David Kernan', lic: 'CC BY 4.0', u: 'https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_at_Dusk,_Asakusa.jpg',
@@ -142,7 +142,7 @@
   var Q = {
     'r-dung.webp': 'UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JQBOkERhOgG11EpNevqSAAPkkJHlwLLz6sgw7Rz/ID2UFfKedyx371ON8Fn8oUQbsxMYIQM9CSSjG9ZS+cJOZqF2EJYUkTSFnYAf5PRK18TfIvVi0g8M6cIC8juD93QxlIsD2MMZbKZbKXDLwAA==',
     '05-vinh-dokai.webp': 'UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoUAA0APzmOvlOvKqcisAgB4CcJQBOmUABqQn19IoTSNBVOAAD+rvmfW/cpo3RLdcWAUGC25EjIhnruZCGWWpvnB4ttM1uTIuK1kNDyTgA=',
-    '09-dieu-hoa-ga.webp': 'UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoUAA0APxFysVCsJqSisAgBgCIJaAC7AA7+E/LEHsrUAADK9YHi3rO1/7thLCP/NYQIlFwrUpC3t4EZt9pG/ZvI3kAUk44TNOebOsJUmMOCTXE3cmlr4bSHSc4uV7C6e8BDM5OIcMBck7wAAAA=',
+    '09-toa-nha-daikin.webp': 'UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAAoAPxFysFAsJqSisAgBgCIJQBOgA7PkO1qj9bBnmbfwAMvFZb6GnGWaGSpeGYrV9Cxzx4fB6BRL9i2TcjqzhtjMQdq6Mf7c7FHoa03PahZ0Ig9YSEz/AAA=',
     '13-ma-qr.webp': 'UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAA0APzmEuVOvKKWisAgB4CcJZgCdMoAB5SylKpo0yYAA/nDbmZ1W1TcASC3Y2LPKk+pmFmVou2L//+lg3LjANNK6IhYyuDES+rVZt6gAAA==',
     '16-skytree.webp': 'UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAA0APzmGulOvKSWisAgB4CcJQBOgBDsv37bOy0vj+AD6WM1CaQeMTCXt8n6itqU83DGI/Qt4AumvcoJe6iwNpSRhEHDKYuW46qO8YAA=',
     'k1-cvcc.webp': 'UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoUAA0APzmGuVOvKSWisAgB4CcJZwAAXp+9GWn7CcvoAP501bjhl1aUwLWnb2kJi06oGY5dFtsdDVSlYZTuiBE2uVceyWEU3+Euk5AF1yz/Zdsv/5mVPtdaDvjAAA==',
