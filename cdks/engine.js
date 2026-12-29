@@ -12,7 +12,7 @@
   var S = ST.load(), APP = D.getElementById('app'), BAR = D.getElementById('bar'), cur = { v: 'home' }, U = {}; /* U = trạng thái tạm của màn, mất khi rời màn */
   if (S.d.rev !== 2) { S.d = { rev: 2, f: {} }; S.done = {}; S.pos = {}; } /* bài từ 0.2.0 khác bản cũ, nên bắt đầu lại, chỉ giữ tên */
   if (!S.d.f) S.d.f = {}; /* cờ "đã làm" của từng màn: f['ga.khóa lưu'], ví dụ f['4.offer4'] */
-  cut11(); cut22(); cut21();
+  cut11(); cut22(); cut21(); cut30();
   /* 0.11.0 bớt màn nên số thứ tự màn đổi: giữ mọi câu trả lời, ga chưa xong thì đi lại từ chặng 1 */
   function cut11() {
     var o = { '2.1': '2.age', '3.3': '3.sim3', '4.4': '4.offer4', '5.5': '5.field' }, k, n; if (S.d.cut === 11) return;
@@ -21,6 +21,12 @@
     for (n in S.d.pt || {}) if (!S.done[n]) delete S.d.pt[n];
     if (S.d.duelA && S.d.duelA.r && typeof S.d.duelA.r[0] === 'number') { delete S.d.duelA; delete S.d.duelB; } /* ga 6 đổi cách lưu các cặp */
     S.d.cut = 11;
+  }
+
+  /* 0.30.0 ga 6 làm lại theo ba vòng tròn: bài cũ (so cặp, 3 điều, mức bù) cất ở d.old6. Ga đã xong thì vẫn tính là xong, đang học dở thì học lại từ chặng 1 */
+  function cut30() {
+    var t = S.d.top; if (!(t && (t.cut || t.l)) && !S.d.duelA) return; S.d.old6 = { duelA: S.d.duelA, top: t, price: S.d.price, sign6: S.d.sign6 };
+    ['duelA', 'top', 'price', 'sign6'].forEach(function (k) { delete S.d[k]; }); if (!S.done[6]) { delete S.pos[6]; if (S.d.pt) delete S.d.pt[6]; }
   }
 
   /* 0.20.21 tách một số chặng làm hai, nên số thứ tự chặng trong S.d.pt đổi: chặng cũ đã xong thì cả hai phần mới đều là xong. Bài làm giữ nguyên */

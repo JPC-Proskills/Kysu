@@ -350,12 +350,12 @@
       val: function (s, x) { return x.b ? 'Lần 1: ' + x.a + ' giây. Lần 2: ' + x.b + ' giây.\nĐiểm đã sửa: ' + s.fix[x.fix] : ''; }
     };
 
-    /* chọn câu hỏi lại công ty: lấy từ 3 điều ở ga 4 và 3 điều ở ga 6, tối đa 4 câu, thêm 1 câu chung */
+    /* chọn câu hỏi lại công ty: lấy từ 3 điều ở ga 4 và 3 vòng tròn ở ga 6, tối đa 4 câu, thêm 1 câu chung */
     K.askend = {
       list: function (s) {
         var V = W.CDKS_P2.values, t = d().top || {}, a = [], b = [], l = [];
         (d().card || []).forEach(function (i) { var c = s.card[i]; if (c) a.push({ ja: c[0], yomi: c[1], vi: c[2], w: s.fc + (c[3] ? s.pay : '') }); });
-        (t.cut && t.o || []).forEach(function (v) { var k = V[v].ask; b.push({ ja: k.ja, yomi: k.yomi, vi: k.vi, w: s.own + V[v].t + '.' + (v === 'tien' ? s.pay : '') }); });
+        (t.o || []).forEach(function (v) { var k = V[v].ask; b.push({ ja: k.ja, yomi: k.yomi, vi: k.vi, w: s.own + V[v].t + '.' + (v === 'thu' ? s.pay : '') }); });
         while ((a.length || b.length) && l.length < 4) [a, b].forEach(function (z) { var y = z.shift(); if (y && l.length < 4 && !l.some(function (k) { return k.ja === y.ja; })) l.push(y); });
         return l.concat(s.more);
       },

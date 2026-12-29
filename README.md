@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản 0.29.0.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản 0.30.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -39,7 +39,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/quote.js` | In nghiêng lời người nói |
 | `cdks/kinds-ga3.js` | Kiểu màn của ga 3: một ngày dùng tiếng Nhật, xem trên máy và ra hiện trường |
 | `cdks/kinds-p1.js` | Kiểu màn của Phần 1: đường đến ngày bay, tin báo, tiền còn lại mỗi tháng |
-| `cdks/content-p2.js` | Chữ của Phần 2 (ga 6 đến 9), 8 điều để so ở ga 6, các mốc và điều kiện của kế hoạch 5 năm ở ga 8 |
+| `cdks/content-p2.js` | Chữ của Phần 2 (ga 6 đến 9), ba vòng tròn (niềm vui, điểm mạnh, cơ hội phát triển thu nhập) ở ga 6, các mốc và điều kiện của kế hoạch 5 năm ở ga 8 |
 | `cdks/kinds-p2.js` | Kiểu màn của Phần 2: so cặp, bìa tạp chí, bảng 5 năm, tính giờ học, kiểm tra mục tiêu |
 | `cdks/content-p3.js` | Chữ của Phần 3 (ga 10 đến 13), nguồn khảo sát và lời các công ty, từ trong nghề và tình huống nghe theo 8 ngành |
 | `cdks/kinds-p3.js` | Kiểu màn của Phần 3: đoán số liệu, đọc lời công ty, làm Giám đốc, nghe rồi làm, ghép bài giới thiệu, thu âm (tiếng không lưu, không gửi đi) |

@@ -1,38 +1,32 @@
 /* =========================================================
    CDKS · NỘI DUNG PHẦN 2 (content-p2.js): ga 6 đến 9. Nạp sau content.js.
    Cùng quy tắc viết như content.js: nói thẳng, câu ngắn, không ẩn dụ, lựa chọn phải gần nhau.
-   CDKS_P2.values = 8 điều để so ở ga 6 · stones = các mốc và điều kiện ở ga 8 · field = tên mốc theo ngành.
+   CDKS_P2.values = ba vòng tròn ở ga 6 · stones = các mốc và điều kiện ở ga 8 · field = tên mốc theo ngành.
    Điều kiện của mốc r: [mốc trước, cách ít nhất mấy năm, lời nhắc, 1 = bắt buộc phải có mốc trước] · ['min' hoặc 'max', năm, lời nhắc] = chỉ nhắc, không bắt sửa · z = làm được trước khi bay · i = điều nên biết, hiện khi đặt.
    ========================================================= */
 var CDKS_P2 = {
+  /* ga 6: ba vòng tròn của một công việc tốt (theo slide “Năng lực làm việc phát triển theo thời gian”). l = viết giữa câu · s = dòng nhỏ trong vòng · mean, loss = nghĩa, và nếu thiếu thì sao ·
+     g, d = ưu tiên nó thì được gì, có thể mất gì · sign, ok, ask = thông tin đáng tin và câu nên hỏi công ty (ga 13 dùng lại ask) · act = việc nhỏ để vòng này lớn lên */
   values: {
-    tien: { t: 'Thu nhập', pic: 'coins', bg: 'day', sc: [['wallet', 40, 40, 1.4], ['yen', 150, 30, 1.6], ['coins', 236, 66, .9]], loss: 'suốt 5 năm lương vẫn là 22 man, không tăng',
-      sign: [['Lương cơ bản, và số giờ làm thêm đã tính sẵn trong lương', 'Biết hai con số này thì bạn biết mỗi tháng mình chắc chắn nhận được bao nhiêu.'], ['Tháng lương cao nhất mà nhân viên công ty từng nhận', 'Tháng lương cao nhất có thể là tháng phải làm thêm nhiều nhất. Bạn cần biết mức lương của một tháng bình thường.'], ['Dòng chữ “thưởng theo kết quả kinh doanh”', 'Tiền thưởng này có thể có, có thể không. Bạn đừng tính vào khoản chắc chắn nhận được.']], ok: 0,
-      ask: { ja: '基本給は いくらですか。', yomi: 'きほんきゅうは いくらですか。', vi: 'Lương cơ bản là bao nhiêu ạ?' } },
-    nghe: { t: 'Tay nghề', pic: 'cad', bg: 'day', sc: [['blueprint', 30, 24, 1.6], ['cad', 150, 40, 1.3], ['caliper', 246, 50, 1]], loss: 'suốt 5 năm chỉ làm đúng một việc, không học thêm được gì',
-      sign: [['Dòng chữ “môi trường tốt để phát triển bản thân” trong tin tuyển dụng', 'Câu này công ty nào cũng viết được. Đọc xong bạn vẫn chưa biết ai sẽ dạy mình và dạy những gì.'], ['Có người được phân công chỉ việc, và có kế hoạch cho năm đầu', 'Có tên người dạy và có kế hoạch rõ ràng thì bạn mới chắc là mình được dạy.'], ['Ảnh chụp máy móc rất mới', 'Có máy mới nhưng chưa chắc bạn được dùng. Bạn nên hỏi năm đầu mình sẽ làm với máy nào.']], ok: 1,
-      ask: { ja: '仕事は だれが 教えて くれますか。', yomi: 'しごとは だれが おしえて くれますか。', vi: 'Ai sẽ dạy việc cho em ạ?' } },
-    khoe: { t: 'Sức khỏe và giờ nghỉ', pic: 'pulse', bg: 'dusk', sc: [['house', 30, 26, 1.5], ['pulse', 150, 40, 1.2], ['calendar', 236, 48, 1.1]], loss: 'tháng nào cũng phải làm thêm 45 giờ',
-      sign: [['Công ty nói “ít khi phải làm thêm”', 'Ít là bao nhiêu? Phải có con số thì bạn mới so sánh được.'], ['Số ngày nghỉ cả năm ghi trong tin tuyển dụng', 'Thông tin này có ích, nhưng bạn vẫn chưa biết ngày thường mấy giờ mình được về.'], ['Số giờ làm thêm trung bình, và số giờ làm thêm của tháng bận nhất', 'Có cả hai con số, bạn biết được ngày thường thế nào và lúc bận nhất thế nào.']], ok: 2,
-      ask: { ja: '残業は 月に 何時間ぐらいですか。', yomi: 'ざんぎょうは つきに なんじかんぐらいですか。', vi: 'Mỗi tháng làm thêm khoảng bao nhiêu giờ ạ?' } },
-    nguoi: { t: 'Đồng nghiệp tốt', pic: 'team', bg: 'food', sc: [['team', 30, 22, 1.7], ['talk', 150, 26, 1.3], ['bento', 240, 60, 1]], loss: 'cả ngày gần như không ai nói chuyện với bạn',
-      sign: [['Trong 3 năm gần đây, có bao nhiêu người mới vào đã nghỉ việc', 'Nếu nhiều người mới vào đã nghỉ thì thường phải có lý do. Bạn hãy hỏi tiếp xem vì sao.'], ['Ảnh cả công ty đi chơi trên trang web', 'Tấm ảnh chỉ cho thấy một ngày vui. Bạn vẫn chưa biết ngày thường mọi người có giúp nhau không.'], ['Công ty có nhiều người Việt', 'Có người Việt thì dễ nói chuyện hơn, nhưng chưa chắc đã hợp nhau. Có khi bạn còn ít dùng tiếng Nhật hơn.']], ok: 0,
-      ask: { ja: 'いっしょに 働く 人は 何人ですか。', yomi: 'いっしょに はたらく ひとは なんにんですか。', vi: 'Em sẽ làm chung với bao nhiêu người ạ?' } },
-    nha: { t: 'Gần gũi gia đình', pic: 'family', bg: 'dusk', sc: [['house', 24, 20, 1.6], ['family', 146, 30, 1.2], ['phone', 240, 46, 1]], loss: 'suốt 3 năm không được về thăm nhà',
-      sign: [['Giám đốc nói rằng công ty rất quý trọng gia đình', 'Nghe vậy thì tốt, nhưng bạn vẫn cần biết mình được nghỉ mấy ngày.'], ['Lịch nghỉ cả năm, và đợt nghỉ dài nhất được mấy ngày', 'Đợt nghỉ có đủ dài thì bạn mới về Việt Nam được.'], ['Công ty trả vé máy bay lúc sang Nhật', 'Đó chỉ là vé lượt đi. Bạn cần biết về những lần về thăm nhà sau này.']], ok: 1,
-      ask: { ja: '長い 休みは いつ ありますか。', yomi: 'ながい やすみは いつ ありますか。', vi: 'Đợt nghỉ dài là vào lúc nào ạ?' } },
-    dai: { t: 'Ổn định lâu dài', pic: 'shield', bg: 'day', sc: [['office', 20, 10, 1.8], ['docok', 160, 36, 1.3], ['shield', 246, 52, 1]], loss: 'hợp đồng ký lại từng năm, năm sau chưa chắc còn việc',
-      sign: [['Công ty đã thành lập hơn 50 năm', 'Công ty lâu năm vẫn có thể chỉ ký với bạn từng năm một.'], ['Trụ sở lớn, có nhiều chi nhánh', 'Công ty lớn hay nhỏ thì cũng chưa cho bạn biết hợp đồng của mình kéo dài bao lâu.'], ['Hợp đồng có thời hạn hay không, và có ai đã làm trên 5 năm chưa', 'Hợp đồng cho biết công ty cam kết gì. Còn những người đã làm lâu năm cho biết thực tế ra sao.']], ok: 2,
-      ask: { ja: '契約に 期間は ありますか。', yomi: 'けいやくに きかんは ありますか。', vi: 'Hợp đồng có thời hạn không ạ?' } },
-    dan: { t: 'Được giao phụ trách', pic: 'docpen', bg: 'day', sc: [['board', 24, 18, 1.7], ['team', 156, 44, 1.2], ['docpen', 246, 50, 1]], loss: '5 năm tới chỉ làm theo việc được giao, không được quyết định gì',
-      sign: [['Người vào trước bạn 3 năm đang phụ trách việc gì', 'Nhìn vào công việc của người đi trước, bạn dễ hình dung nhất mình sẽ làm gì sau 3 năm.'], ['Công ty nhỏ nên ai cũng phải làm nhiều việc', 'Làm nhiều việc không có nghĩa là được quyết định. Bạn hãy hỏi xem ai là người quyết định.'], ['Tin tuyển dụng ghi “có cơ hội thăng tiến”', 'Đọc câu này, bạn vẫn chưa biết phải mất bao lâu và cần điều kiện gì.']], ok: 0,
-      ask: { ja: '三年目の 人は どんな 仕事を して いますか。', yomi: 'さんねんめの ひとは どんな しごとを して いますか。', vi: 'Người đã làm đến năm thứ ba thì đang làm việc gì ạ?' } },
-    moi: { t: 'Công nghệ mới', pic: 'robot', bg: 'shop', sc: [['robot', 24, 22, 1.7], ['chip', 160, 44, 1.2], ['flask', 246, 56, .9]], loss: 'phải làm với những chiếc máy đã 30 năm tuổi',
-      sign: [['Trang web nói rất nhiều về AI và robot', 'Trang web giới thiệu chung cả công ty. Phòng của bạn có thể chưa dùng đến những thứ đó.'], ['Năm nay công ty có dự án gì, và bạn sẽ làm phần nào', 'Phải hỏi đến đúng phần việc của mình thì bạn mới biết mình có được làm với công nghệ mới không.'], ['Công ty có phòng trưng bày sản phẩm mới', 'Phòng trưng bày là để cho khách xem. Bạn cần biết ai đang làm ra những sản phẩm đó.']], ok: 1,
-      ask: { ja: '今年は どんな プロジェクトが ありますか。', yomi: 'ことしは どんな プロジェクトが ありますか。', vi: 'Năm nay công ty có những dự án gì ạ?' } }
+    vui: { t: 'Niềm vui', l: 'niềm vui', s: 'Đi làm là phải vui', pic: 'smile',
+      mean: 'Bạn thích việc mình làm, và làm cùng những người mình nói chuyện được.', loss: 'lương ổn, việc cũng quen, nhưng sáng nào bạn cũng không muốn đi làm.',
+      g: ['Bạn dễ gắn bó lâu với công việc', 'Gặp việc khó, bạn vẫn muốn thử tiếp'], d: ['Lương tăng chậm mà bạn không để ý', 'Ngại nhận việc khó vì sợ mất vui'],
+      sign: [['Ảnh cả công ty đi chơi trên trang web', 'Tấm ảnh chỉ cho thấy một ngày vui. Bạn vẫn chưa biết ngày thường mọi người làm việc với nhau ra sao.'], ['Lời kể của một người trong nhóm về một ngày làm việc của họ', 'Nghe người đang làm kể về một ngày bình thường, bạn dễ hình dung mình có thấy vui hay không.'], ['Dòng chữ “không khí làm việc vui vẻ” trong tin tuyển dụng', 'Câu này công ty nào cũng viết được. Đọc xong bạn vẫn chưa biết thực tế thế nào.']], ok: 1,
+      ask: { ja: '一日の 仕事の 流れを 教えて いただけますか。', yomi: 'いちにちの しごとの ながれを おしえて いただけますか。', vi: 'Anh chị kể giúp em một ngày làm việc bình thường được không ạ?' },
+      act: ['Cuối mỗi ngày, ghi lại một việc làm mình thấy vui', 'Mỗi tuần ăn trưa cùng một đồng nghiệp mình chưa quen', 'Xin làm thử một việc mà mình tò mò'] },
+    manh: { t: 'Điểm mạnh', l: 'điểm mạnh', s: 'Phù hợp công việc', pic: 'wrench',
+      mean: 'Bạn làm việc này tốt hơn những việc khác, và mọi người yên tâm giao cho bạn.', loss: 'đồng nghiệp vui, lương ổn, nhưng bạn hay làm sai và lúc nào cũng lo.',
+      g: ['Bạn làm được việc sớm, ít sai', 'Cấp trên nhanh tin tưởng bạn'], d: ['Chỉ làm việc đã quen, ít học thêm việc mới', 'Lương khó tăng nếu bạn không nhận việc khó hơn'],
+      sign: [['Bản mô tả công việc của năm đầu, và ai sẽ hướng dẫn', 'Biết rõ mình sẽ làm gì thì bạn mới so được với những việc mình làm tốt.'], ['Tên công việc ghi là “Kỹ sư thiết kế”', 'Cùng một tên, mỗi công ty giao một việc khác nhau. Có nơi năm đầu bạn chỉ kiểm tra bản vẽ.'], ['Dòng chữ “không cần kinh nghiệm”', 'Câu này cho biết ai cũng nộp hồ sơ được. Bạn vẫn chưa biết việc có hợp với mình không.']], ok: 0,
+      ask: { ja: '入社して 一年目は どんな 仕事を しますか。', yomi: 'にゅうしゃして いちねんめは どんな しごとを しますか。', vi: 'Năm đầu tiên vào công ty, em sẽ làm việc gì ạ?' },
+      act: ['Cuối tuần, ghi lại việc mình làm nhanh và việc mình hay sai', 'Mỗi tháng hỏi cấp trên: “Phần nào em làm tốt, phần nào chưa ạ?”', 'Mỗi quý nhận một việc mình chưa làm bao giờ'] },
+    thu: { t: 'Cơ hội phát triển thu nhập', l: 'cơ hội phát triển thu nhập', s: 'Lương tốt, và còn tăng', pic: 'coins',
+      mean: 'Không chỉ là lương hiện tại. Sau này bạn có chuyên môn cao hơn, lên quản lý, hoặc cả hai, thì lương có tăng theo không?', loss: 'bạn làm vui, làm giỏi, nhưng 5 năm sau lương vẫn gần như cũ.',
+      g: ['Bạn chủ động học việc khó, thi chứng chỉ', 'Có tiền để dành và lo cho gia đình'], d: ['Việc khó nên năm đầu bạn dễ mệt', 'Dễ đổi công ty chỉ vì lương hơn 1 hoặc 2 man'],
+      sign: [['Mức lương tháng đầu cao hơn công ty khác 2 man', 'Con số này chỉ cho biết lương của hiện tại. Bạn vẫn chưa biết vài năm nữa lương sẽ thế nào.'], ['Tháng lương cao nhất mà nhân viên từng nhận', 'Đó có thể là tháng phải làm thêm nhiều nhất. Bạn cần biết mức lương của một tháng bình thường.'], ['Điều kiện để lên bậc lương tiếp theo, và mức lương của người vào trước 3 năm', 'Biết cần làm được gì thì lương tăng, bạn mới lên kế hoạch được.']], ok: 2,
+      ask: { ja: 'どんな ことが できると、給料が 上がりますか。', yomi: 'どんな ことが できると、きゅうりょうが あがりますか。', vi: 'Em cần làm được những gì thì lương sẽ tăng ạ?' },
+      act: ['Hỏi cấp trên: “Muốn lên bậc lương tiếp theo thì em cần làm được gì ạ?”', 'Chọn một chứng chỉ mà công ty có trả phụ cấp, rồi lên lịch thi', 'Xin làm cùng người giỏi hơn trong một việc khó'] }
   },
-  /* lý do ở ga 1 gần với điều nào ở ga 6 */
-  why: { nganh: ['nghe'], kythuat: ['moi', 'nghe'], tien: ['tien'], dai: ['dai'], ve: ['tien', 'nghe', 'dan'], nha: ['nha', 'tien'], doi: ['nguoi', 'khoe'] },
   stones: {
     ht: { c: 'ng', pic: 'wrench', t: 'Học việc ở công trường hoặc ở xưởng', byf: { it: 'Học việc trong nhóm làm phần mềm', rd: 'Học việc ở phòng thí nghiệm hoặc ở xưởng', mt: 'Học việc ở trạm xử lý hoặc ở nhà máy' }, r: [['max', 2, 'Nếu học việc kéo dài sang tận năm thứ 3 thì khi gia hạn visa, công ty phải giải thích rõ lý do. Bạn hãy hỏi công ty về kế hoạch đào tạo.']] },
     a: { c: 'ng', r: [['ht', 0, 'Bạn cần học việc trước, hoặc học việc trong cùng năm đó.']] },
@@ -78,38 +72,61 @@ Object.keys(CDKS_P2.values).forEach(function (k) { var v = CDKS_P2.values[k]; v.
 
 /* ===================== 6 · Vừa ===================== */
 CDKS_ACTS[6] = {
-  t: 'Ba điều quan trọng nhất với bạn', sub: 'So sánh từng cặp, bỏ bớt, rồi thử xem bạn có giữ được đến cùng không', min: 8, lv: 'Vừa',
+  t: 'Bạn ưu tiên điều gì ở công việc đầu tiên?', sub: 'Niềm vui, điểm mạnh, cơ hội phát triển thu nhập, và cách để cả ba lớn dần khi đi làm', min: 11, lv: 'Vừa',
   steps: [
-    { k: 'duel', key: 'duelA', h: 'Bạn chọn công ty nào?', p: 'Trong mỗi cặp, công ty nào cũng có điểm tốt riêng.', end: 'Bốn điều bạn đã giữ lại', need: 'Bạn chọn hết 8 cặp nhé.',
-      /* hai nhóm, mỗi nhóm 4 điều và 4 cặp: 2 cặp đầu, cặp giữa hai điều thắng, rồi cặp chọn điều đứng thứ hai. Máy lấy câu trong pairs theo cặp đang so. */
-      gs: [['tien', 'nghe', 'khoe', 'nguoi'], ['nha', 'dai', 'dan', 'moi']],
-      pairs: [
-        [{ v: 'tien', t: 'Lương 26 man, làm việc mình đã quen' }, { v: 'nghe', t: 'Lương 22 man, có người dạy cho việc khó' }],
-        [{ v: 'khoe', t: 'Đúng giờ là được về, nhưng mọi người ít nói chuyện với nhau' }, { v: 'nguoi', t: 'Cả nhóm thân nhau, nhưng hay ở lại đến tối để giúp nhau' }],
-        [{ v: 'nghe', t: 'Dự án khó, có tháng ngày nào cũng về muộn' }, { v: 'khoe', t: 'Việc vừa sức, cuối tuần nào cũng được nghỉ' }],
-        [{ v: 'nguoi', t: 'Đồng nghiệp hay giúp nhau, nhưng lương thấp hơn 3 man' }, { v: 'tien', t: 'Lương cao hơn 3 man, nhưng việc ai nấy làm' }],
-        [{ v: 'tien', t: 'Mỗi tháng thêm được 4 man nhờ làm thêm giờ' }, { v: 'khoe', t: 'Gần như ngày nào cũng về trước 19 giờ' }],
-        [{ v: 'nghe', t: 'Được học với người rất giỏi, nhưng người đó khó tính' }, { v: 'nguoi', t: 'Mọi người vui vẻ, nhưng ít khi có việc khó để học' }],
-        [{ v: 'nha', t: 'Mỗi năm về thăm nhà 2 lần, nhưng hợp đồng phải ký lại từng năm' }, { v: 'dai', t: 'Hợp đồng không thời hạn, nhưng mỗi năm chỉ về nhà 1 lần' }],
-        [{ v: 'dan', t: 'Dẫn dắt nhóm 4 người, làm việc đã quen' }, { v: 'moi', t: 'Được thử công nghệ mới, nhưng làm một mình' }],
-        [{ v: 'dai', t: 'Công ty đã 60 năm, nhưng lên vị trí mới rất chậm' }, { v: 'dan', t: 'Công ty mới 5 năm, nhưng sớm được phụ trách' }],
-        [{ v: 'moi', t: 'Trung tâm công nghệ mới ở Nhật, mỗi năm về nhà 1 lần' }, { v: 'nha', t: 'Chi nhánh ở Việt Nam, nhưng dùng máy đời cũ' }],
-        [{ v: 'nha', t: 'Chủ nhật được nghỉ, gọi về nhà đều đặn, nhưng chưa được phụ trách' }, { v: 'dan', t: 'Được phụ trách một nhóm, nhưng cuối tuần hay có việc gấp' }],
-        [{ v: 'dai', t: 'Làm sản phẩm đã bán ổn định suốt 20 năm' }, { v: 'moi', t: 'Làm sản phẩm mới, chưa biết có bán được không' }]
-      ] },
-    { k: 'cut4', key: 'top', from: 'duelA', h: 'Còn 4 điều, bạn chỉ được giữ 3', p: 'Bạn bấm vào từng điều để xem nếu bỏ nó thì mình mất gì.', h2: 'Ba điều của bạn', p2: 'Bạn xếp điều quan trọng nhất lên trên cùng. Bấm mũi tên để đổi chỗ.', need: 'Bạn bỏ 1 điều và viết lý do nhé.',
+    { k: 'ven', key: 'top', h: 'Thế nào là công việc tốt?', need: 'Bạn xem ba vòng tròn và chọn hết 5 tình huống nhé.',
+      /* 5 lần chọn, mỗi lần 3 câu ứng với 3 vòng tròn. Không câu nào sai; máy đếm xem vòng nào được chọn nhiều nhất */
+      sit: [
+        { n: 'Có ba lời mời làm việc', t: 'Lương ba nơi gần bằng nhau. Bạn chọn nơi nào?', bg: 'day', sc: [['office', 132, 22, 1.500], ['doc', 236, 40, 1.200]], o: [{ v: 'manh', t: 'Đúng phần mình học giỏi nhất ở trường' }, { v: 'thu', t: 'Việc khó hơn, nhưng ghi rõ làm được gì thì tăng lương' }, { v: 'vui', t: 'Nhóm 6 người thân thiện, làm sản phẩm mình thích' }] },
+        { n: 'Sau 3 tháng học việc', t: 'Công ty hỏi bạn muốn vào nhóm nào.', bg: 'shop', sc: [['team', 130, 26, 1.500], ['gear', 238, 48, 1.100]], o: [{ v: 'thu', t: 'Nhóm dự án lớn, áp lực hơn, nhưng dễ được lên vị trí cao' }, { v: 'vui', t: 'Nhóm làm mẫu thử, ngày nào cũng được tự tay làm' }, { v: 'manh', t: 'Nhóm kiểm tra chất lượng, vì mình làm cẩn thận, ít sai' }] },
+        { n: 'Công ty trả tiền cho một khóa học', t: 'Bạn chỉ được chọn một khóa.', bg: 'day', sc: [['laptop', 128, 44, 1.400], ['cad', 232, 44, 1.100]], o: [{ v: 'vui', t: 'Khóa về robot, vì mình tò mò từ lâu' }, { v: 'manh', t: 'Khóa nâng cao về phần mềm mình đang dùng tốt nhất' }, { v: 'thu', t: 'Khóa luyện thi chứng chỉ, đậu thì có thêm phụ cấp' }] },
+        { n: 'Cấp trên khen bạn', t: 'Bạn vui nhất khi nghe câu nào?', bg: 'day', sc: [['talk', 132, 30, 1.400], ['thumb', 236, 46, 1.100]], o: [{ v: 'manh', t: '“Phần này không ai làm chắc bằng em.”' }, { v: 'thu', t: '“Năm sau em nhận việc khó hơn, lương cũng tăng nhé.”' }, { v: 'vui', t: '“Từ ngày có em, cả nhóm làm việc vui hẳn lên.”' }] },
+        { n: 'Đến năm thứ ba', t: 'Điều gì khiến bạn muốn ở lại công ty nhất?', bg: 'dusk', sc: [['house', 134, 28, 1.300], ['calendar', 226, 46, 1]], o: [{ v: 'thu', t: 'Biết rõ 3 năm nữa mình có thể lên đến mức lương nào' }, { v: 'vui', t: 'Sáng dậy vẫn thấy muốn đi làm' }, { v: 'manh', t: 'Được làm đúng việc mà mình làm tốt' }] }
+      ],
+      say: 'Ưu tiên điều nào trước cũng được, miễn là bạn biết mình đang chọn gì. Hai vòng tròn còn lại vẫn cần, và chặng 2 sẽ cho bạn thấy cách làm chúng lớn lên.' },
+    { k: 'grow', key: 'grow6', h: 'Làm gì để ba vòng tròn lớn lên?', need: 'Bạn chọn đủ 4 lần nhé.',
+      sit: [
+        { n: 'Tháng 1 ở công ty', t: 'Cấp trên giao bạn kiểm tra lại {X}. Bạn nghĩ việc này không hợp với mình.', bg: 'day', sc: [['blueprint', 128, 26, 1.500], ['magnify', 236, 44, 1.200]], b: 1, up: { manh: 30 },
+          o: [{ t: 'Xin đổi sang việc khác ngay', r: 'Bạn mới nghĩ là không hợp chứ chưa làm. Phải làm thì mới biết.' }, { t: 'Làm thử một tháng, ghi lại phần mình làm nhanh và phần hay sai' }, { t: 'Cứ làm cho xong, đợi đến lúc được giao việc khác', r: 'Làm mà không để ý thì hết một tháng, bạn vẫn chưa biết mình làm tốt phần nào.' }],
+          y: 'Sau một tháng, bạn có bằng chứng để biết mình làm tốt cái gì. Vòng Điểm mạnh lớn lên.' },
+        { n: 'Tháng 3', t: 'Bạn ghi nhầm một con số, cả nhóm phải làm lại mất nửa ngày.', bg: 'shop', sc: [['board', 128, 22, 1.500], ['worry', 240, 46, 1.100]], b: 2, up: { manh: 14, vui: 18 },
+          o: [{ t: 'Xin lỗi, rồi tối ở lại tự sửa, không nói với ai', r: 'Bạn có cố gắng, nhưng không ai biết lỗi do đâu, nên lần sau vẫn dễ sai.' }, { t: 'Xin lỗi, rồi chờ cấp trên chỉ cách sửa', r: 'Xin lỗi là đúng. Nhưng nếu chỉ chờ, cấp trên sẽ khó thấy bạn muốn học.' }, { t: 'Báo ngay, cùng sửa, rồi hỏi cách kiểm tra để lần sau không sai' }],
+          y: 'Người mới sai là chuyện bình thường. Chịu học thì bạn làm chắc hơn, và mọi người vui vẻ giúp bạn hơn.' },
+        { n: 'Tháng 6', t: 'Bạn cùng khóa đã được giao việc khó. Còn bạn vẫn làm việc cũ và bắt đầu nản.', bg: 'day', sc: [['team', 126, 26, 1.500], ['chart', 238, 46, 1.100]], b: 0, up: { thu: 34, vui: 8 },
+          o: [{ t: 'Hỏi cấp trên: “Em cần làm được gì thì được giao việc khó hơn ạ?”' }, { t: 'Tìm công ty khác ngay trong tháng này', r: 'Sáu tháng chưa đủ để bạn biết mình làm được đến đâu. Sang công ty mới, bạn lại học từ đầu.' }, { t: 'Đợi công ty tự sắp xếp', r: 'Cấp trên có thể nghĩ là bạn đang hài lòng với việc hiện tại.' }],
+          y: 'Bạn biết rõ mình còn thiếu gì. Làm được việc khó hơn thì cơ hội tăng thu nhập cũng lớn hơn.' },
+        { n: 'Tháng 12', t: 'Cấp trên hỏi: “Năm sau em muốn làm gì?”', bg: 'dusk', sc: [['talk', 130, 30, 1.400], ['docpen', 236, 42, 1.100]], b: 1, up: { vui: 26, manh: 16, thu: 26 },
+          o: [{ t: '“Việc gì em cũng làm được ạ.”', r: 'Nghe chăm chỉ, nhưng cấp trên vẫn chưa biết nên giao việc gì cho bạn.' }, { t: 'Nói việc mình đã làm tốt, việc muốn thử, và hẹn ngày xem lại' }, { t: 'Xin tăng lương trước, rồi mới nói đến công việc', r: 'Hỏi về lương là bình thường. Nhưng bạn nên nói trước mình đã làm được gì và sẽ làm gì.' }],
+          y: 'Bạn dựa vào việc đã làm thật để nói, và có cam kết rõ ràng. Cả ba vòng tròn cùng lớn lên.' }
+      ],
+      rt: ['Sau 12 tháng, ba vòng tròn đã lớn lên', 'Bạn chọn cách hợp lý nhất ở {n}/4 lần'], rp: 'Vòng tròn nào còn nhỏ thì phần chung ở giữa cũng nhỏ. Bạn có thể làm lại để xem ba vòng tròn lớn lên.',
+      kq: 'Đi làm sau 6 đến 12 tháng, khả năng của bạn mới rõ ràng hơn. Phỏng vấn chỉ là bước đầu tiên.',
+      kn: [['magnify', 'Phát hiện bạn làm tốt cái gì', 'Làm thử rồi ghi lại, như ở tháng 1'], ['bulb', 'Thái độ làm việc', 'Nỗ lực, chịu khó, học hỏi'], ['docok', 'Cam kết của bản thân', 'Hẹn ngày xem lại, như ở tháng 12']],
       reads: [{ t: 'Một kỹ sư người Malaysia đổi việc, và những điều phải bỏ lại', i: 'doiviec', ia: 'Một người vẫy chào bạn bè ở ký túc xá trước khi lái xe đến nhà máy bán dẫn ở vùng quê', m: 2, p: [
         'Một bạn người Malaysia học ngành Hóa phân tích ở Đại học Khoa học Malaysia. Bạn ấy sang Nhật phỏng vấn trong 6 ngày và nghĩ là mình trượt rồi. Nhưng cuối cùng, bạn ấy thấy tên mình nằm ở cuối danh sách đậu.',
         'Ở công ty đầu tiên, bạn ấy làm nghiên cứu, phát triển. Bạn ấy có người hướng dẫn riêng, có những ngày quy định không ai phải làm thêm, và có bạn cùng nước ở chung ký túc xá. Bạn ấy làm ở đó khoảng 3,5 năm.',
         'Sau đó, bạn ấy chuyển sang một công ty lớn trong ngành bán dẫn, đúng ngành mà mình từng đi thực tập. Nhưng bạn ấy phải học việc lại từ đầu và phải xa bạn bè. Nhà máy lại nằm ở vùng quê, đi đâu cũng phải lái xe.',
         'Bạn ấy được làm đúng ngành mình muốn, nhưng mất đi những điều đã quen. Điều đáng học là lúc quyết định đổi việc, bạn ấy biết rõ mình sẽ được gì và mất gì.'],
-        q: 'Nếu là bạn, bạn có đổi việc không? Trong 3 điều quan trọng nhất của bạn, điều nào khiến bạn quyết định như vậy?', s: ['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/'] }] },
-    { k: 'price', key: 'price', h: 'Trả thêm bao nhiêu thì bạn đồng ý bỏ?', p: 'Một công ty trả lương cao hơn, nhưng bạn sẽ mất điều này. Bạn bấm dấu cộng đến mức mà mình thấy đồng ý được, giữ nút thì số tăng nhanh hơn.', need: 'Bạn chọn mức cho cả 3 điều nhé.' },
-    { k: 'sign3', key: 'sign6', h: 'Làm sao biết công ty có điều này?', p: 'Cả ba thông tin đều có ích. Bạn chọn thông tin đáng tin nhất nhé.', need: 'Bạn trả lời cho cả 3 điều nhé.', after: 'Ba câu hỏi tiếng Nhật này đã được lưu vào Sổ tay. Bạn sẽ dùng khi tập phỏng vấn ở ga 13.',
-      word: { ja: '優先順位', yomi: 'ゆうせんじゅんい', vi: 'thứ tự ưu tiên', note: 'Ở công ty, cấp trên hay hỏi: “Em định làm việc nào trước?” (優先順位は何ですか。)' } }
+        q: 'Khi bạn ấy đổi việc, theo bạn vòng tròn nào lớn lên, vòng tròn nào nhỏ lại?', s: ['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/'] }] },
+    { k: 'path', key: 'thu6', h: 'Bạn chọn công ty A hay B?', need: 'Bạn đoán một năm, rồi xem cả hai cách nhé.',
+      /* ví dụ tự tính. A: mỗi năm tăng 0,2 man. B: mỗi năm tăng 0,8 man, từ năm 2 có thêm phụ cấp chứng chỉ 2 man */
+      a: [24, 24.2, 24.4, 24.6, 24.8, 25], b: [21, 23.8, 24.6, 25.4, 26.2, 27], at: 2, ok: 1, gs: ['Năm 2', 'Năm 3', 'Năm 5'],
+      co: [['Công ty A', 'Việc quen tay. Mỗi năm tăng 2.000 yên.'], ['Công ty B', 'Việc khó hơn. Mỗi năm tăng 8.000 yên. Năm 2 đậu chứng chỉ: thêm 20.000 yên.']],
+      q: 'Lương tháng của B vượt A vào năm nào?', alt: 'Công ty A đi từ 24 lên 25 man. Công ty B đi từ 21 lên 27 man, vượt A ở năm thứ 3',
+      why: 'Đến năm 3, B trả 24,6 man, còn A trả 24,4 man. Cộng cả 5 năm thì hai nơi gần bằng nhau, và từ năm 6 trở đi thì B hơn hẳn. Đây là ví dụ, nên bạn cần hỏi công ty con số thật.',
+      h2: 'Hai cách để thu nhập tăng', p2: 'Giả sử lương của bạn là 22 man. Bạn bấm vào từng cách để xem nhé.',
+      ways: [{ k: 'cm', pic: 'docok', t: 'Chuyên môn cao hơn', n: 2.15, d: 'Phụ cấp tay nghề, chứng chỉ: 21.500 yên' }, { k: 'ql', pic: 'team', t: 'Lên quản lý', n: 4.35, d: 'Phụ cấp chức vụ: 43.500 yên' }],
+      c2: 'Đây là mức trung bình mỗi tháng của những người được nhận, ở mọi ngành.',
+      h3: 'Vị trí khó hơn thì lương cao hơn', lv: [['Nhân viên', 31.1], ['Tổ trưởng', 39.9, '係長'], ['Trưởng phòng', 52.9, '課長'], ['Trưởng bộ phận', 63.6, '部長']],
+      cap: 'Lương tháng trung bình ở Nhật năm 2025, mọi ngành, chưa tính làm thêm. Tổ trưởng trung bình 45 tuổi, trưởng phòng 50 tuổi, nên bạn cần nhiều năm.',
+      say: 'Bạn có thể đi theo chuyên môn, theo quản lý, hoặc cả hai. Ở ga 7, bạn sẽ gặp những người đã đi từng hướng.' },
+    { k: 'sign3', key: 'sign6', h: 'Làm sao biết công ty có điều này?', p: 'Cả ba thông tin đều có ích. Bạn chọn thông tin đáng tin nhất nhé.', need: 'Bạn trả lời cho cả 3 vòng tròn nhé.', after: 'Ba câu hỏi này đã được lưu vào Sổ tay. Bạn sẽ dùng khi tập phỏng vấn ở ga 13.',
+      word: { ja: '優先順位', yomi: 'ゆうせんじゅんい', vi: 'thứ tự ưu tiên', note: 'Ở công ty, cấp trên hay hỏi: “Em định làm việc nào trước?” (優先順位は何ですか。)' } },
+    { k: 'camk', key: 'cam6', h: '{v} đang là vòng nhỏ nhất của bạn', p: 'Trong 6 tháng đầu đi làm, bạn sẽ làm gì để vòng này lớn lên?', need: 'Bạn chọn một việc nhé.', own: 'Mình tự viết', ol: 'Việc mình sẽ làm', oh: 'Ví dụ: Mỗi tuần hỏi cấp trên một câu về việc mình chưa hiểu.',
+      after: 'Mình đã lưu vào Sổ tay. Đi làm được 6 tháng, bạn mở ga này ra và chọn lại 5 tình huống, xem vòng tròn nào đã thay đổi nhé.' }
   ],
-  saved: [['top', 'Ba điều quan trọng nhất'], ['price', 'Mức lương khiến bạn đồng ý đổi'], ['sign6', 'Câu bạn sẽ hỏi công ty']],
-  src: [['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/']]
+  saved: [['top', 'Điều bạn ưu tiên ở công việc đầu tiên'], ['sign6', 'Câu bạn sẽ hỏi công ty'], ['cam6', 'Việc bạn sẽ làm trong 6 tháng đầu']],
+  src: [['FAST OFFER: kỹ sư người Malaysia kể chuyện', 'https://fastoffer.co.jp/candidates-stories/engineering-career-in-japan-as-a-malaysian/'], ['Bộ Y tế, Lao động và Phúc lợi Nhật: khảo sát điều kiện làm việc năm 2025, phụ cấp chức vụ và phụ cấp tay nghề, chứng chỉ (tháng 11/2024)', 'https://www.mhlw.go.jp/toukei/itiran/roudou/jikan/syurou/25/dl/gaiyou02.pdf'], ['Bộ Y tế, Lao động và Phúc lợi Nhật: khảo sát tiền lương năm 2025, lương theo chức vụ', 'https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/dl/08.pdf']]
 };
 
 /* ===================== 7 · Vừa ===================== */
@@ -230,15 +247,15 @@ CDKS_ACTS[9] = {
 
 (function () {
   var G = CDKS_GA;
-  G.arr[6] = 'Hãng Mazda ở Hiroshima làm ra động cơ quay. Ở ga này, bạn sẽ tìm ra 3 điều quan trọng nhất với mình.';
+  G.arr[6] = 'Hãng Mazda ở Hiroshima làm ra động cơ quay. Ở ga này, bạn sẽ tìm ra điều mình ưu tiên ở công việc đầu tiên.';
   G.arr[7] = 'Đèn LED xanh dương ra đời ở chính đảo Shikoku này. Ở ga này, bạn sẽ làm một trang bìa tạp chí về mình của 10 năm sau.';
   G.arr[8] = 'Gần Himeji có cầu treo Akashi Kaikyo. Ở ga này, bạn sẽ xếp bản đầu tiên của kế hoạch 5 năm.';
   G.arr[9] = 'Osaka có một công ty xây dựng đã hơn 1.400 năm tuổi. Ở ga này, bạn sẽ viết mục tiêu đầu tiên của mình.';
-  G.parts[6] = [['So sánh từng cặp', 'Có tám điều, chia thành tám cặp', 1, 1, 3], ['Giữ gì, bỏ gì', 'Chọn 3 điều, rồi thử xem trả thêm bao nhiêu thì bạn chịu đổi', 2, 3, 3], ['Dùng 3 điều để chọn công ty', 'Nên xem thông tin nào, nên hỏi câu gì', 4, 4, 2]];
+  G.parts[6] = [['Ba vòng tròn của công việc tốt', 'Chọn 5 lần để biết mình đang ưu tiên điều gì', 1, 1, 4], ['Phải làm thì mới biết', '12 tháng đầu đi làm, và cách để thu nhập tăng', 2, 3, 5], ['Chọn công ty và cam kết', 'Nên xem thông tin nào, hỏi câu gì, và bạn sẽ làm gì', 4, 5, 3]];
   G.parts[7] = [['Bốn kỹ sư, bốn kết quả', 'Ghép mỗi người với công việc của họ nhiều năm sau', 1, 1, 3], ['Trang bìa tạp chí về bạn', 'Tự làm, lưu thành ảnh, trả lời phóng viên', 2, 3, 4]];
   G.parts[8] = [['Sửa kế hoạch có lỗi', 'Bốn mốc bị xếp sai năm', 1, 1, 3], ['Kế hoạch của bạn', 'Xếp ít nhất 7 mốc vào 5 năm', 2, 2, 5], ['Nếu một mốc bị trễ', 'Tìm mốc không được để trễ, và nghĩ cách giữ đúng hạn', 3, 3, 3]];
   G.parts[9] = [['Đạt hay chưa đạt?', 'Sửa một mục tiêu để cả ba người nói giống nhau', 1, 1, 3], ['Tính giờ học', 'Bạn kịp thi kỳ nào?', 2, 2, 2], ['Mục tiêu đầu tiên', 'Viết, kiểm tra, rồi lưu thành ảnh', 3, 3, 4]];
-  G.keep[6] = { k: ['Bạn có 3 điều cần giữ, và biết trong vài năm đầu có thể tạm thiếu điều nào.', 'Với mỗi điều quan trọng, bạn cần biết xem thông tin nào và hỏi câu gì, chứ không chỉ tin vào lời giới thiệu.', 'Thứ tự 3 điều này có thể thay đổi. Mỗi năm, bạn nên xem lại một lần.'], do: 'Hỏi một người đang đi làm: “Có điều gì trước đây anh chị nghĩ là quan trọng, mà bây giờ thì không còn nữa?”', eng: 'Nhiều hãng xe đã bỏ động cơ quay vì thành bên trong bị mòn. Mazda thì chọn đúng lỗi đó để giải quyết trước, và đến năm 1967 đã bán được xe.' };
+  G.keep[6] = { k: ['Một công việc tốt có niềm vui, đúng điểm mạnh, và có cơ hội phát triển thu nhập. Ở công việc đầu tiên, bạn được phép ưu tiên một điều trước.', 'Phải làm thì mới biết khả năng của mình. Sau 6 đến 12 tháng, bạn mới thấy rõ mình làm tốt cái gì.', 'Khi xem lương, bạn hãy hỏi cả cách tăng lương, chứ không chỉ mức lương năm đầu.'], do: 'Hỏi một người đang đi làm: “Sau năm đầu đi làm, anh chị mới biết mình làm tốt việc gì?”', eng: 'Nhiều hãng xe đã bỏ động cơ quay vì thành bên trong bị mòn. Mazda thì chọn đúng lỗi đó để giải quyết trước, và đến năm 1967 đã bán được xe.' };
   G.keep[7] = { k: ['Công việc của 10 năm sau thường khác lúc đầu. Nhưng những gì bạn học được ở công việc đầu tiên thì vẫn dùng được.', 'Lên làm quản lý và làm chuyên gia giỏi là hai hướng khác nhau. Bạn chọn hướng nào cũng được.', 'Muốn có được trang bìa đó, bạn sẽ phải bỏ qua một số điều, và sẽ cần người giúp mình.'], do: 'Cho một người thân xem trang bìa, rồi hỏi: “Trong này, phần nào giống con nhất?”', eng: 'Ông Nakamura vào làm năm 1979, và đến năm 1993 mới làm ra đèn LED xanh dương đủ sáng để bán. Tức là mất 14 năm.' };
   G.keep[8] = { k: ['Mốc nào cũng có điều kiện đi kèm. Trước khi đặt một mốc, bạn hãy hỏi xem mình cần có gì trước.', 'Có những mốc mà chỉ trễ một năm là kéo theo nhiều mốc khác. Bạn hãy bắt đầu làm những mốc đó sớm nhất.', 'Đây mới là bản đầu tiên. Đến ga 18, bạn sẽ xem lại và sửa thêm.'], do: 'Hỏi Thầy Cô hoặc một người đang ở Nhật: “Trong kế hoạch này của em, chỗ nào khó làm được nhất ạ?”', eng: 'Trận động đất năm 1995 làm hai tháp cầu Akashi cách xa nhau thêm khoảng 1 m. Các kỹ sư tính toán lại phần còn thiếu, và cây cầu vẫn khánh thành vào năm 1998.' };
   G.keep[9] = { k: ['Mục tiêu rõ ràng là khi đọc xong, người khác cũng biết được là bạn đã đạt hay chưa.', 'Đã có con số thì phải có cả hạn và cách kiểm tra. Thiếu một phần thôi là mỗi người hiểu một kiểu.', 'Đặt hạn xong thì phải tính số giờ học. Nếu không đủ giờ, bạn lùi hạn lại hoặc học nhiều giờ hơn.'], do: 'Gửi mục tiêu cho người sẽ kiểm tra giúp bạn, và hẹn ngày xem lại lần đầu tiên.', eng: 'Công ty Kongo Gumi đã xây đền chùa hơn 1.400 năm, vậy mà năm 2005 vẫn suýt phá sản. Giỏi nghề thôi thì chưa đủ, bạn cần có con số để biết mình đang ở đâu.' };

@@ -2,7 +2,7 @@
    CDKS · CÁC KIỂU MÀN CỦA PHẦN 2 (kinds-p2.js), ga 6 đến 9 — ES5, nạp trước engine.js.
    engine.js gọi CDKS_MORE(E) và nhận thêm kiểu màn; E là các hàm dùng chung của bộ máy.
    Mỗi kiểu: { h: vẽ, w: gắn thao tác, ok: đã làm xong chưa, val: chữ để hiện trong Sổ }.
-   Bài lưu: duelA (8 cặp, r = điều được chọn ở từng cặp) · top (4 điều, bỏ 1, thứ tự 3 điều) · price · sign6 · match, q72 · cover · clash · plan (mốc → năm) · slip, guard8 · judge · pace · goal.
+   Bài lưu: top (ba vòng tròn: r = 5 lần chọn, o = thứ tự ưu tiên) · grow6 · thu6 · sign6 · cam6 · match, q72 · cover · clash · plan (mốc → năm) · slip, guard8 · judge · pace · goal.
    ========================================================= */
 (function (W) {
   'use strict';
@@ -12,100 +12,133 @@
     function get(s) { return d()[s.key] || (d()[s.key] = {}); }
     function redo() { E.save(); E.draw(1); }
     function V(k) { return P2.values[k]; }
-    function top3() { var t = d().top; return t && t.o && t.cut ? t.o : []; }
+    function top3() { var t = d().top; return t && t.o || []; } /* thứ tự ưu tiên ba vòng tròn ở ga 6 */
     function area(l, v, ph, k) { return '<label class="fl">' + esc(l) + '<textarea rows="2" maxlength="220"' + (k ? ' data-k="' + k + '"' : '') + ' placeholder="' + esc(ph || '') + '">' + esc(v) + '</textarea></label>'; }
     function typing(o, k) { each('textarea', 'input', function (t) { o[t.getAttribute('data-k') || k] = t.value; E.save(); E.nav(); }); }
 
-    /* ================= ga 6 ================= */
-    /* so từng cặp: mỗi nhóm 4 điều đi qua 4 cặp là đủ biết điều đứng đầu và điều đứng thứ hai */
-    function seq(s, r) { /* các cặp đã biết đến lúc này, và 2 điều giữ lại của từng nhóm */
-      var l = [], keep = [], i, g, x, f, o; for (i = 0; i < s.gs.length; i++) {
-        g = s.gs[i]; x = r.slice(i * 4, i * 4 + 4); l.push([g[0], g[1]], [g[2], g[3]]); if (x[0] == null || x[1] == null) break;
-        l.push([x[0], x[1]]); if (x[2] == null) break; f = x[2] === x[0] ? 0 : 1; o = [g[f * 2], g[f * 2 + 1]]; /* điều đứng đầu từng thắng ai ở cặp đầu */
-        l.push([x[1 - f], o[0] === x[2] ? o[1] : o[0]]); if (x[3] == null) break; keep.push(x[2], x[3]);
-      } return { l: l, k: keep };
+    /* ================= ga 6 (0.30.0): ba vòng tròn ================= */
+    /* hình ba vòng tròn chồng nhau. z = {vui, manh, thu}: đường kính tính theo khung rộng 300, từ 98 (vừa chạm nhau) đến 176.
+       o.s: bản nhỏ chỉ có hình · o.b: mỗi vòng là một nút, data-c · o.on, o.off: vòng đang chọn, vòng đang bị bỏ · o.up: các vòng vừa lớn lên · o.mid: chữ ở phần chung */
+    var C3 = ['vui', 'manh', 'thu'], AT = { vui: [50, 33.5], manh: [33.300, 66], thu: [66.700, 66] };
+    function ven(z, o) {
+      o = o || {}; var up = o.up || [];
+      return '<div class="vn' + (o.s ? ' vn--s' : '') + '"' + (o.s ? ' aria-hidden="true"' : '') + '>' + C3.map(function (c) {
+        var t = o.b ? 'button' : 'i'; return '<' + t + (o.b ? ' type="button" data-c="' + c + '" aria-pressed="' + (o.on === c) + '" aria-label="' + esc(V(c).t) + '"' : '') + ' class="vn__c vn__c--' + c + (o.off === c ? ' off' : '') + (up.indexOf(c) >= 0 ? ' up' : '') + '" style="left:' + AT[c][0] + '%;top:' + AT[c][1] + '%;width:' + (z[c] / 3).toFixed(1) + '%"></' + t + '>';
+      }).join('') + C3.map(function (c) { return '<span class="vn__t vn__t--' + c + (o.off === c ? ' off' : '') + '">' + (o.s ? A.pic(V(c).pic, 22) : '<b>' + esc(V(c).t).replace('Cơ hội phát triển ', 'Cơ hội<br>phát triển<br>') + '</b><small>' + esc(V(c).s) + '</small>') + '</span>'; }).join('') + (o.mid ? '<em class="vn__m">' + esc(o.mid) + '</em>' : '') + '</div>';
     }
-    function words(s, p) { var z = s.pairs.filter(function (c) { return (c[0].v === p[0] && c[1].v === p[1]) || (c[0].v === p[1] && c[1].v === p[0]); })[0]; return z; }
-    function four(r) { var st = E.stepOf(6, 'duelA'), k = seq(st, r).k; return k.length === 4 ? [k[0], k[2], k[1], k[3]] : []; }
-    K.duel = {
+    /* một tình huống = một trang: hình có ba vòng tròn ở góc, câu hỏi, 3 cách */
+    function sit(x, i, z, up, body, dn) { return '<section class="dq pgb' + (dn ? ' dq--o' : '') + '" id="st' + i + '"><div class="scn">' + A.scene(x.bg, []).replace('<svg class="scene"', '<svg class="scene scn__b" preserveAspectRatio="none"').replace(/<circle[^>]*>/g, '') + A.scene(x.bg, x.sc).replace('<svg', dn ? '<svg' : '<svg preserveAspectRatio="xMaxYMid"') + '<div class="scn__v">' + ven(z, { s: 1, up: up }) + '</div></div><h2>' + esc(x.n) + '</h2><p class="dq__t">' + esc(word6(x.t)) + '</p><div class="opts opts--1">' + body + '</div></section>'; }
+    function word6(t) { return t.replace('{X}', { it: 'phần mềm', rd: 'số liệu thí nghiệm' }[(d().pf || {}).f] || 'bản vẽ'); }
+    function sizes(n) { var z = {}; C3.forEach(function (c) { z[c] = 98 + Math.min(5, n[c] || 0) * 15; }); return z; }
+    function count(r, to) { var n = {}; r.slice(0, to == null ? r.length : to).forEach(function (c) { if (c) n[c] = (n[c] || 0) + 1; }); return n; }
+
+    /* chặng 1: xem ba vòng tròn, rồi 5 lần chọn. Không hỏi thẳng “bạn ưu tiên gì” mà đếm từ các lần chọn. Lưu top = { m: vòng đã xem, r: vòng được chọn ở từng lần, o: thứ tự ưu tiên } */
+    K.ven = {
       h: function (s) {
-        var x = get(s), r = x.r || (x.r = []), n = r.length, z = seq(s, r), g = Math.min(1, Math.floor(n / 4)), p = n < 8 && words(s, z.l[n]);
-        if (p) return head(s) + '<div class="dl" id="dl"><small class="dl__n">Cặp ' + (n + 1) + '/8. Ngoài những điều ghi ở đây, hai công ty giống hệt nhau.</small><div class="dl__p">' + p.map(function (c) { return '<button type="button" class="dlc" data-v="' + c.v + '">' + A.scene(V(c.v).bg, V(c.v).sc).replace('0 0 320 150', '12 0 236 150') + '<b>' + esc(V(c.v).t) + '</b><span>' + esc(c.t) + '</span></button>'; }).join('<em>hay</em>') + '</div></div>' +
-          '<div class="dl__b">' + s.gs[g].map(function (v) { var w = r.slice(g * 4).filter(function (y) { return y === v; }).length; return '<div>' + A.pic(V(v).pic, 30) + '<b>' + esc(V(v).t) + '</b><i>' + [1, 2].map(function (k) { return '<u' + (k <= w ? ' class="on"' : '') + '></u>'; }).join('') + '</i></div>'; }).join('') + '</div>' + (n ? btn('un', 'Chọn lại cặp trước', 'btn--link') : '');
-        return head({ h: s.end }) + '<div class="ct">' + four(r).map(function (v) { return '<div class="ctc">' + A.pic(V(v).pic, 52) + '<b>' + esc(V(v).t) + '</b></div>'; }).join('') + '</div>' + shinSay('Bốn điều kia vẫn tốt. Nhưng khi buộc phải chọn, bạn đã chọn 4 điều này. Ở chặng 2, bạn sẽ phải bỏ bớt một điều nữa.', 'proud') + btn('ra', 'So lại từ đầu', 'btn--link');
+        var x = get(s), r = x.r || (x.r = []), m = x.m || (x.m = {}), u = E.U(), c = u.c, all = this.ok(s), n, w, g, me = this, left = C3.filter(function (k) { return !m[k]; }).length;
+        return head(s) + '<section class="pgj" id="vn0">' + ven({ vui: 158, manh: 158, thu: 158 }, { b: 1, on: c, off: c }) + '<div class="vn__d" id="vnd" role="status">' + (c ? '<b>' + esc(V(c).t) + '</b><em>' + esc(V(c).s) + '</em><p>' + esc(V(c).mean) + '</p><p class="vn__l"><strong>Nếu thiếu:</strong> ' + esc(V(c).loss) + '</p>' : '<p>' + (left ? 'Bạn chạm vào từng vòng tròn để xem nó là gì, và nếu thiếu nó thì sao nhé.' : 'Bạn đã xem cả ba. Muốn xem lại thì bạn chạm vào vòng tròn nhé.') + '</p>') + '</div></section>' +
+          s.sit.map(function (y, i) {
+            var z = sizes(count(r, i + 1)), v = r[i];
+            return sit(y, i, z, u.up === i ? [v] : [], y.o.map(function (a) { var on = v === a.v; return '<button type="button" class="opt opt--q' + (on ? ' pk6' : '') + '" data-q="' + i + '" data-v="' + a.v + '" aria-pressed="' + on + '">' + (on ? '<small class="mk">Bạn đang ưu tiên: ' + esc(V(v).t) + '</small>' : '') + '<b>' + esc(a.t) + '</b></button>'; }).join(''), 0);
+          }).join('') + (all ? me.sum(s, x) : '<section class="pgb dqx">&nbsp;</section>');
+      },
+      sum: function (s, x) {
+        var n = count(x.r), a = x.o[0], b = x.o[1], tie = n[a] === n[b];
+        return '<section class="pgb vnr" id="vnr"><h2>' + (tie ? 'Bạn đang ưu tiên hai điều gần như ngang nhau' : 'Ở công việc đầu tiên, bạn đang ưu tiên ' + esc(V(a).l)) + '</h2>' + ven(sizes(n)) + '<p class="vnr__n">' + x.o.map(function (c) { return esc(V(c).t) + ': <b>' + (n[c] || 0) + '/5 lần</b>'; }).join('<br>') + '</p></section>' +
+          '<section class="pgb" id="vng"><h2>' + (tie ? 'Nếu bạn nghiêng về ' + esc(V(a).l) : 'Ưu tiên như vậy thì được gì, mất gì?') + '</h2><div class="gls"><div class="gls__g"><b>' + A.ic('check', 18) + 'Được</b><ul>' + V(a).g.map(li).join('') + '</ul></div><div class="gls__l"><b><i></i>Có thể mất</b><ul>' + V(a).d.map(li).join('') + '</ul></div></div>' + shinSay(s.say, 'hi') + btn('ra', 'Chọn lại từ đầu', 'btn--link') + '</section>';
       },
       w: function (s) {
-        var x = get(s), r = x.r; function clr() { d().top = null; d().price = null; }
-        each('.dlc', 'click', function (b) { if (b._ok) return; b._ok = 1; r.push(b.getAttribute('data-v')); clr(); b.classList.add('win'); E.save(); W.setTimeout(function () { if (b.isConnected) redo(); }, E.RM ? 0 : 260); });
-        on(q('#un'), 'click', function () { r.pop(); clr(); redo(); });
-        on(q('#ra'), 'click', function () { x.r = []; clr(); redo(); });
+        var x = get(s), u = E.U();
+        each('.vn__c[data-c]', 'click', function (b) { var c = b.getAttribute('data-c'); u.c = c; x.m[c] = 1; E.snd('tick'); redo(); });
+        each('.dq .opt', 'click', function (b) {
+          var i = +b.getAttribute('data-q'), n; x.r[i] = b.getAttribute('data-v'); u.up = i; n = count(x.r);
+          x.o = K.ven.ok(s) ? C3.slice().sort(function (a, b) { return (n[b] || 0) - (n[a] || 0) || x.r.lastIndexOf(b) - x.r.lastIndexOf(a); }) : null;
+          E.snd('tick'); redo(); u.up = null; E.show('#st' + i + ' .opts');
+        });
+        on(q('#ra'), 'click', function () { x.r = []; x.o = null; redo(); E.open('#st0'); });
       },
-      ok: function (s) { return (get(s).r || []).length === 8; }
+      hold: function (s) { var x = get(s), m = x.m || {}; return [['#vn0', C3.every(function (c) { return m[c]; }), 'Bạn chạm vào cả ba vòng tròn nhé.', 0]].concat(s.sit.map(function (y, i) { return ['#st' + i, !!(x.r || [])[i], 'Bạn chọn một câu nhé.', 0]; })); },
+      ok: function (s) { var r = get(s).r || []; return s.sit.every(function (y, i) { return !!r[i]; }); },
+      val: function (s, x) { var n = count(x.r || []); return x.o ? x.o.map(function (c, i) { return (i + 1) + '. ' + V(c).t + ' (' + (n[c] || 0) + '/5 lần)'; }).join('\n') : ''; }
     };
+    function li(t) { return '<li>' + esc(t) + '</li>'; }
 
-    /* còn 4 điều: bỏ 1, rồi xếp thứ tự 3 điều còn lại */
-    K.cut4 = {
+    /* chặng 2: 4 thời điểm trong năm đầu. Chọn cách hợp lý nhất (b) thì vòng tròn trong up lớn lên */
+    K.grow = {
+      z: function (s, r, to) { var z = { vui: 98, manh: 98, thu: 98 }; s.sit.slice(0, to).forEach(function (y, i) { var k; if (r[i] === y.b) for (k in y.up) z[k] += y.up[k]; }); return z; },
       h: function (s) {
-        var t = d().top, l = four((d()[s.from] || {}).r || []), y = d().why || [], hit; if (!l.length && !(t && t.l)) return head(s) + shinSay('Bạn so xong 8 cặp ở chặng 1, rồi quay lại đây nhé.'); if (!t) t = d().top = { l: l };
-        if (!t.cut) return head(s) + '<div class="ct">' + t.l.map(function (v) { return '<button type="button" class="ctc" data-v="' + v + '" aria-pressed="' + (E.U().c === v) + '">' + A.pic(V(v).pic, 52) + '<b>' + esc(V(v).t) + '</b></button>'; }).join('') + '</div>' + (E.U().c ? '<div class="det" id="det"><b class="det__t">Nếu bỏ ' + esc(V(E.U().c).t) + '</b><p>Bạn sẽ phải chấp nhận: ' + esc(V(E.U().c).loss) + '.</p>' + btn('cx', 'Bỏ điều này', 'btn--soft') + '</div>' : '');
-        hit = y.filter(function (v) { return (P2.why[v] || []).some(function (z) { return t.o.indexOf(z) >= 0; }); }).length; /* hai lý do ở ga 1 có nằm trong 3 điều này không */
-        return head({ h: s.h2, p: s.p2 }) + '<ol class="rk3">' + t.o.map(function (v, i) { return '<li><i>' + (i + 1) + '</i>' + A.pic(V(v).pic, 44) + '<b>' + esc(V(v).t) + '</b><span><button type="button" data-u="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Đưa ' + esc(V(v).t) + ' lên">▲</button><button type="button" data-w="' + i + '"' + (i < 2 ? '' : ' disabled') + ' aria-label="Đưa ' + esc(V(v).t) + ' xuống">▼</button></span></li>'; }).join('') + '</ol><p class="ctx">' + A.pic(V(t.cut).pic, 30) + 'Đã bỏ: ' + esc(V(t.cut).t) + ' ' + btn('cb', 'Chọn lại', 'btn--link') + '</p>' + area('Vì sao bạn bỏ được ' + V(t.cut).t + '?', t.w, 'Ví dụ: Mình còn trẻ, nên vài năm đầu có thiếu điều này cũng được.') + (y.length ? shinSay(hit === y.length ? 'Ở ga 1, bạn đã chọn hai lý do để đi Nhật. Cả hai đều khớp với 3 điều này.' : hit ? 'Ở ga 1, bạn đã chọn hai lý do để đi Nhật. Một lý do khớp với 3 điều này, còn một lý do thì không. Theo bạn thì vì sao?' : 'Ba điều này khác với hai lý do mà bạn đã chọn ở ga 1. Khác thì cũng không sao, nhưng bạn nên biết vì sao mình đổi ý.', 'curious') : '');
+        var r = get(s).r || (get(s).r = []), u = E.U(), me = this, g = s.sit.filter(function (y, i) { return r[i] === y.b; }).length;
+        return head(s) + s.sit.map(function (y, i) {
+          var c = r[i], o = c != null, ok = c === y.b;
+          return sit(y, i, me.z(s, r, i + 1), u.up === i && ok ? Object.keys(y.up) : [], y.o.map(function (a, k) {
+            var b = k === y.b; if (o && !b && k !== c) return '';
+            return '<button type="button" class="opt opt--q' + (!o ? '' : b ? ' yes' : ' non') + '" data-q="' + i + '" data-i="' + k + '"' + (o ? ' disabled' : '') + '>' + (o ? '<small class="mk">' + (b ? (ok ? 'Bạn chọn đúng' : 'Nên làm') : 'Bạn chọn, nhưng chưa nên làm') + '</small>' : '') + '<b>' + esc(word6(a.t)) + '</b>' + (o ? '<span>' + esc(b ? y.y : a.r) + '</span>' : '') + '</button>';
+          }).join(''), o);
+        }).join('') + (this.ok(s) ? '<section class="pgb vnr" id="gr1"><h2>' + esc(g === 4 ? s.rt[0] : s.rt[1].replace('{n}', g)) + '</h2>' + ven(this.z(s, r, 4), { up: C3, mid: g > 2 ? 'Việc hợp với bạn' : '' }) + (g > 2 ? '<p class="kna__q">' + esc(s.kq) + '</p>' : '<p class="cap">' + esc(s.rp) + '</p>') + (g < 4 ? btn('ra', 'Làm lại từ đầu', 'btn--link') : '') + '</section>' +
+          '<section class="pgb kna" id="gr2"><div class="kna__b"><b>Khả năng của bạn gồm ba phần</b>' + s.kn.map(function (k) { return '<div>' + A.pic(k[0], 36) + '<p><b>' + esc(k[1]) + '</b><small>' + esc(k[2]) + '</small></p></div>'; }).join('') + '</div><p class="kna__e"><small>Nói đơn giản:</small><b>“Phải làm thì mới biết!”</b><small>khả năng của mình đến đâu.</small></p></section>' : '<section class="pgb dqx">&nbsp;</section><section class="pgb dqx">&nbsp;</section>');
       },
       w: function (s) {
-        var t = d().top; if (!t) return; function sw(i) { var x = t.o[i]; t.o[i] = t.o[i + 1]; t.o[i + 1] = x; redo(); }
-        each('.ctc', 'click', function (b) { E.U().c = b.getAttribute('data-v'); E.draw(1); E.show('#det'); });
-        on(q('#cx'), 'click', function () { t.cut = E.U().c; t.o = t.l.filter(function (v) { return v !== t.cut; }); d().price = null; redo(); });
-        on(q('#cb'), 'click', function () { t.cut = null; t.o = null; d().price = null; redo(); });
-        each('[data-u]', 'click', function (b) { sw(+b.getAttribute('data-u') - 1); }); each('[data-w]', 'click', function (b) { sw(+b.getAttribute('data-w')); });
-        typing(t, 'w');
+        var x = get(s), u = E.U();
+        each('.dq .opt', 'click', function (b) { var i = +b.getAttribute('data-q'); x.r[i] = +b.getAttribute('data-i'); u.up = i; if (x.r[i] === s.sit[i].b) E.snd('ting'); redo(); u.up = null; E.show('#st' + i + ' .opts'); });
+        on(q('#ra'), 'click', function () { x.r = []; redo(); E.open('#st0'); });
       },
-      ok: function () { var t = d().top || {}; return t.cut && (t.w || '').trim(); },
-      val: function (s, t) { return t.o ? t.o.map(function (v, i) { return (i + 1) + '. ' + V(v).t; }).join('\n') + '\nĐã bỏ: ' + V(t.cut).t + (t.w ? '. Vì: ' + t.w : '') : ''; }
+      rev: function (s) { return this.ok(s); },
+      hold: function (s) { var r = get(s).r || []; return s.sit.map(function (y, i) { return ['#st' + i, r[i] != null, 'Bạn chọn một cách nhé.', 0]; }); },
+      ok: function (s) { var r = get(s).r || []; return s.sit.every(function (y, i) { return r[i] != null; }); }
     };
 
-    /* mỗi điều đáng giá bao nhiêu: bấm cộng đến mức bạn bắt đầu đồng ý đổi */
-    K.price = {
-      mx: 11,
-      lab: function (v, n) { return n >= this.mx ? 'Có bù bao nhiêu mình cũng không bỏ' : v === 'tien' ? 'Nếu được bớt ' + n + ' giờ làm mỗi tuần thì mình đồng ý bỏ' : 'Nếu được thêm ' + n + ' man mỗi tháng thì mình đồng ý bỏ'; },
-      sh: function (v, n) { return n == null ? '…' : n >= this.mx ? 'Trên 10' : n + (v === 'tien' ? ' giờ' : ' man'); },
-      pile: function (n, v) { var h = '', i; for (i = 0; i < Math.min(n, 10); i++) h += '<ellipse cx="' + (24 + (i % 5) * 32) + '" cy="' + (i < 5 ? 44 : 32) + '" rx="14" ry="6" fill="' + (v === 'tien' ? '#BFD1F7" stroke="#2C5BC4' : '#FFC93C" stroke="#D99A0B') + '" stroke-width="2"/>'; return '<svg viewBox="0 0 176 56" aria-hidden="true">' + (n >= this.mx ? '<rect x="4" y="8" width="168" height="42" rx="10" fill="#E3F5EA" stroke="#1E9E5A" stroke-width="2"/><path d="M76 29l8 8 16-17" fill="none" stroke="#1E9E5A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' : h) + '</svg>'; },
-      say: function (o, x) {
-        var a = this, i, j, lo = o.filter(function (v) { return x[v] <= 3; })[0];
-        for (i = 0; i < 3; i++) for (j = i + 1; j < 3; j++) if (o[i] !== 'tien' && o[j] !== 'tien' && x[o[j]] > x[o[i]] + 1) return { t: 'Bạn xếp ' + V(o[i]).t + ' cao hơn ' + V(o[j]).t + ', nhưng lại phải được bù nhiều hơn mới chịu bỏ ' + V(o[j]).t + '. Bạn muốn đổi thứ tự hay giữ nguyên?', sw: 1 };
-        if (o.every(function (v) { return x[v] >= a.mx; })) return { t: 'Cả ba điều này bạn đều nhất định không bỏ. Nhưng có lúc hai điều sẽ không thể có cùng nhau, và bạn vẫn phải chọn. Lúc đó, bạn hãy dùng thứ tự mà mình vừa xếp.' };
-        if (lo) return { t: 'Với ' + V(lo).t + ', chỉ cần được ' + (lo === 'tien' ? 'bớt ' : 'thêm ') + x[lo] + (lo === 'tien' ? ' giờ làm mỗi tuần' : ' man mỗi tháng') + ' là bạn đã đồng ý bỏ. Vậy điều này có thật sự nằm trong 3 điều quan trọng nhất của bạn không?' };
-        return { t: 'Thứ tự và mức bù mà bạn chọn khớp với nhau. Sau này, khi đọc một lời mời làm việc, bạn hãy so mức lương chênh lệch với các con số này.' };
+    /* cơ hội phát triển thu nhập: đoán năm lương công ty B vượt công ty A, rồi xem hai cách để lên mức lương cao hơn */
+    K.path = {
+      ch: function (s, o) { /* biểu đồ đường: trục ngang năm 1 đến 6, trục dọc 20 đến 28 man */
+        function X(i) { return 34 + i * 46; } function Y(v) { return 112 - (v - 20) * 11.5; } var n = s.a.length, h = '', v; function pl(l) { return l.map(function (k, i) { return X(i) + ',' + Y(k).toFixed(1); }).join(' '); }
+        for (v = 20; v <= 28; v += 4) h += '<path d="M28 ' + Y(v) + 'h246" stroke="#E3E8F2"/><text x="22" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+        s.a.forEach(function (k, i) { h += '<text x="' + X(i) + '" y="130" text-anchor="middle">Năm ' + (i + 1) + '</text>'; });
+        function end(l, c, t) { var k = l[n - 1]; return '<text x="' + X(n - 1) + '" y="' + (Y(k) - 9) + '" text-anchor="end" class="b" fill="' + c + '">' + t + ' ' + String(k).replace('.', ',') + '</text>'; }
+        return '<svg class="pth" viewBox="0 0 284 137" role="img" aria-label="' + esc(o ? s.alt : 'Lương năm đầu: công ty A 24 man, công ty B 21 man') + '"><text x="2" y="11">Lương tháng (man)</text>' + h + (o ? '<polyline class="ln" pathLength="1" points="' + pl(s.a) + '" stroke="#8A5A00"/><polyline class="ln ln2" pathLength="1" points="' + pl(s.b) + '" stroke="#1B7F4B"/><circle cx="' + X(s.at) + '" cy="' + Y(s.b[s.at]) + '" r="8" fill="none" stroke="#18203F" stroke-width="2"/>' + end(s.a, '#8A5A00', 'A') + end(s.b, '#1B7F4B', 'B') : '<text x="' + (X(0) + 12) + '" y="' + (Y(s.a[0]) + 4) + '" class="b" fill="#8A5A00">Công ty A: 24</text><text x="' + (X(0) + 12) + '" y="' + (Y(s.b[0]) + 4) + '" class="b" fill="#1B7F4B">Công ty B: 21</text>') + '<circle cx="' + X(0) + '" cy="' + Y(s.a[0]) + '" r="5" fill="#8A5A00"/><circle cx="' + X(0) + '" cy="' + Y(s.b[0]) + '" r="5" fill="#1B7F4B"/></svg>';
       },
       h: function (s) {
-        var o = top3(), x = d()[s.key], me = this, all, r; if (!o.length) return head(s) + shinSay('Bạn chọn 3 điều ở phần trước, rồi quay lại đây nhé.');
-        if (!x) x = d()[s.key] = {}; all = o.every(function (v) { return x[v] != null; }); r = all && this.say(o, x);
-        return head(s) + o.map(function (v, i) { return '<div class="prc" data-v="' + v + '"><div class="prc__h">' + A.pic(V(v).pic, 44) + '<p><small>Bỏ ' + esc(V(v).t) + '</small><b>' + esc(V(v).loss) + '</b></p></div><div class="prc__p">' + me.pile(x[v] || 0, v) + '</div>' + E.pmH(v, me.sh(v, x[v]), 'Mức bù cho ' + V(v).t) + '<p class="prc__l' + (x[v] == null ? ' off' : '') + '">' + (x[v] == null ? 'Bạn bấm dấu cộng đến mức mà mình bắt đầu đồng ý' : me.lab(v, x[v])) + '</p><button type="button" class="prc__n" data-no="' + v + '" aria-pressed="' + (x[v] >= me.mx) + '">Có bù bao nhiêu mình cũng không bỏ</button></div>'; }).join('') +
-          '<div id="pr">' + (r ? shinSay(r.t, r.sw ? 'curious' : 'proud') + (r.sw ? btn('sw', 'Xếp lại theo mức bù này', 'btn--soft') : '') : '') + '</div>';
+        var x = get(s), o = x.g != null, w = x.w || (x.w = {}), t = 22, both = w.cm && w.ql, bar = '<i style="flex:22">Lương 22</i>';
+        s.ways.forEach(function (k) { if (w[k.k]) { t += k.n; bar += '<i class="' + k.k + '" style="flex:' + k.n + '"></i>'; } });
+        return head(s) + '<section class="pgj" id="pt1"><div class="pthb">' + this.ch(s, o) + '</div>' + (o ? '<div class="qbox qbox--' + (x.g === s.ok ? 'y' : 'n') + '" id="ptr"><p><b>' + (x.g === s.ok ? 'Bạn đoán đúng rồi. ' : 'Là ' + s.gs[s.ok].toLowerCase() + '. ') + '</b>' + esc(s.why) + '</p></div>' : '<div class="ptc">' + s.co.map(function (c) { return '<div><b>' + esc(c[0]) + '</b><p>' + esc(c[1]) + '</p></div>'; }).join('') + '</div><p class="lt">' + esc(s.q) + '</p><div class="yrs">' + s.gs.map(function (g, i) { return '<button type="button" class="opt" data-g="' + i + '">' + esc(g) + '</button>'; }).join('') + '</div>') + '</section>' +
+          '<section class="pgb" id="pt2"><h2>' + esc(s.h2) + '</h2><p class="p">' + esc(s.p2) + '</p><div class="ptb" role="status"><b>' + String(Math.round(t * 100) / 100).replace('.', ',') + ' man</b><small>mỗi tháng</small><div>' + bar + '</div></div><div class="ptw">' + s.ways.map(function (k) { return '<button type="button" class="opt" data-w="' + k.k + '" aria-pressed="' + !!w[k.k] + '">' + A.pic(k.pic, 44) + '<b>' + esc(k.t) + '</b><small>' + esc(w[k.k] ? k.d : 'Bấm để xem') + '</small></button>'; }).join('') + '</div><p class="cap">' + esc(s.c2) + '</p></section>' +
+          (both ? '<section class="pgb" id="pt3"><h2>' + esc(s.h3) + '</h2><div class="ptl">' + s.lv.map(function (l) { return '<div><span>' + esc(l[0]) + (l[2] ? '<small>' + l[2] + '</small>' : '') + '</span><u style="width:' + (l[1] / 64 * 100).toFixed(0) + '%"></u><b>' + String(l[1]).replace('.', ',') + ' man</b></div>'; }).join('') + '</div><p class="cap">' + esc(s.cap) + '</p>' + shinSay(s.say, 'proud') + '</section>' : '<section class="pgb dqx">&nbsp;</section>');
       },
       w: function (s) {
-        var x = d()[s.key], me = this, o = top3();
-        function set(v, n) { var p = q('.prc[data-v="' + v + '"]'), l = q('.prc__l', p); x[v] = Math.max(1, Math.min(me.mx, n)); q('.prc__p', p).innerHTML = me.pile(x[v], v); q('[data-pv]', p).textContent = me.sh(v, x[v]); l.textContent = me.lab(v, x[v]); l.classList.remove('off'); q('.prc__n', p).setAttribute('aria-pressed', x[v] >= me.mx); E.save(); E.nav(); }
-        function end() { if (o.every(function (v) { return x[v] != null; })) E.draw(1); }
-        E.pmW(function (v, by) { set(v, (x[v] || 0) + by); }, end); each('[data-no]', 'click', function (b) { set(b.getAttribute('data-no'), me.mx); end(); });
-        on(q('#sw'), 'click', function () { d().top.o = o.slice().sort(function (a, b) { return x[b] - x[a]; }); redo(); });
+        var x = get(s); each('[data-g]', 'click', function (b) { x.g = +b.getAttribute('data-g'); if (x.g === s.ok) E.snd('ting'); redo(); E.show('#ptr'); });
+        each('[data-w]', 'click', function (b) { var k = b.getAttribute('data-w'); x.w[k] = x.w[k] ? 0 : 1; x.s = x.s || {}; x.s[k] = 1; if (x.s.cm && x.s.ql && !x.fin) { x.fin = 1; } E.snd('tick'); redo(); E.show('.ptw'); });
       },
-      ok: function (s) { var x = d()[s.key] || {}, o = top3(); return o.length && o.every(function (v) { return x[v] != null; }); },
-      val: function (s, x) { var me = this; return top3().map(function (v) { return x[v] == null ? '' : V(v).t + ': ' + me.lab(v, x[v]).toLowerCase(); }).filter(Boolean).join('\n'); }
+      hold: function (s) { var x = get(s), w = x.w || {}; return [['#pt1', x.g != null, 'Bạn đoán một năm nhé.', 0], ['#pt2', w.cm && w.ql, 'Bạn bấm cả hai cách nhé.', 0]]; },
+      ok: function (s) { var x = get(s), w = x.w || {}; return x.g != null && !!(w.cm && w.ql); }
     };
 
-    /* nhìn vào đâu để biết công ty có điều này */
+    /* nhìn vào đâu để biết công ty có điều này: mỗi vòng tròn một trang, theo thứ tự ưu tiên của học viên */
     K.sign3 = {
       h: function (s) {
-        var x = get(s), o = top3(), n = 0; while (n < o.length && x[o[n]] != null) n++;
-        if (!o.length) return head(s) + shinSay('Bạn chọn 3 điều ở chặng 2 trước, rồi quay lại đây nhé.');
+        var x = get(s), o = top3();
+        if (!o.length) return head(s) + shinSay('Bạn trả lời 5 tình huống ở chặng 1 trước, rồi quay lại đây nhé.');
         return head(s) + o.map(function (v, i) {
-          var g = V(v), c = x[v]; if (i > n) return '';
-          return '<section class="sg"><header>' + A.pic(g.pic, 40) + '<b>' + esc(g.t) + '</b></header><div class="opts opts--1">' + g.sign.map(function (z, k) { return '<button type="button" class="opt opt--q' + (c == null ? '' : z[2] ? ' yes' : k === c ? ' non' : ' oth') + '" data-v="' + v + '" data-i="' + k + '"' + (c == null ? '' : ' disabled') + '>' + (c != null && (z[2] || k === c) ? '<small class="mk">' + (z[2] ? (k === c ? 'Bạn chọn đúng rồi' : 'Chỗ này nên xem lại') : 'Bạn chọn') + '</small>' : '') + '<b>' + esc(z[0]) + '</b>' + (c == null || !(z[2] || k === c) ? '' : '<span>' + esc(z[1]) + '</span>') + '</button>'; }).join('') + '</div>' + (c == null ? '' : '<div class="qa"><small class="lab">Câu bạn nên hỏi công ty</small>' + E.jpH(g.ask) + '</div>') + '</section>';
-        }).join('') + (n >= o.length && n ? shinSay(s.after, 'proud') : '');
+          var g = V(v), c = x[v];
+          return '<section class="sg ' + (i ? 'pgb' : 'pgj') + '" id="sg' + i + '"><header>' + A.pic(g.pic, 40) + '<b>' + esc(g.t) + '</b></header><div class="opts opts--1">' + g.sign.map(function (z, k) { return c != null && !z[2] && k !== c ? '' : '<button type="button" class="opt opt--q' + (c == null ? '' : z[2] ? ' yes' : ' non') + '" data-v="' + v + '" data-i="' + k + '"' + (c == null ? '' : ' disabled') + '>' + (c != null && (z[2] || k === c) ? '<small class="mk">' + (z[2] ? (k === c ? 'Bạn chọn đúng rồi' : 'Chỗ này nên xem lại') : 'Bạn chọn') + '</small>' : '') + '<b>' + esc(z[0]) + '</b>' + (c == null || !(z[2] || k === c) ? '' : '<span>' + esc(z[1]) + '</span>') + '</button>'; }).join('') + '</div>' + (c == null ? '' : '<div class="qa"><small class="lab">Câu bạn nên hỏi công ty</small>' + E.jpH(g.ask) + '</div>') + '</section>';
+        }).join('') + (this.ok(s) ? shinSay(s.after, 'proud') : '');
       },
-      w: function (s) { var x = get(s); each('.sg .opt', 'click', function (b) { x[b.getAttribute('data-v')] = +b.getAttribute('data-i'); redo(); E.show('.sg:last-of-type'); }); },
+      w: function (s) { var x = get(s); each('.sg .opt', 'click', function (b) { var v = b.getAttribute('data-v'); x[v] = +b.getAttribute('data-i'); if (V(v).sign[x[v]][2]) E.snd('ting'); redo(); E.show('#' + q('.sg [data-v="' + v + '"]').closest('.sg').id + ' .opts'); }); },
+      hold: function (s) { var x = get(s); return top3().map(function (v, i) { return ['#sg' + i, x[v] != null, 'Bạn chọn một thông tin nhé.', 0]; }); },
       ok: function (s) { var x = get(s), o = top3(); return o.length && o.every(function (v) { return x[v] != null; }); },
       val: function () { return top3().map(function (v) { return V(v).ask.vi + '\n' + V(v).ask.ja; }).join('\n'); }
+    };
+
+    /* cam kết: chọn một việc nhỏ để vòng tròn nhỏ nhất lớn lên trong 6 tháng đầu */
+    K.camk = {
+      txt: function (x) { return x.i == null ? '' : x.i === 3 ? (x.t || '').trim() : V(x.v).act[x.i]; },
+      h: function (s) {
+        var x = get(s), o = top3(), v = o[2], n, z; if (!v) return head({ h: 'Làm vòng tròn nhỏ nhất lớn lên' }) + shinSay('Bạn trả lời 5 tình huống ở chặng 1 trước, rồi quay lại đây nhé.');
+        if (x.v !== v) { x.v = v; x.i = null; } n = count(d().top.r || []); z = sizes(n); if (x.i != null) z[v] += 32;
+        return head({ h: s.h.replace('{v}', V(v).t) }) + '<section class="pgj" id="ck1"><div class="ckv">' + ven(z, { s: 1, up: E.U().up === 1 ? [v] : [] }) + '<p>' + esc(s.p) + '</p></div><div class="opts opts--1">' + V(v).act.concat(s.own).map(function (t, i) { return '<button type="button" class="opt' + (x.i === i ? ' pk6' : '') + '" data-i="' + i + '" aria-pressed="' + (x.i === i) + '">' + esc(t) + '</button>'; }).join('') + '</div>' + (x.i === 3 ? area(s.ol, x.t || '', s.oh, 't') : '') + '</section>' + (this.ok(s) ? '<div id="ckz">' + shinSay(s.after, 'proud') + '</div>' : '');
+      },
+      w: function (s) { var x = get(s), u = E.U(); each('#ck1 .opt', 'click', function (b) { var f = x.i == null; x.i = +b.getAttribute('data-i'); u.up = f ? 1 : 0; E.snd('tick'); redo(); u.up = 0; E.show(x.i === 3 ? 'textarea' : '#ckz'); }); typing(x, 't'); },
+      hold: function (s) { return [['#ck1', !!this.txt(get(s)), get(s).i === 3 ? 'Bạn viết việc mình sẽ làm nhé.' : 'Bạn chọn một việc nhé.', 0]]; },
+      ok: function (s) { return !!this.txt(get(s)); },
+      val: function (s, x) { var t = this.txt(x); return t ? V(x.v).t + ': ' + t : ''; }
     };
 
     /* ================= ga 7 ================= */
