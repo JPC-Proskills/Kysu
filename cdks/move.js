@@ -154,13 +154,16 @@
   })();
 
   /* 10 · tháp năm tầng: các tầng lắc lệch nhau quanh cột giữa */
-  ST.pagoda = .5; C.pagoda = 'Các tầng không gắn cứng vào nhau. Khi có động đất, chúng lắc lệch nhau, thường ngược chiều nhau, nên cả tháp ít bị nghiêng.';
+  ST.pagoda = .65; C.pagoda = 'Các tầng chồng lên nhau chứ không gắn cứng vào nhau. Khi có động đất, mỗi tầng nghiêng lệch nhau một chút quanh cột giữa, nên tháp uốn nhẹ mà không đổ.';
   V.pagoda = (function () {
-    var D = 1.8, s = '', i, w, y, a = [2, -3.5, 4.5, -5, 5.5];
-    for (i = 0; i < 5; i++) { w = 46 - i * 5.5; y = 101 - i * 17; s += g(re(120 - w * .52, y - 11, w * 1.04, 11, 0, '#E9D9BC') + ln('M' + f(120 - w * .52) + ' ' + y + 'v-11M' + f(120 + w * .52) + ' ' + y + 'v-11M' + f(120 - w * .25) + ' ' + y + 'v-11M' + f(120 + w * .25) + ' ' + y + 'v-11', '#8A4B2C', 2) + pa('M' + f(120 - w) + ' ' + (y - 9) + 'q' + f(w * .3) + '-2 ' + f(w * .45) + '-8h' + f(w * 1.1) + 'q' + f(w * .15) + ' 6 ' + f(w * .45) + ' 8z', '#3F4C66'), mv('0 0;' + a[i] + ' 0;0 0;' + -a[i] + ' 0;0 0', D, '', 1)); }
-    return bg('#E4F0F4') + g(re(0, 104, 240, 16, 0, '#B79B76') + ln('M20 112h26M80 114h30M150 111h22M196 114h28', '#8A6B43', 1.6) + re(66, 100, 108, 6, 1, '#A9A396'), mv('0 0;2 0;-2 0;1.5 0;0 0', .45)) + s +
-      g(ln('M120 100V6', '#C2402C', 4) + ln('M116 10h8M116.5 14h7M117 18h6', '#D99A0B', 1.8), ro('-.8 120 100;.8 120 100;-.8 120 100', D * 1.3, '', 1), 'opacity=".9"') +
-      arr(50, 58, -16, 0, '#F07F1E') + arr(50, 58, 16, 0, '#F07F1E') + tx(46, 42, 'Mỗi tầng lắc') + tx(46, 52, 'một hướng') + tx(196, 44, 'Cột giữa', '#94291A') + ln('M176 40L124 32', '#94291A', 1) + tx(120, 116, 'Mặt đất rung', '#18203F', 'middle', 9, '#D9C6A8');
+    /* mỗi tầng nằm trong nhóm của tầng dưới và xoay quanh đúng chân của mình, nên các tầng luôn chạm nhau, không trượt rời ra. a = góc của mỗi tầng so với tầng dưới: phần dưới nghiêng một bên, phần trên nghiêng bên kia, đỉnh tháp vẫn ở giữa */
+    var D = 2.4, a = [2.2, .3, -2.9, -2.2, .4];
+    function wall(i) { var w = 46 - i * 5.5, y = 101 - i * 17; return re(120 - w * .52, y - 12, w * 1.04, 12.5, 0, '#E9D9BC') + ln('M' + f(120 - w * .52) + ' ' + y + 'v-11M' + f(120 + w * .52) + ' ' + y + 'v-11M' + f(120 - w * .25) + ' ' + y + 'v-11M' + f(120 + w * .25) + ' ' + y + 'v-11', '#8A4B2C', 2); }
+    function roof(i) { var w = 46 - i * 5.5, y = 101 - i * 17; return pa('M' + f(120 - w) + ' ' + (y - 9) + 'q' + f(w * .3) + '-2 ' + f(w * .45) + '-8h' + f(w * 1.1) + 'q' + f(w * .15) + ' 6 ' + f(w * .45) + ' 8z', '#3F4C66'); }
+    function tower(fn, top) { var s = top || '', i, c; for (i = 4; i >= 0; i--) { c = ' 120 ' + (101 - i * 17); s = g(fn(i) + s, ro('0' + c + ';' + a[i] + c + ';0' + c + ';' + -a[i] + c + ';0' + c, D, '', 1)); } return s; }
+    return bg('#E4F0F4') + g(re(-4, 104, 248, 16, 0, '#B79B76') + ln('M20 112h26M80 114h30M150 111h22M196 114h28', '#8A6B43', 1.6), mv('0 0;1.2 0;-1.2 0;.8 0;0 0', .5)) + re(66, 100, 108, 6, 1, '#A9A396') +
+      tower(wall) + re(118, 26, 4, 75, 0, '#C2402C') + tower(roof, ln('M120 18V6', '#C2402C', 3.4) + ln('M116 10h8M116.5 14h7', '#D99A0B', 1.8)) +
+      tx(42, 46, 'Mỗi tầng') + tx(42, 56, 'nghiêng một chút') + tx(200, 44, 'Cột giữa', '#94291A') + ln('M180 41L123 30', '#94291A', 1) + tx(120, 116, 'Mặt đất rung', '#18203F', 'middle', 9, '#D9C6A8');
   })();
 
   /* 11 · khối phổ laser: nhẹ bay nhanh, nặng bay chậm */

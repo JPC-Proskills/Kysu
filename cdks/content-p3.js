@@ -72,7 +72,7 @@ CDKS_ACTS[10] = {
       after: 'Cả ba điều đứng đầu đều là về làm chung với người khác, nên chỉ giỏi chuyên môn thôi thì chưa đủ.',
       cmp: { t: 'Còn du học sinh thì muốn công ty nhìn vào điểm nào của mình?', p: '37,8% chọn nhiệt huyết. Nhưng trong 6 điều mà công ty chọn nhiều nhất khi tuyển kỹ sư lại không có điều này.' },
       src: 'Số liệu lấy từ hai khảo sát của Career-tasu: khảo sát 487 công ty lớn ở Nhật, tháng 12/2025, phần tuyển người ngành kỹ thuật; và khảo sát 283 du học sinh, tháng 6–7/2025.' },
-    { k: 'panel', key: 'pn10', h: 'Nghe từng công ty nói', p: 'Bạn đọc lời của 3 công ty, rồi chọn xem mỗi công ty để ý điều gì trước nhất.', need: 'Bạn đọc đủ 3 công ty, chọn công ty khó nhất với mình và viết 1 câu nhé.', min: 3,
+    { k: 'panel', key: 'pn10', h: 'Nghe từng công ty nói', p: '', need: 'Bạn nghe đủ 3 công ty, chọn công ty khó nhất với mình và viết 1 câu nhé.', min: 3,
       tags: [['jp', 'Tiếng Nhật', 'jp'], ['td', 'Thái độ, tính cách', 'smile'], ['cm', 'Chuyên môn', 'blueprint']],
       who: [
         { n: 'Ông Takano', jn: '髙野剛', r: 'Chủ tịch xưởng kết cấu thép Takano Tekko, Miyagi', pic: 'crane', t: 'td', ja: '言葉よりも表情や振る舞いを見て、誠実さが感じられる人を採用するようにしています。', vi: 'Tôi để ý nét mặt và cách cư xử nhiều hơn là lời nói. Tôi chọn người cho tôi thấy được sự chân thành.', w: 'Ông kể rằng ai đi phỏng vấn cũng nói “có chuyện gì em cũng sẽ cố gắng”, nên nghe câu đó, ông không biết nên chọn ai.', s: 'toh' },
@@ -83,7 +83,7 @@ CDKS_ACTS[10] = {
         { n: 'Ông Hirata', jn: '平田竜一', r: 'Phụ trách nhân sự hãng máy bơm Nikuni Asahi, vùng Tohoku', pic: 'robot', t: 'cm', ja: 'AI・IoT技術、生産技術の知識のスキルがあり、即戦力になる人材', vi: 'Chúng tôi cần người có kiến thức về AI, IoT, kỹ thuật sản xuất, và làm được việc ngay.', w: 'Công ty đang chuyển sang nhà máy thông minh nên cần đúng những kỹ năng này.', s: 'toh' }
       ],
       q: 'Với bạn, công ty nào khó thuyết phục nhất?', wl: 'Bạn cần chuẩn bị gì để công ty đó tin tưởng mình?', ph: 'Ví dụ: Mình sẽ mang theo ảnh đồ án và một bản vẽ do mình tự làm.',
-      after: 'Cùng là tuyển kỹ sư, nhưng mỗi công ty lại để ý một điều khác nhau. Vì vậy, trước khi phỏng vấn, bạn hãy tìm hiểu xem công ty đó đang cần gì.' },
+      after: 'Trước khi phỏng vấn, bạn hãy tìm hiểu xem công ty đó đang cần gì.' },
     { k: 'boss3', key: 'boss10', h: 'Nếu bạn là Giám đốc', p: 'Bạn là Giám đốc một xưởng gia công linh kiện có 40 người. Bạn cần tuyển 1 kỹ sư: năm đầu làm ở xưởng, sau đó chuyển sang phòng kỹ thuật, và 5 năm nữa có thể hướng dẫn người mới.', need: 'Bạn hỏi đủ 3 câu, chọn 1 người và viết lý do nhé.', note: 'Ba ứng viên này do khóa học nghĩ ra. Còn câu hỏi về thời gian ở Nhật và về bộ phận làm việc là hai câu mà công ty Nhật hay hỏi thật, theo sách hướng dẫn của JASSO, tổ chức hỗ trợ sinh viên của Nhật.', max: 3,
       who: [
         { n: 'Lâm', fc: { hair: 'short', q: 'work', c: '#4472D6', k: '#E2B186' }, c: '#2C5BC4', f: ['27 tuổi', 'Cơ khí', 'N4', '3 năm kiểm tra hàng ở xưởng'] },
@@ -119,7 +119,7 @@ CDKS_ACTS[10] = {
       items: [['jp', 'Tiếng Nhật', 'Điểm thi thử, số giờ học mỗi tuần'], ['talk', 'Giao tiếp', 'Một lần bạn giải thích cho người khác hiểu'], ['team', 'Phối hợp với người khác', 'Một việc cả nhóm cùng làm xong, và phần bạn đã làm'], ['blueprint', 'Chuyên môn', 'Bản vẽ, sản phẩm hoặc đồ án có con số cụ thể'], ['shield', 'Kiên trì đến cùng', 'Một việc khó mà bạn đã làm hơn 6 tháng']],
       lv: ['Chưa có', 'Có, nhưng chưa biết kể', 'Có chuyện thật để kể'], l: 'Bạn viết 1 câu chuyện thật, có con số', ph: 'Ví dụ: Nhóm em có 4 người, cùng làm một chiếc máy phân loại. Em phụ trách phần cảm biến. Trong 5 tuần, em giảm được tỷ lệ sai từ 12% xuống 3%.', after: 'Đến ga 13, bạn sẽ dùng câu chuyện này để giới thiệu bản thân.',
       word: { ja: '即戦力', yomi: 'そくせんりょく', vi: 'người vào là làm được việc ngay', note: 'Bạn hay gặp từ này trong tin tuyển người đã có kinh nghiệm. Còn trong tin tuyển người mới, công ty thường ghi là sẽ đào tạo.' },
-      reads: [
+      rd10: [
         { t: 'Vì sao có người nghỉ việc sớm?', ch: { t: 'Lý do nghỉ việc sớm', u: 'Cứ 100 người thì có bao nhiêu người chọn', r: [['Không hài lòng với cách cấp trên quản lý và chỉ dẫn', 42, 1], ['Công việc được giao khác với những gì mình nghĩ', 34, 1], ['Lương', 31], ['Quan hệ với đồng nghiệp', 31]], k: 'Điều bạn hỏi được trước khi ký', n: 'Daijob hỏi 131 người nước ngoài từng nghỉ việc sớm ở Nhật, năm 2021. Mỗi người được chọn nhiều lý do nên cộng lại hơn 100.' }, m: 2, p: [
           'Lương chưa phải là lý do được chọn nhiều nhất. Nhiều người hơn nói đến cách cấp trên chỉ dẫn, và công việc khác với những gì mình nghĩ.',
           'Các công ty cũng nhận ra điều này. Trong một khảo sát tháng 12/2025, 20,1% công ty nói rằng hướng đi mà nhân viên mong muốn khác với hướng mà công ty nghĩ.',

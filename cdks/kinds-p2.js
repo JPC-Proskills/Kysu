@@ -285,22 +285,11 @@
     function planVal(s, x) { var p = (x || d().plan || {}).p || {}, h = [], y; for (y = 0; y <= 5; y++) { var l = Object.keys(p).filter(function (k) { return p[k] === y; }).map(function (k) { return stone(k).t; }); if (l.length) h.push((y ? 'Năm ' + y : 'Trước khi bay') + ': ' + l.join('; ')); } return h.join('\n'); }
     W.CDKS_PLAN = { stone: stone, kset: kset, scan: scan, gaps: gaps, chip: chip, lanesH: lanesH, lanesW: lanesW, val: planVal, cat: function (k) { return (MS[k] || {}).c; } }; /* ga 18 và 19 dùng lại */
     /* chặng 2 (0.34.0): mỗi năm một trang, học viên tự viết là chính. Bên dưới có 2 gợi ý, bấm mới hiện thêm; chạm hoặc kéo gợi ý thì gợi ý vào năm đó.
-       Chưa hợp lý thì vẫn vào, Shin nhắc nhẹ (vàng). Không làm được thì không vào, Shin nhắc mạnh hơn (đỏ). Trang cuối là cả kế hoạch.
-       Câu tự viết mà trùng ý một mốc có sẵn (N2, gửi tiền về nhà...) thì lưu thành mốc đó, chữ của học viên ở plan.tx, để vẫn kiểm tra được; còn lại lưu ở plan.own */
+       Gợi ý chưa hợp lý thì vẫn vào, Shin nhắc nhẹ (vàng); không làm được thì không vào, Shin nhắc mạnh hơn (đỏ). Câu học viên tự viết thì nhận luôn, Shin không nhắc gì (0.36.0).
+       Câu tự viết trùng ý một mốc có sẵn (N2, gửi tiền về nhà...) và đặt được vào năm đó thì lưu thành mốc đó, chữ của học viên ở plan.tx; còn lại lưu ở plan.own. Trang cuối là cả kế hoạch. */
     var YN = ['Trước khi bay', 'Năm 1', 'Năm 2', 'Năm 3', 'Năm 4', 'Năm 5'], TY = { tu: 0, n3: .1, noi: .2, n4: .3, on: .4, quy: .8, ht: 1, bc: 1.1, cc1: 1.6, gui: 1.9, a: 2, n2: 2.1, tham: 2.4, vs: 2.8, kem: 3, b: 4, khach: 4.1, qd: 4.7, cc2: 5, gd: 5.1 }; /* TY: năm thường gặp, để gợi ý gần nhất hiện trước */
     var AL = [['n2', /(^|[^a-z0-9])n2([^0-9]|$)/], ['n3', /(^|[^a-z0-9])n3([^0-9]|$)/], ['n4', /(^|[^a-z0-9])n4([^0-9]|$)/], ['quy', /(để dành|tiết kiệm|dành dụm).*(3|ba) tháng/], ['gui', /gửi.*(tiền|man).*(nhà|bố|ba|mẹ|gia đình)|gửi về nhà/], ['tham', /về (thăm|chơi)|về quê (chơi|thăm|ăn tết)/], ['gd', /(đón|đưa|bảo lãnh).*(vợ|chồng|con( |$)|gia đình)/], ['khach', /(họp|làm việc|gặp|trao đổi|đàm phán|nói chuyện).*khách/], ['kem', /(hướng dẫn|đào tạo|kèm|dạy|chỉ việc).*(người mới|nhân viên mới|kỹ sư mới|bạn mới|đàn em)/], ['vs', /gia hạn visa/], ['cc2', /(quản lý thi công|施工).*kỳ 2|kỳ 2.*(quản lý thi công|施工)/]];
     var PRE = /^(tìm hiểu|hỏi|đọc|ôn|luyện|chuẩn bị|học|bắt đầu học|tập)/; /* mới chỉ là chuẩn bị thì không cần nhắc */
-    /* [mẫu chữ, từ năm, đến năm, 1 = không làm được, lời nhắc] */
-    var RX = [
-      [/(đón|đưa|bảo lãnh).*(bố|mẹ|cha).*(ở|sống|định cư)/, 0, 5, 1, 'Visa Gia đình chỉ dành cho vợ, chồng và con. Bố mẹ chưa sang ở lâu dài theo cách này được, nhưng có thể sang chơi ngắn ngày.'],
-      [/vĩnh trú|永住|quốc tịch|nhập tịch|gia hạn visa|phú sĩ|trưởng phòng|trưởng nhóm|quản lý công trường/, 0, 0, 1, 'Việc này chỉ làm được sau khi bạn đã sang Nhật.'],
-      [/vĩnh trú|永住/, 1, 5, 0, 'Thông thường, phải ở Nhật đủ 10 năm mới xin được vĩnh trú. Chỉ một số ít người có visa nhân lực trình độ cao mới xin được sớm hơn.'],
-      [/quốc tịch|nhập tịch/, 1, 5, 0, 'Muốn vào quốc tịch Nhật thì phải sống ở Nhật liên tục nhiều năm. Bạn nên tìm hiểu kỹ điều kiện trước.'],
-      [/trưởng phòng|trưởng nhóm|giám đốc|(lên|làm) quản lý|chỉ huy/, 1, 2, 0, 'Vị trí này thường cần nhiều năm kinh nghiệm. Có công ty xây dựng ở Nhật phải đến năm thứ 5 mới cho kỹ sư làm phụ tá chỉ huy công trường.'],
-      [/(đổi|chuyển|nhảy|nghỉ) (việc|công ty|chỗ làm)/, 1, 2, 0, 'Mới làm 1 đến 2 năm thì kinh nghiệm chưa nhiều, đổi chỗ là phải làm quen lại từ đầu. Bạn hỏi người hướng dẫn và cố gắng thêm trước đã nhé.'],
-      [/(^|[^a-z0-9])n1([^0-9]|$)/, 0, 2, 0, 'N1 khó hơn N2 nhiều. Người chưa biết chữ Hán thường phải học từ 3.000 giờ trở lên mới đậu N1.'],
-      [/mua (nhà|căn hộ|chung cư)/, 0, 3, 0, 'Muốn vay tiền mua nhà ở Nhật, ngân hàng thường xét số năm đi làm và loại visa của bạn. Bạn nên tìm hiểu trước.']
-    ];
     K.plan5 = {
       /* các mốc xếp theo năm, dùng ở phần Trước khi đến lớp: [{ n: năm, t: tên, l: [mốc] }] */
       list: function () { var p = (d().plan || {}).p || {}; return [0, 1, 2, 3, 4, 5].map(function (n) { return { n: n, t: YN[n], l: Object.keys(p).filter(function (k) { return p[k] === n; }).map(function (k) { return stone(k).t; }) }; }).filter(function (y) { return y.l.length; }); },
@@ -310,42 +299,42 @@
       sug: function (x, y) { var a = scan(x.p).no.length; return kset().filter(function (k) { var z = {}, i; if (x.p[k] != null || (!y && TY[k] > 1.9)) return 0; for (i in x.p) z[i] = x.p[i]; z[k] = y; return scan(z).no.length <= a && (k !== 'quy' || y < 3); }).sort(function (a, b) { return Math.abs(TY[a] - y) - Math.abs(TY[b] - y); }).slice(0, 8); },
       h: function (s) {
         var x = this.st(s), u = E.U(), me = this, c = scan(x.p), bad = {};
-        Object.keys(x.own).forEach(function (k) { var z = x.p[k] != null && me.rx(x.own[k], x.p[k]); if (z) c.wa.push([k, z[4]]); });
+        c.wa = c.wa.filter(function (z) { return !x.tx[z[0]]; }); /* câu học viên tự viết thì không nhắc (0.36.0) */
         c.wa.forEach(function (z) { bad[z[0]] = ' wa'; }); c.no.forEach(function (z) { bad[z[0]] = ' no'; });
         return head(s) + YN.map(function (t, y) {
           var l = me.of(x, y), n = u.n && u.n[0] === y ? u.n : null, r = me.sug(x, y), all = u.all === y, m = all ? r : r.slice(0, 2), v = (u.tx || {})[y] || '';
           return '<section class="y8 ' + (y ? 'pgb' : 'pgj') + '" id="yr' + y + '"><h2>' + t + '</h2><p class="cap">' + esc(s.yr[y]) + '</p><div class="y8b">' + l.map(function (k) { return '<button type="button" class="y8c' + (bad[k] || '') + (u.go === k ? ' in' : '') + '" data-out="' + k + '" aria-label="Bỏ mốc ' + esc(stone(k).t) + '">' + A.pic(stone(k).pic, 26) + '<b>' + esc(stone(k).t) + '</b><i aria-hidden="true"></i></button>'; }).join('') +
             '<form class="y8f" data-y="' + y + '"><input type="text" maxlength="60" enterkeyhint="done" value="' + esc(v) + '" placeholder="' + esc(l.length ? 'Viết thêm một việc' : s.eg[y]) + '" aria-label="Việc bạn muốn làm: ' + t + '"><button type="submit" class="btn btn--s">Thêm</button></form></div>' +
-            note(n ? n[2] : l.length ? 'Bạn có thể viết thêm. Muốn bỏ việc nào thì bạn chạm vào việc đó.' : 'Bạn viết 1 đến 3 việc nhé. Nếu chưa nghĩ ra thì bạn xem gợi ý ở dưới.', n ? n[1] : '') +
+            (n ? note(n[2], n[1]) : '<p class="cap">' + (l.length ? 'Bạn có thể viết thêm. Muốn bỏ việc nào thì bạn chạm vào việc đó.' : 'Bạn viết 1 đến 3 việc nhé. Nếu chưa nghĩ ra thì bạn xem gợi ý ở dưới.') + '</p>') +
             (r.length ? '<p class="y8s">Gợi ý</p><div class="y8g">' + m.map(function (k) { return '<button type="button" class="y8t" data-in="' + k + '" data-y="' + y + '">' + A.pic(stone(k).pic, 26) + '<b>' + esc(stone(k).t) + '</b></button>'; }).join('') + '</div>' + (r.length > 2 ? '<div class="y8l"><button type="button" data-all="' + (all ? -1 : y) + '">' + (all ? 'Thu gọn' : 'Xem thêm ' + (r.length - 2) + ' gợi ý') + '</button></div>' : '') : '') + '</section>';
         }).join('') + '<section class="pgb" id="yrz"><h2>Kế hoạch 5 năm của bạn</h2><p class="cap">Muốn sửa năm nào thì bạn chạm vào năm đó.</p>' + t8(YN.map(function (t, y) { return [y, t]; }), function (y) { return me.of(x, y).map(function (k) { return t8c(stone(k), bad[k] || ''); }).join(''); }, 1) +
           (c.no.length || c.wa.length ? '<div class="chk" id="ck1">' + c.no.concat(c.wa).map(function (z, i) { return '<p class="' + (i < c.no.length ? 'no' : 'wa') + '">' + (z[0] ? '<b>' + esc(stone(z[0]).t) + '.</b> ' : '') + esc(z[1]) + '</p>'; }).join('') + '</div>' : '') +
           (this.ok(s) ? shinSay(c.wa.length ? 'Kế hoạch này làm được. Chỗ màu vàng là chỗ bạn nên xem lại. Nếu có lý do thì bạn cứ giữ nhé.' : 'Bạn đã xong bản kế hoạch đầu tiên. Ở chặng 3, mình cùng xem mốc nào không được trễ nhé.', 'proud') : '') + '</section>';
       },
-      /* đọc câu học viên tự viết: k = mốc có sẵn trùng ý, no / wa = lời nhắc */
-      rx: function (t, y) { t = t.toLowerCase().normalize('NFC'); return PRE.test(t) ? null : RX.filter(function (e) { return y >= e[1] && y <= e[2] && e[0].test(t); })[0]; },
-      read: function (x, t, y) {
-        var l = t.toLowerCase().normalize('NFC'), r = {}, i, e;
-        if (l.replace(/[^a-zà-ỹđ0-9\u3040-\u9fff]/g, '').length < 4 && !/n[1-5]/.test(l)) return { no: 'Bạn viết rõ hơn một chút để sau này đọc lại vẫn hiểu nhé.' };
-        if (/từ vựng.*(chuyên ngành|kỹ thuật)/.test(l)) return { k: x.p.tu == null ? 'tu' : null }; if (PRE.test(l)) return r;
-        if ((e = this.rx(t, y))) { r[e[3] ? 'no' : 'wa'] = e[4]; return r; }
-        for (i = 0; i < AL.length; i++) if (AL[i][1].test(l)) { e = AL[i][0]; if (e === 'cc2' && !P2.field[fld()][3]) return r; if (x.p[e] == null) r.k = e; else if (/^n\d/.test(e)) r.wa = 'Bạn đã có mốc này ở ' + low1(YN[x.p[e]]) + ' rồi.'; return r; }
-        return r;
+      /* câu học viên tự viết: trùng ý với một mốc có sẵn và đặt được vào năm đó thì tính là mốc đó, để chặng 3 dùng được. Không trùng hoặc không đặt được thì giữ nguyên là câu của học viên. Không nhắc gì (góp ý 29/12) */
+      key: function (x, t, y) {
+        var l = t.toLowerCase().normalize('NFC'), i, e, z = {}, m; if (/từ vựng.*(chuyên ngành|kỹ thuật)/.test(l)) e = 'tu'; else if (!PRE.test(l)) for (i = 0; i < AL.length && !e; i++) if (AL[i][1].test(l)) e = AL[i][0];
+        if (!e || x.p[e] != null || (e === 'cc2' && !P2.field[fld()][3])) return null; for (m in x.p) z[m] = x.p[m]; z[e] = y; return scan(z).no.length > scan(x.p).no.length ? null : e;
       },
       w: function (s) {
         var x = this.st(s), u = E.U(), me = this; u.tx = u.tx || {};
         function done(k, y, st, t) { u.n = [y, st, t]; u.go = st === 'no' ? null : k; d().slip = null; redo(); u.go = null; }
-        /* đặt mốc k vào năm y; tx = chữ học viên tự viết; wn = lời nhắc nhẹ có sẵn. Trả về 0 nếu không làm được */
-        function put(k, y, tx, wn) {
+        /* đặt gợi ý k vào năm y. Trả về 0 nếu không làm được */
+        function put(k, y) {
           var a = scan(x.p), z = {}, b, i, nw; function dif(p, q) { return q.filter(function (e) { return !p.some(function (f) { return f[0] === e[0] && f[1] === e[1]; }); })[0]; }
           for (i in x.p) z[i] = x.p[i]; z[k] = y; b = scan(z); nw = dif(a.no, b.no);
           if (nw) { done(k, y, 'no', 'Chưa đưa vào năm này được. ' + (nw[0] === k || nw[0] == null ? '' : 'Bạn đã đặt “' + stone(nw[0]).t + '” ở ' + low1(YN[z[nw[0]]]) + '. ') + nw[1]); return 0; }
-          if (tx) (MS[k] ? x.tx : x.own)[k] = tx; x.p[k] = y; E.snd('ting'); nw = wn || (dif(a.wa, b.wa) || [])[1]; i = k === 'cc1' ? P2.cert[fld()] || '' : (MS[k] || {}).i || '';
+          x.p[k] = y; E.snd('ting'); nw = (dif(a.wa, b.wa) || [])[1]; i = k === 'cc1' ? P2.cert[fld()] || '' : (MS[k] || {}).i || '';
           if (nw) done(k, y, 'wa', nw + (nw.length < 120 ? ' Nếu có lý do thì bạn cứ giữ nhé.' : '')); else done(k, y, i ? 'in' : 'ok', i || (me.of(x, y).length < 3 ? 'Đã thêm. Bạn viết thêm một việc nữa, hoặc bấm Tiếp nhé.' : 'Năm này đã có 3 việc, vừa sức rồi. Bạn bấm Tiếp nhé.')); return 1;
         }
+        /* tên trống đầu tiên cho một câu tự viết; own4 đến own6 dành cho ga 18 */
+        function free() { for (var n = 1; (n > 3 && n < 7) || x.own['own' + n] != null; n++); return 'own' + n; }
+        /* câu tự viết đang được tính là mốc k mà mốc đứng trước bị bỏ ra: giữ lại câu, không tính là mốc nữa */
+        function own(k) { var n = free(); x.own[n] = x.tx[k]; x.p[n] = x.p[k]; delete x.p[k]; delete x.tx[k]; }
         function out(k) {
-          var y = x.p[k], g = [], t = stone(k).t, b; function del(k) { delete x.p[k]; delete x.tx[k]; if (/^own/.test(k)) delete x.own[k]; }
-          b = scan(x.p).no.map(function (z) { return z[0]; }); del(k); scan(x.p).no.forEach(function (z) { if (z[0] && b.indexOf(z[0]) < 0 && x.p[z[0]] != null) { g.push(stone(z[0]).t); del(z[0]); } });
+          var y = x.p[k], g = [], t = stone(k).t, mi = x.tx[k] || /^own/.test(k), b; function del(k) { delete x.p[k]; delete x.tx[k]; if (/^own/.test(k)) delete x.own[k]; }
+          b = scan(x.p).no.map(function (z) { return z[0]; }); del(k); scan(x.p).no.forEach(function (z) { if (z[0] && b.indexOf(z[0]) < 0 && x.p[z[0]] != null) { if (x.tx[z[0]]) own(z[0]); else { g.push(stone(z[0]).t); del(z[0]); } } });
+          if (mi && !g.length) { u.n = null; d().slip = null; redo(); return; }
           done(null, y, g.length ? 'wa' : '', g.length ? '“' + g.join('”, “') + '” cần có “' + t + '” trước, nên mình cũng bỏ ra luôn.' : 'Mình đã bỏ “' + t + '” ra.');
         }
         /* thẻ bay từ chỗ đang nằm vào ô của năm */
@@ -360,9 +349,8 @@
         each('[data-all]', 'click', function (b) { u.all = +b.getAttribute('data-all'); E.draw(1); });
         each('.y8f input', 'input', function (i) { u.tx[i.parentNode.getAttribute('data-y')] = i.value; });
         each('.y8f', 'submit', function (f, e) {
-          e.preventDefault(); var i = q('input', f), t = i.value.trim().replace(/\s+/g, ' '), y = +f.getAttribute('data-y'), r, k, n; if (!t) { i.focus(); return; } r = me.read(x, t, y);
-          if (r.no) { done(null, y, 'no', (/^Bạn viết/.test(r.no) ? '' : 'Chưa đưa vào năm này được. ') + r.no); return; } k = r.k; for (n = 1; !k; n++) if ((n < 4 || n > 6) && x.own['own' + n] == null) k = 'own' + n; /* own4 đến own6 dành cho ga 18 */
-          u.tx[y] = ''; if (!put(k, y, t.charAt(0).toUpperCase() + t.slice(1), r.wa)) { u.tx[y] = t; E.draw(1); }
+          e.preventDefault(); var i = q('input', f), t = i.value.trim().replace(/\s+/g, ' '), y = +f.getAttribute('data-y'), k; if (!t) { i.focus(); return; } k = me.key(x, t, y) || free();
+          u.tx[y] = ''; (MS[k] ? x.tx : x.own)[k] = t.charAt(0).toUpperCase() + t.slice(1); x.p[k] = y; E.snd('ting'); u.n = null; u.go = k; d().slip = null; redo(); u.go = null;
         });
         each('#yrz .t8__y', 'click', function (b) { E.open('#yr' + b.getAttribute('data-y')); });
       },
