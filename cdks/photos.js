@@ -234,6 +234,7 @@
     var s = W.CDKS_TRIP.stops[n], a = (W.CDKS_ACTS || {})[n], l = []; function add(x) { if (x instanceof Array) { x.forEach(add); return; } x = get(x); if (x && x.f && l.indexOf(x.f) < 0) l.push(x.f); }
     if (!s) return l; add(P.p[n]); add((P.q || {})[n]); (s.tech || []).forEach(function (t) { add(P.t[t.v]); if (t.zoom) t.zoom.ph.forEach(add); }); ((a && a.steps) || []).forEach(function (t) { add(t.ph); if (t.real) { t.real.v.forEach(function (y) { add(y[2]); }); add(t.real.ph); } if (t.q3) add(t.q3.ph); (t.reads || []).forEach(function (r) { add(P.r[r.i]); }); }); return l;
   };
+  P.all = function () { var l = [], n; for (n = 1; n <= 19; n++) P.of(n).forEach(function (f) { if (l.indexOf('img/' + f) < 0) l.push('img/' + f); }); return l; };
   /* tải trước ga n, xong mới đến ga sau; máy bật chế độ tiết kiệm dữ liệu thì chỉ tải ga n */
   P.pre = function (n) {
     var l = P.of(n), k = l.length, c = W.navigator.connection; function next() { if (--k > 0 || (c && c.saveData)) return; P.of(n + 1).forEach(function (f) { load(f); }); }

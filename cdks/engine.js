@@ -508,7 +508,7 @@
   var EH = { rest: function () { return '<p class="rst">' + A.ic('clock', 18) + '<span>Bạn đã xem được một nửa Góc kỹ năng này rồi. Muốn nghỉ thì bạn cứ thoát ra, lần sau sẽ học tiếp từ trang này.</span></p>'; }, speak: speak, pmH: pmH, pmW: pmW, voice: function () { return !!(W.speechSynthesis && W.SpeechSynthesisUtterance); }, A: A, S: function () { return S; }, U: function () { return U; }, RM: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), esc: esc, q: function (s, r) { return q(s, r || APP); }, qa: function (s, r) { return qa(s, r || APP); }, on: on, each: each, find: find, head: head, top: topH, btn: btn, shinDo: shinDo, shinSay: shinSay, jpH: jpH, jl: jl, oj: oj, jaBox: jaBox, cap1: cap1, save: save, draw: function (k) { draw(k); }, nav: function () { nav(); }, show: show, into: function (x, o) { PG.into(x, o); }, open: function (x) { PG.open(x); }, photo: photo, say: say, drag: drag, inside: inside, stepOf: stepOf, voiceH: voiceH, opts: optsH, optsW: optsW, reads: readsH, clip: function (s, hd, flat) { return K.video.clip(s, hd, flat); }, tkBtn: tkBtn, tkW: tkW, word: word, chart: chartH, val: function (a, k) { return val(a, k); }, snd: function (k) { snd(k); }, K: K };
   [W.CDKS_MORE1, W.CDKS_MORE, W.CDKS_MORE3, W.CDKS_MORE4, W.CDKS_MORE5, W.CDKS_MORE6, W.CDKS_MORE7, W.CDKS_MORE8, W.CDKS_MORE9].forEach(function (F) { var m = F && F(EH), k; for (k in m) K[k] = m[k]; });
   var LT = W.CDKS_LETTER(EH), PZ = W.CDKS_PUZZLE(EH), ZO = W.CDKS_ZOOM(EH), SH = W.CDKS_SHIN, PH = W.CDKS_PHOTO, LP = W.CDKS_LOP(EH), FN;
-  EH.TOTAL = TOTAL; EH.parts = partsOf; EH.lopCard = LP.card; EH.lopN = function () { var i, a = 0, b = 0; for (i = 1; i <= TOTAL; i++) if (LP.has(i)) { b++; if (LP.ok(i)) a++; } return [a, b]; }; EH.gaOn = gaOn; EH.vis = vis; FN = W.CDKS_FINISH(EH);
+  EH.TOTAL = TOTAL; EH.parts = partsOf; EH.lopCard = LP.card; EH.lopN = function () { var i, a = 0, b = 0; for (i = 1; i <= TOTAL; i++) if (LP.has(i)) { b++; if (LP.ok(i)) a++; } return [a, b]; }; EH.gaOn = gaOn; EH.vis = vis; EH.doneN = doneN; EH.snd = snd; EH.say = say; var SET = EH.set = W.CDKS_SET(EH); SET.font(); FN = W.CDKS_FINISH(EH);
 
   /* ================= khung màn hình ================= */
   function steps() { return ACTS[cur.a].steps; }
@@ -617,7 +617,7 @@
   }
 
   /* ---------- thanh đáy: ở bản đồ và ga là các ô, trong bài là nút về ga và tiến độ ---------- */
-  function me() { return '<span class="nv__me">' + esc((S.name || 'B').trim().charAt(0).toUpperCase()) + '</span>'; }
+  function me() { return '<span class="nv__me">' + esc((S.name || 'B').trim().charAt(0).toUpperCase()) + (SET.due() ? '<b class="nv__due" aria-label="Đến hạn sao lưu">!</b>' : '') + '</span>'; }
   function bar() {
     var v = cur.v, g, t;
     if (!S.name || U.full || v === 'so') { BAR.innerHTML = ''; return; }
@@ -628,7 +628,7 @@
   /* cuộn xuống thì thanh ẩn, cuộn lên thì hiện lại */
   (function () { var y0 = 0; on(W, 'scroll', function () { var n = BAR.firstChild, y = W.pageYOffset, h = D.documentElement.scrollHeight; if (!n) return; if (n.classList.contains('nv--act') || Date.now() - T0 < 600) n.classList.remove('hide'); else if (y > y0 + 6 && y > 80 && y + W.innerHeight < h - 60) n.classList.add('hide'); else if (y < y0 - 6 || y < 80 || y + W.innerHeight >= h - 60) n.classList.remove('hide'); y0 = y; }, { passive: true }); })();
   var T0 = 0;
-  function snd(k) { if (S.d.snd !== 0) AP.sound(k); }
+  function snd(k) { if (SET.hub() ? W.PS.soundOn() : S.d.snd !== 0) AP.sound(k); }
 
   /* thanh đáy trong lúc học: nút lùi một bước (#prv), Sổ tay, nút đi tiếp. Trả về nút ra ngoài, đặt ở góc trên. */
   function sbar(b) {
@@ -951,14 +951,23 @@
   /* Sổ tay: cùng cách trình bày với Sổ tay của CD01, CD02 (trang riêng có nút đóng, bốn thẻ, ô số, ô mục tiêu) để sau này ghép vào Oden Hub */
   function savedBox() {
     if (W.PS && W.PS.savedHTML) return W.PS.savedHTML('cdks'); var t = new Date(S.at || Date.now()), m = t.getMinutes();
-    return '<div class="svb"><i>' + A.ic('check', 18) + '</i><p><b>Bài làm đã lưu trên máy này</b><small>Lần lưu gần nhất: ' + t.getHours() + ':' + (m < 10 ? '0' : '') + m + ', ngày ' + dmy(t) + '</small></p></div>';
+    return '<div class="svb"><i>' + A.ic('check', 18) + '</i><p><b>Bài làm đã lưu trên máy này</b><small>Lần lưu gần nhất: ' + t.getHours() + ':' + (m < 10 ? '0' : '') + m + ', ngày ' + dmy(t) + '</small><small>Sao lưu gần nhất: ' + (S.d.bu ? dmy(S.d.bu) : 'chưa có') + '</small></p></div>';
   }
   function bookSum() {
-    var i, a = 0, b = 0, h = 0, g = (S.d.goal || {}).g, v; for (i = 1; i <= TOTAL; i++) { a += ptCount(i); b += partsOf(i).length; v = hbOf(i); if (v && v.go) h++; }
-    function t(ic, x, l) { return '<div class="nbl">' + A.ic(ic, 18) + '<b>' + x + '</b><small>' + l + '</small></div>'; }
-    return '<div class="tiles">' + t('train', doneN() + '/' + TOTAL, 'Con dấu') + t('flag', a + '/' + b, 'Chặng đã xong') + t('check', h, 'Thói quen đang rèn') + t('book', tkOpen().length + '/3', 'Việc đang làm') + '</div>' +
+    var i, a = 0, b = 0, h = 0, g = (S.d.goal || {}).g, v, m, y; for (i = 1; i <= TOTAL; i++) { a += ptCount(i); b += partsOf(i).length; v = hbOf(i); if (v && v.go) h++; }
+    function t(ic, x, l, k) { return '<div class="nbl nbl--' + k + '">' + SET.ic(ic, 18) + '<b>' + x + '</b><small>' + l + '</small></div>'; }
+    m = SET.mins(); y = Object.keys(SET.days()).length;
+    return '<div class="tiles">' + t('stamp', doneN() + '/' + TOTAL, 'Con dấu', 's') + t('check', a + '/' + b, 'Chặng đã xong', 'c') + t('flame', SET.streak(), 'Chuỗi ngày học', 'f') + t('shield', h, 'Thói quen đang rèn', 'h') + '</div>' +
       '<div class="goalbox"><small>MỤC TIÊU CỦA BẠN</small><p>' + (g ? esc(g) : 'Bạn sẽ viết mục tiêu đầu tiên ở ga 9.') + '</p></div><div class="goalbox slg slg--l"><small>CÂU SLOGAN CỦA BẠN</small><div id="slg">' + FN.slgH() + '</div></div>' +
+      '<p class="nbs">Bạn đã học khoảng <b>' + (m < 60 ? m + ' phút' : Math.floor(m / 60) + ' giờ' + (m % 60 ? ' ' + m % 60 + ' phút' : '')) + '</b>' + (y > 1 ? ', trong <b>' + y + ' ngày</b>' : '') + '.</p><p class="nbg"><button type="button" id="trg">Xem lại hướng dẫn</button>' + (EH.RM ? '' : '<button type="button" id="prg">In lại vé</button>') + '</p>' +
       (doneN() === TOTAL ? '<a class="btn btn--go" href="#/ve">Xem vé hoàn thành và gửi báo cáo</a>' : '') + tkH() + hbBook() + savedBox();
+  }
+  /* đầu thẻ Bài làm: thẻ xanh như Bản Career Design của CD01, mỗi chấm là một phần của khóa */
+  function bookTop() {
+    var n = doneN(), c = stopNow(), L = ['Mở đầu', 'Phần 1', 'Phần 2', 'Phần 3', 'Phần 4', 'Tổng kết'];
+    return '<section class="wkc"><div class="wkc__t"><p><small>BÀI LÀM CỦA</small><b>' + esc((S.d.hv || {}).n || S.name) + '</b></p><span><b>' + n + '</b>/' + TOTAL + ' ga</span></div><ol>' + PARTS.map(function (p, i) {
+      var k = p.acts.filter(function (x) { return S.done[x]; }).length, f = k === p.acts.length; return '<li class="' + (f ? 'on' : p.acts.indexOf(c) >= 0 ? 'at' : '') + '" aria-label="' + esc(p.t) + ', đã qua ' + k + '/' + p.acts.length + ' ga"><i>' + (f ? A.ic('check', 15) : k + '/' + p.acts.length) + '</i><small>' + L[i] + '</small></li>';
+    }).join('') + '</ol><a href="' + (n === TOTAL ? '#/ve' : '#/ga/' + c) + '">' + (n === TOTAL ? 'Xem vé hoàn thành' : 'Đang học: ga ' + esc(TR.stops[c].ga)) + A.ic('next', 16) + '</a></section>';
   }
   function bookWork() {
     var t = '', nt = '', i, x; for (i = 1; i <= TOTAL; i++) {
@@ -967,20 +976,21 @@
     }
     function sec(l, s, x, o) { return x ? '<details class="more bkg bks"' + (o ? ' open' : '') + '><summary><span><b>' + l + '</b><small>' + s + '</small></span></summary>' + x + '</details>' : ''; }
     var lp = lopBook(), c = EH.lopN(), a = 0, b = 0; for (i = 1; i <= TOTAL; i++) { if (S.done[i]) a++; if ((S.d.nt || {})[i]) b++; }
-    return sec(esc(X.stamps), a + '/' + TOTAL + ' ga', '<div class="sts">' + stampsH() + '</div>', 1) + sec('Trước khi đến lớp', 'Đã chuẩn bị ' + c[0] + '/' + c[1] + ' buổi', lp) + sec('Bài làm theo ga', 'Những gì bạn đã chọn và viết', t) + sec('Ghi chú của bạn', b + ' ghi chú', nt) + sec('Shin lớn cùng bạn', esc(SH.names[SH.stage(a)]), growH());
+    return bookTop() + sec(esc(X.stamps), a + '/' + TOTAL + ' ga', '<div class="sts">' + stampsH() + '</div>', 1) + sec('Trước khi đến lớp', 'Đã chuẩn bị ' + c[0] + '/' + c[1] + ' buổi', lp) + sec('Bài làm theo ga', 'Những gì bạn đã chọn và viết', t) + sec('Ghi chú của bạn', b + ' ghi chú', nt) + sec('Shin lớn cùng bạn', esc(SH.names[SH.stage(a)]), growH());
   }
   function bookRead() { var rd = '', i; for (i = 1; i <= TOTAL; i++) if (S.done[i]) rd += ACTS[i].steps.map(function (z) { return readsH((z.reads || z.rd9 || z.rd10 || []).concat((z.who || []).map ? (z.who || []).map(function (w) { return w.rd; }).filter(Boolean) : [])); }).join(''); return lineH() + (rd ? '<h2>Bài đọc thêm</h2>' + rd : shinSay('Mỗi ga có một bài đọc thêm. Bạn qua ga nào thì bài của ga đó sẽ nằm ở đây.')); }
-  function bookSet() {
-    return '<label class="set"><span><b>Âm thanh</b><small>Tiếng tàu vào ga và tiếng đóng dấu</small></span><input type="checkbox" id="snd"' + (S.d.snd === 0 ? '' : ' checked') + '></label>' + insH(1) + '<div class="set set--b"><span><b>Hướng dẫn học</b><small>Xem lại cách học khóa này</small></span>' + btn('trg', 'Xem', 'btn--soft btn--s') + '</div><p class="cap">Bài làm của bạn chỉ được lưu trên máy này.</p><div class="danger">' + btn('wipe', U.w ? 'Bấm lần nữa để xóa hết' : 'Xóa bài làm và học lại từ đầu', 'btn--link') + '</div><p class="foot">Bản ' + W.CDKS_VER + ' cập nhật lúc ' + W.CDKS_AT + '</p>';
-  }
   function drawBook() {
     D.title = 'Sổ tay · Career Design cho Kỹ sư';
-    var T = [['Tổng quan', bookSum], ['Bài làm', bookWork], ['Đọc thêm', bookRead], ['Cài đặt', bookSet]], g = S.d.bk || 0, bk = stk[stk.length - 2] || '#/'; if (!T[g]) g = 0;
+    var T = [['Tổng quan', bookSum], ['Bài làm', bookWork], ['Đọc thêm', bookRead], ['Cài đặt', SET.h]], g = S.d.bk || 0, bk = stk[stk.length - 2] || '#/'; if (!T[g]) g = 0;
     APP.innerHTML = '<section class="scr book"><div class="nbt"><h1>Sổ tay</h1><a class="nbx" href="' + bk + '" aria-label="Đóng sổ tay">' + A.ic('close', 20) + '</a></div><div class="tabs" role="tablist">' + T.map(function (x, k) { return '<button type="button" role="tab" data-bk="' + k + '" aria-selected="' + (k === g) + '">' + x[0] + '</button>'; }).join('') + '</div><div class="bkp" role="tabpanel">' + T[g][1]() + '</div></section>';
-    each('[data-bk]', 'click', function (b) { S.d.bk = +b.getAttribute('data-bk'); U.w = 0; save(); draw(1); W.scrollTo(0, 0); });
-    insW(); tkBookW(); FN.slgW(); on(q('#snd'), 'change', function () { S.d.snd = +this.checked; save(); if (this.checked) snd('chime'); });
-    on(q('#trg'), 'click', function () { S.d.tour = 0; save(); W.location.hash = '#/'; });
-    on(q('#wipe'), 'click', function () { if (!U.w) { U.w = 1; draw(1); return; } S = ST.clear(); S.d.rev = 2; S.d.f = {}; S.d.pt = {}; S.d.cut = 11; S.d.pv = 22; MR = null; OPN = null; if (stk.length > 1) go('#/'); else draw(); });
+    each('[data-bk]', 'click', function (b) { S.d.bk = +b.getAttribute('data-bk'); save(); draw(1); W.scrollTo(0, 0); });
+    tkBookW(); FN.slgW(); if (g === 3) SET.w(q('.bkp'), { wipe: wipe, redraw: function () { draw(1); } });
+    on(q('#trg'), 'click', function () { S.d.tour = 0; save(); go('#/'); }); on(q('#prg'), 'click', function () { S.d.tkp = -1; save(); go('#/'); });
+  }
+  /* xóa bài làm, giữ thông tin học viên, âm thanh, cỡ chữ và nhật ký ngày học như CD01 */
+  function wipe() {
+    var o = S; S = ST.clear(); S.name = o.name; ['hv', 'snd', 'fs', 'dy'].forEach(function (k) { if (o.d[k] != null) S.d[k] = o.d[k]; });
+    S.d.rev = 2; S.d.f = {}; S.d.pt = {}; S.d.cut = 11; S.d.pv = 22; MR = null; OPN = null; save(); say('Đã xóa bài làm. Bạn bắt đầu lại từ ga 1 nhé.'); if (stk.length > 1) go('#/'); else draw();
   }
   /* vé hoàn thành, sau khi qua đủ 19 ga */
   function drawVe() {
@@ -1044,7 +1054,7 @@
     else if (ACTS[a] && ACTS[a].steps && S.name) { if (p[1] === 'xong') cur = { v: canKeep(a) ? 'dk' : 'ga', a: a }; else { cur = { v: 'act', a: a, s: Math.max(1, Math.min(ACTS[a].steps.length, +p[1] || 1)) }; S.pos[a] = cur.s; save(); } }
     else cur = { v: 'home' };
     if (cur.v === 'dk' && p[2] === 'lop') { U.lp = 1; U.op = '#lpf'; } else if (cur.v === 'dk' && S.d.pgp && S.d.pgp.lp && S.d.pgp.s === 'ga/' + cur.a + '/dk' && !pgOff(S.d.pgp)) U.lp = 1;
-    draw(0, 1);
+    if (/^(act|tham|dk)$/.test(cur.v)) SET.mark(); draw(0, 1);
   }
   function yoT(b) { var o = b.classList.toggle('op'), i = q('i', b); if (o && !i) { i = D.createElement('i'); i.textContent = b.getAttribute('data-yo'); b.appendChild(i); } if (i) i.hidden = !o; }
   on(D, 'keydown', function (e) { var b = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.jl--y'); if (b) { e.preventDefault(); yoT(b); } });

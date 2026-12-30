@@ -1,6 +1,6 @@
 # Career Design cho Kỹ sư
 
-Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản 0.36.0.
+Khóa e-learning là phần tự học trước giờ lên lớp của Học phần 1, 2 và 3 trong chương trình Kỹ sư, Proskills. Bản 0.37.0.
 
 Chạy thử: https://jpc-proskills.github.io/Kysu/
 
@@ -50,6 +50,7 @@ Chạy thử: https://jpc-proskills.github.io/Kysu/
 | `cdks/content-skill2.js`, `cdks/kinds-skill2.js` | Chữ và cách chơi của Góc kỹ năng, thói quen, trang Trước khi đến lớp ở ga 6 đến 13 |
 | `cdks/recall.js` | 18 câu “Bạn còn nhớ không?” ở đầu Khởi động, từ ga 2 đến ga 19 |
 | `cdks/content-skill3.js`, `cdks/kinds-skill3.js` | Như trên, cho ga 14 đến 19 (Học phần 3) |
+| `cdks/setting.js` | Cài đặt trong Sổ tay, cùng khuôn với CD01, CD02: thông tin học viên, cỡ chữ, sao lưu, học khi mất mạng. Chạy trong Oden Hub thì dùng `PS.settingsHTML` của Hub |
 | `cdks/finish.js` | Mặt sau vé, câu slogan, vé hoàn thành, báo cáo gửi thầy cô. Trên Oden Hub thì gửi qua `PS.evidence` và `PS.sendReport` |
 | `cdks/kinds-skill.js` | Cách chơi của 5 góc, màn thói quen (nối Shin-routine khi chạy trên Oden Hub), trang Trước khi đến lớp và ảnh của trang |
 | `cdks/kinds-p5.js` | Kiểu màn của Phần 5: xem lại từng điểm, sửa kế hoạch, kéo để so hai bản, chia giây, trang kế hoạch thành ảnh, tập nói có đồng hồ |
