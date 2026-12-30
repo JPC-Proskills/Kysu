@@ -118,7 +118,7 @@
     function fld(k, l, v, mx, ph) { return '<label>' + l + '<input class="ps-inp" data-pf="' + k + '" maxlength="' + mx + '" autocomplete="off" value="' + esc(v) + '" placeholder="' + (ph || '') + '"></label>'; }
     function sb(id, i, t, c) { return '<button type="button" class="btn btn--s ' + (c || '') + '" id="' + id + '">' + ic(i, 16) + t + '</button>'; }
     function who() { return esc(S().name) + (pf().cls ? ', lớp ' + esc(pf().cls) : ''); }
-    function bst() { return d().bu ? 'Lần cuối ' + dmy(d().bu) : 'Chưa sao lưu'; }
+    function bst() { return d().bu ? 'Lần cuối ' + dmy(d().bu).replace(/\/\d+$/, '') : 'Chưa sao lưu'; }
     var PACE = '<p>Mỗi ga học khoảng 20 đến 25 phút. Bạn không cần học hết một ga trong một lần, vì khóa học luôn mở lại đúng trang bạn đang học dở.</p><p>Khóa có 19 ga và đi cùng chương trình trên lớp trong khoảng 3 tháng, nên mỗi tuần học 1 đến 2 ga là vừa.</p>';
     function h() {
       if (hub()) return W.PS.settingsHTML({ ctx: 'module', mod: 'cdks', ver: W.CDKS_VER, pace: { status: '1–2 ga mỗi tuần', body: PACE } });
